@@ -4,8 +4,7 @@ import { ChildProcessSpawner } from "effect/process";
 
 import { forgetCredentials, login } from "#/authenticate-user/index.ts";
 import { openBrowser } from "#/browser.ts";
-import { conversationCommand, maskCommand } from "#/commands/conversation-commands.ts";
-import { hookCommand } from "#/commands/hook-command.ts";
+import { conversationCommand, hookCommand, maskCommand } from "#/commands/index.ts";
 import { settings } from "#/config/index.ts";
 
 /** @hime5 watashi.cli.login-command */

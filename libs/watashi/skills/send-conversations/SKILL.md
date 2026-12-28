@@ -65,4 +65,4 @@ A cloud session has no browser, so it cannot run `login`. Without `MCP_ACCESS_CL
 Keep the service token out of repositories and transcripts. The cloud environment needs no `MCP_ACCESS_*` variables.
 The hook sends nothing until `WATASHI_SEND_CONVERSATIONS=1` is set.
 
-This skill describes [`src/app`](../../src), [`hooks`](../../hooks), [`.claude-plugin`](../../.claude-plugin) and [`README.md`](../../README.md).
+This skill describes [`hooks`](../../hooks) and [`.claude-plugin`](../../.claude-plugin).

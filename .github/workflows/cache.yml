@@ -13,9 +13,11 @@ env:
 
 jobs:
   cache:
+    name: cache
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       contents: read
       id-token: write
     concurrency:

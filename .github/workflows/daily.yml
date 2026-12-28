@@ -15,6 +15,9 @@ env:
 
 jobs:
   plan:
+    name: plan
+    concurrency:
+      group: daily-plan-${{ inputs.only }}
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:

@@ -12,7 +12,7 @@
     "#/*": "./*"
   },
   "scripts": {
-    "prepare": "vp config && effect-tsgo patch --typescript --oxlint --tsrs && msch --prepare"
+    "prepare": "vp config && msch --prepare"
   },
   "devDependencies": {
     "@effect/tsgo": "catalog:stack",

@@ -10,6 +10,7 @@ export default defineConfig({
       "unpack-persist": { command: "node bin/unpack-persist.ts", cache: false },
       "record-stage": { command: "node bin/record-stage.ts", cache: false },
       "deploy-production": { command: "node bin/deploy-production.ts", cache: false },
+      "export-settings": { command: "node bin/export-settings.ts", cache: false },
       "task-packages": { command: "node bin/task-packages.ts", cache: false },
     },
   },

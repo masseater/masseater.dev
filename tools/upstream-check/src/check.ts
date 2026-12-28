@@ -3,7 +3,7 @@ import { publicCheckouts } from "@masseater.dev/public-checkouts";
 import { Array as Arr, Console, Effect, pipe } from "effect";
 import { Command } from "effect/cli";
 
-import { WatchBroken, watched } from "./watch.ts";
+import { WatchBroken, audited, prepared, watchedHere } from "./watch.ts";
 
 const failWith = (
   broken: readonly Readonly<{ message: string }>[],
@@ -20,12 +20,12 @@ const failWith = (
 };
 
 const watchAll = Effect.fn(function* watchAll() {
-  const checkouts = yield* publicCheckouts;
-  const [found, broken] = yield* Effect.partition(checkouts, watched, { concurrency: 1 });
-  const lines = pipe(found, Arr.flatten);
-  yield* Effect.forEach(lines, (line) => Console.log(line), { concurrency: 1, discard: true });
+  const checkouts = yield* publicCheckouts.pipe(Effect.flatMap(watchedHere));
+  const [directories, broken] = yield* Effect.partition(checkouts, prepared, { concurrency: 1 });
+  const found = yield* audited(directories);
+  yield* Console.log(found);
   yield* Effect.logInfo("upstream.checked").pipe(
-    Effect.annotateLogs({ repositories: checkouts.length, findings: lines.length }),
+    Effect.annotateLogs({ repositories: directories.length }),
   );
   yield* failWith(broken);
 });

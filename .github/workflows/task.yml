@@ -32,6 +32,7 @@ concurrency:
 
 jobs:
   run:
+    name: run
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: ${{ contains(fromJSON('["repository", "root"]'), inputs.credentials) && 'task' || inputs.credentials }}
@@ -54,18 +55,20 @@ jobs:
       - if: inputs.credentials == 'github'
         working-directory: ${{ steps.setup.outputs.root }}
         run: vp run -r github-token
+      - working-directory: ${{ steps.setup.outputs.root }}
+        run: vp run -r export-settings
+        env:
+          SETTINGS: ${{ inputs.settings }}
       - if: inputs.credentials != 'root'
         working-directory: ${{ steps.setup.outputs.root }}
-        run: env -S "$SETTINGS" vp run -r "$TASK"
+        run: vp run -r "$TASK"
         env:
           TASK: ${{ inputs.task }}
-          SETTINGS: ${{ inputs.settings }}
       - if: inputs.credentials == 'root'
         working-directory: ${{ steps.setup.outputs.root }}
-        run: env -S "$SETTINGS" vp run -r "$TASK"
+        run: vp run -r "$TASK"
         env:
           TASK: ${{ inputs.task }}
-          SETTINGS: ${{ inputs.settings }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
