@@ -15,6 +15,9 @@ export class WatchBroken extends taggedError<WatchBroken, { readonly brand: uniq
 /** @hime5 upstream-check.watch.own-workflow */
 const OWN_WORKFLOW = ".github/workflows/daily.yml";
 
+/** @hime5 upstream-check.watch.manifest */
+const MANIFEST = "package.json";
+
 /** @hime5 upstream-check.watch.full-history */
 const FULL_HISTORY = ["fetch", "--quiet", "--filter=blob:none", "--unshallow", "origin"];
 
@@ -36,8 +39,12 @@ export const watchedHere = (
 /** @internal */
 export const prepared = Effect.fn(
   function* prepared({ directory }: Checkout) {
+    const fileSystem = yield* FileSystem.FileSystem;
+    const path = yield* Path.Path;
     yield* run("git", FULL_HISTORY, { cwd: directory });
-    yield* run("vp", ["install", "--frozen-lockfile"], { cwd: directory });
+    if (yield* fileSystem.exists(path.join(directory, MANIFEST))) {
+      yield* run("vp", ["install", "--frozen-lockfile"], { cwd: directory });
+    }
     return directory;
   },
   (preparing, { repository }) =>
