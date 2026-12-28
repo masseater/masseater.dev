@@ -28,10 +28,14 @@ type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
 
 export type ClaudeRequest = typeof claudeRequests.$inferSelect;
 
+/** @hime5 holon-mcp.claude-requests.declared-caller */
+export type DeclaredCaller = Readonly<{ client: string; from: string }>;
+
 /** @hime5 holon-mcp.claude-requests.new-request */
 export type NewRequest = Readonly<{
   text: string;
   sender: string;
+  declared: Option.Option<DeclaredCaller>;
   project: Option.Option<string>;
   scheduleId: Option.Option<string>;
   slot: Option.Option<number>;
@@ -70,6 +74,14 @@ const projectIs = (project: Option.Option<string>): SQL =>
 const rowOf = (request: NewRequest, createdAt: number): typeof claudeRequests.$inferInsert => ({
   text: request.text,
   sender: request.sender,
+  client: request.declared.pipe(
+    Option.map(({ client }) => client),
+    Option.getOrNull,
+  ),
+  declaredFrom: request.declared.pipe(
+    Option.map(({ from }) => from),
+    Option.getOrNull,
+  ),
   createdAt,
   project: Option.getOrNull(request.project),
   scheduleId: Option.getOrNull(request.scheduleId),

@@ -25,6 +25,9 @@ const USER_AGENT = "agent/1";
 /** @hime5 mcp-tool-call.metered-handler.test.client */
 const CLIENT = "client-a";
 
+/** @hime5 mcp-tool-call.metered-handler.test.claims */
+const CLAIMS = { email: "owner@example.com" };
+
 /** @hime5 mcp-tool-call.metered-handler.test.no-results */
 const NO_RESULTS = 0;
 
@@ -67,6 +70,7 @@ const mcpRequest = (body: string): Request =>
       "content-type": "application/json",
       accept: "application/json, text/event-stream",
       "user-agent": USER_AGENT,
+      "x-forwarded-user-agent": CLIENT,
     },
     body,
   });
@@ -89,7 +93,7 @@ const pointsOf = (args: Readonly<Record<string, unknown>>): Effect.Effect<Called
       params: { name: "lookup", arguments: args },
     });
     const response = yield* Effect.promise(() =>
-      meteredMcpHandler(dataset)(server)(mcpRequest(body), { azp: CLIENT }),
+      meteredMcpHandler(dataset)(server)(mcpRequest(body), CLAIMS),
     );
     const text = yield* Effect.promise(() => response.text());
     return { text, points: written };
@@ -129,7 +133,7 @@ it.effect("tools/call でない要求は記録しない", () =>
     };
     const body = yield* encodeJson({ jsonrpc: "2.0", id: 1, method: "tools/list" });
     const response = yield* Effect.promise(() =>
-      meteredMcpHandler(dataset)(server)(mcpRequest(body), { azp: CLIENT }),
+      meteredMcpHandler(dataset)(server)(mcpRequest(body), CLAIMS),
     );
 
     expect(response.ok).toBe(true);

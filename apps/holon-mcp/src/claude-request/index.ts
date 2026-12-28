@@ -1,5 +1,5 @@
 export { answer, enqueue, listed, take } from "./claude-requests.ts";
-export type { NewRequest } from "./claude-requests.ts";
+export type { DeclaredCaller, NewRequest } from "./claude-requests.ts";
 export { registerRoutine, unregisterRoutine, wakeIfDue } from "./claude-routine.ts";
 export type { Woken } from "./claude-routine.ts";
 export { provideRequests, requestsOf } from "./request-services.ts";

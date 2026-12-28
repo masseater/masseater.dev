@@ -3,6 +3,7 @@ import {
   writeHints,
   one,
   clientOf,
+  principalOf,
   registeredTool,
   toolSchemaOf,
 } from "@masseater.dev/mcp-tool-call";
@@ -37,7 +38,10 @@ const registerSend = (provide: Provide): Register =>
       annotations: writeHints(),
     },
     (input, ctx) =>
-      sendText({ input, sender: clientOf(ctx) }).pipe(provide, runTool({ count: one })),
+      sendText({ input, caller: { principal: principalOf(ctx), client: clientOf(ctx) } }).pipe(
+        provide,
+        runTool({ count: one }),
+      ),
   );
 
 const registerList = (provide: Provide): Register =>

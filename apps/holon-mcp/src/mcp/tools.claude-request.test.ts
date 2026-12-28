@@ -15,6 +15,9 @@ type Args = Readonly<Record<string, unknown>>;
 /** @hime5 holon-mcp.tools.claude-request.test.called */
 type Called = Readonly<{ isError: boolean; text: string }>;
 
+/** @hime5 holon-mcp.tools.claude-request.test.owner */
+const OWNER = "owner@example.com";
+
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
 /** @hime5 holon-mcp.tools.claude-request.test.migrations */
@@ -102,7 +105,10 @@ const call =
       const found = yield* bindings;
       const response = yield* Effect.promise(() =>
         createMcpHandler(holonServer(found)).fetch(mcpRequest(body), {
-          authInfo: authInfoOf({ azp: client }),
+          authInfo: authInfoOf({
+            claims: { email: OWNER },
+            headers: new Headers({ "x-forwarded-user-agent": client }),
+          }),
         }),
       );
       const text = yield* Effect.promise(() => response.text());
@@ -142,6 +148,9 @@ beforeEach(() => {
 /** @hime5 holon-mcp.tools.claude-request.test.muse */
 const MUSE = "muse";
 
+/** @hime5 holon-mcp.tools.claude-request.test.from */
+const FROM = "https://claude.ai/code/project/p?thread=s";
+
 /** @hime5 holon-mcp.tools.claude-request.test.thread */
 const THREAD = "claude-code";
 
@@ -159,6 +168,8 @@ const RequestRow = Schema.Struct({
   id: Schema.Int,
   text: Schema.String,
   sender: Schema.String,
+  client: Schema.NullOr(Schema.String),
+  declaredFrom: Schema.NullOr(Schema.String),
   takenAt: Schema.NullOr(Schema.Int),
   threadUrl: Schema.NullOr(Schema.String),
   reply: Schema.NullOr(Schema.String),
@@ -175,7 +186,7 @@ const decodeSent = Schema.decodeUnknownEffect(
 );
 
 const send = (text: string): Effect.Effect<number> =>
-  value(MUSE)("send_to_claude")({ text }).pipe(
+  value(MUSE)("send_to_claude")({ text, from: FROM }).pipe(
     Effect.flatMap(decodeId),
     Effect.map(({ id }) => id),
     Effect.orDie,
@@ -205,11 +216,17 @@ it.effect("送った依頼は 1 度だけ、古い順に受け取られる", () 
     expect(
       pipe(
         taken,
-        Arr.map(({ id, text, sender }) => ({ id, text, sender })),
+        Arr.map(({ id, text, sender, client, declaredFrom }) => ({
+          id,
+          text,
+          sender,
+          client,
+          declaredFrom,
+        })),
       ),
     ).toStrictEqual([
-      { id: first, text: "記事を直して", sender: "muse" },
-      { id: second, text: "テストを足して", sender: "muse" },
+      { id: first, text: "記事を直して", sender: OWNER, client: MUSE, declaredFrom: FROM },
+      { id: second, text: "テストを足して", sender: OWNER, client: MUSE, declaredFrom: FROM },
     ]);
     expect(again).toStrictEqual([]);
   }),
@@ -276,7 +293,17 @@ it.effect("無い id への返事は replied: false を返す", () =>
 
 it.effect("空の依頼は受け付けない", () =>
   Effect.gen(function* empty() {
-    const { isError } = yield* call(MUSE)("send_to_claude")({ text: "" });
+    const { isError } = yield* call(MUSE)("send_to_claude")({ text: "", from: FROM });
+    const taken = yield* take;
+
+    expect(isError).toBe(true);
+    expect(taken).toStrictEqual([]);
+  }),
+);
+
+it.effect("名乗らない依頼は受け付けない", () =>
+  Effect.gen(function* anonymous() {
+    const { isError } = yield* call(MUSE)("send_to_claude")({ text: "記事を直して" });
     const taken = yield* take;
 
     expect(isError).toBe(true);
@@ -287,7 +314,7 @@ it.effect("空の依頼は受け付けない", () =>
 it.effect("送った依頼は未取得のまま残し、本文なしでプロジェクトを起こす", () =>
   Effect.gen(function* woken() {
     wakes.outcome = "fired";
-    const sent = yield* value(MUSE)("send_to_claude")({ text: "記事を直して" }).pipe(
+    const sent = yield* value(MUSE)("send_to_claude")({ text: "記事を直して", from: FROM }).pipe(
       Effect.flatMap(decodeSent),
       Effect.orDie,
     );
@@ -306,7 +333,7 @@ it.effect("送った依頼は未取得のまま残し、本文なしでプロジ
 
 it.effect("起こせなかった依頼は未取得のまま残り、受け取りタスクが拾える", () =>
   Effect.gen(function* rejected() {
-    const sent = yield* value(MUSE)("send_to_claude")({ text: "記事を直して" }).pipe(
+    const sent = yield* value(MUSE)("send_to_claude")({ text: "記事を直して", from: FROM }).pipe(
       Effect.flatMap(decodeSent),
       Effect.orDie,
     );

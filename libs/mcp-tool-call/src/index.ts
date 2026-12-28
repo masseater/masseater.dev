@@ -1,6 +1,12 @@
 export { accessMcpRoute } from "#/serve-access-mcp/index.ts";
 export { meteredMcpHandler } from "#/tool-call/index.ts";
-export { authInfoOf, clientOf, compactInput, toolSchemaOf } from "#/tool-call/index.ts";
+export {
+  authInfoOf,
+  clientOf,
+  principalOf,
+  compactInput,
+  toolSchemaOf,
+} from "#/tool-call/index.ts";
 export { registeredTool } from "#/register-tool/index.ts";
 export { mcpWorker } from "#/mcp-worker.ts";
 export {

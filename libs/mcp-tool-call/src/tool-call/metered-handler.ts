@@ -297,7 +297,7 @@ export const meteredMcpHandler =
   (factory: McpServerFactory): MeteredFetch => {
     const handler = createMcpHandler(factory);
     return (request, claims) => {
-      const authInfo = authInfoOf(claims);
+      const authInfo = authInfoOf({ claims, headers: request.headers });
       const forward = (): Promise<Response> => handler.fetch(request, { authInfo });
       const exchange = { forward, dataset, request, client: authInfo.clientId };
       return Match.value(request.method).pipe(

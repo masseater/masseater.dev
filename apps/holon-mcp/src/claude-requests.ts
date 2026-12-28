@@ -16,6 +16,7 @@ export class ClaudeRequests extends WorkerEntrypoint implements ClaudeRequestsRp
     return runLogged(
       sendRequest({
         ...request,
+        declared: Option.none(),
         project: Option.none(),
         scheduleId: Option.none(),
         slot: Option.none(),
