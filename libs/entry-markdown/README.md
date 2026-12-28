@@ -3,11 +3,11 @@
 Turns the Markdown articles of a site into pages. A [Vite+](https://viteplus.dev/) plugin compiles each `.md` file to an [MDX](https://mdxjs.com/) module that exports its frontmatter with the dates of its Git history, its table of contents and footnotes that preview on hover, and Effect UI components built from the [plover](https://github.com/masseater/plover) design system draw the module.
 
 ```sh
-vp add -D @r_masseater/entry-markdown @r_masseater/plover effect react
+vp add -D @r_masseater/entry-markdown @r_masseater/plover effect
 vp add -D @mdx-js/rollup @shikijs/rehype @stefanprobst/rehype-extract-toc rehype-slug remark-frontmatter remark-gfm remark-mdx-frontmatter simple-git yaml
 ```
 
-`@r_masseater/plover`, `effect` and `react` are peers, and the packages of the second command are optional peers that only the `./vite`, `./remark-tree` and `./git-date` entries need. `@r_masseater/plover` is pinned to one version in `peerDependencies`, so install that version. You need Node.js 26.13.1 or newer.
+`@r_masseater/plover` and `effect` are peers, and the packages of the second command are optional peers that only the `./vite`, `./remark-tree` and `./git-date` entries need. `@r_masseater/plover` is pinned to one version in `peerDependencies`, so install that version. You need Node.js 26.13.1 or newer.
 
 Do not add `@distilled.cloud/cloudflare` to an app that does not import it. The package manager installs this peer by itself, and a version pinned in the app can move ahead of the one that Alchemy uses, which makes the deployment fail.
 
@@ -19,7 +19,7 @@ Do not add `@distilled.cloud/cloudflare` to an app that does not import it. The 
 
 ## Entries
 
-- `@r_masseater/entry-markdown/vite` has `effectUiMarkdownPlugin(remarkPlugins)`, the Vite plugin for Effect UI. `effectUiMarkdownOptions(remarkPlugins)` returns the same options for `@mdx-js/mdx`, and `markdownPlugin(remarkPlugins)` keeps the default React runtime of MDX.
+- `@r_masseater/entry-markdown/vite` has `effectUiMarkdownPlugin(remarkPlugins)`, the Vite plugin for Effect UI. `effectUiMarkdownOptions(remarkPlugins)` returns the same options for `@mdx-js/mdx`.
 - `@r_masseater/entry-markdown/effect-ui` has `markdownViews`, the components that draw footnote previews, images and tables, and `drawChildren`, which draws the children of components of your own. Take the types from these functions, such as `Parameters<ReturnType<typeof drawChildren>>[0]` for the children.
 - `@r_masseater/entry-markdown/effect-ui/jsx-runtime` has the `jsx`, `jsxs` and `Fragment` that the compiled modules import. Nothing imports it by hand.
 - `@r_masseater/entry-markdown/remark-tree` has `mapTree`, `leafDirectiveAs`, `componentOf` and `labelOf` for writing a remark plugin that turns a directive into a component.

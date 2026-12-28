@@ -16,7 +16,7 @@ This skill exists to let an AI draw a compiled Markdown article inside an Effect
 ## Setup
 
 ```sh
-vp add -D @r_masseater/entry-markdown @r_masseater/plover effect react
+vp add -D @r_masseater/entry-markdown @r_masseater/plover effect
 vp add -D @mdx-js/rollup @shikijs/rehype @stefanprobst/rehype-extract-toc rehype-slug remark-frontmatter remark-gfm remark-mdx-frontmatter simple-git yaml
 ```
 

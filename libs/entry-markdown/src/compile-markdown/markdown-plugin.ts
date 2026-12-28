@@ -12,8 +12,11 @@ const EFFECT_UI_RUNTIME = "@r_masseater/entry-markdown/effect-ui";
 /** @hime5 entry-markdown.markdown-plugin.markdown-plugin */
 export type MarkdownPlugin = ReturnType<typeof mdx> & Readonly<{ enforce: "pre" }>;
 
-const optionsOf = (siteRemarkPlugins: PluggableList, runtime: Options): Options => ({
-  ...runtime,
+export const effectUiMarkdownOptions = (siteRemarkPlugins: PluggableList): Options => ({
+  jsxImportSource: EFFECT_UI_RUNTIME,
+  elementAttributeNameCase: "html",
+  stylePropertyNameCase: "css",
+  development: false,
   remarkPlugins: [...commonRemarkPlugins, ...siteRemarkPlugins],
   rehypePlugins,
   remarkRehypeOptions: {
@@ -24,18 +27,7 @@ const optionsOf = (siteRemarkPlugins: PluggableList, runtime: Options): Options 
   },
 });
 
-const pluginOf = (options: Options): MarkdownPlugin => ({ enforce: "pre", ...mdx(options) });
-
-export const effectUiMarkdownOptions = (siteRemarkPlugins: PluggableList): Options =>
-  optionsOf(siteRemarkPlugins, {
-    jsxImportSource: EFFECT_UI_RUNTIME,
-    elementAttributeNameCase: "html",
-    stylePropertyNameCase: "css",
-    development: false,
-  });
-
-export const markdownPlugin = (siteRemarkPlugins: PluggableList): MarkdownPlugin =>
-  pluginOf(optionsOf(siteRemarkPlugins, {}));
-
-export const effectUiMarkdownPlugin = (siteRemarkPlugins: PluggableList): MarkdownPlugin =>
-  pluginOf(effectUiMarkdownOptions(siteRemarkPlugins));
+export const effectUiMarkdownPlugin = (siteRemarkPlugins: PluggableList): MarkdownPlugin => ({
+  enforce: "pre",
+  ...mdx(effectUiMarkdownOptions(siteRemarkPlugins)),
+});
