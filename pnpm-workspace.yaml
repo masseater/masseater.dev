@@ -37,7 +37,7 @@ catalog:
   "@r_masseater/entry-markdown": 0.3.1
   "@r_masseater/holon": 0.1.0
   "@r_masseater/kelvorin": 0.1.0
-  "@r_masseater/morvexa": 0.1.2
+  "@r_masseater/local-rpc-server": 0.1.0
   "@r_masseater/node-repo": 0.20.1
   "@r_masseater/og-card": 0.4.0
   "@r_masseater/plover": 0.6.3
@@ -162,7 +162,7 @@ permissions:
     skills: true
   "@r_masseater/msch":
     skills: true
-  "@r_masseater/morvexa":
+  "@r_masseater/local-rpc-server":
     skills: true
   "@r_masseater/node-repo":
     skills: true

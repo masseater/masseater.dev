@@ -67,7 +67,7 @@ const PUBLIC_PROFILES: Profiles = {
   },
   "agent-plugins": {
     description:
-      "masseater's agent plugins for Claude Code and Antigravity: skills, hooks, mods and principles",
+      "masseater's agent plugins for Claude Code and Antigravity, and the npm packages for writing plugins and working with AI agents",
   },
   "oxlint-typed-rules": {
     description:

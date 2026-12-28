@@ -32,7 +32,7 @@
           "@r_masseater/agent-effect-plugins",
           "@r_masseater/cloudflare-site",
           "@r_masseater/entry-markdown",
-          "@r_masseater/morvexa",
+          "@r_masseater/local-rpc-server",
           "@r_masseater/node-repo",
           "@r_masseater/plover",
           "@r_masseater/sloppedia",

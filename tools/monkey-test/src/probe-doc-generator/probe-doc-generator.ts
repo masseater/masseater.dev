@@ -24,10 +24,10 @@ import type { PublishedBin } from "#/published-package/index.ts";
 import { runProcess } from "#/run-process.ts";
 
 /** @hime5 monkey-test.probe-doc-generator.generator */
-const GENERATOR = "@r_masseater/intent-book";
+const GENERATOR = "@r_masseater/agent-visualize";
 
 /** @hime5 monkey-test.probe-doc-generator.bin */
-const BIN = "intent-book";
+const BIN = "agent-visualize";
 
 /** @hime5 monkey-test.probe-doc-generator.build-minutes */
 const BUILD_MINUTES = 5;
@@ -82,7 +82,7 @@ const builtSite = Effect.fn(function* builtSite(input: Generator) {
       const out = path.join(ready.directory, "site");
       const built = yield* runProcess({
         command: path.join(ready.directory, "node_modules", ".bin", BIN),
-        args: [...packages, "--out", out],
+        args: ["skills", ...packages, "--out", out],
         cwd: ready.directory,
         env: ready.env,
         timeout: Duration.minutes(BUILD_MINUTES),
