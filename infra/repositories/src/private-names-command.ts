@@ -5,6 +5,7 @@ import { run } from "@r_masseater/node-repo/process";
 import { Array as Arr, Console, Effect, Schema, String as Str, pipe } from "effect";
 import { Command } from "effect/cli";
 
+import { ORDINARY_NAMES } from "#/config/index.ts";
 import { installedRepositories } from "#/manage-repositories/index.ts";
 import { patternsOf } from "#/private-name-patterns.ts";
 
@@ -48,18 +49,21 @@ const hitsIn = Effect.fn(function* hitsIn({
 /** @hime5 repositories.private-names-command.private-regex */
 const privateRegex = Effect.gen(function* privateRegex() {
   const repositories = yield* installedRepositories;
-  const names = pipe(
+  const hidden = pipe(
     repositories,
     Arr.filter((repository) => repository.private),
-    Arr.map(({ name }) => name),
   );
-  if (!Arr.isReadonlyArrayNonEmpty(names)) {
+  if (!Arr.isReadonlyArrayNonEmpty(hidden)) {
     return yield* PrivateNamesUnsafe.make({
       message: "The GitHub App listed no private repository",
     });
   }
-  yield* Effect.forEach(names, mask, { concurrency: 1, discard: true });
-  return pipe(names, Arr.flatMap(patternsOf), Arr.join("|"));
+  yield* Effect.forEach(hidden, ({ name }) => mask(name), { concurrency: 1, discard: true });
+  return pipe(
+    hidden,
+    Arr.flatMap(({ id, name }) => patternsOf({ name, ordinary: ORDINARY_NAMES.has(id) })),
+    Arr.join("|"),
+  );
 });
 
 /** @hime5 repositories.private-names-command.private-names */
