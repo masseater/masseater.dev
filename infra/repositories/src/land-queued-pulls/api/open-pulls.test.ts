@@ -44,8 +44,13 @@ afterAll(() => {
   network.close();
 });
 
+/** @hime5 repositories.open-pulls.test.each-once */
+const EACH_ONCE = 3;
+
 /** @hime5 repositories.open-pulls.test.job */
 type Job = Readonly<{ name: string; status: string; conclusion?: string }>;
+
+const statesOf = Arr.map(({ state }: PullRequest) => state);
 
 const statesWith = (
   jobs: readonly Job[],
@@ -54,13 +59,11 @@ const statesWith = (
     http.get(`${API}/pulls`, () => Response.json([LISTED])),
     http.get(`${API}/pulls/1`, () => Response.json({ mergeable_state: "unstable" })),
     http.get(`${API}/pulls/1/commits`, () => Response.json([{ sha: "head-1" }])),
-    http.get(`${API}/actions/runs`, () =>
-      Response.json({ total_count: 1, workflow_runs: [{ id: 1 }] }),
+    http.get(`${API}/commits/head-1/check-runs`, () =>
+      Response.json({ total_count: jobs.length, check_runs: jobs }),
     ),
-    http.get(`${API}/actions/runs/1/jobs`, () => Response.json({ total_count: jobs.length, jobs })),
   );
-  const stateOf = Arr.map(({ state }: PullRequest) => state);
-  return listOpenPulls({ scope, required: new Set([CHECK]) }).pipe(Effect.map(stateOf));
+  return listOpenPulls({ scope, required: new Set([CHECK]) }).pipe(Effect.map(statesOf));
 };
 
 test("a pull request that GitHub would merge is blocked until its required check passes", () =>
@@ -87,5 +90,43 @@ test("a pull request whose required check passed or was skipped keeps the state 
       ]);
 
       expect([passed, skipped]).toStrictEqual([["UNSTABLE"], ["UNSTABLE"]]);
+    }),
+  ));
+
+test("a pull request costs one request for its state, one for its commits and one for its checks, and a draft costs none", () =>
+  Effect.runPromise(
+    Effect.gen(function* frugal() {
+      const requests: string[] = [];
+      const answer =
+        (body: object) =>
+        ({ request }: Readonly<{ request: Readonly<{ url: string }> }>): Response => {
+          requests.push(new URL(request.url).pathname);
+          return Response.json(body);
+        };
+      network.use(
+        http.get(`${API}/pulls`, () =>
+          Response.json([LISTED, { ...LISTED, number: 2, draft: true }]),
+        ),
+        http.get(`${API}/pulls/1`, answer({ mergeable_state: "clean" })),
+        http.get(`${API}/pulls/1/commits`, answer([{ sha: "head-1" }])),
+        http.get(
+          `${API}/commits/head-1/check-runs`,
+          answer({
+            total_count: 1,
+            check_runs: [{ name: CHECK, status: "completed", conclusion: "success" }],
+          }),
+        ),
+      );
+      const pulls = yield* listOpenPulls({ scope, required: new Set([CHECK]) });
+
+      expect(statesOf(pulls)).toStrictEqual(["CLEAN", "DRAFT"]);
+      expect(new Set(requests)).toStrictEqual(
+        new Set([
+          "/repos/masseater/site/commits/head-1/check-runs",
+          "/repos/masseater/site/pulls/1",
+          "/repos/masseater/site/pulls/1/commits",
+        ]),
+      );
+      expect(requests).toHaveLength(EACH_ONCE);
     }),
   ));

@@ -56,6 +56,7 @@ const installation = Response.json({
       fork: false,
       private: false,
       default_branch: "main",
+      open_issues_count: 1,
     },
   ],
 });
@@ -67,7 +68,6 @@ test("a repository with open pull requests but no queue workflow is skipped and 
     Effect.gen(function* noQueue() {
       network.use(
         http.get(`${API}/installation/repositories`, () => installation.clone()),
-        http.get(`${API}${REPOSITORY}/pulls`, () => Response.json([{ number: 1 }])),
         http.get(`${API}${REPOSITORY}/contents/*`, () =>
           Response.json({ message: "Not Found" }, { status: NOT_FOUND }),
         ),
@@ -79,14 +79,14 @@ test("a repository with open pull requests but no queue workflow is skipped and 
     }),
   ));
 
-test("a repository whose pull requests GitHub fails to list is named in a warning, and the sweep goes on", ({
+test("a repository whose queue workflow GitHub fails to look up is named in a warning, and the sweep goes on", ({
   appStore,
 }) =>
   Effect.runPromise(
     Effect.gen(function* unanswered() {
       network.use(
         http.get(`${API}/installation/repositories`, () => installation.clone()),
-        http.get(`${API}${REPOSITORY}/pulls`, () =>
+        http.get(`${API}${REPOSITORY}/contents/*`, () =>
           Response.json({ message: "Server Error" }, { status: BROKEN }),
         ),
       );
@@ -137,11 +137,11 @@ test("a private repository is swept without a queue workflow, because it may hav
                 fork: false,
                 private: true,
                 default_branch: "main",
+                open_issues_count: 1,
               },
             ],
           }),
         ),
-        http.get(`${API}/repos/masseater/notes/pulls`, () => Response.json([{ number: 1 }])),
         http.get(`${API}/repos/masseater/notes/contents/*`, () =>
           Response.json({ message: "Not Found" }, { status: NOT_FOUND }),
         ),
@@ -154,5 +154,39 @@ test("a private repository is swept without a queue workflow, because it may hav
       expect(swept).toStrictEqual([
         { repositoryId: "2", outcome: { landed: [], waitUntil: Option.none() } },
       ]);
+    }),
+  ));
+
+test("a repository with nothing open costs the sweep no request of its own", ({ appStore }) =>
+  Effect.runPromise(
+    Effect.gen(function* nothingOpen() {
+      const requests: string[] = [];
+      network.use(
+        http.all(`${API}/repos/*`, ({ request }) => {
+          requests.push(request.url);
+          return Response.json([]);
+        }),
+        http.get(`${API}/installation/repositories`, () =>
+          Response.json({
+            total_count: 1,
+            repositories: [
+              {
+                id: 3,
+                name: "quiet",
+                owner: { login: "masseater" },
+                archived: false,
+                fork: false,
+                private: false,
+                default_branch: "main",
+                open_issues_count: 0,
+              },
+            ],
+          }),
+        ),
+      );
+      const swept = yield* sweepQueues({ token: TOKEN, env: appStore().env });
+
+      expect(swept).toStrictEqual([]);
+      expect(requests).toStrictEqual([]);
     }),
   ));

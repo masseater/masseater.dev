@@ -12,8 +12,8 @@ import type { Target } from "./scope.ts";
 /** @hime5 repositories.queue-sweep.queue-workflow */
 const QUEUE_WORKFLOW = ".github/workflows/update-branches.yml";
 
-/** @hime5 repositories.queue-sweep.single */
-const SINGLE = 1;
+/** @hime5 repositories.queue-sweep.none-open */
+const NONE_OPEN = 0;
 
 /** @hime5 repositories.queue-sweep.busy-at-once */
 const BUSY_AT_ONCE = 4;
@@ -28,6 +28,7 @@ export type Sweeping = Readonly<{ token: string; env: AppStoreEnv }>;
 export const QUEUE_GRANT = {
   permissions: {
     actions: "read",
+    checks: "read",
     contents: "write",
     pull_requests: "write",
     workflows: "write",
@@ -46,14 +47,6 @@ const orUnswept =
         ),
       ),
     );
-
-const hasOpenPulls = (client: Octokit, repo: string): Effect.Effect<boolean> =>
-  github(() =>
-    client.rest.pulls.list({ owner: OWNER, repo, state: "open", per_page: SINGLE }),
-  ).pipe(
-    Effect.map(({ data }) => Arr.isReadonlyArrayNonEmpty(data)),
-    orUnswept(repo),
-  );
 
 const hasQueue = (client: Octokit, repo: string): Effect.Effect<boolean> =>
   github(() => client.rest.repos.getContent({ owner: OWNER, repo, path: QUEUE_WORKFLOW })).pipe(
@@ -75,7 +68,7 @@ const opted = (client: Octokit, target: Listed): Effect.Effect<boolean> => {
   return hasQueue(client, target.repo);
 };
 
-const installed = (client: Octokit): Effect.Effect<readonly Listed[], GitHubRequestFailed> =>
+const busy = (client: Octokit): Effect.Effect<readonly Listed[], GitHubRequestFailed> =>
   github(() =>
     client.paginate(client.rest.apps.listReposAccessibleToInstallation, { per_page: PAGE_SIZE }),
   ).pipe(
@@ -84,7 +77,10 @@ const installed = (client: Octokit): Effect.Effect<readonly Listed[], GitHubRequ
         repositories,
         Arr.filter(
           (repository) =>
-            repository.owner.login === OWNER && !repository.archived && !repository.fork,
+            repository.owner.login === OWNER &&
+            !repository.archived &&
+            !repository.fork &&
+            repository.open_issues_count > NONE_OPEN,
         ),
         Arr.map((repository) => ({
           id: String(repository.id),
@@ -98,11 +94,8 @@ const installed = (client: Octokit): Effect.Effect<readonly Listed[], GitHubRequ
 
 const queued = (client: Octokit): Effect.Effect<readonly Listed[], GitHubRequestFailed> =>
   Effect.gen(function* queuedTargets() {
-    const targets = yield* installed(client);
-    const busy = yield* Effect.filter(targets, (target) => hasOpenPulls(client, target.repo), {
-      concurrency: BUSY_AT_ONCE,
-    });
-    return yield* Effect.filter(busy, (target) => opted(client, target), {
+    const targets = yield* busy(client);
+    return yield* Effect.filter(targets, (target) => opted(client, target), {
       concurrency: BUSY_AT_ONCE,
     });
   });

@@ -10,4 +10,4 @@ export const GITHUB_APP_NAME = "masseater-manager";
 export const HOURLY_CRON = "41 * * * *";
 
 /** @hime5 repositories.broker-names.queue-cron */
-export const QUEUE_CRON = "*/2 * * * *";
+export const QUEUE_CRON = "*/3 * * * *";

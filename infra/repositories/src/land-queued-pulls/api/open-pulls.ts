@@ -27,6 +27,12 @@ const PACE = Duration.fromInputUnsafe("3 seconds");
 /** @hime5 repositories.open-pulls.all-at-once */
 const ALL_AT_ONCE = 4;
 
+/** @hime5 repositories.open-pulls.every-run */
+const EVERY_RUN = "all";
+
+/** @hime5 repositories.open-pulls.draft */
+const DRAFT = "DRAFT";
+
 /** @hime5 repositories.open-pulls.numbered */
 type Numbered = Readonly<{ client: Octokit; repo: string; number: number }>;
 
@@ -69,36 +75,22 @@ const commitsOf = ({
 /** @hime5 repositories.open-pulls.head */
 export type Head = Readonly<{ scope: Scope; head: string; required: ReadonlySet<string> }>;
 
-const jobsOf = (
-  { client, repo }: Scope,
-  runId: number,
-): Effect.Effect<readonly Check[], GitHubRequestFailed> =>
-  github(() =>
-    client.paginate(client.rest.actions.listJobsForWorkflowRun, {
-      owner: OWNER,
-      repo,
-      run_id: runId,
-      per_page: PAGE_SIZE,
-    }),
-  ).pipe(Effect.map(Arr.map(checkOf)));
-
 export const checksOf = ({
   scope,
   head,
   required,
 }: Head): Effect.Effect<readonly Check[], GitHubRequestFailed> =>
   github(() =>
-    scope.client.paginate(scope.client.rest.actions.listWorkflowRunsForRepo, {
+    scope.client.paginate(scope.client.rest.checks.listForRef, {
       owner: OWNER,
       repo: scope.repo,
-      head_sha: head,
+      ref: head,
+      filter: EVERY_RUN,
       per_page: PAGE_SIZE,
     }),
   ).pipe(
-    Effect.flatMap((runs) =>
-      Effect.forEach(runs, (run) => jobsOf(scope, run.id), { concurrency: 1 }),
-    ),
-    Effect.map((jobs) => latestChecks({ entries: Arr.flatten(jobs), required })),
+    Effect.map(Arr.map(checkOf)),
+    Effect.map((entries) => latestChecks({ entries, required })),
   );
 
 type Listed = Awaited<ReturnType<Octokit["rest"]["pulls"]["list"]>>["data"][number];
@@ -115,8 +107,11 @@ const detailsOf = (
   scope: Scope,
   pull: Listed,
   required: ReadonlySet<string>,
-): Effect.Effect<Details, GitHubRequestFailed> =>
-  Effect.all(
+): Effect.Effect<Details, GitHubRequestFailed> => {
+  if (pull.draft === true) {
+    return Effect.succeed({ state: DRAFT, commits: [], checks: [], required });
+  }
+  return Effect.all(
     {
       state: mergeStateOf({ client: scope.client, repo: scope.repo, number: pull.number }),
       commits: commitsOf({ client: scope.client, repo: scope.repo, number: pull.number }),
@@ -124,11 +119,9 @@ const detailsOf = (
     },
     { concurrency: "unbounded" },
   ).pipe(Effect.map((details) => ({ ...details, required })));
+};
 
-const stateOf = (pull: Listed, details: Details): string => {
-  if (pull.draft === true) {
-    return "DRAFT";
-  }
+const stateOf = (details: Details): string => {
   if (isMergeable(details) && Arr.isReadonlyArrayNonEmpty(unmetChecks(details))) {
     return BLOCKED;
   }
@@ -144,7 +137,7 @@ const toPull = (pull: Listed, details: Details): PullRequest => ({
   base: pull.base.ref,
   createdAt: pull.created_at,
   updatedAt: pull.updated_at,
-  state: stateOf(pull, details),
+  state: stateOf(details),
   bot: Option.fromNullishOr(pull.user).pipe(Option.exists((user) => user.type === "Bot")),
   autoMerge: pull.auto_merge !== null,
   nodeId: pull.node_id,
