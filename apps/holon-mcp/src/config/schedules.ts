@@ -27,6 +27,25 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
     }),
   },
   {
+    id: "daily-red-pulls",
+    name: "赤い PR の日次点検",
+    description: "全リポジトリの赤いオープン PR と失敗した公開ワークフローを依存の上流順に解消する",
+    cron: "40 15 * * *",
+    timezone: JST,
+    project: "red-pulls",
+    model: OPUS,
+    prompt: promptOf({
+      purpose:
+        "持ち主の全リポジトリで検査が落ちて止まっているオープン PR と失敗した release・publish ワークフローを毎日見つけ、公開波待ちの下流を除いた根本原因の上流から修正スレッドに届ける。",
+      sources:
+        "持ち主の非アーカイブ・非フォーク全リポジトリのオープン PR とその失敗チェックのログ、デフォルトブランチ直近の release・publish ワークフロー実行結果、mstyle スキルの references/take-over-dependency-prs.md。",
+      work: "同名の未解決スレッドがほかに動いていれば何もせず終える。mstyle スキルの usecases/update-dependencies.md と references/take-over-dependency-prs.md に従い、自身ではファイルを書き換えず、公開波待ちの下流 PR を除いた要修正リポジトリを上流順に特定して 2000 字以内の日本語でコーディネーターへ修正スレッドの作成を頼む。",
+      report:
+        "要修正として依頼した PR・ワークフローと、上流の公開波待ちとして見送った PR を分け、このスレッドとコーディネーターに同じ文面で送る。読めなかった情報源があれば冒頭に理由を書き、該当が 0 件なら 1 行にする。",
+      done: "すべての赤いオープン PR と失敗した release・publish ワークフローが修正依頼済みか公開波待ちとして報告され、このスレッドが resolve されている。",
+    }),
+  },
+  {
     id: "med-db-daily-import",
     name: "メドレー新着の取り込み",
     description: "ニコニコ動画に新しく投稿されたメドレーをメドDBに追加する",
