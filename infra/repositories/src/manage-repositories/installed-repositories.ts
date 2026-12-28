@@ -8,7 +8,12 @@ import { OWNER } from "#/credential/index.ts";
 const PAGE_SIZE = 100;
 
 /** @hime5 repositories.installed-repositories.installed-repository */
-export type InstalledRepository = Readonly<{ name: string; private: boolean; archived: boolean }>;
+export type InstalledRepository = Readonly<{
+  id: number;
+  name: string;
+  private: boolean;
+  archived: boolean;
+}>;
 
 /**
  * @hime5 repositories.installed-repositories.installed-repositories
