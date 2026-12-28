@@ -6,7 +6,6 @@ import {
   providers,
   state,
 } from "@alchemy.run/cloudflare";
-import type { ClaudeRequestsRpc } from "@masseater.dev/exposure-protocol/claude-requests";
 import { withWorkersTracing } from "@r_masseater/workers-otel/workers-tracing/alchemy";
 import { Stack } from "alchemy";
 import type { CompiledStack } from "alchemy";
@@ -22,6 +21,7 @@ import {
   QUEUE_CRON,
   requireAppPrefix,
 } from "./src/config/index.ts";
+import { holonBindings } from "./src/holon-bindings.ts";
 import { tailnetFederation } from "./src/join-tailnet/index.ts";
 
 /** @hime5 repositories.alchemy.broker.domain */
@@ -29,9 +29,6 @@ const DOMAIN = "masseater.dev";
 
 /** @hime5 repositories.alchemy.broker.credential-broker-host */
 const CREDENTIAL_BROKER_HOST = `credentials.${DOMAIN}`;
-
-/** @hime5 repositories.alchemy.broker.holon */
-const HOLON = { stack: "masseater-dev-holon", stage: "prod" } as const;
 
 /** @hime5 repositories.alchemy.broker.traced-providers */
 const tracedProviders = withWorkersTracing({
@@ -71,7 +68,6 @@ const broker: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: 
     const { ROOT_TOKEN, keys } = yield* brokerSecrets;
     const appStore = yield* githubAppStore;
     const grants = yield* encodedGrants({ accountId, zoneId });
-    const holon = yield* Workers.Worker.ref("Mcp", HOLON);
     const { url } = yield* Workers.Worker("CredentialBroker", {
       limits: { cpuMs: 400 },
       name: CREDENTIAL_BROKER_AUDIENCE,
@@ -87,7 +83,7 @@ const broker: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: 
         ACCOUNT_ID: accountId,
         ...grants,
         ...(yield* tailnetFederation),
-        CLAUDE_REQUESTS: Workers.WorkerEntrypoint<ClaudeRequestsRpc>(holon, "ClaudeRequests"),
+        ...(yield* holonBindings),
       },
     });
     yield* requireAppPrefix;

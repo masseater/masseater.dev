@@ -25,8 +25,8 @@ const LEDGER_KEY = "exposure_ledger";
 /** @hime5 repositories.exposure-ledger.reported-key */
 const REPORTED_KEY = "exposure_reported";
 
-/** @hime5 repositories.exposure-ledger.sender */
-const SENDER = "exposure-check";
+/** @hime5 repositories.exposure-ledger.member */
+const MEMBER = "exposure-check";
 
 /** @hime5 repositories.exposure-ledger.renotify-after */
 const RENOTIFY_AFTER = Duration.toMillis(Duration.fromInputUnsafe("1 day"));
@@ -162,8 +162,14 @@ const isFresh =
       Option.match({ onNone: () => true, onSome: (at) => now - at >= RENOTIFY_AFTER }),
     );
 
+const keyOf = ({ run_id: run, run_attempt: attempt }: typeof Claims.Type): string =>
+  `${run}-${attempt}`;
+
 const send = (notice: Notice): Effect.Effect<void> =>
-  queueRequest({ env: notice.env, request: { text: message(notice), sender: SENDER } });
+  queueRequest({
+    env: notice.env,
+    request: { as: MEMBER, text: message(notice), key: keyOf(notice.claims) },
+  });
 
 const stamped =
   (fingerprints: readonly string[], notified: boolean, now: number) =>

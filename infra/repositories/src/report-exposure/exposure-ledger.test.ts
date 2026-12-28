@@ -1,4 +1,4 @@
-import type { ClaudeRequestsRpc } from "@masseater.dev/exposure-protocol/claude-requests";
+import type { RequestsRpc } from "@r_masseater/holon";
 import { Array as Arr, Duration, Effect, Option, Ref, Schema, String as Str, pipe } from "effect";
 import { TestClock } from "effect/testing";
 import type { TestContext } from "vite-plus/test";
@@ -9,7 +9,7 @@ import type { Claims } from "#/credential/index.ts";
 
 import { ReportJson, notify, remember } from "./exposure-ledger.ts";
 
-type ClaudeRequest = Parameters<ClaudeRequestsRpc["send"]>[0];
+type HolonRequest = Parameters<RequestsRpc["send"]>[0];
 
 /** @hime5 repositories.exposure-ledger.test.claims */
 const CLAIMS: typeof Claims.Type = {
@@ -44,18 +44,18 @@ const ONCE = 1;
 const TWICE = 2;
 
 /** @hime5 repositories.exposure-ledger.test.queue */
-type Queue = Readonly<{ env: QueuedEnv; sent: Ref.Ref<readonly ClaudeRequest[]> }>;
+type Queue = Readonly<{ env: QueuedEnv; sent: Ref.Ref<readonly HolonRequest[]> }>;
 
 const withQueue = (appStore: TestContext["appStore"]): Effect.Effect<Queue> =>
   Effect.gen(function* queued() {
-    const sent = yield* Ref.make<readonly ClaudeRequest[]>([]);
+    const sent = yield* Ref.make<readonly HolonRequest[]>([]);
     const context = yield* Effect.context();
     const { env: store } = appStore();
-    const record = (request: ClaudeRequest): Effect.Effect<void> =>
+    const record = (request: HolonRequest): Effect.Effect<void> =>
       Ref.update(sent, Arr.append(request));
-    const send = (request: ClaudeRequest): Promise<void> =>
+    const send = (request: HolonRequest): Promise<void> =>
       Effect.runPromiseWith(context)(record(request));
-    const env: QueuedEnv = { ...store, CLAUDE_REQUESTS: { send } };
+    const env: QueuedEnv = { ...store, HOLON_REQUESTS: { send } };
     return { env, sent };
   });
 
@@ -70,8 +70,10 @@ const report = (
   found: readonly Readonly<typeof FOUND>[],
 ): Effect.Effect<Response> => notify({ env, claims: CLAIMS, report: { findings: found } });
 
-const fromThisRun = (request: ClaudeRequest): boolean =>
-  request.sender === "exposure-check" && Str.includes("/actions/runs/7")(request.text);
+const fromThisRun = (request: HolonRequest): boolean =>
+  request.as === "exposure-check" &&
+  request.key === "7-1" &&
+  Str.includes("/actions/runs/7")(request.text);
 
 test("見たことのある守りは、今回見えなくても台帳に残す", ({ appStore }) =>
   run(
