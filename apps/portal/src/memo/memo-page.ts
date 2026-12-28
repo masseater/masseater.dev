@@ -54,7 +54,9 @@ export const MemoPage = Html.component({
   props: Schema.Struct({ route: AppRoute.subset(["Memo"]) }),
   model: Schema.Struct({
     failure: Schema.Option(Schema.String),
-    dirty: Schema.Boolean,
+    description: Schema.Option(Schema.String),
+    content: Schema.Option(Schema.String),
+    reason: Schema.String,
     retracting: Schema.Option(Schema.String),
   }),
   message: MemoMessage,
@@ -68,7 +70,13 @@ export const MemoPage = Html.component({
     },
   },
 }).make({
-  init: () => ({ failure: Option.none(), dirty: false, retracting: Option.none() }),
+  init: () => ({
+    failure: Option.none(),
+    description: Option.none(),
+    content: Option.none(),
+    reason: "",
+    retracting: Option.none(),
+  }),
   update: {
     SubmittedMemoForm: (step, { description, content }) => {
       const { project, name } = step.props.route.params;
@@ -79,7 +87,9 @@ export const MemoPage = Html.component({
         .evolve({ failure: Option.none() })
         .run(change({ project, name, description, content }));
     },
-    EditedMemo: (step) => step.evolve({ dirty: true }),
+    EditedDescription: (step, { value }) => step.evolve({ description: Option.some(value) }),
+    EditedContent: (step, { value }) => step.evolve({ content: Option.some(value) }),
+    EditedReason: (step, { value }) => step.evolve({ reason: value }),
     SubmittedRetractForm: (step, { reason }) => {
       if (Str.isEmpty(reason)) {
         return step.evolve({ failure: Option.some(messages.text("memoPageEmpty")) });
@@ -101,7 +111,8 @@ export const MemoPage = Html.component({
       const { project, name } = step.props.route.params;
       return step.evolve({ failure: Option.none() }).run(change({ project, name, restoreTo: rev }));
     },
-    SucceededChangeMemo: (step) => step.evolve({ failure: Option.none(), dirty: false }),
+    SucceededChangeMemo: (step) =>
+      step.evolve({ failure: Option.none(), description: Option.none(), content: Option.none() }),
     SucceededRetractMemo: (step, { project }) =>
       step.run(Router.push(AppRoute, AppRoute.Memos({ search: { project } })).pipe(Command.asNoop)),
     FailedChangeMemo: (step, { text }) => step.evolve({ failure: Option.some(text) }),

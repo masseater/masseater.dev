@@ -8,7 +8,9 @@ import { UiSchema } from "effect/ui";
  */
 export const MemoMessage = UiSchema.TaggedEnum({
   SubmittedMemoForm: { description: Schema.String, content: Schema.String },
-  EditedMemo: {},
+  EditedDescription: { value: Schema.String },
+  EditedContent: { value: Schema.String },
+  EditedReason: { value: Schema.String },
   SubmittedRetractForm: { reason: Schema.String },
   ConfirmedRetract: { confirmation: confirmationSchema() },
   CancelledRetract: {},

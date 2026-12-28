@@ -1,7 +1,9 @@
 import type { verbatim } from "@r_masseater/plover";
-import { HiddenInput, Input, SearchForm } from "@r_masseater/plover/ui";
+import { HiddenInput, SearchForm } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Record as Rec, pipe } from "effect";
 import type { Html } from "effect/ui/html";
+
+import { KeywordInput } from "./keyword-input.ts";
 
 type LocalizedText = ReturnType<typeof verbatim>;
 
@@ -40,13 +42,6 @@ export const SearchField = <Msg>({
   html.search.children(
     SearchForm(html, { action }).children(
       ...hiddenOf({ html, kept }),
-      Input(html, {
-        label,
-        kind: "search",
-        autocomplete: "off",
-        name: "keyword",
-        value: value ?? "",
-        placeholder: label,
-      }).attrs({ enterkeyhint: "search", spellcheck: "false" }),
+      KeywordInput(html, { key: value, props: { label, given: value ?? "" } }),
     ),
   );
