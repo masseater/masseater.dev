@@ -32,17 +32,17 @@ catalog:
   "@r_masseater/h56m-linux-x64-gnu": 0.24.4
   "@r_masseater/h56m-rules": 0.4.4
   "@r_masseater/h56m-win32-x64-msvc": 0.24.4
-  "@r_masseater/cloudflare-site": 0.3.5
-  "@r_masseater/d1-test": 0.2.2
-  "@r_masseater/entry-markdown": 0.2.9
-  "@r_masseater/like-pattern": 0.2.2
+  "@r_masseater/cloudflare-site": 0.5.0
+  "@r_masseater/entry-markdown": 0.3.0
+  "@r_masseater/kelvorin": 0.1.0
   "@r_masseater/morvexa": 0.1.2
   "@r_masseater/node-repo": 0.20.1
-  "@r_masseater/og-card": 0.3.2
-  "@r_masseater/plover": 0.5.5
+  "@r_masseater/og-card": 0.4.0
+  "@r_masseater/plover": 0.6.3
   "@r_masseater/quinvaro": 0.5.1
   "@r_masseater/sloppedia": 0.3.9
-  "@r_masseater/workers-otel": 0.20.1
+  "@r_masseater/tarnivel": 0.1.0
+  "@r_masseater/workers-otel": 0.20.2
   "@r_masseater/msch": 0.202.3
   srvx: 1.0.11
   publint: 0.3.25
@@ -69,6 +69,10 @@ catalog:
   "@stefanprobst/rehype-extract-toc": 3.0.0
   rehype-slug: 6.0.0
   satori: 0.67.1
+  "@expo-google-fonts/noto-sans-jp": 0.4.4
+  "@expo-google-fonts/shippori-mincho-b1": 0.4.1
+  "@fontsource-variable/noto-sans-jp": 5.3.2
+  "@fontsource/shippori-mincho-b1": 5.3.1
   "@resvg/resvg-js": 2.6.2
   yaml: 2.9.1
   mdast-util-directive: 3.2.1
@@ -87,13 +91,13 @@ catalog:
   "@peculiar/asn1-rsa": 3.2.0
   "@peculiar/asn1-schema": 3.2.0
   "@atproto/api": 0.34.3
+  "@effect/sql-d1": 4.2.2
   "@effect/sql-sqlite-node": 4.2.2
   jsonc-parser: 3.3.1
   fastest-levenshtein: 1.0.16
   "@cfworker/json-schema": 4.2.0
   claude-code-jsonl-parser: 0.1.4
   oxlint-tsgolint: 7.1.2000
-  react: 19.3.1
   happy-dom: 21.0.4
   oauth4webapi: 3.8.9
   agents: 0.38.1
@@ -134,9 +138,9 @@ permissions:
     skills: true
   "@r_masseater/cloudflare-site":
     skills: true
-  "@r_masseater/d1-test":
+  "@r_masseater/kelvorin":
     skills: true
-  "@r_masseater/like-pattern":
+  "@r_masseater/tarnivel":
     skills: true
   "@r_masseater/og-card":
     skills: true

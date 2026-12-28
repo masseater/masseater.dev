@@ -1,7 +1,7 @@
 import { expect, it } from "@effect/vitest";
 import { authInfoOf } from "@masseater.dev/mcp-tool-call";
 import { createMcpHandler } from "@modelcontextprotocol/server";
-import { makeD1 } from "@r_masseater/d1-test";
+import { makeD1 } from "@r_masseater/kelvorin";
 import { Array as Arr, Effect, Option, Schema, pipe, String as Str, Boolean as Bool } from "effect";
 import { beforeEach } from "vite-plus/test";
 

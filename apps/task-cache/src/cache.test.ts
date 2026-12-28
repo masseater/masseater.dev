@@ -1,4 +1,4 @@
-import { makeD1, makeR2 } from "@r_masseater/d1-test";
+import { makeD1, makeR2 } from "@r_masseater/kelvorin";
 import type { toAnalyticsDataPoint } from "@r_masseater/workers-otel/analytics-engine";
 import { Array as Arr, Effect, Option, pipe } from "effect";
 import { expect, test } from "vite-plus/test";

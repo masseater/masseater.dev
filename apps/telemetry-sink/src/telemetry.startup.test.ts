@@ -1,4 +1,4 @@
-import { effectWorkerStarts } from "@r_masseater/plover/worker-startup";
+import { effectWorkerStarts } from "@r_masseater/kelvorin/startup";
 import { expect, test } from "vite-plus/test";
 
 /** @hime5 telemetry-sink.telemetry.startup.test.bundling */

@@ -8,10 +8,12 @@
     "#/*": "./src/*"
   },
   "dependencies": {
+    "@effect/sql-d1": "catalog:",
     "@masseater.dev/exposure-protocol": "workspace:*",
     "@masseater.dev/mcp-tool-call": "workspace:*",
     "@masseater.dev/portal-protocol": "workspace:*",
     "@modelcontextprotocol/server": "catalog:",
+    "@r_masseater/tarnivel": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "drizzle-orm": "catalog:stack",
     "effect": "catalog:stack"
@@ -23,8 +25,7 @@
     "@effect/vitest": "catalog:",
     "@masseater.dev/repositories": "workspace:*",
     "@r_masseater/cloudflare-site": "catalog:",
-    "@r_masseater/d1-test": "catalog:",
-    "@r_masseater/plover": "catalog:",
+    "@r_masseater/kelvorin": "catalog:",
     "alchemy": "catalog:stack",
     "typescript": "catalog:stack",
     "vite-plus": "catalog:stack"

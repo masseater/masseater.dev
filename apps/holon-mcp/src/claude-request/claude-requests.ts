@@ -1,5 +1,5 @@
 import { failedAt } from "@masseater.dev/mcp-tool-call";
-import type { d1Outbox } from "@r_masseater/plover/d1";
+import type { drizzleD1Layer } from "@r_masseater/tarnivel";
 import {
   and,
   asc,
@@ -22,7 +22,7 @@ import { Array as Arr, Clock, Context, Effect, Option, Order, pipe } from "effec
 
 import { claudeRequests } from "./claude-requests.table.ts";
 
-type D1Drizzle = Parameters<typeof d1Outbox>[0];
+type D1Drizzle = Context.Service.Shape<Parameters<typeof drizzleD1Layer<never>>[0]>;
 
 type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
 

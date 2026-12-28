@@ -39,7 +39,7 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "catalog:",
-    "@r_masseater/plover": "catalog:",
+    "@r_masseater/kelvorin": "catalog:",
     "@types/node": "catalog:",
     "@types/sshpk": "catalog:",
     "msw": "catalog:",
