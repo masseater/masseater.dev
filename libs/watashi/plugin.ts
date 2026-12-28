@@ -1,6 +1,6 @@
 import { definePlugin } from "@r_masseater/agent-effect-plugins";
 
-import { stopHook } from "./src/commands/hook-command.ts";
+import { stopHook } from "./src/commands/index.ts";
 
 /** @hime5 watashi.plugin.plugin */
 export const plugin = definePlugin({

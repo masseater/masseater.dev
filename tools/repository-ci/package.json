@@ -2,7 +2,7 @@
   "name": "@masseater.dev/repository-ci",
   "version": "0.0.0",
   "private": true,
-  "description": "Vite+ tasks of the deploy and daily workflows: the stacks to deploy, their production deploys, and the files a daily task keeps between runs.",
+  "description": "Vite+ tasks of the deploy, daily and task workflows: the stacks to deploy, their production deploys, the files a daily task keeps between runs, and the settings of a dispatched task.",
   "type": "module",
   "imports": {
     "#/*": "./src/*",
@@ -18,6 +18,7 @@
   },
   "devDependencies": {
     "@effect/platform-node": "catalog:",
+    "@effect/vitest": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "vite-plus": "catalog:stack"
   }

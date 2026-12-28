@@ -12,6 +12,7 @@ env:
 
 jobs:
   check:
+    name: check
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: exposure

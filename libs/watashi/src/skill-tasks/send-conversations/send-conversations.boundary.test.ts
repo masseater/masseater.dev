@@ -13,7 +13,7 @@ import {
   pipe,
 } from "effect";
 
-import { settings } from "#/config/settings.ts";
+import { settings } from "#/config/index.ts";
 
 /** @hime5 watashi.skill-tasks.send-conversations.marketplace */
 const MARKETPLACE = "masseater-dev";

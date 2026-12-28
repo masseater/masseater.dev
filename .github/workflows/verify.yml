@@ -15,6 +15,7 @@ env:
 
 jobs:
   shard:
+    name: shard (${{ matrix.shard }})
     runs-on: ubuntu-latest
     permissions:
       actions: read
@@ -53,6 +54,9 @@ jobs:
           suffix: -${{ matrix.shard }}
 
   verify:
+    name: verify
+    concurrency:
+      group: verify-result-${{ github.ref }}-${{ github.event_name }}
     needs: shard
     if: always() && needs.shard.result != 'cancelled'
     runs-on: ubuntu-latest
@@ -84,8 +88,11 @@ jobs:
       OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
 
   release:
+    name: release
+    concurrency:
+      group: release-start
     needs: verify
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       actions: write
@@ -96,6 +103,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
 
   private-names:
+    name: private-names
     needs: deploy
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest

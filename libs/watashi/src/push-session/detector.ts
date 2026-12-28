@@ -1,5 +1,5 @@
 import { makeDetector } from "@r_masseater/h56m/detector";
-import { Array as Arr, Effect, Order, pipe } from "effect";
+import { Array as Arr, Effect, Order, Redacted, pipe } from "effect";
 
 import { SECRET_RULES } from "#/config/index.ts";
 import { WatashiFailed } from "#/errors.ts";
@@ -63,7 +63,7 @@ export const secretDetector: Effect.Effect<Detector, WatashiFailed> = makeDetect
                 Arr.sortBy(mostSpecificFirst),
                 Arr.map((item): Finding => ({
                   ruleId: item.rule,
-                  secret: item.secret,
+                  secret: Redacted.value(item.secret),
                   encoded: item.encoded,
                   startLine: item.line,
                   endLine: item.endLine,

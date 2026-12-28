@@ -29,6 +29,7 @@ env:
 
 jobs:
   plan:
+    name: plan
     runs-on: ubuntu-latest
     timeout-minutes: 6
     permissions:
@@ -58,6 +59,7 @@ jobs:
           FORCE: ${{ github.event_name == 'workflow_dispatch' }}
 
   bootstrap:
+    name: bootstrap
     needs: plan
     if: ${{ needs.plan.outputs.bootstrap != '[]' }}
     runs-on: ubuntu-latest
@@ -90,6 +92,7 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}
 
   tailnet:
+    name: tailnet
     needs: plan
     if: ${{ needs.plan.outputs.tailnet != '[]' }}
     runs-on: ubuntu-latest
@@ -121,6 +124,7 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}
 
   broker:
+    name: broker
     needs: [plan, bootstrap, tailnet]
     if: ${{ !cancelled() && needs.plan.outputs.broker != '[]' }}
     runs-on: ubuntu-latest
@@ -159,6 +163,7 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}
 
   production:
+    name: production
     needs: [plan, bootstrap, broker, zone]
     if: ${{ !cancelled() && needs.plan.outputs.stacks != '' && needs.plan.outputs.stacks != '[]' }}
     runs-on: ubuntu-latest
@@ -196,6 +201,7 @@ jobs:
           retention-days: 30
 
   zone:
+    name: zone
     needs: [plan, broker]
     if: ${{ !cancelled() && needs.plan.outputs.zone != '[]' }}
     runs-on: ubuntu-latest
@@ -228,6 +234,7 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}
 
   github:
+    name: github
     needs: broker
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
