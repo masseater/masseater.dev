@@ -47,6 +47,13 @@ const EXPOSURE: Grant = {
   zone: ["Zone Read", "DNS Read", "Workers Routes Read"],
 };
 
+/** @hime5 repositories.credential-grants.access */
+const ACCESS: readonly PermissionGroupName[] = [
+  "Access: Apps and Policies Write",
+  "Access: Service Tokens Write",
+  "MCP Portals Write",
+];
+
 /** @hime5 repositories.credential-grants.profiles */
 const PROFILES = {
   deploy: DEPLOY,
@@ -65,13 +72,8 @@ const PROFILES = {
       "Zone Observability Write",
     ],
   }),
-  access: extend({
-    account: [
-      "Access: Apps and Policies Write",
-      "Access: Service Tokens Write",
-      "MCP Portals Write",
-    ],
-  }),
+  access: extend({ account: ACCESS }),
+  production: extend({ account: [...ACCESS, "Artifacts Write"] }),
   gateway: extend({ account: ["AI Gateway Write"] }),
   traces: extend({ account: ["Account Analytics Read"] }),
   governor: extend({ zone: ["Zone Observability Write"] }),
@@ -149,7 +151,7 @@ const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   [EXPOSURE_GRANT_KEY]: "exposure",
   [grantKeyOf("masseater.dev", "zone")]: "transforms",
   [grantKeyOf("masseater.dev", "mcp-portal")]: "access",
-  [grantKeyOf("masseater.dev", "production")]: "access",
+  [grantKeyOf("masseater.dev", "production")]: "production",
   [grantKeyOf("masseater.dev", "task")]: "gateway",
   [grantKeyOf("masseater.dev", "daily")]: "governor",
   [grantKeyOf("mirucord")]: "deploy",

@@ -1,8 +1,9 @@
 import { mcpServiceTokenPolicy } from "@masseater.dev/exposure-protocol/service-token";
+import { signInPaths } from "@masseater.dev/exposure-protocol/sign-in-path";
 import { Array as Arr, pipe } from "effect";
 import { expect, test } from "vite-plus/test";
 
-import { fingerprint } from "#/exposure/index.ts";
+import { fingerprint, privateSurface } from "#/exposure/index.ts";
 import type { AccessApp, Inventory } from "#/exposure/index.ts";
 
 import { accessFindings } from "./access-findings.ts";
@@ -72,5 +73,26 @@ test("宣言した service token のポリシーは MCP のアプリと宣言し
     `access-policy:kikite/${mcpServiceTokenPolicy()}`,
     "access-policy:kikite/any token",
     "access-policy:kikite/with ip",
+  ]);
+});
+
+test("だれでもサインインできると宣言したパスは見つけず、同じホストのほかのパスは見つける", () => {
+  const anyone = { name: "anyone", decision: "allow", include: ["everyone"] };
+  const signIn = { ...appOf("sign-in", "self_hosted"), policies: [anyone] };
+  const [path = ""] = signInPaths();
+  const scene = (destinations: readonly string[]): readonly string[] => {
+    const seen = { ...inventory, apps: [{ ...signIn, destinations }] };
+    const remembered = { hosts: [], workers: [], repositories: [] };
+    const surface = privateSurface({ inventory: seen, remembered });
+    return [
+      ...surface.hosts,
+      ...pipe(accessFindings({ inventory: seen, surface }), Arr.map(fingerprint)),
+    ];
+  };
+
+  expect(scene([path])).toStrictEqual([]);
+  expect(scene([path, `${path}/admin`])).toStrictEqual([
+    "artifacts.masseater.dev",
+    "access-policy:sign-in/anyone",
   ]);
 });
