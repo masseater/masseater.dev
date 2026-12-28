@@ -21,7 +21,7 @@
     "@effect/tsgo": "catalog:stack",
     "@effect/vitest": "catalog:",
     "@r_masseater/cloudflare-site": "catalog:",
-    "@r_masseater/plover": "catalog:",
+    "@r_masseater/kelvorin": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "alchemy": "catalog:stack",
     "msw": "catalog:",

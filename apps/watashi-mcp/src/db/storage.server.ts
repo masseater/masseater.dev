@@ -1,5 +1,4 @@
-import { containingPattern } from "@r_masseater/like-pattern";
-import type { advanceFlow } from "@r_masseater/plover/d1";
+import { containingPattern } from "@r_masseater/tarnivel/like";
 import { or } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
 import type { EffectDrizzleQueryError } from "drizzle-orm/effect-core";
@@ -13,12 +12,13 @@ import {
   String as Str,
   pipe,
 } from "effect";
+import type { Context } from "effect";
 
 import { Database } from "./client.server.ts";
 import type { Build } from "./client.server.ts";
 import { StorageFailed } from "./storage-failed.ts";
 
-type Batched = Parameters<Parameters<typeof advanceFlow>[0]["atomically"]>[0][0];
+type Batched = Parameters<Context.Service.Shape<typeof Database>["atomically"]>[0][0];
 
 /** @hime5 watashi-mcp.db.storage.write-failure */
 export type WriteFailure = Readonly<{ duplicate: boolean; message: string }>;

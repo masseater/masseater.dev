@@ -27,7 +27,7 @@
     "@effect/vitest": "catalog:",
     "@masseater.dev/repositories": "workspace:*",
     "@r_masseater/cloudflare-site": "catalog:",
-    "@r_masseater/plover": "catalog:",
+    "@r_masseater/kelvorin": "catalog:",
     "@types/mdast": "catalog:",
     "alchemy": "catalog:stack",
     "msw": "catalog:",

@@ -2,7 +2,10 @@ import { DateTime, Effect, Option, Result, String as Str, pipe } from "effect";
 
 import { MONTH, isCalendarDay } from "#/calendar.ts";
 
-/** @hime5 watashi-mcp.life-time.precisions-by-name */
+/**
+ * @hime5 watashi-mcp.life-time.precisions-by-name
+ * @hime5-distinct How precisely a stored date is known, not the input segments of a date field on a screen
+ */
 const PRECISION = {
   day: "day",
   month: "month",
