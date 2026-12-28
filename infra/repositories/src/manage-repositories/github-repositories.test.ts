@@ -167,7 +167,7 @@ test("private repositories keep their pull request policy and are not asked for 
     }),
   ));
 
-test("squash merges take the pull request title that the up-to-date check validated", () =>
+test("squash merges take the pull request title that the pr-title check validated", () =>
   Effect.runPromise(
     Effect.gen(function* squashed() {
       const calls = yield* callsFor(PRIVATE);
