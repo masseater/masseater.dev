@@ -1,8 +1,8 @@
 import { ownerId } from "@masseater.dev/repositories/github-oidc";
 import { Effect, Option, Schema, String as Str, pipe } from "effect";
 
-import { TokenVerifier } from "#/admit-caller/token.ts";
 import { malformed } from "#/malformed.ts";
+import { TokenVerifier } from "#/token.ts";
 
 /** @hime5 task-cache.ci-run.default-branch */
 const DEFAULT_BRANCH = "refs/heads/main";
