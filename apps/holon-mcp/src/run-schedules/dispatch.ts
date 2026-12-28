@@ -3,7 +3,7 @@ import { Array as Arr, Clock, Cron, Duration, Effect, Iterable, Option, pipe } f
 
 import { queueSlots } from "#/claude-request/index.ts";
 import type { Dispatched, QueuedSlot, Services } from "#/claude-request/index.ts";
-import { SCHEDULES } from "#/config/index.ts";
+import { Schedules } from "#/config/index.ts";
 
 import { cronOf, requestOf } from "./schedules.ts";
 import type { Schedule } from "./schedules.ts";
@@ -47,7 +47,8 @@ const slotRequestsOf =
 export const dispatchSchedules: Effect.Effect<Dispatched, UpstreamFailed, Services> = Effect.gen(
   function* dispatchSchedules() {
     const now = yield* Clock.currentTimeMillis;
-    const due = pipe(SCHEDULES, Arr.flatMap(slotRequestsOf(now)));
+    const schedules = yield* Schedules;
+    const due = pipe(schedules, Arr.flatMap(slotRequestsOf(now)));
     return yield* queueSlots(due);
   },
 );

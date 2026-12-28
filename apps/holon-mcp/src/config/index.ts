@@ -14,4 +14,4 @@ export const SERVER_NAME = "holon";
 export const TOOL_CALL_DATASET = "masseater_dev_holon_tool_calls";
 export type { AppEnv } from "./app-env.ts";
 export type { ScheduleDefinition } from "./schedule-definition.ts";
-export { SCHEDULES } from "./schedules.ts";
+export { Schedules } from "./schedules.ts";

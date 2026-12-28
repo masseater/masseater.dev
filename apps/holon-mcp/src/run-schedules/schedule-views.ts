@@ -14,7 +14,7 @@ import {
 
 import { lastScheduleRuns, scheduleRuns } from "#/claude-request/index.ts";
 import type { QueuedRun, Services } from "#/claude-request/index.ts";
-import { SCHEDULES } from "#/config/index.ts";
+import { Schedules } from "#/config/index.ts";
 
 import { cronOf, nextRun } from "./schedules.ts";
 import type { Schedule } from "./schedules.ts";
@@ -90,8 +90,8 @@ const viewOf =
 
 /** @hime5 holon-mcp.schedule-views.schedule-views */
 export const scheduleViews: Effect.Effect<readonly ScheduleView[], UpstreamFailed, Services> =
-  Effect.all([lastScheduleRuns, Clock.currentTimeMillis], { concurrency: 1 }).pipe(
-    Effect.map(([runs, now]) => pipe(SCHEDULES, Arr.map(viewOf({ runs, now })))),
+  Effect.all([Schedules, lastScheduleRuns, Clock.currentTimeMillis], { concurrency: 1 }).pipe(
+    Effect.map(([schedules, runs, now]) => pipe(schedules, Arr.map(viewOf({ runs, now })))),
   );
 
 const upcoming = ({
@@ -128,10 +128,12 @@ const detailOf = ({ schedule, view, requests, now }: DetailParts): ScheduleDetai
 export const scheduleDetail = (
   id: string,
 ): Effect.Effect<Option.Option<ScheduleDetail>, UpstreamFailed, Services> =>
-  Effect.all([scheduleViews, scheduleRuns(id), Clock.currentTimeMillis], { concurrency: 1 }).pipe(
-    Effect.map(([views, requests, now]) =>
+  Effect.all([Schedules, scheduleViews, scheduleRuns(id), Clock.currentTimeMillis], {
+    concurrency: 1,
+  }).pipe(
+    Effect.map(([schedules, views, requests, now]) =>
       Option.all({
-        schedule: Arr.findFirst(SCHEDULES, (schedule) => schedule.id === id),
+        schedule: Arr.findFirst(schedules, (schedule) => schedule.id === id),
         view: Arr.findFirst(views, (view) => view.id === id),
       }).pipe(Option.map(({ schedule, view }) => detailOf({ schedule, view, requests, now }))),
     ),

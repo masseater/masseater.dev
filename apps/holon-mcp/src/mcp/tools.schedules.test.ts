@@ -17,8 +17,9 @@ import { TestClock } from "effect/testing";
 
 import { provideRequests } from "#/claude-request/index.ts";
 import type { Services, RequestBindings } from "#/claude-request/index.ts";
-import { SCHEDULES } from "#/config/index.ts";
-import { dispatchSchedules, scheduleDetail } from "#/run-schedules/index.ts";
+import { Schedules } from "#/config/index.ts";
+import type { ScheduleDefinition } from "#/config/index.ts";
+import { dispatchSchedules, scheduleDetail, scheduleViews } from "#/run-schedules/index.ts";
 
 import { holonServer } from "./tools.ts";
 
@@ -194,44 +195,38 @@ const DAILY_CHECK = "daily-check";
 /** @hime5 holon-mcp.mcp.tools.schedules.test.tokyo-hour-of-daily-check */
 const TOKYO_HOUR_OF_DAILY_CHECK = 14;
 
-const definition = (id: string): (typeof SCHEDULES)[number] =>
-  pipe(
-    SCHEDULES,
-    Arr.findFirst((schedule) => schedule.id === id),
-    Option.getOrThrow,
-  );
+/** @hime5 holon-mcp.mcp.tools.schedules.test.daily-check-definition */
+const dailyCheck: ScheduleDefinition = {
+  id: DAILY_CHECK,
+  name: "点検",
+  description: "毎日の点検",
+  cron: "10 14 * * *",
+  timezone: "Asia/Tokyo",
+  prompt: "点検する。",
+};
 
-/** @hime5 holon-mcp.tools.schedules.test.view */
-const View = Schema.Struct({
-  id: Schema.String,
-  timezone: Schema.String,
-  nextRun: Schema.NullOr(Schema.Int),
-});
+/** @hime5 holon-mcp.mcp.tools.schedules.test.schedules */
+const schedules: readonly ScheduleDefinition[] = [
+  dailyCheck,
+  { ...dailyCheck, id: "weekly-check", cron: "54 9 * * 6", project: "other" },
+];
 
-const decodeViews = Schema.decodeUnknownEffect(Schema.Struct({ schedules: Schema.Array(View) }));
-
-/** @hime5 holon-mcp.mcp.tools.schedules.test.views */
-const views = toolValue("list_schedules").pipe(
-  Effect.flatMap(decodeViews),
-  Effect.map(({ schedules }) => schedules),
-  Effect.orDie,
-);
+const scheduled = <Value, Failure>(
+  effect: Effect.Effect<Value, Failure, Services>,
+): Effect.Effect<Value> => provided(effect.pipe(Effect.provideService(Schedules, schedules)));
 
 const tokyoHourOf = (at: number): number =>
   DateTime.makeUnsafe(at).pipe(DateTime.setZoneNamedUnsafe("Asia/Tokyo"), DateTime.getPart("hour"));
-
-/** @hime5 holon-mcp.mcp.tools.schedules.test.daily-check-definition */
-const dailyCheck = definition(DAILY_CHECK);
 
 /** @hime5 holon-mcp.mcp.tools.schedules.test.next-slot */
 const nextSlot = Cron.next(Cron.parseUnsafe(dailyCheck.cron, dailyCheck.timezone)).getTime();
 
 it.effect("一覧は定義をそのまま返し、すべての定義が次の実行時刻を持つ", () =>
   Effect.gen(function* listed() {
-    const found = yield* views;
+    const found = yield* scheduled(scheduleViews);
     const idsOf = Arr.map(({ id }: Readonly<{ id: string }>) => id);
 
-    expect(idsOf(found)).toStrictEqual(idsOf(SCHEDULES));
+    expect(idsOf(found)).toStrictEqual(idsOf(schedules));
     expect(
       pipe(
         found,
@@ -243,7 +238,7 @@ it.effect("一覧は定義をそのまま返し、すべての定義が次の実
 
 it.effect("次の実行時刻は、定義の時間帯で読んだ cron になる", () =>
   Effect.gen(function* zoned() {
-    const found = yield* views;
+    const found = yield* scheduled(scheduleViews);
     const next = pipe(
       found,
       Arr.findFirst(({ id }) => id === DAILY_CHECK),
@@ -257,7 +252,7 @@ it.effect("次の実行時刻は、定義の時間帯で読んだ cron になる
 );
 
 const dispatchAt = (at: number): Effect.Effect<unknown> =>
-  TestClock.setTime(at).pipe(Effect.andThen(provided(dispatchSchedules)));
+  TestClock.setTime(at).pipe(Effect.andThen(scheduled(dispatchSchedules)));
 
 it.effect("毎分の配りは、直近 10 分に時刻の来た枠を定義の指示文とともに渡す", () =>
   Effect.gen(function* dispatched() {
@@ -275,7 +270,7 @@ it.effect("毎分の配りは、直近 10 分に時刻の来た枠を定義の�
 );
 
 const detailOf = (id: string): Effect.Effect<Effect.Success<ReturnType<typeof scheduleDetail>>> =>
-  provided(scheduleDetail(id));
+  scheduled(scheduleDetail(id));
 
 /** @hime5 holon-mcp.mcp.tools.schedules.test.daily-check-times */
 const DAILY_CHECK_TIMES = ["14:10"];
@@ -301,5 +296,18 @@ it.effect("無い定義の詳細は返さない", () =>
     const found = yield* detailOf("nothing");
 
     expect(Option.isNone(found)).toBe(true);
+  }),
+);
+
+it.effect("本番には定義が無く、一覧は空で、配るものも無い", () =>
+  Effect.gen(function* empty() {
+    yield* TestClock.setTime(nextSlot + MINUTE);
+    yield* provided(dispatchSchedules);
+
+    const listed = yield* toolValue("list_schedules");
+    const queued = yield* queuedOf(DAILY_CHECK);
+
+    expect(listed).toStrictEqual({ schedules: [] });
+    expect(queued).toStrictEqual([]);
   }),
 );

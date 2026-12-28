@@ -2,7 +2,7 @@
   "name": "holon-mcp",
   "version": "0.0.0",
   "private": true,
-  "description": "MCP server holon.masseater.dev/mcp that runs the owner's holons: their schedules and the queue of requests to Claude.",
+  "description": "MCP server holon.masseater.dev/mcp that holds the owner's queue of requests to Claude.",
   "type": "module",
   "imports": {
     "#/*": "./src/*"

@@ -1,10 +1,10 @@
 # holon-mcp
 
-This workspace is the MCP server `holon.masseater.dev/mcp`. It runs the owner's scheduled tasks.
+This workspace is the MCP server `holon.masseater.dev/mcp`. It holds the owner's requests to Claude and can queue them on a schedule. No schedule is defined now: the owner's recurring tasks are scheduled tasks of the claude.ai project that takes the requests.
 
 Keep the portal upstream ID `holon` the same as the end of the dashboard callback that Access DCR allows.
 
-It also holds the request queue. The routine API does not say whether a session is still running, so the queue keeps at most one intake per project at a time.
+The routine API does not say whether a session is still running, so the queue keeps at most one intake per project at a time.
 
 The database holds every request and reply and cannot be recreated, so it stays protected.
 
