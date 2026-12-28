@@ -10,7 +10,6 @@ import {
   MessagesSquare,
   NotebookPen,
   Presentation,
-  Timer,
   UserRound,
   Wallet,
 } from "lucide";
@@ -133,12 +132,6 @@ export const NAV_GROUPS: readonly NavGroup[] = [
         route: AppRoute.Credentials(),
         icon: KeyRound,
       },
-      {
-        key: "Schedules",
-        label: () => messages.text("navSchedules"),
-        route: AppRoute.Schedules(),
-        icon: Timer,
-      },
     ],
   },
 ];
@@ -169,8 +162,6 @@ const placeOf = (route: AppRouteValue): Place =>
     Money: () => own("Money"),
     Slides: () => own("Slides"),
     Credentials: () => own("Credentials"),
-    Schedules: () => own("Schedules"),
-    Schedule: ({ params }) => child("Schedules", params.id),
     Search: () => own("Search"),
     NotFound: () => own("NotFound"),
   });

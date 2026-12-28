@@ -28,7 +28,6 @@ export default defineConfig(() => ({
         dependsOn: [
           "watashi-mcp#deploy:production",
           "sundries#deploy:production",
-          "holon-mcp#deploy:production",
           "@masseater.dev/mcp-portal#deploy:production",
         ],
       },

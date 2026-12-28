@@ -1,7 +1,6 @@
 import type {
   CredentialStatusRpc,
   MoneyPortalRpc,
-  SchedulesRpc,
   SlidesRpc,
   WatashiPortalRpc,
 } from "@masseater.dev/portal-protocol";
@@ -15,7 +14,6 @@ type BoundEnv = Omit<
   | "MONEY"
   | "SLIDES"
   | "CREDENTIALS"
-  | "SCHEDULES"
   | "MCP_ACCESS_CLIENT_ID"
   | "MCP_ACCESS_CLIENT_SECRET"
 > &
@@ -25,7 +23,6 @@ type BoundEnv = Omit<
     MONEY: Service<MoneyPortalRpc>;
     SLIDES: Service<SlidesRpc>;
     CREDENTIALS: Service<CredentialStatusRpc>;
-    SCHEDULES: Service<SchedulesRpc>;
     MCP_ACCESS_CLIENT_ID: SecretsStoreSecret;
     MCP_ACCESS_CLIENT_SECRET: SecretsStoreSecret;
   }>;

@@ -5,8 +5,6 @@ import { CredentialsPage } from "#/credentials/index.ts";
 import { HomePage } from "#/home/index.ts";
 import { MoneyPage } from "#/money-page/index.ts";
 import { AppRoute } from "#/routes/index.ts";
-import { SchedulePage } from "#/schedule-page/index.ts";
-import { SchedulesPage } from "#/schedules/index.ts";
 import { SearchPage } from "#/search/index.ts";
 import { SlidesPage } from "#/slides/index.ts";
 
@@ -18,7 +16,7 @@ import { described } from "./page-head.ts";
  */
 export const toolPages: Pick<
   Parameters<typeof pages<typeof AppRoute, "private">>[1]["pages"],
-  "Home" | "Money" | "Slides" | "Credentials" | "Schedules" | "Schedule" | "Search"
+  "Home" | "Money" | "Slides" | "Credentials" | "Search"
 > = {
   Home: page(HomePage, {
     props: (route) => ({ route }),
@@ -39,16 +37,6 @@ export const toolPages: Pick<
     props: (route) => ({ route }),
     key: AppRoute.printPath,
     head: described((catalog) => catalog.text("descCredentials")),
-  }),
-  Schedules: page(SchedulesPage, {
-    props: (route) => ({ route }),
-    key: AppRoute.printPath,
-    head: described((catalog) => catalog.text("descSchedules")),
-  }),
-  Schedule: page(SchedulePage, {
-    props: (route) => ({ route }),
-    key: AppRoute.printPath,
-    head: described((catalog) => catalog.text("descSchedule")),
   }),
   Search: page(SearchPage, {
     props: (route) => ({ route }),

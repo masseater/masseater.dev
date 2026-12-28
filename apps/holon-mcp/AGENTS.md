@@ -1,11 +1,9 @@
 # holon-mcp
 
-This workspace is the MCP server `holon.masseater.dev/mcp`. It holds the owner's requests to Claude and can queue them on a schedule. No schedule is defined now: the owner's recurring tasks are scheduled tasks of the claude.ai project that takes the requests.
+This workspace deploys [npm:@r_masseater/holon](npm:@r_masseater/holon), the MCP server that passes requests between AI agents, to `holon.masseater.dev/mcp`. The tools, the tables and the Worker are in its source at [masseater/agent-plugins](github:masseater/agent-plugins/libs/holon); change them there. Only the domain, the database, Access and the wake target are here.
 
-Keep the portal upstream ID `holon` the same as the end of the dashboard callback that Access DCR allows.
-
-The routine API does not say whether a session is still running, so the queue keeps at most one intake per project at a time.
-
-The database holds every request and reply and cannot be recreated, so it stays protected.
-
-A routine that belongs to a project cannot be started with text through the public fire API. It always answers `403 this project is paused`. Treat that as a limit of the platform. Wake the intake with an empty body, and let it take the queued rows. After a tool is added to an upstream MCP server, the portal keeps its old tool list until the server is synced. The sync is `POST .../mcp/servers/<id>/sync`.
+- Never write the roles, the members or the text of a request here, because this repository is public. An agent registers them with `save_role` and `save_member`.
+- The database holds every request and reply and cannot be recreated, so it stays protected.
+- When a new version of the package adds a migration, copy it unchanged into `migrations/` under the same name. `src/migrations.test.ts` fails until it is there.
+- Keep the portal upstream ID `holon` the same as the end of the dashboard callback that Access DCR allows.
+- After a tool changes, the portal keeps its old tool list until the server is synced with `POST .../mcp/servers/<id>/sync`.
