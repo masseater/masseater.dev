@@ -459,6 +459,9 @@ catalogs:
     sshpk:
       specifier: 1.18.0
       version: 1.18.0
+    standardwebhooks:
+      specifier: 1.3.0
+      version: 1.3.0
     unified:
       specifier: 11.0.5
       version: 11.0.5
@@ -1285,6 +1288,9 @@ importers:
       '@peculiar/asn1-schema':
         specifier: 'catalog:'
         version: 3.2.0(asn1js@4.0.0)
+      '@r_masseater/holon':
+        specifier: 'catalog:'
+        version: 0.1.0(8ab2924f3c5e2f16bb20e8b4743bf00e)
       '@r_masseater/node-repo':
         specifier: 'catalog:'
         version: 0.20.1(@effect/platform-node-shared@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)))(@effect/sql-sqlite-node@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)))(@r_masseater/quinvaro@0.5.1(@r_masseater/glossary@0.2.1)(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(minimatch@11.0.28))(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(string-width@9.0.0)
@@ -1306,6 +1312,9 @@ importers:
       oauth4webapi:
         specifier: 'catalog:'
         version: 3.8.9
+      standardwebhooks:
+        specifier: 'catalog:'
+        version: 1.3.0
       universal-github-app-jwt:
         specifier: 'catalog:'
         version: 2.2.2
@@ -9358,8 +9367,8 @@ packages:
     resolution: {integrity: sha512-QUiRf1+u9wPTL/76GTYlKttDEBWV1ga9ZXW8BG6kfdeyyM8LGPix9gROyg9V2+P0xNyF3X2Go526xKFdMZrHSQ==}
     engines: {node: ^20.17.0 || >=22.9.0}
 
-  standardwebhooks@1.1.1:
-    resolution: {integrity: sha512-bCbX9ZEyFkWPsRz7Bl3NuQUJohmwGSev/yhr7vhaGPlc4AfIrspIRa6cPTBuI1ItmrTDJ4d/S2hCsfe4+vQGnQ==}
+  standardwebhooks@1.3.0:
+    resolution: {integrity: sha512-5W9skHjqAm2dlA9wWvglTP+oX47JX4lFXVk1aJV7+TG1snvTR4QXaVgPscEzvOw9GRreeavMwbqEeL+MGhZHCg==}
 
   std-env@4.3.0:
     resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
@@ -10161,7 +10170,7 @@ snapshots:
   '@anthropic-ai/sdk@0.129.0(zod@4.6.7)':
     dependencies:
       json-schema-to-ts: 3.1.1
-      standardwebhooks: 1.1.1
+      standardwebhooks: 1.3.0
     optionalDependencies:
       zod: 4.6.7
 
@@ -17792,7 +17801,7 @@ snapshots:
     dependencies:
       minipass: 7.1.3
 
-  standardwebhooks@1.1.1:
+  standardwebhooks@1.3.0:
     dependencies:
       '@stablelib/base64': 1.0.1
       fast-sha256: 1.3.0

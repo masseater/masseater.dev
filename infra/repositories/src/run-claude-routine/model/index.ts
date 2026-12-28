@@ -1,2 +1,3 @@
-export { fireRoutine, registerRoutine, unregisterRoutine } from "./claude-routine.ts";
-export type { ClaudeRoutineRpc, FireOutcome } from "./claude-routine.ts";
+export { fireRoutine, registerRoutine } from "./claude-routine.ts";
+export type { ClaudeRoutineRpc } from "./claude-routine.ts";
+export { receiveWake } from "./receive-wake.ts";
