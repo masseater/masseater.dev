@@ -23,7 +23,7 @@ infobox:
     href: "https://github.com/oxc-project/tsgolint"
 ---
 
-tsgolint は、[Oxlint](/oxlint) の型情報を使う lint を受け持つプログラムである[^stable]。Go で書かれた [TypeScript 7](/typescript-7) の型検査器の上に直接作られている[^stable]。
+tsgolint は [Oxlint](/oxlint) の型情報を使う lint を受け持つプログラムである[^stable]。Go で書かれた [TypeScript 7](/typescript-7) の型検査器の上に直接作られている[^stable]。
 
 auvred が作り、[Oxc](/oxc) のプロジェクトとして開発されている[^stable]。npm には `oxlint-tsgolint` の名前で出ている[^npm]。
 
@@ -58,7 +58,7 @@ ESLint と typescript-eslint の組み合わせより12倍から18倍速い[^sta
 
 表は安定を告げた記事に基づき、12コアの Apple M4 Pro で測った[^stable]。
 
-9月には、ファイルを TypeScript のプログラムに割り当てる処理が最大6倍速くなった[^recap-sep]。型検査と lint の重複を減らすために、4つの検査の順の組み方も試している[^recap-sep]。
+9月にはファイルを TypeScript のプログラムに割り当てる処理が最大6倍速くなった[^recap-sep]。型検査と lint の重複を減らすために、4つの検査の順の組み方も試している[^recap-sep]。
 
 ## tsrs への移行
 

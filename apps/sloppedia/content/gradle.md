@@ -19,17 +19,17 @@ infobox:
     href: "https://gradle.org/"
 ---
 
-Gradle は、Java や Kotlin などの JVM の言語を中心にしたビルドの道具である[^wikipedia]。Android のアプリの標準のビルドの道具でもある。ビルドの手順を、Groovy か Kotlin のスクリプトで書く。
+Gradle はJava や Kotlin などの JVM の言語を中心にしたビルドの道具である[^wikipedia]。Android のアプリの標準のビルドの道具でもある。ビルドの手順を、Groovy か Kotlin のスクリプトで書く。
 
 ## 歴史
 
-Gradle は Hans Dockter が作り、2008年4月21日に最初のリリースを出した[^wikipedia]。Dockter らは開発を担う会社 Gradle, Inc. を作った。会社は2026年6月に名前を Develocity に改めた[^rename]。Develocity は、もともと同社の有料の製品の名前である。法人の名前は Gradle, Inc. のままである[^rename]。
+Gradle は Hans Dockter が作り、2008年4月21日に最初のリリースを出した[^wikipedia]。Dockter らは開発を担う会社 Gradle, Inc. を作った。会社は2026年6月に名前を Develocity に改めた[^rename]。Develocity はもともと同社の有料の製品の名前である。法人の名前は Gradle, Inc. のままである[^rename]。
 
 最新のリリースは 9.9.0 である[^release-notes]。リリースノートは日付を2026年11月9日と書き、Wikipedia は11月6日としている。9.9.0 では、Kotlin のスクリプトの差分のコンパイルが入った[^release-notes]。
 
 ## 仕組み
 
-Gradle は、ビルドをタスクのグラフとして組み、依存の順に動かす。1つのビルドに複数のプロジェクトを含められ、プロジェクトどうしの依存も書ける[^wikipedia]。
+Gradle はビルドをタスクのグラフとして組み、依存の順に動かす。1つのビルドに複数のプロジェクトを含められ、プロジェクトどうしの依存も書ける[^wikipedia]。
 
 ビルドのキャッシュは、同じ入力のタスクの結果を手元や別の機械から戻す。構成のキャッシュは、ビルドの構成の結果を保存し、次のビルドで構成の段を飛ばす。独立したタスクは並列で動く。
 

@@ -21,7 +21,7 @@ infobox:
     href: "https://oxc.rs/docs/guide/usage/formatter.html"
 ---
 
-Oxfmt は、JavaScript や TypeScript などのコードを決まった形に整える整形ツールである[^beta]。[Oxc](/oxc) の一部として Rust で書かれ、Prettier と同じ結果を出すことを目指している[^beta]。
+Oxfmt はJavaScript や TypeScript などのコードを決まった形に整える整形ツールである[^beta]。[Oxc](/oxc) の一部として Rust で書かれ、Prettier と同じ結果を出すことを目指している[^beta]。
 
 キャッシュを使わない最初の実行で、Prettier より30倍以上、Biome より3倍速い[^beta]。[Vite+](/vite-plus) の `vp check` は、Oxfmt の整形と [Oxlint](/oxlint) の lint をまとめて行う[^vite-plus-1]。
 
@@ -51,9 +51,9 @@ Prettier ではプラグインに頼っていた機能も組み込みで持つ[^
 
 ## 2026年の動き
 
-5月には、内部の改善で最大25% 速くなった[^recap-may]。10月からは、Markdown と HTML を外部の処理を使わず自前で整形する[^recap-oct]。これで8倍から10倍速くなった[^recap-oct]。`.conf` のファイルを JSON として扱うように、ファイルごとの整形の方法を選べる設定も入った[^recap-oct]。
+5月には内部の改善で最大25% 速くなった[^recap-may]。10月からはMarkdown と HTML を外部の処理を使わず自前で整形する[^recap-oct]。これで8倍から10倍速くなった[^recap-oct]。`.conf` のファイルを JSON として扱うように、ファイルごとの整形の方法を選べる設定も入った[^recap-oct]。
 
-ベータの時点で、vuejs/core、vercel/turborepo、getsentry/sentry-javascript などが使っていた[^beta]。8月には OpenAI の Codex のサイトのひな形が Oxfmt と Oxlint に移った[^recap-aug]。10月からは、Oxfmt が入っていれば Angular CLI がファイルの自動の整形で使う[^recap-oct]。
+ベータの時点で、vuejs/core、vercel/turborepo、getsentry/sentry-javascript などが使っていた[^beta]。8月には OpenAI の Codex のサイトのひな形が Oxfmt と Oxlint に移った[^recap-aug]。10月からはOxfmt が入っていれば Angular CLI がファイルの自動の整形で使う[^recap-oct]。
 
 [^beta]: Boshen、Dunqing、Yuji Sugiura「[Oxfmt Beta](https://oxc.rs/blog/2026-02-24-oxfmt-beta)」Oxc、2026年2月24日。
 

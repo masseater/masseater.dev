@@ -19,11 +19,11 @@ infobox:
     href: "https://doc.rust-lang.org/cargo/"
 ---
 
-Cargo は、Rust の公式のビルドの道具兼パッケージマネージャーである[^book]。`Cargo.toml` に書いた依存を crates.io などから取ってきて、Rust のコードをビルドする。テスト、文書の生成、crates.io への公開も受け持つ[^book]。
+Cargo はRust の公式のビルドの道具兼パッケージマネージャーである[^book]。`Cargo.toml` に書いた依存を crates.io などから取ってきて、Rust のコードをビルドする。テスト、文書の生成、crates.io への公開も受け持つ[^book]。
 
 ## 歴史
 
-Cargo のリポジトリの最初のコミットは2014年3月4日である[^first-commit]。作者の欄は「Carlhuda」で、初期のコミットの多くは Carl Lerche と Yehuda Katz が書いた[^repo]。2人は Ruby の Bundler の開発者でもある。Cargo は、2015年5月15日の Rust 1.0 とともに公式の道具になった。
+Cargo のリポジトリの最初のコミットは2014年3月4日である[^first-commit]。作者の欄は「Carlhuda」で、初期のコミットの多くは Carl Lerche と Yehuda Katz が書いた[^repo]。2人は Ruby の Bundler の開発者でもある。Cargo は2015年5月15日の Rust 1.0 とともに公式の道具になった。
 
 Cargo は Rust のツールチェーンと同じく、6週間ごとに出る。2026年11月9日の時点の最新は、10月15日の Rust 1.99.1 に付く Cargo である[^rust-1-99-1]。
 
@@ -33,11 +33,11 @@ Cargo は Rust のツールチェーンと同じく、6週間ごとに出る。2
 
 ## 構造を読む
 
-`cargo metadata` は、ワークスペースの crate と依存を JSON で出す[^metadata]。`--no-deps` を付けると、外部の依存を除いてワークスペースの中だけを出す。Cargo そのものは依存の図を描かないが、この JSON から図を作れる。`cargo tree` は依存を木の形の文字で出す。
+`cargo metadata` はワークスペースの crate と依存を JSON で出す[^metadata]。`--no-deps` を付けると、外部の依存を除いてワークスペースの中だけを出す。Cargo そのものは依存の図を描かないが、この JSON から図を作れる。`cargo tree` は依存を木の形の文字で出す。
 
 ## JavaScript のモノレポとの関係
 
-[pnpm](/pnpm) や [Turborepo](/turborepo)、[Vite Task](/vite-task) のような JavaScript の道具は、もともと `Cargo.toml` を読まなかった。2026年には、pnpm が Cargo の依存を試験的に入れられるようになり、Turborepo 2.11 も Cargo のワークスペースを試験的に読むようになった。[mise](/mise) と [moon](/moon) は、Cargo の path 依存をグラフの辺として読む。詳しくは「[モノレポの構造の可視化](/monorepo-structure-visualization)」を参照。
+[pnpm](/pnpm) や [Turborepo](/turborepo)、[Vite Task](/vite-task) のような JavaScript の道具は、もともと `Cargo.toml` を読まなかった。2026年にはpnpm が Cargo の依存を試験的に入れられるようになり、Turborepo 2.11 も Cargo のワークスペースを試験的に読むようになった。[mise](/mise) と [moon](/moon) は、Cargo の path 依存をグラフの辺として読む。詳しくは「[モノレポの構造の可視化](/monorepo-structure-visualization)」を参照。
 
 ## 関連項目
 

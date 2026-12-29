@@ -21,7 +21,7 @@ infobox:
     href: "https://github.com/microsoft/typescript-go"
 ---
 
-TypeScript 7 は、TypeScript のコンパイラーと言語サービスを Go で書き直したメジャーリリースである[^ts7]。元のコードの構造と論理を保ったまま写し、TypeScript 6 と同じ結果を出すようにした[^ts7]。
+TypeScript 7 はTypeScript のコンパイラーと言語サービスを Go で書き直したメジャーリリースである[^ts7]。元のコードの構造と論理を保ったまま写し、TypeScript 6 と同じ結果を出すようにした[^ts7]。
 
 ネイティブのコードと、メモリを共有する複数のスレッドで動く[^ts7]。全体のビルドは、TypeScript 6 より8倍から12倍速くなることが多い[^ts7]。2026年7月8日に出た[^ts7]。
 
@@ -49,7 +49,7 @@ Slack は CI の型検査が約7.5分から1.25分に縮み、マージ待ちの
 
 ## API と TypeScript 6
 
-7.0 は、プログラムから呼ぶ API を持たずに出た[^ts7]。typescript-eslint のように API を使う道具のために、TypeScript 6 の API を出す `@typescript/typescript6` を用意し、並べて入れられるようにした[^ts7]。
+7.0 はプログラムから呼ぶ API を持たずに出た[^ts7]。typescript-eslint のように API を使う道具のために、TypeScript 6 の API を出す `@typescript/typescript6` を用意し、並べて入れられるようにした[^ts7]。
 
 このため、[Oxlint](/oxlint) は型を使う lint を、Go で書いた [tsgolint](/tsgolint) に任せている[^type-aware]。
 
@@ -63,7 +63,7 @@ Slack は CI の型検査が約7.5分から1.25分に縮み、マージ待ちの
 
 ## 周りの動き
 
-[VoidZero](/voidzero) は、7.0 を出す前の試験に加わった会社の1つである[^ts7]。2026年10月には、`create-vite` が新しいプロジェクトに TypeScript 7 を使うようになった[^recap-oct]。Angular も、TypeScript 7 を使う次のコンパイラーを作っている[^recap-sep]。
+[VoidZero](/voidzero) は7.0 を出す前の試験に加わった会社の1つである[^ts7]。2026年10月には`create-vite` が新しいプロジェクトに TypeScript 7 を使うようになった[^recap-oct]。Angular もTypeScript 7 を使う次のコンパイラーを作っている[^recap-sep]。
 
 [^native-port]: Anders Hejlsberg「[A 10x Faster TypeScript](https://devblogs.microsoft.com/typescript/typescript-native-port/)」TypeScript、2025年3月11日。
 

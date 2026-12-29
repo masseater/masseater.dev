@@ -21,11 +21,11 @@ infobox:
     href: "https://moonrepo.dev/moon"
 ---
 
-moon は、moonrepo が Rust で作るモノレポのビルドシステム兼タスクランナーである[^home]。サイトは「Web のエコシステムのためのタスクランナーとモノレポの管理の道具」と名乗る[^home]。JavaScript と TypeScript のほか、Rust、Go、Ruby などのプロジェクトも扱う。
+moon はmoonrepo が Rust で作るモノレポのビルドシステム兼タスクランナーである[^home]。サイトは「Web のエコシステムのためのタスクランナーとモノレポの管理の道具」と名乗る[^home]。JavaScript と TypeScript のほか、Rust、Go、Ruby などのプロジェクトも扱う。
 
 ## 歴史
 
-最初のコミットは2021年10月23日である[^first-commit]。作者は moonrepo の創業者の Miles Johnson である[^v2]。README は、[Bazel](/bazel) などのビルドシステムから強く影響を受けたと書いている[^repo]。同じ会社は、多言語のバージョンの管理の道具 proto も作っている[^home]。
+最初のコミットは2021年10月23日である[^first-commit]。作者は moonrepo の創業者の Miles Johnson である[^v2]。README は[Bazel](/bazel) などのビルドシステムから強く影響を受けたと書いている[^repo]。同じ会社は、多言語のバージョンの管理の道具 proto も作っている[^home]。
 
 2026年2月18日の v2.0「Phobos」は、互換を崩す大きな改修だった[^v2]。
 
@@ -41,7 +41,7 @@ moon は、moonrepo が Rust で作るモノレポのビルドシステム兼タ
 
 プロジェクトは `moon.yml` を置いたディレクトリである。ルートの `.moon/` に置いた設定で、ワークスペースのどこにプロジェクトがあるかを並べる。タスクはプロジェクトごとに書くほか、共通の設定から継承させられる[^home]。
 
-moon は、各プロジェクトが使う Node.js や Rust などのバージョンを固定し、必要なら自分で入れる[^home]。v2 からは、この言語ごとの対応が WASM のプラグインになった[^v2]。どこまで深く対応するかは言語ごとに段階で示されており、C# は最も浅い段階にある[^languages]。
+moon は各プロジェクトが使う Node.js や Rust などのバージョンを固定し、必要なら自分で入れる[^home]。v2 からはこの言語ごとの対応が WASM のプラグインになった[^v2]。どこまで深く対応するかは言語ごとに段階で示されており、C# は最も浅い段階にある[^languages]。
 
 ## 可視化
 

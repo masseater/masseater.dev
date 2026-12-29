@@ -15,11 +15,11 @@ infobox:
     value: "無料"
 ---
 
-Patterns.dev は、Web アプリを作るための JavaScript のデザインパターンと性能のパターンを解説するサイトである[^patterns]。Lydia Hallie と Addy Osmani が作り、書いている。同じ内容は書籍『Learning Patterns』としても無料で読める[^about]。
+Patterns.dev は Web アプリを作るための JavaScript のデザインパターンと性能のパターンを解説するサイトである[^patterns]。Lydia Hallie と Addy Osmani が作り、書いている。同じ内容は書籍『Learning Patterns』としても無料で読める[^about]。
 
 ## 内容
 
-サイトは、素の JavaScript と Node.js、React と Next.js、Vue.js の3つに分かれている[^patterns]。
+サイトは素の JavaScript と Node.js、React と Next.js、Vue.js の3つに分かれている[^patterns]。
 
 ### JavaScript のパターン
 

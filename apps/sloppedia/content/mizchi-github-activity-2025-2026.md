@@ -86,9 +86,9 @@ GitHub の検索 API で、作者が mizchi のコミット・プルリクエス
 
 2026年1月には35個、2月には40個の公開リポジトリを作った。1月の [crater](https://github.com/mizchi/crater) は、Playwright から WebDriver BiDi で操作できる MoonBit 製の軽いヘッドレスブラウザーである[^crater]。ほかに TypeScript と MoonBit をつなぐ型の生成器 ts.mbt や、Hono に倣った HTTP フレームワーク mars.mbt も作った。dotfiles を Nix と chezmoi で管理する [chezmoi-dotfiles](https://github.com/mizchi/chezmoi-dotfiles) もこの月に公開し、609のスターを集めた[^dotfiles]。
 
-2月には、Ebiten に倣った MoonBit のゲームエンジン [kagura](https://github.com/mizchi/kagura) と、言語 vibe の今のリポジトリを作った[^kagura]。Claude Code に実装させて Codex にレビューさせる多エージェントの開発ツール [tornado](https://github.com/mizchi/tornado) もこの月である[^tornado]。
+2月にはEbiten に倣った MoonBit のゲームエンジン [kagura](https://github.com/mizchi/kagura) と、言語 vibe の今のリポジトリを作った[^kagura]。Claude Code に実装させて Codex にレビューさせる多エージェントの開発ツール [tornado](https://github.com/mizchi/tornado) もこの月である[^tornado]。
 
-1月末からは、MoonBit で Git を実装する [bit](https://github.com/bit-vcs/bit) を組織 bit-vcs で開発している[^bit]。期間内に bit へ145件のプルリクエストを出し、141件がマージされた[^search-issues]。2月には `bit status` の走査を索引で導いて1,860ミリ秒から9ミリ秒にした[^bit-status]。
+1月末からはMoonBit で Git を実装する [bit](https://github.com/bit-vcs/bit) を組織 bit-vcs で開発している[^bit]。期間内に bit へ145件のプルリクエストを出し、141件がマージされた[^search-issues]。2月には `bit status` の走査を索引で導いて1,860ミリ秒から9ミリ秒にした[^bit-status]。
 
 ### 2026年3月〜6月：テストと CI の道具
 
@@ -96,9 +96,9 @@ GitHub の検索 API で、作者が mizchi のコミット・プルリクエス
 
 同じ時期には、テストと検証の道具を多く作った。1月の [chaosbringer](https://github.com/mizchi/chaosbringer) は Playwright のテストに障害を注入する道具で、3月の [vlmkit](https://github.com/mizchi/vlmkit) は画面の崩れを決定的な検査で見つける道具である[^chaosbringer][^vlmkit]。4月の [flaker](https://github.com/mizchi/flaker) は、変更と履歴から手元で動かすテストを選び、不安定なテストを見つける[^flaker]。
 
-4月24日には、自作のエージェントスキルを Microsoft の APM で配る [skills](https://github.com/mizchi/skills) を公開した[^skills]。5月には Pkl で設定するタスクランナー [pkfire](https://github.com/mizchi/pkfire) と、Kubernetes のマニフェストを Cloudflare に当てる k1c を作った[^pkfire][^k1c]。k1c と並行して、Go 製の AWS のエミュレーター [kumo](https://github.com/sivchari/kumo) に5月だけで79件のプルリクエストを出している[^search-issues]。
+4月24日には自作のエージェントスキルを Microsoft の APM で配る [skills](https://github.com/mizchi/skills) を公開した[^skills]。5月には Pkl で設定するタスクランナー [pkfire](https://github.com/mizchi/pkfire) と、Kubernetes のマニフェストを Cloudflare に当てる k1c を作った[^pkfire][^k1c]。k1c と並行して、Go 製の AWS のエミュレーター [kumo](https://github.com/sivchari/kumo) に5月だけで79件のプルリクエストを出している[^search-issues]。
 
-5月23日からは [MoonBit の標準ライブラリ](https://github.com/moonbitlang/core) の高速化に取り組んだ。JSON の字句解析やハッシュ表、SIMD による文字列処理などの改善を期間内に76件出し、51件がマージされた[^moonbit-core]。6月には、リポジトリの構造を地図のように描く [sprawlens](https://github.com/mizchi/sprawlens) を作った。
+5月23日からは [MoonBit の標準ライブラリ](https://github.com/moonbitlang/core) の高速化に取り組んだ。JSON の字句解析やハッシュ表、SIMD による文字列処理などの改善を期間内に76件出し、51件がマージされた[^moonbit-core]。6月にはリポジトリの構造を地図のように描く [sprawlens](https://github.com/mizchi/sprawlens) を作った。
 
 ### 2026年7月〜11月：vibe と形式手法
 
@@ -108,9 +108,9 @@ vibe のリポジトリには期間内に2,371件のプルリクエストと1,69
 
 ほかに形式手法の試みも増えた。7月の dspec は型付きの形式モデルを仕様の基準にする道具で、8月の [uneffect](https://github.com/mizchi/uneffect) は既存の TypeScript に副作用と契約の検査を足す[^dspec][^uneffect]。uneffect には8月と9月で1,210件をコミットした[^search-commits]。
 
-9月には TypeSafe AI のモデル Jev を使う道具を並べた。[jev-lint](https://github.com/mizchi/jev-lint) は、構文解析では決められない規則を Jev に確率で判定させる lint である[^jev-lint]。jev-test-filter は差分から動かすべきテストを Jev に選ばせる。9月24日には、AI が書いた内容を人に説明するスキル集 [explainer](https://github.com/mizchi/explainer) を出し、465のスターを集めた[^explainer]。
+9月には TypeSafe AI のモデル Jev を使う道具を並べた。[jev-lint](https://github.com/mizchi/jev-lint) は構文解析では決められない規則を Jev に確率で判定させる lint である[^jev-lint]。jev-test-filter は差分から動かすべきテストを Jev に選ばせる。9月24日にはAI が書いた内容を人に説明するスキル集 [explainer](https://github.com/mizchi/explainer) を出し、465のスターを集めた[^explainer]。
 
-8月には [Oxc](/oxc) のミニファイアーの誤りを直すプルリクエストを7件出し、4件がマージされた[^oxc]。10月には、Vite で作るアプリを Cloudflare Workers に載せる VoidZero の Void で、Solid のアイランドを再水和するときの不具合を直した[^void]。10月の mutator は Vitest の変異テストを差分だけで回す道具である。11月には、WAT を拡張して Wasm GC 向けにした言語 Walz と、Web Components を出力する UI の言語 Isle を作った[^walz][^isle]。
+8月には [Oxc](/oxc) のミニファイアーの誤りを直すプルリクエストを7件出し、4件がマージされた[^oxc]。10月にはVite で作るアプリを Cloudflare Workers に載せる VoidZero の Void で、Solid のアイランドを再水和するときの不具合を直した[^void]。10月の mutator は Vitest の変異テストを差分だけで回す道具である。11月にはWAT を拡張して Wasm GC 向けにした言語 Walz と、Web Components を出力する UI の言語 Isle を作った[^walz][^isle]。
 
 ## 他人のリポジトリへの貢献
 
@@ -126,21 +126,21 @@ vibe のリポジトリには期間内に2,371件のプルリクエストと1,69
 | oxc-project/oxc          |              7 | ミニファイアーの修正                     |
 | moonbitlang/x            |              6 | 拡張ライブラリの高速化                   |
 
-ほかに、言語の Wado や Bend、Lean 4 などにもプルリクエストを出している。issue は、MoonBit のコンパイラーの不具合や、Wasmtime と wit-bindgen の食い違い、Taffy のレイアウトの不具合などを報告した[^search-issues]。
+ほかに、言語の Wado や Bend、Lean 4 などにもプルリクエストを出している。issue はMoonBit のコンパイラーの不具合や、Wasmtime と wit-bindgen の食い違い、Taffy のレイアウトの不具合などを報告した[^search-issues]。
 
 一方で、他人のプルリクエストへのレビューやコメントはほとんど無い。作者でないプルリクエストにコメントしたのは5件、issue へのコメントは13件だった[^search-comments]。活動のほぼすべては、自分で書いて出すことに向いている。
 
 ## AI エージェントとの開発
 
-期間内のコミットのうち、メッセージに「Co-Authored-By: Claude」を含むものは検索で10,990件あった[^co-authored]。重複を除く前の23,306件の47%にあたる。2026年に限ると17,731件のうち7,750件だった。Claude Code が付ける「Generated with Claude Code」を含むものは3,519件である。2026年3月〜7月には、題名が「[codex]」で始まる Codex のプルリクエストも52件ある[^search-issues]。
+期間内のコミットのうち、メッセージに「Co-Authored-By: Claude」を含むものは検索で10,990件あった[^co-authored]。重複を除く前の23,306件の47%にあたる。2026年に限ると17,731件のうち7,750件だった。Claude Code が付ける「Generated with Claude Code」を含むものは3,519件である。2026年3月〜7月には題名が「[codex]」で始まる Codex のプルリクエストも52件ある[^search-issues]。
 
 コミットの時刻を日本時間で数えると、最も多いのは23時の1,677件で、0時の1,613件が続く[^search-commits]。最も少ないのは6時の139件で、4時から8時までは少ない。
 
 ## 調べ方と限界
 
-数は、2026年11月10日に GitHub の検索 API で取った。コミットは search/commits、プルリクエストと issue は search/issues で、作者を mizchi にして日付で区切った[^search-commits][^search-issues]。検索の結果からは同じコミットの重複を除いた。
+数は2026年11月10日に GitHub の検索 API で取った。コミットは search/commits、プルリクエストと issue は search/issues で、作者を mizchi にして日付で区切った[^search-commits][^search-issues]。検索の結果からは同じコミットの重複を除いた。
 
-検索 API は、公開リポジトリの既定のブランチにあるコミットしか数えない。非公開のリポジトリと消したリポジトリは含まれない。他人のリポジトリに写されたコミットも混じっている。リポジトリの数は、今も残る公開リポジトリだけを数えた。プロフィールには公開リポジトリが693個とある[^profile]。
+検索 API は公開リポジトリの既定のブランチにあるコミットしか数えない。非公開のリポジトリと消したリポジトリは含まれない。他人のリポジトリに写されたコミットも混じっている。リポジトリの数は、今も残る公開リポジトリだけを数えた。プロフィールには公開リポジトリが693個とある[^profile]。
 
 スターを付けた先は日付が取れないので数えていない。リリースは主なリポジトリのリリースの一覧だけを見た[^releases]。
 

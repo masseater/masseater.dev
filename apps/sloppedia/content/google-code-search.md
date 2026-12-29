@@ -16,11 +16,11 @@ infobox:
     value: "Kythe"
 ---
 
-Code Search は、Google の社内のコード検索の道具である。[Piper](/piper) の単一のリポジトリ全体を探せる。社内の開発者は1日に100万回を超えて使う[^swe-ch17]。『[Software Engineering at Google](/software-engineering-at-google)』は、その目標を「コードについての次の疑問に1回のクリックで答える」と書いている[^swe-ch17]。
+Code Search はGoogle の社内のコード検索の道具である。[Piper](/piper) の単一のリポジトリ全体を探せる。社内の開発者は1日に100万回を超えて使う[^swe-ch17]。『[Software Engineering at Google](/software-engineering-at-google)』はその目標を「コードについての次の疑問に1回のクリックで答える」と書いている[^swe-ch17]。
 
 ## 何を探すか
 
-書籍は、検索の目的を次のように分けている[^swe-ch17]。
+書籍は検索の目的を次のように分けている[^swe-ch17]。
 
 | 問い       | 内容                            | 割合     |
 | ---------- | ------------------------------- | -------- |
@@ -40,7 +40,7 @@ Code Search は、Google の社内のコード検索の道具である。[Piper]
 
 ## Kythe
 
-定義へ飛ぶ機能や呼び出し元の一覧は、[Kythe](/kythe) の相互参照の索引で動く[^swe-ch17]。Kythe は、Google の巨大で多言語の社内のコードに対して意味の上での相互参照の索引を作った経験から生まれた[^kythe]。もとは Grok という社内のプロジェクトで、2008年に Steve Yegge が提案した[^kythe-wikipedia]。
+定義へ飛ぶ機能や呼び出し元の一覧は、[Kythe](/kythe) の相互参照の索引で動く[^swe-ch17]。Kythe はGoogle の巨大で多言語の社内のコードに対して意味の上での相互参照の索引を作った経験から生まれた[^kythe]。もとは Grok という社内のプロジェクトで、2008年に Steve Yegge が提案した[^kythe-wikipedia]。
 
 Kythe は公開されており、C++ と Java の索引作成器や、javac・Maven・[Bazel](/bazel) などからコンパイルの情報を取り出す部品を持つ[^kythe-site]。[Critique](/critique) の差分の画面でも、Kythe を使って定義へ飛べる。
 

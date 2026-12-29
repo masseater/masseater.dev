@@ -17,7 +17,7 @@ infobox:
     href: "https://microsoft.github.io/lage/"
 ---
 
-Lage は、Microsoft が作る JavaScript のモノレポのためのタスクランナーである[^home]。サイトの標語は「Never build the same code twice」（同じコードを二度ビルドしない）である[^home]。
+Lage はMicrosoft が作る JavaScript のモノレポのためのタスクランナーである[^home]。サイトの標語は「Never build the same code twice」（同じコードを二度ビルドしない）である[^home]。
 
 ## 歴史
 
@@ -25,7 +25,7 @@ Lage は、Microsoft が作る JavaScript のモノレポのためのタスク�
 
 ## 仕組み
 
-Lage は、各パッケージの `package.json` にある npm のスクリプトだけを動かす[^home]。`lage.config.js` の `pipeline` に、`build` は依存先の `build` の後に、のような順序を書く。順序のグラフに従って、スクリプトを並列で動かす。
+Lage は各パッケージの `package.json` にある npm のスクリプトだけを動かす[^home]。`lage.config.js` の `pipeline` に、`build` は依存先の `build` の後に、のような順序を書く。順序のグラフに従って、スクリプトを並列で動かす。
 
 入力が同じタスクは、キャッシュから結果を戻す[^home]。キャッシュは手元のほか、リモートにも置ける。
 

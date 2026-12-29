@@ -17,7 +17,7 @@ infobox:
     href: "https://github.com/feature-sliced/steiger"
 ---
 
-Steiger は、ファイル構造とプロジェクトアーキテクチャ向けのリンターである[^readme]。プラグイン `@feature-sliced/steiger-plugin` を使用すると、プロジェクトが [Feature-Sliced Design](/feature-sliced-design) に従っているかを確認できる[^readme]。FSD チームは、GitHub の feature-sliced/steiger リポジトリでこれを開発している。README によると、プロジェクトはまだベータ版であり、一部の API が変更される可能性がある[^readme]。
+Steiger はファイル構造とプロジェクトアーキテクチャ向けのリンターである[^readme]。プラグイン `@feature-sliced/steiger-plugin` を使用すると、プロジェクトが [Feature-Sliced Design](/feature-sliced-design) に従っているかを確認できる[^readme]。FSD チームはGitHub の feature-sliced/steiger リポジトリでこれを開発している。README によると、プロジェクトはまだベータ版であり、一部の API が変更される可能性がある[^readme]。
 
 この名称はオランダ語で足場を意味する[^readme]。README では、その発音を「タイガー」の前に S を付けたものと説明している[^readme]。
 
@@ -71,7 +71,7 @@ FSD プラグインのバージョン 0.8.2 には21個のルールがある[^pl
 
 ## masseater.dev での利用
 
-masseater.dev は、独自の規約チェッカーである msch を通じて、`apps/*/src` および `libs/*/src` で Steiger を実行する。`fsd/no-cross-imports`、`fsd/no-higher-level-imports`、`fsd/no-wildcard-exports` の3つのルールをエラーにしている。また、参照が1つしかない、あるいは全くないスライスを報告する `fsd/insignificant-slice` を無効にしている。
+masseater.dev は独自の規約チェッカーである msch を通じて、`apps/*/src` および `libs/*/src` で Steiger を実行する。`fsd/no-cross-imports`、`fsd/no-higher-level-imports`、`fsd/no-wildcard-exports` の3つのルールをエラーにしている。また、参照が1つしかない、あるいは全くないスライスを報告する `fsd/insignificant-slice` を無効にしている。
 
 Sloppedia の持ち主の masseater は、Steiger がレイヤーフォルダを持たない `src` フォルダをチェックしていないことを突き止めた。このため、masseater はレイヤーフォルダを必要とする別のチェックを検討している。
 

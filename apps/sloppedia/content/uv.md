@@ -21,13 +21,13 @@ infobox:
     href: "https://docs.astral.sh/uv/"
 ---
 
-uv は、Astral が Rust で作る Python のパッケージとプロジェクトの管理の道具である[^docs]。文書は「とても速い Python のパッケージとプロジェクトのマネージャー」と名乗る[^docs]。pip、pip-tools、pipx、poetry、pyenv、twine、virtualenv の役割を1つで受け持つ[^docs]。
+uv はAstral が Rust で作る Python のパッケージとプロジェクトの管理の道具である[^docs]。文書は「とても速い Python のパッケージとプロジェクトのマネージャー」と名乗る[^docs]。pip、pip-tools、pipx、poetry、pyenv、twine、virtualenv の役割を1つで受け持つ[^docs]。
 
 ## 歴史
 
 Astral は Charlie Marsh が作った会社で、2023年4月18日に Python のリンター Ruff の会社として名乗り出た[^blog]。uv のリポジトリの最初のコミットは2023年10月5日である[^first-commit]。2024年2月15日に、pip の代わりになる速い道具として uv を発表した[^blog]。同じ年の8月20日には、プロジェクトの管理を含む「Unified Python packaging」へと広げた[^blog]。
 
-2026年3月19日、Astral は OpenAI の Codex のチームに加わる合意をしたと発表した[^openai]。OpenAI は、取引の後もオープンソースの道具を支え続けるとしている[^openai]。
+2026年3月19日、Astral は OpenAI の Codex のチームに加わる合意をしたと発表した[^openai]。OpenAI は取引の後もオープンソースの道具を支え続けるとしている[^openai]。
 
 | バージョン | 日付           | 主な変更                                                 |
 | ---------- | -------------- | -------------------------------------------------------- |
@@ -35,7 +35,7 @@ Astral は Charlie Marsh が作った会社で、2023年4月18日に Python の�
 | 0.13.5     | 2026年10月21日 | 信頼を失った eMudhra の中間証明書を拒む                  |
 | 0.13.7     | 2026年11月3日  | ワークスペースのメタデータの出力の形式を選べる（試験的） |
 
-0.13.5 の変更は、[eMudhra の誤発行](/emudhra-incident)への対応である[^releases]。6月8日には、依存の脆弱性とマルウェアを調べる `uv audit` も出た[^blog]。
+0.13.5 の変更は、[eMudhra の誤発行](/emudhra-incident)への対応である[^releases]。6月8日には依存の脆弱性とマルウェアを調べる `uv audit` も出た[^blog]。
 
 ## 機能
 
@@ -51,7 +51,7 @@ Astral は Charlie Marsh が作った会社で、2023年4月18日に Python の�
 
 ## ワークスペース
 
-uv は、Cargo のワークスペースに倣ったワークスペースを持つ[^docs]。ルートの `pyproject.toml` の `[tool.uv.workspace]` に members を並べると、1つのロックファイルを共有する。[mise](/mise) のワークスペースのグラフと、[Turborepo](/turborepo) 2.11 の試験的な機能は、このワークスペースを読む。
+uv はCargo のワークスペースに倣ったワークスペースを持つ[^docs]。ルートの `pyproject.toml` の `[tool.uv.workspace]` に members を並べると、1つのロックファイルを共有する。[mise](/mise) のワークスペースのグラフと、[Turborepo](/turborepo) 2.11 の試験的な機能は、このワークスペースを読む。
 
 ## 関連項目
 

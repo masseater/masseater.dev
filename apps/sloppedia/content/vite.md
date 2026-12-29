@@ -23,7 +23,7 @@ infobox:
     href: "https://vite.dev/"
 ---
 
-Vite は、Web のフロントエンドのビルドツールである。開発用のサーバーと本番向けのビルドを1つにまとめ、Vue、SvelteKit、Nuxt、Astro、Solid など多くのフレームワークの内部で使われている[^why][^cf-acquisition]。作者は Vue.js の作者でもある Evan You で、2026年の時点では [VoidZero](/voidzero) のチームが開発を率いている[^vz-cloudflare]。
+Vite はWeb のフロントエンドのビルドツールである。開発用のサーバーと本番向けのビルドを1つにまとめ、Vue、SvelteKit、Nuxt、Astro、Solid など多くのフレームワークの内部で使われている[^why][^cf-acquisition]。作者は Vue.js の作者でもある Evan You で、2026年の時点では [VoidZero](/voidzero) のチームが開発を率いている[^vz-cloudflare]。
 
 2026年3月の Vite 8 で、それまで使い分けていた2つのバンドラーを [Rolldown](/rolldown) に一本化した[^vite8]。週に1億回以上ダウンロードされている[^vz-cloudflare]。
 
@@ -33,7 +33,7 @@ Vite が生まれたころ、ブラウザーは ES モジュールを広く読�
 
 Vite は仕事を2つに分けた。あまり変わらない依存ライブラリは、速いネイティブのツールで一度だけ前もってまとめる。頻繁に変わるアプリのコードは、ブラウザーが求めたファイルだけをその場で変換して ES モジュールのまま配る[^why]。そのため開発サーバーはアプリの大きさによらずすぐ起動し、編集したモジュールだけを差し替える HMR もすぐ効く[^why]。
 
-Vite 7 までは、開発中の変換と依存のまとめに esbuild を、本番のバンドルに Rollup を使っていた[^vite8]。変換の流れとプラグインの仕組みが2つずつあり、両者の挙動の差を埋める糸のようなコードが増えていた[^vite8]。
+Vite 7 までは開発中の変換と依存のまとめに esbuild を、本番のバンドルに Rollup を使っていた[^vite8]。変換の流れとプラグインの仕組みが2つずつあり、両者の挙動の差を埋める糸のようなコードが増えていた[^vite8]。
 
 ## 歴史
 
@@ -57,13 +57,13 @@ Vite 8 はほかにも、開発用の道具 Vite Devtools、tsconfig のパス�
 
 ### Bundled Dev Mode
 
-アプリが大きくなると、ファイルごとに配る方式ではブラウザーへの要求が増え、起動と再読み込みが遅くなる[^vite81]。Vite 8.1 は、本番と同じように開発中もバンドルする Bundled Dev Mode を試験的に入れた[^vite81]。1万個の React のコンポーネントを読むアプリでは、起動が約15倍、全体の再読み込みが約10倍速くなった[^vite81]。
+アプリが大きくなると、ファイルごとに配る方式ではブラウザーへの要求が増え、起動と再読み込みが遅くなる[^vite81]。Vite 8.1 は本番と同じように開発中もバンドルする Bundled Dev Mode を試験的に入れた[^vite81]。1万個の React のコンポーネントを読むアプリでは、起動が約15倍、全体の再読み込みが約10倍速くなった[^vite81]。
 
-2026年9月には、Vite の試験用のアプリ群のすべてがこのモードで動くようになった[^recap-sep]。OpenCode のデスクトップアプリもこのモードで開発している[^recap-sep]。
+2026年9月にはVite の試験用のアプリ群のすべてがこのモードで動くようになった[^recap-sep]。OpenCode のデスクトップアプリもこのモードで開発している[^recap-sep]。
 
 ## 2026年の動き
 
-Vite 8 は、出てから数か月で Vite 6 と 7 を合わせたよりも多くダウンロードされた[^recap-jul]。8月には、React Compiler を Babel なしで Oxc で動かせるようになった[^recap-aug]。10月には、`create-vite` が新しいプロジェクトに [TypeScript 7](/typescript-7) を使うようになり、Vite のリポジトリ自身も lint を [Oxlint](/oxlint) に移した[^recap-oct]。
+Vite 8 は出てから数か月で Vite 6 と 7 を合わせたよりも多くダウンロードされた[^recap-jul]。8月にはReact Compiler を Babel なしで Oxc で動かせるようになった[^recap-aug]。10月には`create-vite` が新しいプロジェクトに [TypeScript 7](/typescript-7) を使うようになり、Vite のリポジトリ自身も lint を [Oxlint](/oxlint) に移した[^recap-oct]。
 
 [^why]: Vite「[Why Vite](https://vite.dev/guide/why)」。2026年11月7日に閲覧。
 

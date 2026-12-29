@@ -21,7 +21,7 @@ infobox:
     href: "https://oxc.rs/docs/guide/usage/linter.html"
 ---
 
-Oxlint は、JavaScript と TypeScript のコードを検査する lint ツールである[^oxlint-1]。[Oxc](/oxc) の一部として Rust で書かれ、同じ設定の ESLint より50倍から100倍速い[^oxlint-1]。
+Oxlint はJavaScript と TypeScript のコードを検査する lint ツールである[^oxlint-1]。[Oxc](/oxc) の一部として Rust で書かれ、同じ設定の ESLint より50倍から100倍速い[^oxlint-1]。
 
 [VoidZero](/voidzero) が開発を担い、[Vite+](/vite-plus) の `vp check` と `vp lint` の中身になっている[^vite-plus-1]。型情報を使う規則は、別のプログラムの [tsgolint](/tsgolint) が受け持つ[^type-aware]。
 
@@ -44,7 +44,7 @@ Oxlint は、JavaScript と TypeScript のコードを検査する lint ツー�
 
 公式のベンチマークでは、複数のスレッドの Oxlint が615ミリ秒、ESLint が33.5秒かかった[^oxlint-1]。1秒あたりおよそ1万のファイルを検査できる[^oxlint-1]。
 
-Airbnb は、12万6,000を超えるファイルで循環する import を見つける規則を CI で7秒で終えている。ESLint の同じ規則は時間切れになっていた[^oxlint-1]。Mercedes-Benz は ESLint から移って lint の時間を71% 縮めた[^oxlint-1]。
+Airbnb は12万6,000を超えるファイルで循環する import を見つける規則を CI で7秒で終えている。ESLint の同じ規則は時間切れになっていた[^oxlint-1]。Mercedes-Benz は ESLint から移って lint の時間を71% 縮めた[^oxlint-1]。
 
 ## JavaScript のプラグイン
 
@@ -62,9 +62,9 @@ Svelte や Vue のような独自のファイルの形式と、型情報を使�
 
 ## 2026年の動き
 
-5月には、診断を1行ずつ出して要約を省く、コーディングエージェント向けの出力の形が入った[^recap-may]。6月には、Vite の React のひな形が既定で Oxlint を使うようになった[^recap-jun]。
+5月には診断を1行ずつ出して要約を省く、コーディングエージェント向けの出力の形が入った[^recap-may]。6月にはVite の React のひな形が既定で Oxlint を使うようになった[^recap-jun]。
 
-8月には、React Compiler の解析を使う22の規則が入った[^recap-aug]。10月には、[Vite](/vite) のリポジトリ自身も lint を Oxlint に移した[^recap-oct]。Linear も CI の見直しで Oxlint に移っている[^recap-oct]。
+8月にはReact Compiler の解析を使う22の規則が入った[^recap-aug]。10月には[Vite](/vite) のリポジトリ自身も lint を Oxlint に移した[^recap-oct]。Linear も CI の見直しで Oxlint に移っている[^recap-oct]。
 
 [^oxlint-1]: Oxc「[Oxlint v1.0 Stable](https://oxc.rs/blog/2025-06-10-oxlint-stable)」2025年6月10日。
 

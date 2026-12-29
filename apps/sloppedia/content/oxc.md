@@ -23,7 +23,7 @@ infobox:
     href: "https://oxc.rs/"
 ---
 
-Oxc は、Rust で書いた JavaScript と TypeScript の言語処理の部品集である。正式名称は The JavaScript Oxidation Compiler で、構文解析、変換、圧縮、モジュールの解決の部品を持つ[^intro]。lint の [Oxlint](/oxlint) と整形の [Oxfmt](/oxfmt) も Oxc の一部である[^intro]。
+Oxc はRust で書いた JavaScript と TypeScript の言語処理の部品集である。正式名称は The JavaScript Oxidation Compiler で、構文解析、変換、圧縮、モジュールの解決の部品を持つ[^intro]。lint の [Oxlint](/oxlint) と整形の [Oxfmt](/oxfmt) も Oxc の一部である[^intro]。
 
 作者は Boshen Chen で、[VoidZero](/voidzero) が開発している[^about]。VoidZero のツールはすべて Oxc の上に作られている[^vz-cloudflare]。
 
@@ -46,13 +46,13 @@ Oxc は、Rust で書いた JavaScript と TypeScript の言語処理の部品�
 
 crates.io の `oxc` は2023年7月6日に作られた[^crates]。Oxlint は2023年12月に初めて告知され、2025年6月に 1.0 になった[^oxlint-1]。
 
-VoidZero は、Oxc の構文解析と解決の部品を固め、速くしてきた[^vz-cloudflare]。その上で Babel に相当する変換と圧縮の部品を作り、[Rolldown](/rolldown) の言語の処理を担わせた[^vz-cloudflare][^rolldown-1]。Oxc の crate は、VoidZero の外のツールでも広く使われている[^vz-cloudflare]。
+VoidZero はOxc の構文解析と解決の部品を固め、速くしてきた[^vz-cloudflare]。その上で Babel に相当する変換と圧縮の部品を作り、[Rolldown](/rolldown) の言語の処理を担わせた[^vz-cloudflare][^rolldown-1]。Oxc の crate は、VoidZero の外のツールでも広く使われている[^vz-cloudflare]。
 
 ## 2026年の動き
 
-2026年8月18日、Oxc は React Compiler を Babel なしで動かせるようにした[^recap-aug]。`oxc-transform-react` は、Babel で動かす React Compiler より12倍から15倍速い[^recap-aug]。100を超える人気のリポジトリの10万を超えるファイルで、Babel で動かした場合と同じ結果になることを確かめた[^recap-aug]。
+2026年8月18日、Oxc は React Compiler を Babel なしで動かせるようにした[^recap-aug]。`oxc-transform-react` はBabel で動かす React Compiler より12倍から15倍速い[^recap-aug]。100を超える人気のリポジトリの10万を超えるファイルで、Babel で動かした場合と同じ結果になることを確かめた[^recap-aug]。
 
-oxc-minify は、privatenumber の圧縮ツールの比較で総合1位になった[^recap-sep]。10月には oxc-node の 1.0 が出た[^recap-oct]。[Vite+](/vite-plus) の `vpx` は、これを使って TypeScript を直接動かす[^recap-oct]。
+oxc-minify はprivatenumber の圧縮ツールの比較で総合1位になった[^recap-sep]。10月には oxc-node の 1.0 が出た[^recap-oct]。[Vite+](/vite-plus) の `vpx` は、これを使って TypeScript を直接動かす[^recap-oct]。
 
 同じ10月、TypeScript のコンパイラーを Rust に移す [tsrs](/tsrs) が Oxc の配下で公開された[^recap-oct][^typechecker]。
 

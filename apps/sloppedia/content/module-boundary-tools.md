@@ -5,7 +5,7 @@ tags: ["静的解析", "JavaScript", "TypeScript", "2026年のソフトウェア
 published: true
 ---
 
-モジュール境界ツールとは、コードが作成者の宣言した[モジュール境界](/module-boundaries)に準拠しているかを確認するツールである。その多くはソースコード内のインポートを読み取り、各インポートをルールと照合する。本記事では、2026年11月時点のツールを列挙する。
+モジュール境界ツールとはコードが作成者の宣言した[モジュール境界](/module-boundaries)に準拠しているかを確認するツールである。その多くはソースコード内のインポートを読み取り、各インポートをルールと照合する。本記事では、2026年11月時点のツールを列挙する。
 
 ## JavaScript と TypeScript
 
@@ -21,11 +21,11 @@ published: true
 | ArchUnitTS                                            | ファイルとスライス                                                   | テストコード                             | テストランナー                |
 | tsarch                                                | ファイルとスライス                                                   | テストコード                             | テストランナー                |
 
-Steiger、Sheriff、eslint-plugin-boundaries は、1つのパッケージの内部構造を調査する。Nx と Turborepo は、モノレポ内のパッケージ間のグラフを調査する。dependency-cruiser と fallow はファイルを調査するため、両方のケースを網羅している。fallow には、レイヤー型およびヘキサゴン型アーキテクチャ向けのプリセット、Feature-Sliced Design、そして Bulletproof React が用意されている[^fallow-boundaries]。
+Steiger、Sheriff、eslint-plugin-boundaries は、1つのパッケージの内部構造を調査する。Nx と Turborepo は、モノレポ内のパッケージ間のグラフを調査する。dependency-cruiser と fallow はファイルを調査するため、両方のケースを網羅している。fallow にはレイヤー型およびヘキサゴン型アーキテクチャ向けのプリセット、Feature-Sliced Design、そして Bulletproof React が用意されている[^fallow-boundaries]。
 
 ArchUnitTS と tsarch は、リントルールではなくテストとしてルールを記述する。ArchUnitTS は npm に `archunit` として公開されている[^archunitts]。ドキュメントによると、バージョン 2.5.0 は2026年9月12日にリリースされた[^archunitts]。tsarch の最新バージョンは2024年12月時点の 5.4.1 である[^tsarch]。
 
-good-fences は、タグ、エクスポート、許可されたインポートを宣言するため、各フォルダに `fence.json` ファイルを配置している[^good-fences]。現在の README では、JavaScript 版はメンテナンスされていないとされており、Rust 版が参照されている[^good-fences]。
+good-fences はタグ、エクスポート、許可されたインポートを宣言するため、各フォルダに `fence.json` ファイルを配置している[^good-fences]。現在の README では、JavaScript 版はメンテナンスされていないとされており、Rust 版が参照されている[^good-fences]。
 
 ## その他の言語
 
@@ -40,7 +40,7 @@ good-fences は、タグ、エクスポート、許可されたインポート�
 
 ## 2026年のトレンド
 
-複数の JavaScript ツールが、ESLint に加えて [Oxlint](/oxlint) でも動作し始めた。eslint-plugin-boundaries は、変更を加えることなく JavaScript プラグインとして Oxlint にロードされる[^boundaries-oxlint]。Nx は、Oxlint 向けの境界ルールを実験的なプラグインとして提供している[^nx-boundaries]。Nx は、Oxlint の JavaScript プラグイン API がセマンティックバージョニングの対象外である点に言及している[^nx-boundaries]。
+複数の JavaScript ツールが、ESLint に加えて [Oxlint](/oxlint) でも動作し始めた。eslint-plugin-boundaries は変更を加えることなく JavaScript プラグインとして Oxlint にロードされる[^boundaries-oxlint]。Nx はOxlint 向けの境界ルールを実験的なプラグインとして提供している[^nx-boundaries]。Nx はOxlint の JavaScript プラグイン API がセマンティックバージョニングの対象外である点に言及している[^nx-boundaries]。
 
 ルールを評価するエンジンもリンターから分離されている。2026年11月2日、eslint-plugin-boundaries 7.4.1 で ESLint を使わずにポリシーを評価するパッケージが追加された[^boundaries-releases]。Sheriff 0.20.0 は9月に API を通じて生のインポート指定子を公開した[^sheriff-changelog]。Steiger は9月にバージョン 0.7.0 で言語サーバーを追加した[^steiger-changelog]。
 
@@ -48,7 +48,7 @@ Turborepo は2025年1月のバージョン 2.4 で `turbo boundaries` を追加�
 
 ## masseater.dev での利用
 
-masseater.dev は、独自の規約チェッカーである msch を通じて、すべてのアプリやライブラリで [Steiger](/steiger) を実行する。また、未使用や重複したコードを検出するために [fallow](/fallow) も実行する。
+masseater.dev は独自の規約チェッカーである msch を通じて、すべてのアプリやライブラリで [Steiger](/steiger) を実行する。また、未使用や重複したコードを検出するために [fallow](/fallow) も実行する。
 
 ## 関連項目
 

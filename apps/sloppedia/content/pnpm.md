@@ -23,19 +23,19 @@ infobox:
     href: "https://pnpm.io/"
 ---
 
-pnpm は、Node.js のパッケージマネージャーである[^home]。名前は「performant npm」に由来する。パッケージをディスクの1か所に置き、各プロジェクトへはハードリンクで配るので、同じパッケージを何度も複製しない[^home]。
+pnpm はNode.js のパッケージマネージャーである[^home]。名前は「performant npm」に由来する。パッケージをディスクの1か所に置き、各プロジェクトへはハードリンクで配るので、同じパッケージを何度も複製しない[^home]。
 
 ## 歴史
 
 最初のコミットは2016年1月28日で、Rico Sta. Cruz が書いた[^first-commit]。ied という別のパッケージマネージャーの考えを下敷きにしている[^wikipedia]。1.0 は2017年6月28日に出た[^wikipedia]。その後の開発は Zoltan Kochan が中心になって進めている[^wikipedia]。
 
-2026年8月26日の 12.0 で、pnpm は Rust で書き直された[^wikipedia]。12.4.0 からは Cargo と Python の依存も試験的に入れられる[^cargo]。12.11.0 からは、`rust-toolchain.toml` に書いた Rust のツールチェーンも `pnpm install` が入れる[^cargo]。
+2026年8月26日の 12.0 で、pnpm は Rust で書き直された[^wikipedia]。12.4.0 からは Cargo と Python の依存も試験的に入れられる[^cargo]。12.11.0 からは`rust-toolchain.toml` に書いた Rust のツールチェーンも `pnpm install` が入れる[^cargo]。
 
 ## 仕組み
 
 ### 内容で引くストア
 
-pnpm は、パッケージをストアに置く。ストアは、ファイルの中身のハッシュを鍵にして引く[^home]。バージョンが違っても中身が同じファイルは1つしか持たない。各プロジェクトの `node_modules` には、ストアからハードリンクを張る。
+pnpm はパッケージをストアに置く。ストアはファイルの中身のハッシュを鍵にして引く[^home]。バージョンが違っても中身が同じファイルは1つしか持たない。各プロジェクトの `node_modules` には、ストアからハードリンクを張る。
 
 ### 厳しい node_modules
 

@@ -14,11 +14,11 @@ infobox:
     value: "Gerrit"
 ---
 
-Critique は、Google の社内のコードレビューの道具である。[Piper](/piper) への変更はすべて、Critique でのレビューを経てからでなければコミットできない[^wikipedia]。2018年の調査では、開発者の97%が Critique に満足していた[^mcr]。
+Critique はGoogle の社内のコードレビューの道具である。[Piper](/piper) への変更はすべて、Critique でのレビューを経てからでなければコミットできない[^wikipedia]。2018年の調査では、開発者の97%が Critique に満足していた[^mcr]。
 
 ## 設計の原則
 
-『[Software Engineering at Google](/software-engineering-at-google)』は、Critique の原則として単純さ、信頼、汎用の対話、開発の流れとの統合の4つを挙げている[^swe-ch19]。
+『[Software Engineering at Google](/software-engineering-at-google)』はCritique の原則として単純さ、信頼、汎用の対話、開発の流れとの統合の4つを挙げている[^swe-ch19]。
 
 ## レビューの流れ
 
@@ -35,7 +35,7 @@ Critique でのレビューは6つの段階を踏む[^swe-ch19]。
 
 変更の状態は、LGTM、承認、未解決のコメントの3つで表す。どの変更にも LGTM が要る[^swe-ch19]。未解決のコメントは、強制ではないが解決すべきものとして扱う[^swe-ch19]。
 
-「attention set」は、いま誰の対応待ちで変更が止まっているかを示す人の集合である[^swe-ch19]。作者とレビュアーのどちらがボールを持っているかが一目で分かる。
+「attention set」はいま誰の対応待ちで変更が止まっているかを示す人の集合である[^swe-ch19]。作者とレビュアーのどちらがボールを持っているかが一目で分かる。
 
 ## 差分の表示
 
@@ -45,11 +45,11 @@ Critique でのレビューは6つの段階を踏む[^swe-ch19]。
 
 ## レビュアーの推薦
 
-Critique は、変更に必要な承認をすべて満たす最小のレビュアーの組を推薦する。最近そのファイルを編集したりレビューしたりした人を優先する[^mcr]。チームの宛先に送られたレビューを、負荷と休暇を見て順番に割り当てる仕組みも使われている[^mcr]。
+Critique は変更に必要な承認をすべて満たす最小のレビュアーの組を推薦する。最近そのファイルを編集したりレビューしたりした人を優先する[^mcr]。チームの宛先に送られたレビューを、負荷と休暇を見て順番に割り当てる仕組みも使われている[^mcr]。
 
 ## 社外の類似品
 
-書籍は、Google の外のプロジェクトのための公開の代替として [Gerrit](/gerrit) を挙げている[^swe-ch19]。Critique の上で行われるレビューの作法は、[Google のコードレビュー](/google-code-review)の記事にある。
+書籍はGoogle の外のプロジェクトのための公開の代替として [Gerrit](/gerrit) を挙げている[^swe-ch19]。Critique の上で行われるレビューの作法は、[Google のコードレビュー](/google-code-review)の記事にある。
 
 [^wikipedia]: 「[Piper (source control system)](<https://en.wikipedia.org/wiki/Piper_(source_control_system)>)」Wikipedia。2026年11月7日に閲覧。
 

@@ -21,13 +21,13 @@ infobox:
     href: "https://github.com/oxc-project/tsrs"
 ---
 
-tsrs は、TypeScript のコンパイラーと言語サーバーを Rust に移した実装である[^typechecker]。Go で書かれた [TypeScript 7](/typescript-7) を、アルゴリズムや診断の順まで忠実に写すことを目指している[^owner]。
+tsrs はTypeScript のコンパイラーと言語サーバーを Rust に移した実装である[^typechecker]。Go で書かれた [TypeScript 7](/typescript-7) を、アルゴリズムや診断の順まで忠実に写すことを目指している[^owner]。
 
 [Oxc](/oxc) の配下で育てられ、Cloudflare、[VoidZero](/voidzero)、Max Schwenk の3者が、TypeScript のチームと協力して開発している[^typechecker]。2026年11月の時点では試験的な扱いである[^typechecker]。
 
 ## 成り立ち
 
-Max Schwenk は、Owner.com のバックエンドで約3万7,000の TypeScript のファイルを1つのプログラムとして型検査していた[^owner]。TypeScript 7.0 でも、1つのスレッドの検査に19GiB のメモリと80秒がかかった[^owner]。lint や言語サーバーまで動かすと50GiB を超え、手元で複数のエージェントを並べて動かせなかった[^owner]。
+Max Schwenk はOwner.com のバックエンドで約3万7,000の TypeScript のファイルを1つのプログラムとして型検査していた[^owner]。TypeScript 7.0 でも、1つのスレッドの検査に19GiB のメモリと80秒がかかった[^owner]。lint や言語サーバーまで動かすと50GiB を超え、手元で複数のエージェントを並べて動かせなかった[^owner]。
 
 2026年9月30日、Schwenk は Claude Opus 5.5 に、Go の TypeScript を Rust へ忠実に移すよう頼んだ[^owner]。本人は1行もコードを書いていないという[^owner]。Go のパッケージ1つを Rust の crate 1つに対応させ、TypeScript が持つ15,197件の互換のテストを仕様として使った[^owner]。
 
@@ -35,7 +35,7 @@ Max Schwenk は、Owner.com のバックエンドで約3万7,000の TypeScript �
 
 ## Oxc への移管
 
-2026年10月20日、Cloudflare は tsrs を Oxc の配下で引き継ぐと告知した[^cf]。告知は、TypeScript をフォークするのではないと強調している[^cf]。言語の設計は TypeScript のチームが決め、tsrs はそれに従う[^cf]。
+2026年10月20日、Cloudflare は tsrs を Oxc の配下で引き継ぐと告知した[^cf]。告知はTypeScript をフォークするのではないと強調している[^cf]。言語の設計は TypeScript のチームが決め、tsrs はそれに従う[^cf]。
 
 速くする工夫は、できるだけ Go の TypeScript にも還元する[^cf]。Theo Browne が作っていた別の Rust の移植の tsc-rs とは、1つのパッケージにまとめる予定である[^cf]。
 
@@ -55,13 +55,13 @@ Rust で書かれているので WebAssembly にしやすい[^cf]。ブラウザ
 
 npm のバージョンは `0.23.0-ts7.1.0-beta` のように、移植元の TypeScript のバージョンを後ろに付ける[^npm]。10月10日から11月12日にかけて、0.12.0 から 0.25.0 までの14バージョンがリリースされた[^npm]。
 
-0.22.0 で、`oxlint --type-aware --type-check` が `tsrs --noEmit` と同じ型のエラーを出せるようになった[^status]。VoidZero は、いずれ [Oxlint](/oxlint) の型情報を使う lint を [tsgolint](/tsgolint) から tsrs に移すとしている[^recap-oct]。
+0.22.0 で、`oxlint --type-aware --type-check` が `tsrs --noEmit` と同じ型のエラーを出せるようになった[^status]。VoidZero はいずれ [Oxlint](/oxlint) の型情報を使う lint を [tsgolint](/tsgolint) から tsrs に移すとしている[^recap-oct]。
 
 バージョン 0.23.0 では、両方のリントモードがプログラム全体をチェックするようになった[^status]。11月12日にリリースされたバージョン 0.25.0 では、ARM64 上の Windows 向けパッケージが追加された[^status]。そのリリースビルドは、8つのネイティブターゲットと WebAssembly に対応している[^status]。
 
 ## 報道
 
-日本では、Publickey が2026年10月22日に発表を報じた[^publickey]。その見出しでは、tsrs が TypeScript 7 よりも最大8倍高速であり、メモリ使用量を最大70%削減できる点が強調された[^publickey]。また、同記事では、言語サーバーを含むすべての TypeScript 機能を単一のパッケージでサポートするという Cloudflare の計画についても言及された[^publickey]。
+日本ではPublickey が2026年10月22日に発表を報じた[^publickey]。その見出しでは、tsrs が TypeScript 7 よりも最大8倍高速であり、メモリ使用量を最大70%削減できる点が強調された[^publickey]。また、同記事では、言語サーバーを含むすべての TypeScript 機能を単一のパッケージでサポートするという Cloudflare の計画についても言及された[^publickey]。
 
 [^typechecker]: Oxc「[Type Checker](https://oxc.rs/docs/guide/usage/typechecker.html)」。2026年11月7日に閲覧。
 

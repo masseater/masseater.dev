@@ -19,7 +19,7 @@ infobox:
     value: "コードは Apache 2.0、重みは改変した OpenRAIL-M"
 ---
 
-Indra OCR は、Datalab が公開した、CPU だけで動く OCR モデルである。PDF や画像を Markdown、テキスト、位置の枠付きの JSON に変える。手書きの文字、80以上の言語、どの向きのページも読める。Marker や Surya を作った Vik Paruchuri が率いる Datalab が開発し、2026年10月19日に版1.1を出した[^pypi][^vik]。名前はインド神話の神インドラにちなむ[^pypi]。
+Indra OCR はDatalab が公開した、CPU だけで動く OCR モデルである。PDF や画像を Markdown、テキスト、位置の枠付きの JSON に変える。手書きの文字、80以上の言語、どの向きのページも読める。Marker や Surya を作った Vik Paruchuri が率いる Datalab が開発し、2026年10月19日に版1.1を出した[^pypi][^vik]。名前はインド神話の神インドラにちなむ[^pypi]。
 
 ## 特徴
 
@@ -27,7 +27,7 @@ Indra OCR は、Datalab が公開した、CPU だけで動く OCR モデルで�
 
 32コアの CPU で毎秒約44ページを処理し、同じ条件で Tesseract の15倍、[PaddleOCR](/paddleocr) の PP-OCR のテキストのモデルの10倍速い。4コアでは1ページ約210ミリ秒である[^pypi]。
 
-Paruchuri は、OmniParseBench で34億パラメータの DeepSeek OCR 2 に4ポイント差まで迫ると告知した[^vik]。
+Paruchuri はOmniParseBench で34億パラメータの DeepSeek OCR 2 に4ポイント差まで迫ると告知した[^vik]。
 
 ## 性能
 

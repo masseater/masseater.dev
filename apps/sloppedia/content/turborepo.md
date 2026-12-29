@@ -21,7 +21,7 @@ infobox:
     href: "https://turborepo.dev/"
 ---
 
-Turborepo は、JavaScript と TypeScript のモノレポのためのビルドシステムである[^home]。`turbo.json` に書いたタスクを、パッケージの依存の順に並列で動かす。一度動かしたタスクの結果をキャッシュし、入力が同じなら動かさずに結果を返す。2026年のサイトは、自身を「コーディングエージェントのためのビルドシステム」と呼んでいる[^home]。
+Turborepo は JavaScript と TypeScript のモノレポのためのビルドシステムである[^home]。`turbo.json` に書いたタスクを、パッケージの依存の順に並列で動かす。一度動かしたタスクの結果をキャッシュし、入力が同じなら動かさずに結果を返す。2026年のサイトは、自身を「コーディングエージェントのためのビルドシステム」と呼んでいる[^home]。
 
 ## 歴史
 
@@ -55,7 +55,7 @@ Turborepo は Jared Palmer が作った。2021年12月に Vercel が買い取り
 
 ## 可視化
 
-`turbo run build --graph` は、タスクのグラフを SVG、HTML、Mermaid、DOT で出す[^graph]。JSON と PNG の出力は 3.0 で外す予定である[^graph]。`turbo query` は、パッケージとタスクを GraphQL で引ける。
+`turbo run build --graph` はタスクのグラフを SVG、HTML、Mermaid、DOT で出す[^graph]。JSON と PNG の出力は 3.0 で外す予定である[^graph]。`turbo query` はパッケージとタスクを GraphQL で引ける。
 
 ## 境界
 
