@@ -203,6 +203,10 @@ const PUBLIC_PROFILES: Profiles = {
     description:
       "Writes Rust and C# types from Effect Schema definitions and checks that they match",
   },
+  "effect-three": {
+    description:
+      "Implements three.js in Effect 4 with WebGPU and WebGL2 backends and upstream parity tests",
+  },
   fumx: {
     description:
       "The .fumx text music format: reader, MIDI and Ableton Live Set conversion, language server and music linter",
