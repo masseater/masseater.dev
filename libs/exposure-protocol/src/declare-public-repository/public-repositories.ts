@@ -115,6 +115,9 @@ const AWESOME_EFFECT_TS_LIBRARIES_ID = 1_492_112_809;
 /** @hime5 exposure-protocol.public-repositories.schema-bindings-id */
 const SCHEMA_BINDINGS_ID = 1_514_863_296;
 
+/** @hime5 exposure-protocol.public-repositories.effect-three-id */
+const EFFECT_THREE_ID = 1_516_031_273;
+
 /** @hime5 exposure-protocol.public-repositories.publishes */
 export const PUBLISHES: ReadonlySet<number> = new Set([
   YOGOTO_ID,
@@ -156,6 +159,7 @@ export const PUBLISHES: ReadonlySet<number> = new Set([
   ZENN_ID,
   AWESOME_EFFECT_TS_LIBRARIES_ID,
   SCHEMA_BINDINGS_ID,
+  EFFECT_THREE_ID,
 ]);
 
 export const publishingRepositories = (): typeof PUBLISHES => PUBLISHES;
