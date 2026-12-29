@@ -305,7 +305,7 @@ test("alchemy.github.ts の ARCHIVES に設定されたリポジトリにはど�
   expect(archivedGrantKeys(grants, ARCHIVES)).toStrictEqual([]);
 });
 
-test("アーカイブ設定されたリポジトリに CREDENTIAL_GRANTS・RELEASE_REPOSITORIES・GITHUB_GRANTS 等の権限が残っていればエラーで拒否する", () => {
+test("アーカイブ設定されたリポジトリに CREDENTIAL_GRANTS・GITHUB_GRANTS 等の権限が残っていればエラーで拒否する", () => {
   const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
 
   expect(archivedGrantKeys(grants, new Set([AWESOME_EFFECT_TS_LIBRARIES_ID]))).toStrictEqual([
@@ -411,10 +411,8 @@ test("every hub secret is granted only to repositories that also hold a credenti
   ).toBe(true);
 });
 
-test("shared は一覧を自動で更新するワークフローだけに絞られている", () => {
+test("shared はどのリポジトリのワークフローにも許可されていない", () => {
   const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
 
-  expect(grants.shared).toStrictEqual({
-    [String(AWESOME_EFFECT_TS_LIBRARIES_ID)]: ["refresh.yml"],
-  });
+  expect(grants.shared).toStrictEqual({});
 });

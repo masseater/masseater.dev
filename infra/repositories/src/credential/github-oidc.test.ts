@@ -198,7 +198,7 @@ test("アーカイブ済みの msa・geigeki-kaiiki・lint-kit は verify.yml �
   expect(granted).toStrictEqual([false, false, false]);
 });
 
-test("shared の実テーブルは許可されたリポジトリとワークフローだけを許可する", () => {
+test("shared の実テーブルはどのリポジトリのワークフローも許可しない", () => {
   const awesomeRefresh = {
     ...jobIn({ repository: "awesome-effect-ts-libraries", workflow: "refresh.yml" }),
     repository_id: "1492112809",
@@ -212,7 +212,7 @@ test("shared の実テーブルは許可されたリポジトリとワークフ�
     repository_id: "1473813525",
   };
 
-  expect(isSharedGranted(BROKER_GRANTS.shared)(awesomeRefresh)).toBe(true);
+  expect(isSharedGranted(BROKER_GRANTS.shared)(awesomeRefresh)).toBe(false);
   expect(isSharedGranted(BROKER_GRANTS.shared)(awesomeVerify)).toBe(false);
   expect(isSharedGranted(BROKER_GRANTS.shared)(ecosystemsDaily)).toBe(false);
   expect(isSharedGranted(BROKER_GRANTS.shared)(PUSH)).toBe(false);
