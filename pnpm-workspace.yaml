@@ -45,7 +45,7 @@ catalog:
   "@r_masseater/sloppedia": 0.3.12
   "@r_masseater/tarnivel": 0.1.0
   "@r_masseater/workers-otel": 0.22.1
-  "@r_masseater/msch": 0.215.0
+  "@r_masseater/msch": 0.216.0
   srvx: 1.0.11
   publint: 0.3.25
   "@cloudflare/workers-types": 5.20261223.1

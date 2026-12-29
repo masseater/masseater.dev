@@ -1,6 +1,6 @@
 import { defineHook, handleHook } from "@r_masseater/agent-effect-plugins";
 import { once } from "@r_masseater/node-repo/local-state";
-import { DateTime, Effect, FileSystem, Option, Path } from "effect";
+import { DateTime, Effect, FileSystem, Option, Path, String as Str } from "effect";
 import { Command } from "effect/cli";
 
 import { asWatashi } from "#/api/index.ts";
@@ -58,7 +58,7 @@ export const stopHook = defineHook({
   run: (input) =>
     Effect.gen(function* sendOnStop() {
       const current = yield* settings;
-      if (current.send) {
+      if (current.send && Str.isNonEmpty(input.transcript_path)) {
         yield* send(current, input);
       }
       return {};
