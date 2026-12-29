@@ -26,7 +26,7 @@ catalog:
   "@opentelemetry/sdk-node": 0.303.0
   "@modelcontextprotocol/client": 2.6.0
   "@modelcontextprotocol/server": 2.6.0
-  "@r_masseater/agent-effect-plugins": 0.26.0
+  "@r_masseater/agent-effect-plugins": 0.26.1
   "@r_masseater/h56m": 0.27.2
   "@r_masseater/h56m-darwin-arm64": 0.27.2
   "@r_masseater/h56m-linux-x64-gnu": 0.27.2
