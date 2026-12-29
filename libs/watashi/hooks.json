@@ -1,9 +1,10 @@
 {
-  "dist/main": {
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json",
+  "hooks": {
     "Stop": [
       {
-        "type": "command",
-        "command": "node --use-env-proxy ./dist/main.mjs hook stop"
+        "command": "node",
+        "args": ["--use-env-proxy", "${PLUGIN_ROOT}/dist/main.mjs", "hook", "stop"]
       }
     ]
   }

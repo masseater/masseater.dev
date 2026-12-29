@@ -423,6 +423,18 @@ const needsLogin = Effect.gen(function* anonymous() {
   expect(test.server.requests()).toHaveLength(NONE);
 }).pipe(Effect.scoped);
 
+/** @hime5 watashi.hook.test.needs-transcript */
+const needsTranscript = Effect.gen(function* unrecorded() {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const test = yield* setup;
+  yield* stop({ ...test, transcript: "" }, {});
+  const logged = yield* fs.exists(path.join(test.root, "home", "hook.log"));
+
+  expect(test.server.requests()).toHaveLength(NONE);
+  expect(logged).toBe(false);
+}).pipe(Effect.scoped);
+
 /** @hime5 watashi.hook.test.hour */
 const HOUR = 3_600_000;
 
@@ -504,6 +516,10 @@ layer(nodeServices)("hook stop sends what grew", (it) => {
 
   it.effect("does nothing unless sending is allowed", () => respectsOptOut);
 
+  it.effect("does nothing in a client that gives no transcript", () => needsTranscript);
+});
+
+layer(nodeServices)("hook stop signs in", (it) => {
   it.effect("does nothing without a login", () => needsLogin);
 
   it.effect("sends with the login's access token without a service token", () => usesLogin);
