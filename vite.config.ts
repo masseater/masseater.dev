@@ -5,14 +5,6 @@ export default defineConfig(
   withOtelEnv({
     msch: {
       usage: { endpoint: "https://telemetry.masseater.dev" },
-      comments: {
-        allow: [
-          {
-            files: ["apps/*/drizzle/**/*.sql", "{apps,libs}/*/migrations/**/*.sql"],
-            text: "> statement-breakpoint",
-          },
-        ],
-      },
       devDependencies: {
         "lapse() in every Vitest workspace exports spans through the OpenTelemetry Node SDK, an optional peer of workers-otel":
           { use: ["instrumentation"] },
@@ -20,17 +12,6 @@ export default defineConfig(
     },
     fallow: {
       production: true,
-      framework: [
-        {
-          name: "effect-ui-site",
-          enablers: ["effect"],
-          entryPointRole: "runtime",
-          entryPoints: ["src/entry.{server,client}.ts"],
-        },
-      ],
-      rules: {
-        "coverage-gaps": "off",
-      },
     },
     textlint: {
       filters: {
