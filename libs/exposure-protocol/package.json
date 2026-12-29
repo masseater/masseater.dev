@@ -2,7 +2,7 @@
   "name": "@masseater.dev/exposure-protocol",
   "version": "0.0.0",
   "private": true,
-  "description": "Types and tags exposure-check, the credential broker and the stacks use to exchange found exposures and public declarations of buckets and repositories, the one service token policy that Access allows, and the sign-in paths open to anyone.",
+  "description": "Types and tags exposure-check, the credential broker and the stacks use to exchange found exposures and public declarations of buckets and repositories, the one service token policy that Access allows, the sign-in paths open to anyone, and the paths only the owner may enter.",
   "type": "module",
   "sideEffects": false,
   "imports": {

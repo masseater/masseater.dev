@@ -1,1 +1,1 @@
-export { signInPaths } from "./sign-in-path.ts";
+export { ownerPaths, signInPaths } from "./sign-in-path.ts";
