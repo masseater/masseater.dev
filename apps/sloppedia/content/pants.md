@@ -19,7 +19,7 @@ infobox:
     href: "https://www.pantsbuild.org/"
 ---
 
-Pants は、大きなリポジトリのためのビルドシステムである[^welcome]。Python、Go、Java、Scala、Shell などを扱う。BUILD ファイルにターゲットを書くのは [Bazel](/bazel) と同じだが、依存の多くはソースコードの import から推論する[^welcome]。
+Pants は大きなリポジトリのためのビルドシステムである[^welcome]。Python、Go、Java、Scala、Shell などを扱う。BUILD ファイルにターゲットを書くのは [Bazel](/bazel) と同じだが、依存の多くはソースコードの import から推論する[^welcome]。
 
 ## 歴史
 
@@ -27,11 +27,11 @@ Pants は、大きなリポジトリのためのビルドシステムである[^
 
 2020年10月27日、Pants は v2 を出した[^v2]。エンジンを Rust で、規則を型の付いた Python で書き直した大きな改修である。発表の記事は Benjy Weinberger が書いた[^v2]。開発は有志のコミュニティが担い、Toolchain などの会社が支えている[^welcome]。
 
-2026年は、2.33.0 が7月31日に、2.33.2 が11月1日に出た[^releases]。11月8日には 2.34.0a0 が出ている[^releases]。
+2026年は2.33.0 が7月31日に、2.33.2 が11月1日に出た[^releases]。11月8日には 2.34.0a0 が出ている[^releases]。
 
 ## 依存の推論
 
-Pants の特徴は、依存を推論することである[^welcome]。Python の `import` や Go の `import` を読み、どのターゲットがどれに依存するかを自分で決める。開発者は、推論できない依存だけを BUILD ファイルに書けばよい。推論の結果は `pants dependencies` や `pants peek` で確かめられる[^inference]。
+Pants の特徴は、依存を推論することである[^welcome]。Python の `import` や Go の `import` を読み、どのターゲットがどれに依存するかを自分で決める。開発者は推論できない依存だけを BUILD ファイルに書けばよい。推論の結果は `pants dependencies` や `pants peek` で確かめられる[^inference]。
 
 ## 可視化
 

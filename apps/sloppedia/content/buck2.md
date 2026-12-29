@@ -21,7 +21,7 @@ infobox:
     href: "https://buck2.build/"
 ---
 
-Buck2 は、Meta が Rust で書いたビルドシステムである[^home]。Facebook の社内で使われていた Buck を、一から書き直したものである[^why]。BUILD ファイルにターゲットを書く点は [Bazel](/bazel) と同じで、規則も [Starlark](/starlark) で書く[^home]。
+Buck2 はMeta が Rust で書いたビルドシステムである[^home]。Facebook の社内で使われていた Buck を、一から書き直したものである[^why]。BUILD ファイルにターゲットを書く点は [Bazel](/bazel) と同じで、規則も [Starlark](/starlark) で書く[^home]。
 
 ## 歴史
 

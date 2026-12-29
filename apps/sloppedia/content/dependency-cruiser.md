@@ -17,7 +17,7 @@ infobox:
     href: "https://github.com/sverweij/dependency-cruiser"
 ---
 
-dependency-cruiser は、JavaScript と TypeScript のモジュールの依存を調べる道具である[^repo]。ファイルどうしの import をたどって依存を集め、規則に照らして検査し、図に描く[^repo]。
+dependency-cruiser はJavaScript と TypeScript のモジュールの依存を調べる道具である[^repo]。ファイルどうしの import をたどって依存を集め、規則に照らして検査し、図に描く[^repo]。
 
 ## 歴史
 
@@ -25,11 +25,11 @@ dependency-cruiser は、JavaScript と TypeScript のモジュールの依存�
 
 ## 検査
 
-`.dependency-cruiser.js` に、許さない依存を規則として書く[^repo]。たとえば、循環する依存、`devDependencies` への本番のコードからの依存、どこからも使われていないモジュールを禁じられる。層の間の向きを決め、内側の層が外側を読むことを禁じる使い方もある。`depcruise --init` は、よく使う規則を入れた設定を作る[^repo]。
+`.dependency-cruiser.js` に、許さない依存を規則として書く[^repo]。たとえば、循環する依存、`devDependencies` への本番のコードからの依存、どこからも使われていないモジュールを禁じられる。層の間の向きを決め、内側の層が外側を読むことを禁じる使い方もある。`depcruise --init` はよく使う規則を入れた設定を作る[^repo]。
 
 ## 可視化
 
-dependency-cruiser は、結果を DOT、Mermaid、JSON、CSV、HTML、文字などで出す[^repo]。DOT を Graphviz に渡せば、モジュールの依存の図ができる。フォルダーごとにまとめた図や、変更されたファイルの周りだけの図も作れる。
+dependency-cruiser は結果を DOT、Mermaid、JSON、CSV、HTML、文字などで出す[^repo]。DOT を Graphviz に渡せば、モジュールの依存の図ができる。フォルダーごとにまとめた図や、変更されたファイルの周りだけの図も作れる。
 
 ## モノレポとの関係
 

@@ -27,26 +27,26 @@ Blaze は Google の社内のビルドシステムで、Bazel はその公開版
 
 ## 考え方
 
-『[Software Engineering at Google](/software-engineering-at-google)』は、ビルドシステムを2つに分けている[^swe-ch18]。
+『[Software Engineering at Google](/software-engineering-at-google)』はビルドシステムを2つに分けている[^swe-ch18]。
 
 | 種類     | 例                                  | 書くもの                   |
 | -------- | ----------------------------------- | -------------------------- |
 | タスク型 | Ant、Maven、[Gradle](/gradle)       | 何をどの順で実行するか     |
 | 成果物型 | Blaze、Bazel、[Pants](/pants)、Buck | 何を作るか、何に依存するか |
 
-タスク型は、手順を自由に書けるぶん、並列の実行や差分のビルドが難しくなる。成果物型では、開発者は BUILD ファイルに作りたいものと依存を宣言で書き、どう作るかはシステムが決める[^swe-ch18]。BUILD ファイルは、Python の方言の [Starlark](/starlark) で書く[^wikipedia]。
+タスク型は手順を自由に書けるぶん、並列の実行や差分のビルドが難しくなる。成果物型では開発者は BUILD ファイルに作りたいものと依存を宣言で書き、どう作るかはシステムが決める[^swe-ch18]。BUILD ファイルはPython の方言の [Starlark](/starlark) で書く[^wikipedia]。
 
 ## 再現性
 
 Blaze と Bazel は、入力が同じなら同じ結果になるように作られている。コンパイラのような道具もビルドの依存として扱い、手順はサンドボックスの中で動かす[^swe-ch18]。外部の依存は、リポジトリ全体で暗号学的なハッシュを並べた一覧で固定する[^swe-ch18]。
 
-結果が入力だけで決まるので、一度作ったものをキャッシュから使い回せる。社内では、キャッシュと実行を遠隔の機械に任せる仕組みが動いている[^swe-ch18]。
+結果が入力だけで決まるので、一度作ったものをキャッシュから使い回せる。社内ではキャッシュと実行を遠隔の機械に任せる仕組みが動いている[^swe-ch18]。
 
 ## Bazel の歴史
 
 Bazel は2015年3月に公開され、同年9月からベータになった。2019年10月に 1.0 が出た[^wikipedia]。2026年1月20日には 9.0.0 が出ている[^changelog]。2026年11月7日の時点の最新の安定版は、11月5日に出た長期サポート版の 9.3.2 である。次の大きな版の 10.0.0 は、10月22日にリリース候補の2つ目が出た[^releases]。
 
-Wikipedia は、BMW、SpaceX、Stripe、Spotify、Uber などを利用者として挙げている[^wikipedia]。
+Wikipedia はBMW、SpaceX、Stripe、Spotify、Uber などを利用者として挙げている[^wikipedia]。
 
 ## AI との関係
 

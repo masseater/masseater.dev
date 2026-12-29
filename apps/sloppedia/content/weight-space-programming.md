@@ -14,13 +14,13 @@ infobox:
     value: "なし"
 ---
 
-Weight-Space Programming は、汎用の大規模言語モデルが、別のニューラルネットワークの重みを直接読み書きする手法である。勾配降下法のような最適化を通さず、自然言語で与えた目標に合わせて重みを変える。環境からのフィードバックを一切使わない場合もある[^sparks]。
+Weight-Space Programming は汎用の大規模言語モデルが、別のニューラルネットワークの重みを直接読み書きする手法である。勾配降下法のような最適化を通さず、自然言語で与えた目標に合わせて重みを変える。環境からのフィードバックを一切使わない場合もある[^sparks]。
 
 ## 発表
 
 この名前は、2026年11月2日のブログ記事「Sparks of Weight-Space Programming」で付けられた。著者は MIT CSAIL の Rikiya Takehi、Jayden Teoh、Alex Zhang、Omar Khattab である[^sparks]。著者らはこれを論文ではなくブログ記事と位置づけている[^willison]。実験には OpenAI の GPT-6 Astra を使った[^sparks]。
 
-著者らは、深層学習はこれまで Adam や Muon のような小さな記号的な最適化手法に重みを任せてきたと述べた。そのうえで、重みはまもなく、重みについて推論する大規模言語モデルが直接最適化するようになると主張した[^sparks]。
+著者らは深層学習がこれまで Adam や Muon のような小さな記号的な最適化手法に重みを任せてきたと述べた。そのうえで、重みはまもなく、重みについて推論する大規模言語モデルが直接最適化するようになると主張した[^sparks]。
 
 ## 実験
 
@@ -42,7 +42,7 @@ Qwen3.5-0.8B の実験では、Astra は Qwen のモデルカードも注意し�
 
 Simon Willison は2026年11月3日、論文の形をしたブログ記事だと評した。そのうえで、道具なしで重みを読む話と、コードを使ってほかのモデルを直す話は分けて扱うべきだと書いた。spaCy の作者の Matthew Honnibal がこの2つを混ぜていると批判したことと、Sean Goedecke が Qwen3.5-0.8B の例を人間の研究者と同じ手順だと分析したことも紹介した[^willison]。
 
-Willison 自身は、手元のノート PC で動かした Qwen 3.8 27B でも、ゲームを当てる実験と同じことができたと報告した[^willison]。
+Willison 自身は手元のノート PC で動かした Qwen 3.8 27B でも、ゲームを当てる実験と同じことができたと報告した[^willison]。
 
 [^sparks]: Rikiya Takehi ほか「[Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/)」2026年11月2日。
 

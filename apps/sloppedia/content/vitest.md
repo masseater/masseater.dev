@@ -21,7 +21,7 @@ infobox:
     href: "https://vitest.dev/"
 ---
 
-Vitest は、JavaScript と TypeScript のテストフレームワークである。[Vite](/vite) の設定とプラグインと変換の仕組みをそのまま使うので、アプリと同じ設定でテストを動かせる[^vz-cloudflare]。npm への最初の公開は2021年12月3日で、作者として Anthony Fu の名がある[^npm]。
+Vitest はJavaScript と TypeScript のテストフレームワークである。[Vite](/vite) の設定とプラグインと変換の仕組みをそのまま使うので、アプリと同じ設定でテストを動かせる[^vz-cloudflare]。npm への最初の公開は2021年12月3日で、作者として Anthony Fu の名がある[^npm]。
 
 2026年の時点では、[VoidZero](/voidzero) のチームも開発を担い、Vite と並んで現代の JavaScript と TypeScript の開発の既定の選択肢になっている[^vz-cloudflare]。コアへの貢献者は840人を超える[^vitest-5-1]。
 
@@ -59,7 +59,7 @@ Vitest は、JavaScript と TypeScript のテストフレームワークであ�
 
 ## 使われ方
 
-Miro は、7万件のテストを Jest から Vitest へ AI のエージェントの助けを借りて約2か月で移した[^recap-oct]。テストは50% 速くなり、ヒープの使用量は65% 減ったという[^recap-oct]。Linear も、CI の見直しで Vitest の `isolate: false` が最大の効果を生んだと報告している[^recap-oct]。
+Miro は7万件のテストを Jest から Vitest へ AI のエージェントの助けを借りて約2か月で移した[^recap-oct]。テストは50% 速くなり、ヒープの使用量は65% 減ったという[^recap-oct]。Linear もCI の見直しで Vitest の `isolate: false` が最大の効果を生んだと報告している[^recap-oct]。
 
 [Vite+](/vite-plus) は、`vp test` で Vitest を動かす[^vite-plus-1]。
 

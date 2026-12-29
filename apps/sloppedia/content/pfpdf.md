@@ -19,11 +19,11 @@ infobox:
     value: "Vivliostyle CLI、Chromium"
 ---
 
-pfpdf は、[Preferred Networks](/preferred-networks)（PFN）が2026年10月にオープンソースとして公開した、Markdown で書いた文書をコマンド1つで日本語の PDF にする CLI ツールである。PFN のエンジニアのいもすが作った。文書の中身は Markdown と [Git](/git) で管理し、配布用の PDF はコマンドで作り直す、という使い方を想定している[^pfn]。
+pfpdf は [Preferred Networks](/preferred-networks)（PFN）が2026年10月にオープンソースとして公開した、Markdown で書いた文書をコマンド1つで日本語の PDF にする CLI ツールである。PFN のエンジニアのいもすが作った。文書の中身は Markdown と [Git](/git) で管理し、配布用の PDF はコマンドで作り直す、という使い方を想定している[^pfn]。
 
 ## 背景
 
-いもすは、コーディングエージェントの進化で、Google Docs や Word より Markdown で書くほうが都合の良い場面が増えたと述べる。一方で Markdown には決まったレンダリングの道具が無く、そのまま顧客や利用者に渡せないことが作った動機である[^pfn]。
+いもすはコーディングエージェントの進化で、Google Docs や Word より Markdown で書くほうが都合の良い場面が増えたと述べる。一方で Markdown には決まったレンダリングの道具が無く、そのまま顧客や利用者に渡せないことが作った動機である[^pfn]。
 
 ## 使い方
 

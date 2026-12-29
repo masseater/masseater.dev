@@ -17,11 +17,11 @@ infobox:
     href: "https://www.jsboundaries.dev/"
 ---
 
-eslint-plugin-boundaries は、ソフトウェアアーキテクチャの要素間の依存関係をチェックする ESLint プラグインである[^overview]。Javier Brea が2020年から開発している[^overview]。プロジェクトは現在 JS Boundaries と名乗っており、ESLint プラグインが主要なツールとなっている[^overview]。
+eslint-plugin-boundaries はソフトウェアアーキテクチャの要素間の依存関係をチェックする ESLint プラグインである[^overview]。Javier Brea が2020年から開発している[^overview]。プロジェクトは現在 JS Boundaries と名乗っており、ESLint プラグインが主要なツールとなっている[^overview]。
 
 ## コンセプト
 
-プラグインは各ファイルを3つの方法で分類する[^overview]。要素とはアーキテクチャにおいてファイルが担う役割のことで、通常はフォルダに対応する。ファイルカテゴリは、テストであるといったように、要素を横断するプロパティを記述する。モジュールは、各インポートがどこから来るかを記述する。具体的には、ローカルコード、外部パッケージ、または Node.js の組み込みモジュールである。
+プラグインは各ファイルを3つの方法で分類する[^overview]。要素とはアーキテクチャにおいてファイルが担う役割のことで、通常はフォルダに対応する。ファイルカテゴリはテストであるといったように、要素を横断するプロパティを記述する。モジュールは各インポートがどこから来るかを記述する。具体的にはローカルコード、外部パッケージ、または Node.js の組み込みモジュールである。
 
 その後、ルールによってある記述から別の記述への依存が許可されるかどうかが決定される[^overview]。
 
@@ -53,7 +53,7 @@ export default [{ plugins: { boundaries }, ...boundaries.configs.recommended }];
 
 ## Oxlint
 
-[Oxlint](/oxlint) は `jsPlugins` 経由でプラグインをロードできる[^oxlint]。これは、プラグインが ESLint の標準ルール API のみを使用しているためである[^oxlint]。ガイドでは、インポートリゾルバーを設定する必要があると警告している[^oxlint]。これがないと、パスエイリアス経由のインポートは暗黙的に外部パッケージとして扱われる[^oxlint]。
+[Oxlint](/oxlint) は `jsPlugins` 経由でプラグインをロードできる[^oxlint]。これはプラグインが ESLint の標準ルール API のみを使用しているためである[^oxlint]。ガイドではインポートリゾルバーを設定する必要があると警告している[^oxlint]。これがないと、パスエイリアス経由のインポートは暗黙的に外部パッケージとして扱われる[^oxlint]。
 
 スコープ名 `@boundaries/eslint-plugin` が使用されている場合、`jsPlugins` 内の単純な文字列は失敗する[^oxlint]。その場合、プラグインを `name` と `specifier` を持つオブジェクトとして指定する必要がある[^oxlint]。
 

@@ -21,7 +21,7 @@ infobox:
     href: "https://tauri.app/"
 ---
 
-Tauri は、Web フロントエンドと Rust バックエンドを備えたデスクトップおよびモバイルアプリを構築するためのフレームワークである[^tauri2]。画面は HTML、CSS、JavaScript で描画される。オペレーティングシステムに触れるロジックは [Rust](/rust) で記述されている。
+Tauri はWeb フロントエンドと Rust バックエンドを備えたデスクトップおよびモバイルアプリを構築するためのフレームワークである[^tauri2]。画面は HTML、CSS、JavaScript で描画される。オペレーティングシステムに触れるロジックは [Rust](/rust) で記述されている。
 
 ## ウェブビュー
 
@@ -31,15 +31,15 @@ Tauri はブラウザをバンドルしない。OS が提供するウェブビ�
 
 Tauri 1.0 は2022年6月にリリースされた[^tauri1]。Tauri 2.0 は2024年10月2日にリリースされた[^tauri2]。iOS と Android への対応が追加され、フロントエンドとバックエンド間の通信が書き直された[^tauri2]。
 
-Tauri 2.12 は2026年9月26日にリリースされた[^tauri212]。リリースノートでは、2.x シリーズで最大のアップデートであるとされている。Windows 7 の公式サポートが終了し、Rust の最小バージョンが 1.90 に引き上げられた[^tauri212]。2026年11月15日現在、crates.io における最新の安定版は10月21日の 2.12.5 である[^crates]。
+Tauri 2.12 は2026年9月26日にリリースされた[^tauri212]。リリースノートでは2.x シリーズで最大のアップデートであるとされている。Windows 7 の公式サポートが終了し、Rust の最小バージョンが 1.90 に引き上げられた[^tauri212]。2026年11月15日現在、crates.io における最新の安定版は10月21日の 2.12.5 である[^crates]。
 
 ## Tauri 3
 
-Tauri 3 の最初のアルファ版は2026年9月13日に crates.io で公開された[^crates]。最新のアルファ版は11月6日の 3.0.0-alpha.6 である[^crates]。リリースノートには、ウィンドウごとのイベントリスナーレジストリの削除などの破壊的変更が記載されている[^releases]。`tauri-runtime-cef` というクレートが併せて公開されている[^releases]。2026年11月15日現在、Tauri のブログには Tauri 3 の目標に関する記事は掲載されていない[^blog]。
+Tauri 3 の最初のアルファ版は2026年9月13日に crates.io で公開された[^crates]。最新のアルファ版は11月6日の 3.0.0-alpha.6 である[^crates]。リリースノートにはウィンドウごとのイベントリスナーレジストリの削除などの破壊的変更が記載されている[^releases]。`tauri-runtime-cef` というクレートが併せて公開されている[^releases]。2026年11月15日現在、Tauri のブログには Tauri 3 の目標に関する記事は掲載されていない[^blog]。
 
 ## フロントエンドとの通信
 
-フロントエンドは、`invoke` を通じてコマンドとしてマークされた Rust 関数を呼び出す。Tauri 自体はコマンド用の [TypeScript](/typescript) 型を生成しない。tauri-specta などのツールがこれらを生成する。詳細は「[Rust と TypeScript の連携](/rust-typescript-interop)」を参照。
+フロントエンドは`invoke` を通じてコマンドとしてマークされた Rust 関数を呼び出す。Tauri 自体はコマンド用の [TypeScript](/typescript) 型を生成しない。tauri-specta などのツールがこれらを生成する。詳細は「[Rust と TypeScript の連携](/rust-typescript-interop)」を参照。
 
 ## 関連項目
 

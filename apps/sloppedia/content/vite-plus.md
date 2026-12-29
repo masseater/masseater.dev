@@ -21,13 +21,13 @@ infobox:
     href: "https://viteplus.dev/"
 ---
 
-Vite+ は、Web 開発のツールを1つのコマンド `vp` にまとめたツールチェーンである[^vite-plus-1]。Node.js の実行環境とパッケージマネージャーを管理し、[Vite](/vite)、[Vitest](/vitest)、[Rolldown](/rolldown)、[tsdown](/tsdown)、[Oxlint](/oxlint)、[Oxfmt](/oxfmt) を1つの組として束ねる[^beta]。
+Vite+ はWeb 開発のツールを1つのコマンド `vp` にまとめたツールチェーンである[^vite-plus-1]。Node.js の実行環境とパッケージマネージャーを管理し、[Vite](/vite)、[Vitest](/vitest)、[Rolldown](/rolldown)、[tsdown](/tsdown)、[Oxlint](/oxlint)、[Oxfmt](/oxfmt) を1つの組として束ねる[^beta]。
 
 [VoidZero](/voidzero) が作り、MIT License で公開している[^vite-plus-1]。依存を1つと設定ファイルを1つ置けば、vite、vitest、eslint、prettier、tsup、turbo を組み合わせていた環境を置き換えられる[^recap-sep]。
 
 ## 歴史
 
-VoidZero は2025年10月13日に Vite+ を発表した[^announce]。当初は、スタートアップと大企業に有料のライセンスを売る計画だった[^announce]。個人、オープンソース、小さな会社は無料にするつもりだった[^announce]。この計画は公開の前にやめ、MIT License で誰でも無料で使えるようにした[^announce]。Evan You は、混ぜたライセンスは「しっくりこなかった」と振り返っている[^vz-cloudflare]。
+VoidZero は2025年10月13日に Vite+ を発表した[^announce]。当初はスタートアップと大企業に有料のライセンスを売る計画だった[^announce]。個人、オープンソース、小さな会社は無料にするつもりだった[^announce]。この計画は公開の前にやめ、MIT License で誰でも無料で使えるようにした[^announce]。Evan You は混ぜたライセンスが「しっくりこなかった」と振り返っている[^vz-cloudflare]。
 
 npm の `vite-plus` の 0.1.0 は2026年3月6日に出た[^npm]。2026年7月2日、ベータになった[^beta]。その時点で1,300を超える公開のリポジトリが依存していた[^beta]。2026年9月28日に 1.0 が出た。週のダウンロードは200万を超えていた[^vite-plus-1][^recap-sep]。
 
@@ -51,7 +51,7 @@ npm の `vite-plus` の 0.1.0 は2026年3月6日に出た[^npm]。2026年7月2�
 
 ## 1.0 のあと
 
-1.2 は、認証の要る非公開の npm のレジストリに対応した[^recap-oct]。`vpx` は [Oxc](/oxc) の oxc-node を使って TypeScript のファイルを直接動かせるようになり、ファイルを見張る `--watch` も入った[^recap-oct]。`vp check --deny-warnings` は、lint の警告をエラーとして扱う[^recap-oct]。
+1.2 は認証の要る非公開の npm のレジストリに対応した[^recap-oct]。`vpx` は [Oxc](/oxc) の oxc-node を使って TypeScript のファイルを直接動かせるようになり、ファイルを見張る `--watch` も入った[^recap-oct]。`vp check --deny-warnings` はlint の警告をエラーとして扱う[^recap-oct]。
 
 Dify、vinext、Tiptap が使っており、Laravel のスターターキットはすべて Vite+ を同梱している[^recap-sep]。Hono は Vite+ に移り、lint と整形の時間を合わせて8.22秒から1.60秒に縮めた[^recap-sep]。
 

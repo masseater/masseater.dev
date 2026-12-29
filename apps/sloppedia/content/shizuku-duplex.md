@@ -21,13 +21,13 @@ infobox:
     href: "https://shizuku.ai/blog/1/"
 ---
 
-Shizuku-Duplex は、Shizuku AI が開発した日本語の [Full-Duplex 音声対話モデル](/full-duplex-spoken-dialogue-model)である。相手の声を聞きながら自分も話せるので、相づちを打ち、相手が話し終わる前に返事を始められる。2026年11月8日に、同社の X のアカウントが動画つきで発表した[^shizuku-x]。
+Shizuku-Duplex は Shizuku AI が開発した日本語の [Full-Duplex 音声対話モデル](/full-duplex-spoken-dialogue-model)である。相手の声を聞きながら自分も話せるので、相づちを打ち、相手が話し終わる前に返事を始められる。2026年11月8日に、同社の X のアカウントが動画つきで発表した[^shizuku-x]。
 
 名前の Duplex は通信の全二重から来ている。「dual-plex」と呼ばれることもあるが、Shizuku AI の発表と技術ブログと報道は、どれも Full-Duplex または全二重と書いている[^shizuku-blog][^pc-watch]。
 
 ## 開発元
 
-Shizuku AI は、AI VTuber の[しずく](/shizuku-ai-vtuber)を作るキャラクター AI のスタートアップである。創業者の CEO は小平暁雄で、リアルタイム画像生成の StreamDiffusion の筆頭著者でもある。2026年2月に、a16z が主導するシードラウンドで資金を調達した[^bridge-seed]。
+Shizuku AI は AI VTuber の[しずく](/shizuku-ai-vtuber)を作るキャラクター AI のスタートアップである。創業者の CEO は小平暁雄で、リアルタイム画像生成の StreamDiffusion の筆頭著者でもある。2026年2月に、a16z が主導するシードラウンドで資金を調達した[^bridge-seed]。
 
 技術ブログの主な著者は、Ayuto Tsutsumi、Kohei Ohno、Yuu Jinnai、Akio Kodaira の4人である[^shizuku-blog]。小平は発表の直後に、GPT-Live 以降で初めての流暢に話せる日本語の Full-Duplex モデルだと日本語で紹介した[^aki-x]。
 
@@ -35,7 +35,7 @@ Shizuku AI は、AI VTuber の[しずく](/shizuku-ai-vtuber)を作るキャラ�
 
 これまでの音声 AI の多くは、音声認識と LLM と音声合成を順につなぐカスケード型だった。話し終わりを検知してから処理を始めるので、返事を待たされ、途中で口をはさめず、相づちも打てない[^shizuku-blog]。
 
-Full-Duplex のモデルは、聞きながら話すので、この間（ま）をモデル自身が扱える。英語では2024年に [Moshi](/moshi) が出ており、2026年7月には OpenAI が [GPT-Live](/gpt-live) を発表した。日本語でも Moshi をもとにした J-Moshi と LLM-jp-Moshi が公開されていた。Shizuku AI は、これらには日本語で賢く対話する力がまだ足りないと見ている[^shizuku-blog]。
+Full-Duplex のモデルは、聞きながら話すので、この間（ま）をモデル自身が扱える。英語では2024年に [Moshi](/moshi) が出ており、2026年7月には OpenAI が [GPT-Live](/gpt-live) を発表した。日本語でも Moshi をもとにした J-Moshi と LLM-jp-Moshi が公開されていた。Shizuku AI はこれらには日本語で賢く対話する力がまだ足りないと見ている[^shizuku-blog]。
 
 ## 仕組み
 
@@ -59,13 +59,13 @@ TensorRT と Triton のカーネルで推論を最適化し、1 tick の処理�
 
 ### 会話と調べものの分担
 
-会話は interaction model が受け持ち、Web 検索のような重い仕事は background model が非同期にこなす。interaction model は、助けが要ると DELEGATE という特別なトークンを出して依頼する。結果を待つ間も話し続け、届いた結果を自分の言葉で伝える[^shizuku-blog]。
+会話は interaction model が受け持ち、Web 検索のような重い仕事は background model が非同期にこなす。interaction model は助けが要ると DELEGATE という特別なトークンを出して依頼する。結果を待つ間も話し続け、届いた結果を自分の言葉で伝える[^shizuku-blog]。
 
 background model の出力は、届いた時点で interaction model の系列に差し込まれる。LLM が裏で知識を補う作りは KAME や Thinking Machines Lab の Interaction Models が先に提案しており、ブログもそれを挙げている[^shizuku-blog]。
 
 ### 長い会話の圧縮
 
-Full-Duplex のモデルは、黙っている間もコンテキストが伸び続けるので、会話が長くなると応答が崩れやすい。Shizuku-Duplex は、約5分ごとに対話の内容を要約してコンテキストを作り直す。切り替えは 1 tick 以内に済ませるので、会話は途切れない[^shizuku-blog]。
+Full-Duplex のモデルは、黙っている間もコンテキストが伸び続けるので、会話が長くなると応答が崩れやすい。Shizuku-Duplex は約5分ごとに対話の内容を要約してコンテキストを作り直す。切り替えは 1 tick 以内に済ませるので、会話は途切れない[^shizuku-blog]。
 
 ## 評価
 
@@ -93,7 +93,7 @@ Full-Duplex のモデルは、黙っている間もコンテキストが伸び�
 
 X の英語の発表は、Shizuku-Duplex を AI キャラクター向けの Full-Duplex 音声合成モデルとして “the world's first” と呼んでいる[^shizuku-x]。日本語のブログは、GPT-Live を除けば日本語で賢い対話ができる初めての Full-Duplex モデルだと書く[^shizuku-blog]。
 
-日本語の Full-Duplex モデルとしては J-Moshi と LLM-jp-Moshi が先にあり、ブログ自身もそれらと比べている。「初めて」は、賢さやキャラクター向けといった条件を付けたうえでの主張である。
+日本語の Full-Duplex モデルとしては J-Moshi と LLM-jp-Moshi が先にあり、ブログ自身もそれらと比べている。「初めて」は賢さやキャラクター向けといった条件を付けたうえでの主張である。
 
 ## 反応
 

@@ -19,7 +19,7 @@ infobox:
     href: "https://css-tricks.com/"
 ---
 
-CSS-Tricks は、Web のフロントエンドの技術を扱う記事サイトである。記事、チュートリアル、まとまったガイド、ニュースレターを出している[^about]。2007年に Chris Coyier が始め、のちに200人を超える書き手が寄稿する場になった[^about]。
+CSS-Tricks はWeb のフロントエンドの技術を扱う記事サイトである。記事、チュートリアル、まとまったガイド、ニュースレターを出している[^about]。2007年に Chris Coyier が始め、のちに200人を超える書き手が寄稿する場になった[^about]。
 
 2022年3月にクラウドの DigitalOcean へ売られた[^acquired]。その後、運営の人員を切られて2度休眠した[^coyier-2024][^vale]。2026年10月26日、編集長の Geoff Graham がサイトを買い取り、独立したサイトに戻ったと発表した[^new-owner]。
 
@@ -33,7 +33,7 @@ Coyier はこの間、コードを書いて共有するサービス CodePen も�
 
 ### DigitalOcean の時代
 
-2022年3月15日、Coyier は CSS-Tricks が DigitalOcean に加わると発表した[^acquired]。DigitalOcean はサイトと記事をそのまま残し、フロントエンドの質の高い記事を出し続けると約束した。Coyier は移行の間だけ相談役として残った[^acquired]。Coyier は、DigitalOcean が広告を外すことや、Geoff Graham を残すことを、売る判断の材料にしたと書いている[^coyier-2024]。
+2022年3月15日、Coyier は CSS-Tricks が DigitalOcean に加わると発表した[^acquired]。DigitalOcean はサイトと記事をそのまま残し、フロントエンドの質の高い記事を出し続けると約束した。Coyier は移行の間だけ相談役として残った[^acquired]。Coyier はDigitalOcean が広告を外すことや、Geoff Graham を残すことを、売る判断の材料にしたと書いている[^coyier-2024]。
 
 およそ1年後の2023年2月、DigitalOcean は Geoff Graham を含め、記事とコミュニティに関わる人を全員解雇した[^coyier-2024][^vale]。Coyier によると、その1か月後に最後の記事が出て、サイトは止まった[^coyier-2024]。DigitalOcean は2024年6月に Geoff Graham を再び雇い、記事の公開が再開した[^vale]。
 
@@ -58,7 +58,7 @@ Graham は CSS-Tricks を本業にし、小さなチームで運営するとし�
 | 記事           | しばらくは週に1本か2本に減らす                        |
 | 寄稿           | 寄稿の受付を再開する。AI に書かせた雑な原稿は読まない |
 
-Graham は、自分が書くよりも書き手に場を与える発行人の役を務めたいと書いている[^new-owner]。初心者が入りやすい場にすることも目標に挙げた[^new-owner]。
+Graham は自分が書くよりも書き手に場を与える発行人の役を務めたいと書いている[^new-owner]。初心者が入りやすい場にすることも目標に挙げた[^new-owner]。
 
 [^about]: CSS-Tricks「[About](https://css-tricks.com/about/)」。2026年11月7日に閲覧。
 

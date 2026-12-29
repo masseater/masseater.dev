@@ -23,13 +23,13 @@ infobox:
     href: "https://www.typescriptlang.org/"
 ---
 
-TypeScript は、JavaScript に静的型付けを追加するプログラミング言語である[^wikipedia]。Microsoft が開発している。コンパイラが型をチェックし、それらを除去してプレーンな JavaScript を生成する[^wikipedia]。
+TypeScript はJavaScript に静的型付けを追加するプログラミング言語である[^wikipedia]。Microsoft が開発している。コンパイラが型をチェックし、それらを除去してプレーンな JavaScript を生成する[^wikipedia]。
 
 ## 歴史
 
 Microsoft は2012年10月1日に TypeScript 0.8 を一般公開した[^npm]。Anders Hejlsberg は設計者の一人である[^wikipedia]。TypeScript 1.0 は2014年4月2日にリリースされた[^npm]。
 
-バージョン6までは、コンパイラは TypeScript 自体で記述されていた。Microsoft は2026年3月23日、JavaScript のコードベースに基づく最後のリリースとして TypeScript 6.0 を公開した[^ts6]。
+バージョン6まではコンパイラは TypeScript 自体で記述されていた。Microsoft は2026年3月23日、JavaScript のコードベースに基づく最後のリリースとして TypeScript 6.0 を公開した[^ts6]。
 
 2026年7月8日、Microsoft は [TypeScript 7](/typescript-7) をリリースした[^ts7]。これはコンパイラと言語サービスを Go に移植したものである。フルビルドは通常、TypeScript 6 よりも8〜12倍高速である[^ts7]。TypeScript 7.0 には他のプログラム向けの安定した API がないため、API を利用するツールは依然として TypeScript 6 に依存している[^ts7]。
 

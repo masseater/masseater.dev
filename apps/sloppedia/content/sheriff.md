@@ -17,23 +17,23 @@ infobox:
     href: "https://github.com/sheriff-arch/sheriff"
 ---
 
-Sheriff は、TypeScript プロジェクトにおいてモジュールの境界と依存関係ルールを強制するツールである[^readme]。独自の依存関係を持たず、TypeScript のみをピア依存関係として必要とする[^readme]。CLI として実行できるほか、ESLint プラグインを通じてエディタに違反を通知できる[^readme]。
+Sheriff はTypeScript プロジェクトにおいてモジュールの境界と依存関係ルールを強制するツールである[^readme]。独自の依存関係を持たず、TypeScript のみをピア依存関係として必要とする[^readme]。CLI として実行できるほか、ESLint プラグインを通じてエディタに違反を通知できる[^readme]。
 
 ## 歴史
 
 npm では Angular Architects の Rainer Hahnekamp が作者として記載されている[^npm]。Manfred Steyer もメンテナーの一人である[^npm]。コアパッケージの `@softarc/sheriff-core` が初めて npm で公開されたのは2023年3月23日である[^npm]。ドキュメントは Softarc Consulting が公開している[^intro]。
 
-リポジトリは GitHub の softarc-consulting/sheriff にあったが、現在は sheriff-arch/sheriff にある[^repo]。バージョン 0.20.0 は2026年9月29日にリリースされた[^changelog]。チェンジログでは、本バージョンのコントリビューターとして Claude Sonnet 4.6 に感謝している[^changelog]。
+リポジトリは GitHub の softarc-consulting/sheriff にあったが、現在は sheriff-arch/sheriff にある[^repo]。バージョン 0.20.0 は2026年9月29日にリリースされた[^changelog]。チェンジログでは本バージョンのコントリビューターとして Claude Sonnet 4.6 に感謝している[^changelog]。
 
 ## モジュール
 
 Sheriff はフォルダを2通りの方法でモジュールとして扱う[^modules]。ルートに `index.ts` を持つフォルダは、設定なしでバレルモジュールとなる[^modules]。他のモジュールは、`index.ts` がエクスポートする内容のみをインポートできる[^modules]。
 
-バレルレスモジュールは `sheriff.config.ts` で宣言し、`enableBarrelLess: true` が必要である[^modules]。`internal` フォルダ内のファイルを除き、これらのファイルは公開される[^modules]。ドキュメントでは、ツリーシェイキングとの相性が良いため、バレルレスモジュールが推奨されている[^modules]。
+バレルレスモジュールは `sheriff.config.ts` で宣言し、`enableBarrelLess: true` が必要である[^modules]。`internal` フォルダ内のファイルを除き、これらのファイルは公開される[^modules]。ドキュメントではツリーシェイキングとの相性が良いため、バレルレスモジュールが推奨されている[^modules]。
 
 ## タグと依存関係ルール
 
-各モジュールには1つ以上のタグが付与される。タグは `modules` のパス単位で割り当てることができ、`<name>` のようなプレースホルダーはパスとタグの両方で使用可能である[^deps]。`depRules` には、各タグに対してアクセス可能なタグが列挙される[^deps]。
+各モジュールには1つ以上のタグが付与される。タグは `modules` のパス単位で割り当てられ、`<name>` のようなプレースホルダーはパスとタグの両方で使用可能である[^deps]。`depRules` には各タグに対してアクセス可能なタグが列挙される[^deps]。
 
 ```ts
 import { sameTag, SheriffConfig } from "@softarc/sheriff-core";
@@ -65,7 +65,7 @@ export const sheriffConfig: SheriffConfig = {
 
 ## Angular との関係
 
-ドキュメントの例では、`src/main.ts` といった Angular CLI のパスが使用されている[^cli]。ツール自体は、あらゆる TypeScript プロジェクトで動作する。ドメインや種類ごとにコードをタグでグループ化するという考え方は、[Nx](/nx) のモジュール境界ルールに似ている。
+ドキュメントの例では、`src/main.ts` といった Angular CLI のパスが使用されている[^cli]。ツール自体はあらゆる TypeScript プロジェクトで動作する。ドメインや種類ごとにコードをタグでグループ化するという考え方は、[Nx](/nx) のモジュール境界ルールに似ている。
 
 ## 関連項目
 
