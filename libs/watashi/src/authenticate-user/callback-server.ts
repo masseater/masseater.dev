@@ -1,4 +1,4 @@
-import { serveWeb } from "@r_masseater/morvexa/web";
+import { serveWeb } from "@r_masseater/local-rpc-server/web";
 import { Deferred, Effect, Option, Record as Rec } from "effect";
 import type { Scope } from "effect";
 import { HttpEffect, HttpServerRequest, HttpServerResponse } from "effect/http";

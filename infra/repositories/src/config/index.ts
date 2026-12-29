@@ -1,5 +1,6 @@
 export { ACCESS_SITES, ACCESS_TEAM_ORIGIN, OAUTH_SITE, accessSites } from "./access-sites.ts";
 export { ARCHIVES } from "./archived-repositories.ts";
+export { ORDINARY_NAMES } from "./ordinary-names.ts";
 export { RENAMES } from "./renamed-repositories.ts";
 export { PREFIX, requireAppPrefix } from "#/app-name.ts";
 export { CREDENTIAL_BROKER_AUDIENCE, GITHUB_APP_NAME, QUEUE_CRON } from "./broker-names.ts";

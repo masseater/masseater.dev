@@ -25,7 +25,6 @@
     "fallow": "catalog:stack",
     "fallow-type-aware": "catalog:stack",
     "lap": "workspace:*",
-    "oxlint-tsgolint": "catalog:",
     "tsrs": "catalog:stack",
     "typescript": "catalog:stack",
     "vite-plus": "catalog:stack"

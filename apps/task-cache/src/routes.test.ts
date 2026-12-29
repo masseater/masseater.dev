@@ -3,9 +3,9 @@ import { encode, decode } from "cborg";
 import { Array as Arr, Effect, Option, String as Str, pipe, Schema } from "effect";
 import { beforeEach } from "vite-plus/test";
 
-import { TokenVerifier } from "./admit-caller/index.ts";
 import { joined } from "./bytes.ts";
 import { routed as served } from "./routes.ts";
+import { TokenVerifier } from "./token.ts";
 
 const {
   BRANCH_CI_TOKEN,

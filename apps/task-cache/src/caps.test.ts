@@ -7,9 +7,9 @@ import { beforeEach } from "vite-plus/test";
 import { Limits } from "#/config/index.ts";
 import { sweep } from "#/sweep-entries/index.ts";
 
-import { TokenVerifier } from "./admit-caller/index.ts";
 import { joined } from "./bytes.ts";
 import { routed as served } from "./routes.ts";
+import { TokenVerifier } from "./token.ts";
 
 const {
   CI_TOKEN,
