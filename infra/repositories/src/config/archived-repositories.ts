@@ -19,6 +19,12 @@ const KIKITE_ID = 1_503_870_703;
 /** @hime5 repositories.archived-repositories.ai-produced-site-id */
 const AI_PRODUCED_SITE_ID = 1_504_378_101;
 
+/** @hime5 repositories.archived-repositories.fushi-id */
+const FUSHI_ID = 1_481_570_975;
+
+/** @hime5 repositories.archived-repositories.aredoko-id */
+const AREDOKO_ID = 1_432_805_145;
+
 /** @hime5 repositories.archived-repositories.archives */
 export const ARCHIVES: ReadonlySet<number> = new Set([
   KONOMI_ID,
@@ -28,4 +34,6 @@ export const ARCHIVES: ReadonlySet<number> = new Set([
   YAKUSU_ID,
   KIKITE_ID,
   AI_PRODUCED_SITE_ID,
+  FUSHI_ID,
+  AREDOKO_ID,
 ]);

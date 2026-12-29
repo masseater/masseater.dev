@@ -84,14 +84,12 @@ const PROFILES = {
 const REPOSITORY_IDS = {
   "agent-plugins": "1416128320",
   "ai-produced": "1403877758",
-  aredoko: "1432805145",
   "awesome-effect-ts-libraries": "1492112809",
   "decision-bench": "1504377893",
   ecosystems: "1473813525",
   "fallow-wind": "1506468418",
   fu4: "1504099976",
   fumx: "1504100122",
-  fushi: "1481570975",
   h56m: "1504100048",
   hime5: "1504100087",
   labs: "1504377752",
@@ -206,11 +204,7 @@ export type GitHubGrant = Readonly<{
 }>;
 
 /** @hime5 repositories.credential-grants.release-repositories */
-const RELEASE_REPOSITORIES: readonly GrantedRepository[] = [
-  "aredoko",
-  "awesome-effect-ts-libraries",
-  "fushi",
-];
+const RELEASE_REPOSITORIES: readonly GrantedRepository[] = ["awesome-effect-ts-libraries"];
 
 const releaseGrant = (repository: GrantedRepository): readonly [string, GitHubGrant] => [
   grantKeyOf(repository),

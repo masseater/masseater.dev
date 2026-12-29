@@ -159,14 +159,6 @@ const PUBLIC_PROFILES: Profiles = {
     description: "The masseater.dev site: blog, Slog and the list of projects",
     homepage: "https://masseater.dev",
   },
-  fushi: {
-    description:
-      "A desktop app that finds the chord progressions and mixing habits of songs and turns them into style rules for fumx lint",
-  },
-  aredoko: {
-    description:
-      "A Unity editor extension that searches assets by how they look and by natural language",
-  },
   zenn: {
     description: "masseater's articles and books published on Zenn",
     homepage: "https://zenn.dev/masseater",
