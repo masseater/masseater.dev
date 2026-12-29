@@ -36,6 +36,7 @@
     "jose": "catalog:",
     "jsonc-parser": "catalog:",
     "oauth4webapi": "catalog:",
+    "standardwebhooks": "catalog:",
     "universal-github-app-jwt": "catalog:"
   },
   "devDependencies": {

@@ -3,7 +3,6 @@ import { Hex } from "effect/encoding";
 import { HttpClient, HttpClientResponse } from "effect/http";
 import type { HttpClientRequest } from "effect/http";
 import { expect, test } from "vite-plus/test";
-import type { TestContext } from "vite-plus/test";
 
 import { fireRoutine, registerRoutine } from "./claude-routine.ts";
 
@@ -13,7 +12,7 @@ const KEY_BYTES = 32;
 const randomKey = (): string => Hex.encode(crypto.getRandomValues(new Uint8Array(KEY_BYTES)));
 
 /** @hime5 repositories.claude-routine.test.row */
-const ROW = "claude_routine";
+const ROW = "claude_routine:scheduled-tasks";
 
 /** @hime5 repositories.claude-routine.test.trigger */
 const TRIGGER = "trig_01TestRoutine";
@@ -87,7 +86,7 @@ test("登録したルーティンを封をして置き、押すと API に Beare
         routine: { triggerId: TRIGGER, token: TOKEN },
       });
       const { client, sent } = yield* recording(OK);
-      const outcome = yield* fireRoutine(env, Option.none()).pipe(
+      const outcome = yield* fireRoutine(env).pipe(
         Effect.provideService(HttpClient.HttpClient, client),
       );
 
@@ -127,7 +126,7 @@ test("未登録なら送らずに missing を返す", ({ appStore }) =>
     Effect.gen(function* missing() {
       const { env } = appStore();
       const { client, sent } = yield* recording(OK);
-      const outcome = yield* fireRoutine(env, Option.none()).pipe(
+      const outcome = yield* fireRoutine(env).pipe(
         Effect.provideService(HttpClient.HttpClient, client),
       );
       const requests = yield* Ref.get(sent);
@@ -143,49 +142,10 @@ test("API が拒んだら rejected を返す", ({ appStore }) =>
       const { env } = appStore();
       yield* registerRoutine({ env, routine: { triggerId: TRIGGER, token: TOKEN } });
       const { client } = yield* recording(FORBIDDEN);
-      const outcome = yield* fireRoutine(env, Option.none()).pipe(
+      const outcome = yield* fireRoutine(env).pipe(
         Effect.provideService(HttpClient.HttpClient, client),
       );
 
       expect(outcome).toBe("rejected");
-    }),
-  ));
-
-/** @hime5 repositories.claude-routine.test.other-trigger */
-const OTHER_TRIGGER = "trig_01OtherProject";
-
-/** @hime5 repositories.claude-routine.test.project */
-const PROJECT = "aredoko";
-
-const registerBoth = (env: ReturnType<TestContext["appStore"]>["env"]): Effect.Effect<void> =>
-  Effect.andThen(
-    registerRoutine({ env, routine: { triggerId: TRIGGER, token: TOKEN } }),
-    registerRoutine({ env, routine: { triggerId: OTHER_TRIGGER, token: TOKEN, project: PROJECT } }),
-  ).pipe(Effect.asVoid);
-
-const urls = (requests: readonly Sent[]): readonly string[] =>
-  pipe(
-    requests,
-    Arr.map(({ url }) => url),
-  );
-
-test("プロジェクト名を付けた登録は別に置き、その名前で押したときだけ使う", ({ appStore }) =>
-  Effect.runPromise(
-    Effect.gen(function* perProject() {
-      const { env, rows } = appStore();
-      yield* registerBoth(env);
-      const { client, sent } = yield* recording(OK);
-      const outcomes = yield* Effect.forEach(
-        [Option.some(PROJECT), Option.some("nowhere"), Option.some("../x")],
-        (project) => fireRoutine(env, project),
-        { concurrency: 1 },
-      ).pipe(Effect.provideService(HttpClient.HttpClient, client));
-      const requests = yield* Ref.get(sent);
-
-      expect(Option.isSome(rows.get(`${ROW}:${PROJECT}`))).toBe(true);
-      expect(outcomes).toStrictEqual(["fired", "missing", "missing"]);
-      expect(urls(requests)).toStrictEqual([
-        `https://api.anthropic.com/v1/claude_code/routines/${OTHER_TRIGGER}/fire`,
-      ]);
     }),
   ));
