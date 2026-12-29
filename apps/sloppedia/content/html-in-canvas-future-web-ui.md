@@ -77,6 +77,6 @@ SVG の `<foreignObject>` で HTML を画像にする方法とも比べた[^deck
 
 ## 引いた発言
 
-資料は、[CSS-Tricks](/css-tricks) の創設者の Chris Coyier が HTML-in-Canvas を「今年もっとも予想外で驚かされた機能」と書いたことを引いた[^deck]。Google Chrome の Una Kravets が Google I/O 2026 で「Web でできることが大きく変わる、めったにない瞬間のひとつ」と述べたことも引いている[^deck]。
+資料は [CSS-Tricks](/css-tricks) の創設者の Chris Coyier が HTML-in-Canvas を「今年もっとも予想外で驚かされた機能」と書いたことを引いた[^deck]。Google Chrome の Una Kravets が Google I/O 2026 で「Web でできることが大きく変わる、めったにない瞬間のひとつ」と述べたことも引いている[^deck]。
 
 [^deck]: 池田泰延「[HTML-in-Canvasで作る未来のWeb UI表現](https://speakerdeck.com/clockmaker/html-in-canvas)」Speaker Deck。フロントエンドカンファレンス関西2026、2026年10月12日。

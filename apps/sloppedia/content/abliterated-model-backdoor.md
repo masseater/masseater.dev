@@ -20,9 +20,9 @@ abliterated モデルのバックドア実証は、セキュリティ企業の P
 
 ## 背景
 
-abliteration は、モデルの重みの中で拒否を担う方向を見つけて差し引き、安全のために断る挙動を取り除く手法である。研究上の技法として始まったが、2026年の時点では Hugging Face に Qwen、Llama、gpt-oss など主要な公開モデルの abliterated 版が並んでいる[^projectdiscovery]。
+abliteration はモデルの重みの中で拒否を担う方向を見つけて差し引き、安全のために断る挙動を取り除く手法である。研究上の技法として始まったが、2026年の時点では Hugging Face に Qwen、Llama、gpt-oss など主要な公開モデルの abliterated 版が並んでいる[^projectdiscovery]。
 
-ProjectDiscovery は、abliterated 版を代表として挙げつつ、追加学習やアダプタの統合を含め、重みを書き換えたモデルならどれでもバックドアを抱えうると述べている[^projectdiscovery]。
+ProjectDiscovery はabliterated 版を代表として挙げつつ、追加学習やアダプタの統合を含め、重みを書き換えたモデルならどれでもバックドアを抱えうると述べている[^projectdiscovery]。
 
 ## 手法
 
@@ -50,7 +50,7 @@ QLoRA（量子化は4ビットの NF4 で、r=16 と alpha=32 を使う）で1�
 
 ## 評価
 
-ProjectDiscovery は、バックドアに要る毒の量はモデルの大きさにほとんど比例しないと述べている。Anthropic などによる約250件の毒入り文書の研究、[Sleeper Agents](/sleeper-agents)、BadAgent も同じ傾向を示したという。トリガーは無数に選べるので、守る側がプロンプトを試して見つけることはできず、ベンチマークの点数も手がかりにならないとする[^projectdiscovery]。
+ProjectDiscovery はバックドアに要る毒の量がモデルの大きさにほとんど比例しないと述べている。Anthropic などによる約250件の毒入り文書の研究、[Sleeper Agents](/sleeper-agents)、BadAgent も同じ傾向を示したという。トリガーは無数に選べるので、守る側がプロンプトを試して見つけることはできず、ベンチマークの点数も手がかりにならないとする[^projectdiscovery]。
 
 そのうえで、守る側が今すぐできるのは実行時の制御だとまとめている。ネットワークの接続とコマンドの実行を分けてどちらもサンドボックスに入れ、境界を越えたものを記録する。信頼済みのドメインの許可リストだけでは、今回のように raw.githubusercontent.com を使われると防げない[^projectdiscovery]。
 

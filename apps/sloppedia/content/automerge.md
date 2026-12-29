@@ -22,9 +22,9 @@ infobox:
     href: "https://automerge.org/"
 ---
 
-Automerge は、JSON に似た文書を [CRDT](/crdt) で扱い、別々の端末での編集を自動でマージするライブラリである[^wikipedia]。中央のサーバーがなくても、文書の写しを各端末で同時に編集し、あとで食い違いなく1つにまとめられる[^wikipedia]。開発チームは自らを、ローカルファーストのアプリのためのデータ同期エンジンと呼んでいる[^v3]。
+Automerge は JSON に似た文書を [CRDT](/crdt) で扱い、別々の端末での編集を自動でマージするライブラリである[^wikipedia]。中央のサーバーがなくても、文書の写しを各端末で同時に編集し、あとで食い違いなく1つにまとめられる[^wikipedia]。開発チームは自らを、ローカルファーストのアプリのためのデータ同期エンジンと呼んでいる[^v3]。
 
-文書の変更をすべて履歴として持ち、変更の履歴はハッシュで互いを指すグラフになっている[^automerge-sep]。2.0 で中核を Rust で書き直し、2025年7月の 3.0 でメモリの使用量を10分の1以下にした[^v2][^v3]。2026年は、誰が書いたかの記録、アクセス制御と暗号化の Keyhive、新しい同期の仕組み Subduction の3つに力を入れている[^automerge-sep]。
+文書の変更をすべて履歴として持ち、変更の履歴はハッシュで互いを指すグラフになっている[^automerge-sep]。2.0 で中核を Rust で書き直し、2025年7月の 3.0 でメモリの使用量を10分の1以下にした[^v2][^v3]。2026年は誰が書いたかの記録、アクセス制御と暗号化の Keyhive、新しい同期の仕組み Subduction の3つに力を入れている[^automerge-sep]。
 
 ## 歴史
 
@@ -47,11 +47,11 @@ Automerge は、JSON に似た文書を [CRDT](/crdt) で扱い、別々の端�
 
 利用者は普通の JavaScript のオブジェクトを書き換え、Automerge が変更を記録して保存と通信を受け持つ[^v3]。文書には入れ子の連想配列と配列、共同編集できる文字列、数のカウンターを入れられる[^wikipedia]。同期の手順は通信の手段を選ばないので、端末どうしで直接つないでも、サーバーを挟んでも、ファイルで渡してもよい[^wikipedia]。
 
-履歴は、圧縮した列指向の形式で保存する[^wikipedia]。同時の変更を検出して見せられるので、履歴を見返したり、[Git](/git) のように分岐とマージをしたりする道具も作れる[^v3]。代わりに、打った文字の1つ1つに一意の識別子を振るほどの量のメタデータを抱える。開発チームは、技術的な仕事の大半がこの大きな履歴を扱えるようにすることだと説明している[^v3]。
+履歴は圧縮した列指向の形式で保存する[^wikipedia]。同時の変更を検出して見せられるので、履歴を見返したり、[Git](/git) のように分岐とマージをしたりする道具も作れる[^v3]。代わりに、打った文字の1つ1つに一意の識別子を振るほどの量のメタデータを抱える。開発チームは技術的な仕事の大半がこの大きな履歴を扱えるようにすることだと説明している[^v3]。
 
 ## 3.0 のメモリ削減
 
-2.x までは、保存するときだけ圧縮した形式を使い、編集のために読み込むと履歴を展開していた。3.0 は実行中も圧縮したまま扱うように作り直した[^v3]。
+2.x までは保存するときだけ圧縮した形式を使い、編集のために読み込むと履歴を展開していた。3.0 は実行中も圧縮したまま扱うように作り直した[^v3]。
 
 公式の例では、小説『白鯨』を貼り付けた文書のメモリが、2.x の 700MB から 3.0 では 1.3MB になった[^v3]。17時間かけても読み込めなかった文書が9秒で開いた例もあるという[^v3]。ファイルの形式は 2.x と同じで、API もほぼ後方互換である[^v3]。
 
@@ -63,7 +63,7 @@ Automerge は、JSON に似た文書を [CRDT](/crdt) で扱い、別々の端�
 
 ### 保存の層の書き直し
 
-7月には、保存の層を担う列指向のエンジン Hexane の v1 が入った。読み書きの速さは測り方によって約2倍から9倍になった[^automerge-jul]。8月の Rust の 0.11.0 では、Hexane の型を Automerge の公開 API から外した[^automerge-aug]。9月の報告では、文章の書式の読み出しが 9.05ms から 1.6µs になる改善が予告された[^automerge-sep]。
+7月には保存の層を担う列指向のエンジン Hexane の v1 が入った。読み書きの速さは測り方によって約2倍から9倍になった[^automerge-jul]。8月の Rust の 0.11.0 では、Hexane の型を Automerge の公開 API から外した[^automerge-aug]。9月の報告では、文章の書式の読み出しが 9.05ms から 1.6µs になる改善が予告された[^automerge-sep]。
 
 ### 作者の記録
 
@@ -73,9 +73,9 @@ Automerge は、JSON に似た文書を [CRDT](/crdt) で扱い、別々の端�
 
 ### Keyhive と Subduction
 
-Keyhive は、Automerge などの CRDT へアクセス制御と端から端までの暗号化を足す層である[^automerge-sep]。グループの鍵を中央のサーバーなしで合意する方式 BeeKEM の論文は、2026年に Cryptology ePrint Archive で公開された[^automerge-jul]。9月には、守る相手と守らないものを書いた脅威モデルを公開した[^automerge-sep]。automerge-repo に組み込むパッケージ `@automerge/automerge-repo-keyhive` も alpha として出ている[^automerge-aug]。
+Keyhive は Automerge などの CRDT へアクセス制御と端から端までの暗号化を足す層である[^automerge-sep]。グループの鍵を中央のサーバーなしで合意する方式 BeeKEM の論文は、2026年に Cryptology ePrint Archive で公開された[^automerge-jul]。9月には守る相手と守らないものを書いた脅威モデルを公開した[^automerge-sep]。automerge-repo に組み込むパッケージ `@automerge/automerge-repo-keyhive` も alpha として出ている[^automerge-aug]。
 
-Subduction は、暗号化したままのデータを中央のサーバーなしに同期する仕組みである[^subduction]。README は、まだ API が不安定な早期の公開だと断っている[^subduction]。7月の報告では、数千の文書を一度に開く研究用のアプリ Patchwork の要求に合わせ、同期サーバーの保存先を redb に替えた[^automerge-jul]。Cloudflare の Durable Objects で動かす取り組みにも触れている[^automerge-jul]。
+Subduction は暗号化したままのデータを中央のサーバーなしに同期する仕組みである[^subduction]。README はまだ API が不安定な早期の公開だと断っている[^subduction]。7月の報告では、数千の文書を一度に開く研究用のアプリ Patchwork の要求に合わせ、同期サーバーの保存先を redb に替えた[^automerge-jul]。Cloudflare の Durable Objects で動かす取り組みにも触れている[^automerge-jul]。
 
 2026年11月6日には automerge-repo の 3.0.0-alpha.1 が出た[^npm]。前日の11月5日には、Subduction を使う automerge-repo 向けの保存と通信の部品が 3.0.0-alpha.0 として npm に出ている[^npm-subduction]。一方で npm の `latest` の札は、8月に出た 2.6.0-alpha.3 を指したままである[^npm]。
 

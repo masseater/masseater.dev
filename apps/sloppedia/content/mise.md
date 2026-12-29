@@ -21,7 +21,7 @@ infobox:
     href: "https://mise.jdx.dev/"
 ---
 
-mise は、開発の道具のバージョン、環境変数、タスクを1つの CLI で扱う道具である[^repo]。README は「Dev tools, env vars, and tasks in one CLI」と書く[^repo]。名前はフランス語の料理の言葉「mise-en-place」（下ごしらえ）から取っている[^repo]。
+mise は開発の道具のバージョン、環境変数、タスクを1つの CLI で扱う道具である[^repo]。README は「Dev tools, env vars, and tasks in one CLI」と書く[^repo]。名前はフランス語の料理の言葉「mise-en-place」（下ごしらえ）から取っている[^repo]。
 
 ## 歴史
 
@@ -29,7 +29,7 @@ mise は、開発の道具のバージョン、環境変数、タスクを1つ�
 
 ## 機能
 
-mise は、1,000を超える道具を、プロジェクトごとのバージョンで入れる[^repo]。GitHub のリリース、Aqua、Cargo、npm、PyPI などからも直接入れられる。`.nvmrc` や `.python-version` のような、各言語の慣習のファイルも読める。`mise lock` は、入れる道具をロックファイルに固定する[^repo]。
+mise は 1,000を超える道具を、プロジェクトごとのバージョンで入れる[^repo]。GitHub のリリース、Aqua、Cargo、npm、PyPI などからも直接入れられる。`.nvmrc` や `.python-version` のような、各言語の慣習のファイルも読める。`mise lock` は入れる道具をロックファイルに固定する[^repo]。
 
 ディレクトリに入ると、mise は環境変数や `.env`、PATH、仮想環境を読み込む[^repo]。`mise.toml` や `mise-tasks/` に書いたタスクは、依存の順に並列で動く[^repo]。
 
@@ -37,7 +37,7 @@ mise は、1,000を超える道具を、プロジェクトごとのバージョ�
 
 ルートの `mise.toml` に `monorepo_root = true` を書き、`[monorepo]` の `config_roots` にプロジェクトの場所を並べると、モノレポのタスクが使える[^monorepo]。タスクは `//projects/frontend:build` のような道の名前で呼ぶ。`//...:test` のようなワイルドカードも使える[^monorepo]。
 
-ワークスペースのグラフは、Cargo、uv、Go、Gradle、Node.js のマニフェストから、プロジェクトとその依存を読む[^graph]。`mise tasks graph --json` はこのグラフを JSON で出し、`--explain` を付けると各辺の出どころを示す[^graph]。`mise run --affected` は、変更の影響を受けるプロジェクトのタスクだけを動かす[^graph]。
+ワークスペースのグラフは、Cargo、uv、Go、Gradle、Node.js のマニフェストから、プロジェクトとその依存を読む[^graph]。`mise tasks graph --json` はこのグラフを JSON で出し、`--explain` を付けると各辺の出どころを示す[^graph]。`mise run --affected` は変更の影響を受けるプロジェクトのタスクだけを動かす[^graph]。
 
 ## 評価
 

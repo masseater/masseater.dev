@@ -15,11 +15,11 @@ infobox:
     href: "https://abseil.io/resources/swe-book"
 ---
 
-Software Engineering at Google は、Google の社内のソフトウェアエンジニアリングの作法をまとめた書籍である。Titus Winters、Tom Manshreck、Hyrum Wright が編み、2020年に O'Reilly から出た。[Abseil](/abseil) のサイトで全文を無料で読める[^swe-book]。
+Software Engineering at Google はGoogle の社内のソフトウェアエンジニアリングの作法をまとめた書籍である。Titus Winters、Tom Manshreck、Hyrum Wright が編み、2020年に O'Reilly から出た。[Abseil](/abseil) のサイトで全文を無料で読める[^swe-book]。
 
 ## 主題
 
-書籍は、ソフトウェアエンジニアリングを「時間で積分したプログラミング」と定義する[^swe-ch1]。コードの寿命は、数分で捨てるものから何十年も使うものまで、およそ10万倍の幅がある。長く使うコードほど、変化に耐える仕組みが要る[^swe-ch1]。この考えから、書籍は時間、規模、トレードオフの3つを軸に話を進める。
+書籍はソフトウェアエンジニアリングを「時間で積分したプログラミング」と定義する[^swe-ch1]。コードの寿命は、数分で捨てるものから何十年も使うものまで、およそ10万倍の幅がある。長く使うコードほど、変化に耐える仕組みが要る[^swe-ch1]。この考えから、書籍は時間、規模、トレードオフの3つを軸に話を進める。
 
 ## 構成
 

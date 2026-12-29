@@ -21,11 +21,11 @@ infobox:
     href: "https://huggingface.co/pfnet/plamo-3-translate-8b"
 ---
 
-PLaMo 3 Translate は、[Preferred Networks](/preferred-networks)（PFN）が開発した翻訳特化型の大規模言語モデルである。PFN の翻訳サービス「PLaMo翻訳」で使われているモデルで、2026年11月5日にオープンウェイトで公開された[^pfn-release]。
+PLaMo 3 Translate は [Preferred Networks](/preferred-networks)（PFN）が開発した翻訳特化型の大規模言語モデルである。PFN の翻訳サービス「PLaMo翻訳」で使われているモデルで、2026年11月5日にオープンウェイトで公開された[^pfn-release]。
 
 ## 開発
 
-基盤は、PFN と、国の研究機関の NICT の共同研究で作った事前学習モデル PLaMo 3 NICT である[^pfn-release]。PFN はこれに翻訳向けのデータを数百億トークン追加で学習させた[^hf-8b]。
+基盤は PFN と、国の研究機関の NICT の共同研究で作った事前学習モデル PLaMo 3 NICT である[^pfn-release]。PFN はこれに翻訳向けのデータを数百億トークン追加で学習させた[^hf-8b]。
 
 ## モデル
 
@@ -41,7 +41,7 @@ PLaMo 3 Translate は、[Preferred Networks](/preferred-networks)（PFN）が開
 
 ## 性能
 
-PFN の比較では、最小のモデルでも Google の TranslateGemma と Tencent の Hy-MT2 を上回った[^pfn-release]。モデルカードは、2B のモデルが比べた翻訳特化型モデルをすべての指標で上回ったと書いている。日英の翻訳は PFTB、SaaS、WMT24++ で COMET-22 を測り、多言語の翻訳は FLORES+ で chrF++ を測った[^hf-8b]。これらの評価には PFN 自身のベンチマークが含まれる[^pfn-release]。
+PFN の比較では、最小のモデルでも Google の TranslateGemma と Tencent の Hy-MT2 を上回った[^pfn-release]。モデルカードは 2B のモデルが比べた翻訳特化型モデルをすべての指標で上回ったと書いている。日英の翻訳は PFTB、SaaS、WMT24++ で COMET-22 を測り、多言語の翻訳は FLORES+ で chrF++ を測った[^hf-8b]。これらの評価には PFN 自身のベンチマークが含まれる[^pfn-release]。
 
 ## ライセンス
 

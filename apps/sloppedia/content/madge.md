@@ -17,7 +17,7 @@ infobox:
     href: "https://github.com/pahen/madge"
 ---
 
-Madge は、JavaScript と TypeScript のモジュールの依存をグラフにする道具である[^repo]。ファイルどうしの import や require をたどり、依存を一覧や図にする。図は Graphviz で描く[^repo]。
+Madge はJavaScript と TypeScript のモジュールの依存をグラフにする道具である[^repo]。ファイルどうしの import や require をたどり、依存を一覧や図にする。図は Graphviz で描く[^repo]。
 
 ## 歴史
 
@@ -35,7 +35,7 @@ Madge は、JavaScript と TypeScript のモジュールの依存をグラフに
 
 ## 位置づけ
 
-Madge は、ファイルの粒度の依存を手早く図にする道具として長く使われてきた。同じ粒度を見る道具には、規則での検査を持つ [dependency-cruiser](/dependency-cruiser) や、コードベース全体を解析する [fallow](/fallow) がある。
+Madge はファイルの粒度の依存を手早く図にする道具として長く使われてきた。同じ粒度を見る道具には、規則での検査を持つ [dependency-cruiser](/dependency-cruiser) や、コードベース全体を解析する [fallow](/fallow) がある。
 
 ## 関連項目
 

@@ -23,7 +23,7 @@ infobox:
     href: "https://github.com/WICG/html-in-canvas"
 ---
 
-HTML-in-Canvas は、`<canvas>` の子として置いた HTML の要素を、ブラウザーがレイアウトした見た目のまま canvas に描く Web の API である[^explainer]。Canvas 2D の `drawElementImage()` と、WebGL・WebGPU で要素をテクスチャにする同じ働きの関数からなる。描いた要素は DOM に残るので、文字の選択や入力、支援技術への公開もそのまま働く[^explainer]。
+HTML-in-Canvas は `<canvas>` の子として置いた HTML の要素を、ブラウザーがレイアウトした見た目のまま canvas に描く Web の API である[^explainer]。Canvas 2D の `drawElementImage()` と、WebGL・WebGPU で要素をテクスチャにする同じ働きの関数からなる。描いた要素は DOM に残るので、文字の選択や入力、支援技術への公開もそのまま働く[^explainer]。
 
 WICG で提案され、仕様は WHATWG の HTML への変更として議論されている[^chromestatus]。Chrome は 2026年11月3日に出た 157 で既定で有効にした[^chromestatus][^chromium-dash]。
 
@@ -31,7 +31,7 @@ WICG で提案され、仕様は WHATWG の HTML への変更として議論さ�
 
 canvas は描く処理を細かく制御できる代わりに、HTML と CSS が持つ機能を失う。`fillText()` は文字を折り返せず、描いた文字は画像になるので、選択や検索、支援技術での読み上げができない[^explainer][^ikeda]。グラフの凡例、作画ツールの文章、ゲームのメニューのように、canvas の中で整った文字を出したい場面は多い[^explainer]。
 
-開発者は、canvas の上に HTML を重ねるか、文字組やフォームを JavaScript で作り直すかを選ぶしかなかった[^webgpu-com]。SVG の `<foreignObject>` に HTML を入れて画像にする方法もあるが、外部の画像やフォントを読めず、入力もできない[^ikeda]。
+開発者は canvas の上に HTML を重ねるか、文字組やフォームを JavaScript で作り直すかを選ぶしかなかった[^webgpu-com]。SVG の `<foreignObject>` に HTML を入れて画像にする方法もあるが、外部の画像やフォントを読めず、入力もできない[^ikeda]。
 
 ## 仕組み
 
@@ -96,9 +96,9 @@ Chrome は 157 で既定で有効にした。157 の安定版は2026年11月3日
 
 ## 使われ方
 
-three.js では、作者の mrdoob が `HTMLTexture` を足す変更を試している[^explainer]。PlayCanvas も対応を出した[^webgpu-com]。Babylon.js は、新しい API に合わせて型の定義を直した[^babylon]。エフェクトの VFX-JS や Canvas UI、PixiJS も対応している[^ikeda]。
+three.js では、作者の mrdoob が `HTMLTexture` を足す変更を試している[^explainer]。PlayCanvas も対応を出した[^webgpu-com]。Babylon.js は新しい API に合わせて型の定義を直した[^babylon]。エフェクトの VFX-JS や Canvas UI、PixiJS も対応している[^ikeda]。
 
-日本では、ICS の池田泰延が、2026年10月12日のフロントエンドカンファレンス関西2026で自作のデモとともに解説した。発表の内容は「[HTML-in-Canvasで作る未来のWeb UI表現](/html-in-canvas-future-web-ui)」の記事にまとめている[^ikeda]。
+日本では ICS の池田泰延が、2026年10月12日のフロントエンドカンファレンス関西2026で自作のデモとともに解説した。発表の内容は「[HTML-in-Canvasで作る未来のWeb UI表現](/html-in-canvas-future-web-ui)」の記事にまとめている[^ikeda]。
 
 [^explainer]: WICG「[HTML-in-Canvas](https://github.com/WICG/html-in-canvas)」GitHub。2026年11月7日に閲覧。
 

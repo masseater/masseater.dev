@@ -19,13 +19,13 @@ infobox:
     href: "https://tsdown.dev/"
 ---
 
-tsdown は、TypeScript と JavaScript のライブラリをまとめるためのバンドラーである[^guide]。[Rolldown](/rolldown) の上に作られ、ライブラリの作者が要る機能を設定なしで使えるようにしている[^guide]。
+tsdown はTypeScript と JavaScript のライブラリをまとめるためのバンドラーである[^guide]。[Rolldown](/rolldown) の上に作られ、ライブラリの作者が要る機能を設定なしで使えるようにしている[^guide]。
 
 Rolldown の公式のプロジェクトで、npm のパッケージの作者には Kevin Deng の名がある[^guide][^npm]。[Vite+](/vite-plus) の `vp pack` は、tsdown でライブラリや単体で動く実行ファイルを作る[^vite-plus-1]。
 
 ## Rolldown との違い
 
-Rolldown は、アプリとライブラリの両方を扱える汎用のバンドラーである。tsdown はそこから、ライブラリを作る用途に絞って既定値を決めた[^guide]。
+Rolldown はアプリとライブラリの両方を扱える汎用のバンドラーである。tsdown はそこから、ライブラリを作る用途に絞って既定値を決めた[^guide]。
 
 | 機能         | 中身                                                        |
 | ------------ | ----------------------------------------------------------- |

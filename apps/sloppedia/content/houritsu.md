@@ -19,7 +19,7 @@ infobox:
     href: "https://github.com/Kohei-Wada/houritsu"
 ---
 
-houritsu は、日本のすべての法令を git の履歴として収めたリポジトリである。改正する法令が1つ施行されるごとに1コミットを作る。このため `git log` で1つの法令の改正の歴史を、`git show` で1回の改正が変えた中身を読める[^readme]。
+houritsu は日本のすべての法令を git の履歴として収めたリポジトリである。改正する法令が1つ施行されるごとに1コミットを作る。このため `git log` で1つの法令の改正の歴史を、`git show` で1回の改正が変えた中身を読める[^readme]。
 
 ## 作り方
 

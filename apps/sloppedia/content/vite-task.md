@@ -17,15 +17,15 @@ infobox:
     href: "https://github.com/voidzero-dev/vite-task"
 ---
 
-Vite Task は、モノレポのパッケージの依存の順にタスクを動かし、結果をキャッシュするタスクランナーである[^vite-plus-1]。[VoidZero](/voidzero) が作り、[Vite+](/vite-plus) の `vp run` として使われている[^vite-plus-1]。
+Vite Task はモノレポのパッケージの依存の順にタスクを動かし、結果をキャッシュするタスクランナーである[^vite-plus-1]。[VoidZero](/voidzero) が作り、[Vite+](/vite-plus) の `vp run` として使われている[^vite-plus-1]。
 
 `package.json` のスクリプトと、`vite.config.ts` に書いたタスクの両方を動かせる[^run]。使い勝手は `pnpm run` に似ている[^run]。
 
 ## キャッシュ
 
-Vite Task は、タスクが実際に読んだファイルと引数と環境変数を記録する[^vite-plus-1]。次の実行でどれも変わっていなければ、タスクを動かさずに前回の出力を再生する[^run]。
+Vite Task はタスクが実際に読んだファイルと引数と環境変数を記録する[^vite-plus-1]。次の実行でどれも変わっていなければ、タスクを動かさずに前回の出力を再生する[^run]。
 
-ベータからは、Vite が報告する情報も合わせて使うようになった[^beta]。ビルドの入力や出力や環境変数を書き並べなくても、ビルドを正しくキャッシュできる[^beta]。
+ベータからは Vite が報告する情報も合わせて使うようになった[^beta]。ビルドの入力や出力や環境変数を書き並べなくても、ビルドを正しくキャッシュできる[^beta]。
 
 `vite.config.ts` に書いたタスクは既定でキャッシュされる[^run]。`package.json` のスクリプトは、`--cache` を付けたときだけキャッシュされる[^run]。
 
@@ -49,7 +49,7 @@ Vite Task は、タスクが実際に読んだファイルと引数と環境変�
 
 ## 2026年の動き
 
-8月には、Codex CLI や Claude Code の sandbox の中でも `vp run` が動くようになった[^recap-aug]。ベータの告知は、1.0 までの課題の1つにリモートのキャッシュを挙げていた[^beta]。
+8月には Codex CLI や Claude Code の sandbox の中でも `vp run` が動くようになった[^recap-aug]。ベータの告知は、1.0 までの課題の1つにリモートのキャッシュを挙げていた[^beta]。
 
 [^vite-plus-1]: Alexander Lichter ほか「[Announcing Vite+ 1.0](https://voidzero.dev/posts/announcing-vite-plus-1-0)」VoidZero、2026年9月28日。
 

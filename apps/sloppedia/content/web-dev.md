@@ -15,13 +15,13 @@ infobox:
     value: "パフォーマンス、ユーザー補助、デザイン、Core Web Vitals、Baseline"
 ---
 
-web.dev は、Google が運営する Web 開発者向けのサイトである。美しく、誰でも使えて、速く安全な Web サイトを、どのブラウザでも動く形で作る手助けを掲げている。記事を書くのは、Chrome チームのメンバーと、ユーザー補助やパフォーマンスやデザインを専門とする外部の専門家である[^webdev]。
+web.dev は Google が運営する Web 開発者向けのサイトである。美しく、誰でも使えて、速く安全な Web サイトを、どのブラウザでも動く形で作る手助けを掲げている。記事を書くのは、Chrome チームのメンバーと、ユーザー補助やパフォーマンスやデザインを専門とする外部の専門家である[^webdev]。
 
 ## 内容
 
 ### 指針と特集
 
-トップページには、AI を使った Web ファーストの体験、[Core Web Vitals](/core-web-vitals) の指標になった Interaction to Next Paint（INP）の測定と最適化、本人確認と支払いの最新機能のような特集が並ぶ[^webdev]。
+トップページには AI を使った Web ファーストの体験、[Core Web Vitals](/core-web-vitals) の指標になった Interaction to Next Paint（INP）の測定と最適化、本人確認と支払いの最新機能のような特集が並ぶ[^webdev]。
 
 ### Web プラットフォーム
 

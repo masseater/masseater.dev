@@ -23,7 +23,7 @@ npm の代替レジストリは、公開の npm レジストリ（registry.npmjs
 | 2026年5月22日 | ステージドパブリッシング（`npm stage publish`）で、メンテナーが2FAで承認するまでバージョンを入れられなくなった[^staged] |
 | 2027年1月     | 細粒度のトークンで直接公開する手段が終わる予定である[^tokens]                                                           |
 
-代替レジストリもこれらの変更に追従している。Verdaccio 7 は、npm 11.17 以降を要するステージドパブリッシングを足した[^verdaccio-7]。悪意のあるパッケージを止めるレジストリも、同じ攻撃をきっかけに増えた。
+代替レジストリもこれらの変更に追従している。Verdaccio 7 はnpm 11.17 以降を要するステージドパブリッシングを足した[^verdaccio-7]。悪意のあるパッケージを止めるレジストリも、同じ攻撃をきっかけに増えた。
 
 ### 別のレジストリを使う理由
 
@@ -43,28 +43,28 @@ npm の代替レジストリは、公開の npm レジストリ（registry.npmjs
 
 #### pnpr
 
-[pnpr](/pnpr) は、pnpm のチームが Rust で書いたレジストリサーバーである[^pnpr]。ドキュメントは、JavaScript のエコシステムで Verdaccio が担う役割に近いと書いている[^pnpr]。最初のビルドは2026年5月26日に `@pnpm/pnpr` として npm に公開された[^pnpr-npm]。2026年11月15日の時点ではすべてのバージョンがプレリリースで、最新は2026年11月13日の `0.1.0-alpha.20` である[^pnpr-npm]。ドキュメントは実験的なものとしている[^pnpr]。
+[pnpr](/pnpr) はpnpm のチームが Rust で書いたレジストリサーバーである[^pnpr]。ドキュメントはJavaScript のエコシステムで Verdaccio が担う役割に近いと書いている[^pnpr]。最初のビルドは2026年5月26日に `@pnpm/pnpr` として npm に公開された[^pnpr-npm]。2026年11月15日の時点ではすべてのバージョンがプレリリースで、最新は2026年11月13日の `0.1.0-alpha.20` である[^pnpr-npm]。ドキュメントは実験的なものとしている[^pnpr]。
 
 ほかのレジストリサーバーとは4つの点で違う。
 
 - クライアントの代わりに依存を解決する。`pnprServer` を設定すると、pnpm は手元で解決せず、マニフェストを pnpr に送る。pnpr はロックファイルをストリームで返し、pnpm はそのあと tarball を並列に取得する[^pnpr-accel]。省けるのはダウンロードではなく、依存の木の階層ごとの往復である。
-- 1つのインスタンスが npm 以外も扱う。`0.1.0-alpha.11` からは、Cargo、Python（PyPI）、コンテナイメージ（OCI）のレジストリも提供する[^pnpr-ecosystems]。
+- 1つのインスタンスが npm 以外も扱う。`0.1.0-alpha.11` からはCargo、Python（PyPI）、コンテナイメージ（OCI）のレジストリも提供する[^pnpr-ecosystems]。
 - 各パッケージ名は、ちょうど1つのレジストリに属する。ルーターはあるオリジンから別のオリジンへ落ちて探さない。ドキュメントによれば、これで依存関係の混同攻撃を防ぐ[^pnpr-config]。
 - オープンソースではない。pnpr は PolyForm Shield License 1.0.0 を使い、ライセンサーは Zoltan Kochan である[^pnpr-license]。競合する製品を提供する目的を除けば、どの目的でも動かし、変えられる。pnpm のモノレポの中で、MIT License でない唯一の部分である。
 
-メタデータは既定で SQLite に置く。libSQL（Turso）、PostgreSQL、MySQL も使え、アーカイブは Cloudflare R2 などの S3 互換のストレージに置ける[^pnpr-storage]。pnpr は Cloudflare の上でも動くが、Worker そのものではなく、Worker の背後の Cloudflare Containers として動く。ドキュメントは、コールドスタートに20〜60秒かかると注意している[^pnpr-cloudflare]。
+メタデータは既定で SQLite に置く。libSQL（Turso）、PostgreSQL、MySQL も使え、アーカイブは Cloudflare R2 などの S3 互換のストレージに置ける[^pnpr-storage]。pnpr は Cloudflare の上でも動くが、Worker そのものではなく、Worker の背後の Cloudflare Containers として動く。ドキュメントはコールドスタートに20〜60秒かかると注意している[^pnpr-cloudflare]。
 
 2026年10月31日から11月2日にかけて、pnpm のチームは pnpr 向けの一連の RFC をマージした[^pnpr-rfcs]。SQL によるメタデータの格納、公開時のマニフェストの検証、ワークスペース全体のアトミックな公開、packument の分割、プラットフォームごとの変種を扱う。検証できるリリースの記録も含む。これは各公開を C2SP のタイル化された透明性ログに記録し、in-toto のステートメントとして署名する[^pnpr-rfcs]。pnpm と pnpr は足並みをそろえて変わる。2026年11月12日に出た pnpm 12.20.0 は、リモートでの解決に pnpr `0.1.0-alpha.20` 以降を要する[^pnpm-blog]。
 
 #### Verdaccio
 
-[Verdaccio](/verdaccio) は、Node.js で書かれたプライベートなプロキシレジストリである[^verdaccio]。2016年4月に、開発の止まった Sinopia のフォークとして始まった[^verdaccio-story]。MIT License で無料で提供され、自分で運用する[^verdaccio]。
+[Verdaccio](/verdaccio) はNode.js で書かれたプライベートなプロキシレジストリである[^verdaccio]。2016年4月に、開発の止まった Sinopia のフォークとして始まった[^verdaccio-story]。MIT License で無料で提供され、自分で運用する[^verdaccio]。
 
 Verdaccio 7.0.0 は2026年10月25日に、7.1.0 は2026年11月8日に出た[^verdaccio-releases]。7 は Node.js 24 以降を要し、Express 5 に移った[^verdaccio-7]。純粋な ESM のプラグインに対応し、ストレージの API は Promise を返すようになった。実験的なステージドパブリッシングと、ワンタイムパスワードによる二要素認証も足した[^verdaccio-7]。
 
 #### vsr
 
-vsr は、npm の元の開発者たちの会社である [vlt](/vlt) が作った npm 互換のレジストリである[^vsr]。Cloudflare Workers と D1・R2 の上で動く[^vsr]。TypeScript で書かれ、Functional Source License（FSL-1.1-MIT）を採る。このライセンスは2年たつと MIT License に移る[^vsr]。
+vsr はnpm の元の開発者たちの会社である [vlt](/vlt) が作った npm 互換のレジストリである[^vsr]。Cloudflare Workers と D1・R2 の上で動く[^vsr]。TypeScript で書かれ、Functional Source License（FSL-1.1-MIT）を採る。このライセンスは2年たつと MIT License に移る[^vsr]。
 
 #### リポジトリマネージャー
 
@@ -75,13 +75,13 @@ vsr は、npm の元の開発者たちの会社である [vlt](/vlt) が作っ�
 
 #### コードフォージ
 
-GitLab、Gitea、Forgejo は、Git のホスティングの隣に npm レジストリを持つ[^gitlab][^gitea][^forgejo]。GitLab はパッケージが見つからないとき、既定でリクエストを npmjs.com に転送する。ドキュメントは、これでプライベートなパッケージの名前が公開レジストリに漏れると警告している[^gitlab]。
+GitLab、Gitea、Forgejo は、Git のホスティングの隣に npm レジストリを持つ[^gitlab][^gitea][^forgejo]。GitLab はパッケージが見つからないとき、既定でリクエストを npmjs.com に転送する。ドキュメントはこれでプライベートなパッケージの名前が公開レジストリに漏れると警告している[^gitlab]。
 
 ### ホスト型のサービス
 
 #### GitHub Packages
 
-GitHub Packages は、npm.pkg.github.com に npm レジストリを持つ[^ghp]。スコープ付きのパッケージだけを受け付ける。公開のパッケージを入れるときもアクセストークンが要り、使えるのはパーソナルアクセストークン（クラシック）だけである[^ghp]。公開のパッケージは無料である。プライベートなパッケージは、プランごとのストレージと転送の枠に数えられる[^ghp-billing]。
+GitHub Packages はnpm.pkg.github.com に npm レジストリを持つ[^ghp]。スコープ付きのパッケージだけを受け付ける。公開のパッケージを入れるときもアクセストークンが要り、使えるのはパーソナルアクセストークン（クラシック）だけである[^ghp]。公開のパッケージは無料である。プライベートなパッケージは、プランごとのストレージと転送の枠に数えられる[^ghp-billing]。
 
 2026年10月20日、GitHub はパッケージファイアウォールをパブリックプレビューとして出した[^gh-firewall]。公開の npm レジストリの前に置くホスト型のプロキシで、管理者のポリシーでパッケージを止める。使えるのは GitHub Enterprise Cloud だけで、対象は npm だけである[^gh-firewall]。
 
@@ -95,7 +95,7 @@ Cloudsmith は30以上の形式を扱うマネージドサービスである。�
 
 ### 公開ミラー
 
-npmmirror（registry.npmmirror.com）は、中国の利用者に向けた npmjs.com の読み取り専用の完全なミラーである[^npmmirror]。リアルタイムで同期を保つよう努めている。サーバーの cnpmcore はオープンソースである[^npmmirror]。
+npmmirror（registry.npmmirror.com）は中国の利用者に向けた npmjs.com の読み取り専用の完全なミラーである[^npmmirror]。リアルタイムで同期を保つよう努めている。サーバーの cnpmcore はオープンソースである[^npmmirror]。
 
 ### JSR
 

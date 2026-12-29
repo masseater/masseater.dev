@@ -15,7 +15,7 @@ infobox:
     value: "Baseline の月次ダイジェスト"
 ---
 
-web.dev ブログは、Google が [web.dev](/web-dev) の中で運営している開発者向けのブログである。開発者向けの最新のニュース、更新情報、事例を載せている[^blog]。
+web.dev ブログは Google が [web.dev](/web-dev) の中で運営している開発者向けのブログである。開発者向けの最新のニュース、更新情報、事例を載せている[^blog]。
 
 ## 内容
 

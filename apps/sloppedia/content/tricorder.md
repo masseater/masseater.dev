@@ -16,11 +16,11 @@ infobox:
     value: "ICSE 2015"
 ---
 
-Tricorder は、Google の社内の静的解析の基盤である。30を超える言語に対応した100を超える解析器を束ね、その結果を [Critique](/critique) のコードレビューの画面に出す。1日に5万を超える変更を見ている[^swe-ch20]。Caitlin Sadowski らが2015年の ICSE の論文で発表した[^tricorder]。
+Tricorder はGoogle の社内の静的解析の基盤である。30を超える言語に対応した100を超える解析器を束ね、その結果を [Critique](/critique) のコードレビューの画面に出す。1日に5万を超える変更を見ている[^swe-ch20]。Caitlin Sadowski らが2015年の ICSE の論文で発表した[^tricorder]。
 
 ## 考え方
 
-開発者は、誤検知の多い警告をすぐに無視するようになる。Tricorder は、解析器が開発者に信頼されることを最も重んじる。解析器を載せるには、次の条件を満たさなければならない[^swe-ch20]。
+開発者は誤検知の多い警告をすぐに無視するようになる。Tricorder は解析器が開発者に信頼されることを最も重んじる。解析器を載せるには、次の条件を満たさなければならない[^swe-ch20]。
 
 | 条件           | 内容                                 |
 | -------------- | ------------------------------------ |
@@ -41,7 +41,7 @@ Java では、[Error Prone](/error-prone) の検査のうち ERROR に分類し�
 
 ## 位置づけ
 
-Tricorder は、問題を開発の流れのより早い段階で見つける「シフトレフト」の考え方の一例である[^swe-ch1]。コードレビューの時点で見つけた問題は、本番で見つけるよりずっと安く直せる。[Google のソフトウェア開発](/google-software-engineering)の中では、人のレビューと機械の検査が同じ画面で並ぶ。
+Tricorder は問題を開発の流れのより早い段階で見つける「シフトレフト」の考え方の一例である[^swe-ch1]。コードレビューの時点で見つけた問題は、本番で見つけるよりずっと安く直せる。[Google のソフトウェア開発](/google-software-engineering)の中では、人のレビューと機械の検査が同じ画面で並ぶ。
 
 [^swe-ch1]: 『Software Engineering at Google』「[What Is Software Engineering?](https://abseil.io/resources/swe-book/html/ch01.html)」第1章、2020年。
 

@@ -19,7 +19,7 @@ infobox:
     href: "https://monorepo.tools/"
 ---
 
-monorepo.tools は、[モノレポ](/monorepo-and-polyrepo)とは何か、なぜ使うのか、どの道具があるのかをまとめたウェブサイトである[^home]。モノレポの道具を作る [Nx](/nx) が運営している。ページの末尾には「Made with love by Nx」とある[^home]。
+monorepo.tools は[モノレポ](/monorepo-and-polyrepo)とは何か、なぜ使うのか、どの道具があるのかをまとめたウェブサイトである[^home]。モノレポの道具を作る [Nx](/nx) が運営している。ページの末尾には「Made with love by Nx」とある[^home]。
 
 サイトのソースは GitHub の nrwl/monorepo.tools で公開されている[^repo]。最初のコミットは2021年12月13日である[^first-commit]。
 
@@ -27,7 +27,7 @@ monorepo.tools は、[モノレポ](/monorepo-and-polyrepo)とは何か、なぜ
 
 ### モノレポの定義
 
-サイトは、モノレポを「明確な関係を持つ複数の別々のプロジェクトを含む、1つのリポジトリ」と定義している[^home]。Nx は、これが最も一貫した正確な言い方だと考えていると添えている[^home]。
+サイトはモノレポを「明確な関係を持つ複数の別々のプロジェクトを含む、1つのリポジトリ」と定義している[^home]。Nx はこれが最も一貫した正確な言い方だと考えていると添えている[^home]。
 
 コードを1か所に集めただけのものは、この定義に入らない。サイトは「モノレポはモノリスではない」と強調し、よいモノレポはモノリスの反対だと述べる[^home]。この主張は、Nx のブログ記事「A Monorepo Is NOT a Monolith」につながっている[^not-monolith]。
 
@@ -44,7 +44,7 @@ monorepo.tools は、[モノレポ](/monorepo-and-polyrepo)とは何か、なぜ
 - プロジェクトをまたぐ作業ができること
 - 結果がすぐに返ること
 
-ナビゲーションには、AI とモノレポを扱う別のページもある[^home]。
+ナビゲーションにはAI とモノレポを扱う別のページもある[^home]。
 
 ### 合成モノレポ
 

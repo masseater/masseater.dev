@@ -14,7 +14,7 @@ infobox:
     value: "2026年11月7日"
 ---
 
-Google の AI によるコーディングは、Google が社内のソフトウェア開発に機械学習と大規模言語モデルを取り入れてきた経過を指す。2022年のコード補完に始まり、コードレビューの修正案や大規模な移行に広がった。2026年4月には、新しいコードの75%を AI が生成し、エンジニアが承認していると CEO の Sundar Pichai が書いた[^next-2026]。
+Google の AI によるコーディングは、Google が社内のソフトウェア開発に機械学習と大規模言語モデルを取り入れてきた経過を指す。2022年のコード補完に始まり、コードレビューの修正案や大規模な移行に広がった。2026年4月には新しいコードの75%を AI が生成し、エンジニアが承認していると CEO の Sundar Pichai が書いた[^next-2026]。
 
 ## 年表
 
@@ -37,7 +37,7 @@ Google の AI によるコーディングは、Google が社内のソフトウ�
 
 ## コードレビュー
 
-2023年には、レビュアーのコメントに合わせて修正案を作る仕組みを社内に出した。作者は、見た修正案の40〜50%を採用した[^review]。2024年には、レビューのコメントの8%を超える分が AI の手助けで解決されていた[^ai-se]。[Google のコードレビュー](/google-code-review)を参照。
+2023年にはレビュアーのコメントに合わせて修正案を作る仕組みを社内に出した。作者は見た修正案の40〜50%を採用した[^review]。2024年にはレビューのコメントの8%を超える分が AI の手助けで解決されていた[^ai-se]。[Google のコードレビュー](/google-code-review)を参照。
 
 ## 移行
 
@@ -52,7 +52,7 @@ JUnit の移行では、AI が生成したコードの約87%が手直しなし�
 
 ## 生成の割合
 
-Pichai は、AI が生成する新しいコードの割合を何度か公表している。
+Pichai はAI が生成する新しいコードの割合を何度か公表している。
 
 | 時点       | 割合  | 出典                                                |
 | ---------- | ----- | --------------------------------------------------- |
@@ -64,11 +64,11 @@ Pichai は、AI が生成する新しいコードの割合を何度か公表し�
 
 ## Antigravity
 
-Antigravity は、Google が2025年11月18日に公開したエージェント型の開発環境である。Gemini 3 とともに出し、エディタの画面と、複数のエージェントを動かして見守る管理の画面を持つ[^antigravity]。公開時には、Gemini 3 のほか Anthropic の Claude Sonnet 4.5 と OpenAI の GPT-OSS も選べた[^antigravity]。
+Antigravity はGoogle が2025年11月18日に公開したエージェント型の開発環境である。Gemini 3 とともに出し、エディタの画面と、複数のエージェントを動かして見守る管理の画面を持つ[^antigravity]。公開時にはGemini 3 のほか Anthropic の Claude Sonnet 4.5 と OpenAI の GPT-OSS も選べた[^antigravity]。
 
 2026年5月19日の Antigravity 2.0 は、エディタを持たない単独のデスクトップアプリになった。主のエージェントがサブエージェントを定義して呼び出す機能や、定期実行の機能を持つ[^antigravity-2]。
 
-Pichai は、Gemini の macOS 版の最初のリリースを Antigravity で作り、数日で Swift のアプリの試作まで進んだと書いた[^next-2026]。2026年7月の決算説明会では、Antigravity の週間の利用者が240万人を超えたと述べた。Chrome のあるチームは、モデルによるリファクタリングで2年の予定を3か月に縮める見込みだという[^q2-2026]。
+Pichai はGemini の macOS 版の最初のリリースを Antigravity で作り、数日で Swift のアプリの試作まで進んだと書いた[^next-2026]。2026年7月の決算説明会では、Antigravity の週間の利用者が240万人を超えたと述べた。Chrome のあるチームは、モデルによるリファクタリングで2年の予定を3か月に縮める見込みだという[^q2-2026]。
 
 ## 社内の利用量
 
@@ -82,9 +82,9 @@ Pichai は、Gemini の macOS 版の最初のリリースを Antigravity で作�
 
 ## 評価
 
-Business Insider は、Google がエンジニアに AI の利用を強く促しており、一部の人には人事評価に関わる AI の目標が課されていると報じた[^bi]。同じ記事は、Google DeepMind の一部の社員が Anthropic の [Claude Code](/claude-code) を使うことを認められたとも書いている[^bi]。
+Business Insider はGoogle がエンジニアに AI の利用を強く促しており、一部の人には人事評価に関わる AI の目標が課されていると報じた[^bi]。同じ記事は、Google DeepMind の一部の社員が Anthropic の [Claude Code](/claude-code) を使うことを認められたとも書いている[^bi]。
 
-割合の数字には疑問も出ている。Semafor は、Pichai の挙げた所要時間の短縮を確かめるのはほぼ不可能だと書いた[^semafor]。2024年6月の報告は、AI の文字の割合を、受け入れた AI の文字を人が打った文字と足したもので割って求めると定義している[^ai-se]。一方、2026年の75%がどう数えた値かは示されていない。
+割合の数字には疑問も出ている。Semafor はPichai の挙げた所要時間の短縮を確かめるのはほぼ不可能だと書いた[^semafor]。2024年6月の報告は、AI の文字の割合を、受け入れた AI の文字を人が打った文字と足したもので割って求めると定義している[^ai-se]。一方、2026年の75%がどう数えた値かは示されていない。
 
 [^completion]: Maxim Tabachnyk、Stoyan Nikolov「[ML-Enhanced Code Completion Improves Developer Productivity](https://research.google/blog/ml-enhanced-code-completion-improves-developer-productivity/)」2022年7月26日。
 

@@ -23,13 +23,13 @@ infobox:
     href: "https://rolldown.rs/"
 ---
 
-Rolldown は、Rust で書いた JavaScript のバンドラーである[^rolldown-1]。Rollup と同じプラグインの仕組みを持ちながら、esbuild に並ぶ速さで動く[^rolldown-1]。[VoidZero](/voidzero) は、[Vite](/vite) が使い分けていた2つのバンドラーを1つにまとめる目的で Rolldown を作った[^rolldown-1]。Vite 8 からは、これが既定のバンドラーになっている[^vite8]。
+Rolldown はRust で書いた JavaScript のバンドラーである[^rolldown-1]。Rollup と同じプラグインの仕組みを持ちながら、esbuild に並ぶ速さで動く[^rolldown-1]。[VoidZero](/voidzero) は[Vite](/vite) が使い分けていた2つのバンドラーを1つにまとめる目的で Rolldown を作った[^rolldown-1]。Vite 8 からはこれが既定のバンドラーになっている[^vite8]。
 
 構文の解析や圧縮のような言語の処理には [Oxc](/oxc) を使う[^rolldown-1]。2026年5月7日に 1.0 が出た[^rolldown-1]。
 
 ## 背景
 
-Vite は、開発中の変換に esbuild を、本番のバンドルに Rollup を使っていた[^vite8]。変換の流れとプラグインの仕組みが2つずつになり、両者をつなぐコードも増えた[^rolldown-1]。Rolldown は、esbuild の速さと Rollup のプラグインの仕組みを1つにまとめ、どちらにもない機能を足すことを目指した[^rolldown-1]。
+Vite は開発中の変換に esbuild を、本番のバンドルに Rollup を使っていた[^vite8]。変換の流れとプラグインの仕組みが2つずつになり、両者をつなぐコードも増えた[^rolldown-1]。Rolldown はesbuild の速さと Rollup のプラグインの仕組みを1つにまとめ、どちらにもない機能を足すことを目指した[^rolldown-1]。
 
 ## 歴史
 
@@ -57,7 +57,7 @@ JavaScript で書いたプラグインを呼ぶたびに Rust と JavaScript の
 
 1.0 のあとも、大きなビルドでのメモリの上限を約21% 減らした[^recap-jul]。プロパティ名の短縮にも対応した[^recap-aug]。1.2.12 では、細かいチャンクを読み込み先に埋め込む試験的な `inlineCommonChunks` が入った[^recap-sep]。
 
-Angular CLI は、チャンクを最適化する部品を Rollup から Rolldown に替えた[^recap-jul]。ライブラリを作るための [tsdown](/tsdown) は、Rolldown の公式のプロジェクトである[^tsdown]。
+Angular CLI はチャンクを最適化する部品を Rollup から Rolldown に替えた[^recap-jul]。ライブラリを作るための [tsdown](/tsdown) は、Rolldown の公式のプロジェクトである[^tsdown]。
 
 [^rolldown-1]: VoidZero「[Announcing Rolldown 1.0](https://voidzero.dev/posts/announcing-rolldown-1-0)」2026年5月7日。
 

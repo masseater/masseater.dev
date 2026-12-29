@@ -21,7 +21,7 @@ infobox:
     href: "https://crdt.tech/"
 ---
 
-CRDT は、複数の計算機が持つデータの複製を各自で書き換えても、全員が最後は同じ状態へたどり着くように作ったデータ構造である[^wikipedia]。名前は Conflict-free Replicated Data Type の略である。各複製はほかと相談せずに更新を受け付け、食い違いはデータ型に組み込んだ規則が自動で解消する[^wikipedia]。
+CRDT は複数の計算機が持つデータの複製を各自で書き換えても、全員が最後は同じ状態へたどり着くように作ったデータ構造である[^wikipedia]。名前は Conflict-free Replicated Data Type の略である。各複製はほかと相談せずに更新を受け付け、食い違いはデータ型に組み込んだ規則が自動で解消する[^wikipedia]。
 
 2011年に Marc Shapiro らが概念を定式化した[^shapiro2011]。共同で文章を書くエディタや、オフラインでも動くアプリの同期に使われ、2026年の時点では [Automerge](/automerge) と [Yjs](/yjs) が代表的なライブラリになっている。
 
@@ -64,13 +64,13 @@ CRDT の作り方は2つに分かれ、理論上は互いに相手を模倣で�
 
 WOOT、Treedoc、RGA、Logoot、LSEQ などが研究から生まれた[^wikipedia]。Yjs が使う YATA は2016年の論文に基づく[^yata]。2023年の Fugue は、2人が同じ場所に同時に打った文字が交互に混ざる現象を抑える[^fugue]。
 
-列の CRDT は、消した文字も墓標として残すので大きくなり続けやすい[^yjs-readme]。2024年に Joseph Gentle と Martin Kleppmann が発表した Eg-walker は、普段は編集の履歴だけを持ち、同時の編集をまとめるときだけ CRDT の状態を一時的に組み立てる[^eg-walker]。論文は、既存の CRDT よりメモリが小さく、OT のようにサーバーを要らないと主張している[^eg-walker]。Loro はこの方式を取り入れた[^loro]。
+列の CRDT は、消した文字も墓標として残すので大きくなり続けやすい[^yjs-readme]。2024年に Joseph Gentle と Martin Kleppmann が発表した Eg-walker は、普段は編集の履歴だけを持ち、同時の編集をまとめるときだけ CRDT の状態を一時的に組み立てる[^eg-walker]。論文は既存の CRDT よりメモリが小さく、OT のようにサーバーを要らないと主張している[^eg-walker]。Loro はこの方式を取り入れた[^loro]。
 
 速さを比べると、研究の実装より、最適化を重ねた業界の実装の方が上回ると知られている[^crdts-go-brrr]。
 
 ## 使われている所
 
-Wikipedia は、次のような利用例を挙げている[^wikipedia]。
+Wikipedia は次のような利用例を挙げている[^wikipedia]。
 
 - Riak のデータ型。ゲーム『League of Legends』のチャットが使っている
 - Redis の CRDT を使う機能
@@ -81,7 +81,7 @@ Wikipedia は、次のような利用例を挙げている[^wikipedia]。
 
 ## 2026年の動き
 
-2026年は、収束を保証するだけでは足りない点が議論の中心になった。Automerge の開発チームは8月、Ink & Switch の研究ノート「Convergence Is Not Enough」を紹介した。全員が同じ状態になっても、その状態がプログラムとして正しいとは限らないという指摘で、チームは「広く合意された一般的な解決策はまだない」と認めている[^automerge-aug]。
+2026年は収束を保証するだけでは足りない点が議論の中心になった。Automerge の開発チームは8月、Ink & Switch の研究ノート「Convergence Is Not Enough」を紹介した。全員が同じ状態になっても、その状態がプログラムとして正しいとは限らないという指摘で、チームは「広く合意された一般的な解決策はまだない」と認めている[^automerge-aug]。
 
 悪意のある参加者がいても収束させる研究も進んだ。Martin Kleppmann は9月24日、ローマで開かれた SRDS 2026 の基調講演で、ビザンチン結果整合性を Automerge を例に論じた[^automerge-sep]。誰がどの変更を書いたかを記録し、権限を取り消した人の変更を拒む仕組みは、CRDT にとって長く難しい課題だった。Automerge は2026年9月に作者の記録を入れ、Keyhive で取り消しへ進んでいる[^automerge-jul][^automerge-sep]。Yjs も次の大きなリリースで、誰が書いたかを表示する機能を入れようとしている[^fosdem-yjs14]。
 

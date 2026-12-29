@@ -18,7 +18,7 @@ infobox:
     value: "CitC"
 ---
 
-Piper は、全社のソースコードを1つのリポジトリにまとめる、Google の集中型のバージョン管理システムである。社外には公開されていない。[Google のソフトウェア開発](/google-software-engineering)で、すべてのコードの置き場所になっている。
+Piper は全社のソースコードを1つのリポジトリにまとめる、Google の集中型のバージョン管理システムである。社外には公開されていない。[Google のソフトウェア開発](/google-software-engineering)で、すべてのコードの置き場所になっている。
 
 ## 経緯
 
@@ -28,7 +28,7 @@ Google は10年以上にわたり、1台の [Perforce](/perforce) のサーバ�
 
 Piper は Google の汎用のストレージの上に作られている。はじめは Bigtable を、のちに [Spanner](/spanner) を使い、世界の10か所のデータセンターに Paxos で複製している[^wikipedia]。
 
-開発者は、リポジトリ全体を手元に写さない。多くの開発者は [CitC](/clients-in-the-cloud) を通して Piper を使い、変えたファイルだけをクラウドの作業場所に持つ[^wikipedia]。
+開発者はリポジトリ全体を手元に写さない。多くの開発者は [CitC](/clients-in-the-cloud) を通して Piper を使い、変えたファイルだけをクラウドの作業場所に持つ[^wikipedia]。
 
 ## 規模
 
@@ -38,7 +38,7 @@ Piper は Google の汎用のストレージの上に作られている。はじ
 
 コードの大部分は全社の開発者が読める。機密の扱いが要るファイルだけを読める人を絞っており、2016年の時点でその割合は1%未満だった[^wikipedia]。Piper への操作はすべて記録され、誤ってコミットしたファイルは消せる[^wikipedia]。
 
-コミットは、[Critique](/critique) でのコードレビューを経てからでなければできない[^wikipedia]。
+コミットは[Critique](/critique) でのコードレビューを経てからでなければできない[^wikipedia]。
 
 ## ブランチ
 
