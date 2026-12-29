@@ -1,7 +1,6 @@
 import { Array as Arr, Effect, Option, pipe } from "effect";
 import { expect, test } from "vite-plus/test";
 
-import { grantPolicies } from "./credential-grants.ts";
 import { issueKinds, selectKinds } from "./credential-kinds.ts";
 import type { Claims } from "./github-oidc.ts";
 import { issueSharedKeys } from "./shared-keys.ts";
@@ -56,11 +55,13 @@ const UNREAD_TOKEN: SecretsStoreSecret = {
   get: () => Promise.reject(new Error("CLAUDE_CODE_OAUTH_TOKEN must not be read")),
 };
 
-/** @hime5 repositories.shared-keys.test.grants */
-const REAL_SHARED_GRANTS = grantPolicies({ accountId: "account", zoneId: "zone" }).shared;
-
 /** @hime5 repositories.shared-keys.test.awesome-id */
 const AWESOME_ID = "1492112809";
+
+/** @hime5 repositories.shared-keys.test.grants */
+const WORKFLOW_GRANTS: Readonly<Record<string, readonly string[]>> = {
+  [AWESOME_ID]: ["refresh.yml"],
+};
 
 /** @hime5 repositories.shared-keys.test.ecosystems-id */
 const ECOSYSTEMS_ID = "1473813525";
@@ -126,7 +127,7 @@ test("許可されたワークフローには CLAUDE_CODE_OAUTH_TOKEN を払い�
     Effect.gen(function* granted() {
       const refresh = yield* issueSharedKeys({
         token: FAKE_TOKEN,
-        grants: REAL_SHARED_GRANTS,
+        grants: WORKFLOW_GRANTS,
         claims: claimsFor({
           repository: "awesome-effect-ts-libraries",
           repositoryId: AWESOME_ID,
@@ -145,7 +146,7 @@ test("許可されていないワークフローやリポジトリでは秘密�
     Effect.gen(function* denied() {
       const issued = yield* Effect.forEach(
         DENIED_CLAIMS,
-        (claims) => issueSharedKeys({ token: UNREAD_TOKEN, grants: REAL_SHARED_GRANTS, claims }),
+        (claims) => issueSharedKeys({ token: UNREAD_TOKEN, grants: WORKFLOW_GRANTS, claims }),
         { concurrency: 1 },
       );
 
@@ -202,7 +203,7 @@ test("全種類を要求しても未許可ワークフローの応答には clau
           atproto: Effect.succeedNone,
           shared: issueSharedKeys({
             token: UNREAD_TOKEN,
-            grants: REAL_SHARED_GRANTS,
+            grants: WORKFLOW_GRANTS,
             claims: BASE_CLAIMS,
           }),
           secrets: Effect.succeedNone,

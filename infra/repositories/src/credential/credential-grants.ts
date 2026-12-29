@@ -205,22 +205,16 @@ export type GitHubGrant = Readonly<{
   repositories?: readonly string[];
 }>;
 
-/** @hime5 repositories.credential-grants.release-repositories */
-const RELEASE_REPOSITORIES: readonly GrantedRepository[] = ["awesome-effect-ts-libraries"];
-
-const releaseGrant = (repository: GrantedRepository): readonly [string, GitHubGrant] => [
-  grantKeyOf(repository),
-  {
-    permissions: { contents: "write", pull_requests: "write", metadata: "read" },
-    repositories: [repository],
-  },
-];
-
-export const [, MASSEATER_DEV_GITHUB_GRANT] = releaseGrant("masseater.dev");
+/** @hime5 repositories.credential-grants.masseater-dev-github-grant */
+export const MASSEATER_DEV_GITHUB_GRANT: GitHubGrant = {
+  permissions: { contents: "write", pull_requests: "write", metadata: "read" },
+  repositories: ["masseater.dev"],
+};
 
 /** @hime5 repositories.credential-grants.verify-only-repositories */
 const VERIFY_ONLY_REPOSITORIES: readonly GrantedRepository[] = [
   "agent-plugins",
+  "awesome-effect-ts-libraries",
   "decision-bench",
   "ecosystems",
   "effect-three",
@@ -275,7 +269,6 @@ const GITHUB_GRANTS: Readonly<Record<string, GitHubGrant>> = {
   },
   [grantKeyOf("masseater.dev", "private-names")]: { permissions: { metadata: "read" } },
   ...Rec.fromEntries(pipe(VERIFY_ONLY_REPOSITORIES, Arr.map(verifyOnlyGrant))),
-  ...Rec.fromEntries(pipe(RELEASE_REPOSITORIES, Arr.map(releaseGrant))),
 };
 
 /** @hime5 repositories.credential-grants.bot-permissions */
@@ -332,9 +325,7 @@ export const HUB_SECRETS: Readonly<Record<HubSecretName, HubSecretName>> = pipe(
 );
 
 /** @hime5 repositories.credential-grants.shared-grants */
-const SHARED_GRANTS: Readonly<Record<string, readonly string[]>> = {
-  [grantKeyOf("awesome-effect-ts-libraries")]: ["refresh.yml"],
-};
+const SHARED_GRANTS: Readonly<Record<string, readonly string[]>> = {};
 
 /** @hime5 repositories.credential-grants.account-scope */
 const ACCOUNT_SCOPE = "com.cloudflare.api.account";
