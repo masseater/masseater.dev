@@ -1,5 +1,5 @@
 import { publishingRepositories } from "@masseater.dev/exposure-protocol/public-repository";
-import { signInPaths } from "@masseater.dev/exposure-protocol/sign-in-path";
+import { ownerPaths, signInPaths } from "@masseater.dev/exposure-protocol/sign-in-path";
 import { Array as Arr, Order, String as Str, pipe } from "effect";
 
 import type { AccessApp, Inventory } from "./inventory.ts";
@@ -81,6 +81,7 @@ const privateHosts = ({ inventory, remembered }: Observed): readonly string[] =>
     pipe(
       accessApps(inventory),
       Arr.flatMap((app) => app.destinations),
+      Arr.filter((destination) => !Arr.contains(ownerPaths(), destination)),
       Arr.map(hostOf),
     ),
     remembered.hosts,

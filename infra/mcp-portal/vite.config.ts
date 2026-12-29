@@ -14,6 +14,7 @@ export default defineConfig({
           "watashi-mcp#deploy:production",
           "sundries#deploy:production",
           "holon-mcp#deploy:production",
+          "artifacts#deploy:production",
           "twilog-mcp#deploy:production",
         ],
       },

@@ -1,5 +1,5 @@
 import { mcpServiceTokenPolicy } from "@masseater.dev/exposure-protocol/service-token";
-import { signInPaths } from "@masseater.dev/exposure-protocol/sign-in-path";
+import { ownerPaths, signInPaths } from "@masseater.dev/exposure-protocol/sign-in-path";
 import { Array as Arr, pipe } from "effect";
 import { expect, test } from "vite-plus/test";
 
@@ -95,4 +95,22 @@ test("だれでもサインインできると宣言したパスは見つけず�
     "artifacts.masseater.dev",
     "access-policy:sign-in/anyone",
   ]);
+});
+
+test("持ち主だけのパスと宣言した所は、ホストを丸ごと守ることを求めず、だれを通すかは見る", () => {
+  const app = { ...appOf("agents", "self_hosted"), destinations: ownerPaths() };
+  const findingsOf = (policies: AccessApp["policies"]): readonly string[] => {
+    const seen = { ...inventory, apps: [{ ...app, policies }] };
+    const surface = privateSurface({
+      inventory: seen,
+      remembered: { hosts: [], workers: [], repositories: [] },
+    });
+    return [
+      ...surface.hosts,
+      ...pipe(accessFindings({ inventory: seen, surface }), Arr.map(fingerprint)),
+    ];
+  };
+
+  expect(findingsOf([OWNER])).toStrictEqual([]);
+  expect(findingsOf([OWNER, ANY_TOKEN])).toStrictEqual(["access-policy:agents/any token"]);
 });
