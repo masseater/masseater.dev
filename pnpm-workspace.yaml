@@ -114,7 +114,7 @@ catalog:
 catalogs:
   stack:
     "@distilled.cloud/cloudflare": 1.0.0-rc.23
-    "@effect/tsgo": 0.81.0
+    "@effect/tsgo": 0.81.1
     "@alchemy.run/cloudflare": 2.0.0-beta.88
     "@alchemy.run/cloudflare-runtime": 2.0.0-beta.88
     "@alchemy.run/github": 2.0.0-beta.88
