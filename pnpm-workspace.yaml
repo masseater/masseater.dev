@@ -27,11 +27,11 @@ catalog:
   "@modelcontextprotocol/client": 2.6.0
   "@modelcontextprotocol/server": 2.6.0
   "@r_masseater/agent-effect-plugins": 0.27.0
-  "@r_masseater/h56m": 0.27.2
-  "@r_masseater/h56m-darwin-arm64": 0.27.2
-  "@r_masseater/h56m-linux-x64-gnu": 0.27.2
+  "@r_masseater/h56m": 0.27.3
+  "@r_masseater/h56m-darwin-arm64": 0.27.3
+  "@r_masseater/h56m-linux-x64-gnu": 0.27.3
   "@r_masseater/h56m-rules": 0.5.1
-  "@r_masseater/h56m-win32-x64-msvc": 0.27.2
+  "@r_masseater/h56m-win32-x64-msvc": 0.27.3
   "@r_masseater/artifact-host": 0.4.5
   "@r_masseater/cloudflare-site": 0.7.5
   "@r_masseater/entry-markdown": 0.3.4
