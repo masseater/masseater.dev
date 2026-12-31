@@ -16,7 +16,7 @@ minimumReleaseAgeExcludePrune: true
 catalog:
   playwright: 1.66.1
   gremlins.js: 2.2.0
-  cborg: 7.0.1
+  cborg: 7.0.2
   msw: 3.0.13
   "@pnpm/deps.path": 1101.0.11
   "@pnpm/lockfile.fs": 1100.2.20
