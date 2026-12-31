@@ -373,8 +373,8 @@ catalogs:
       specifier: 7.0.2
       version: 7.0.2
     claude-code-jsonl-parser:
-      specifier: 0.1.4
-      version: 0.1.4
+      specifier: 0.1.5
+      version: 0.1.5
     d3-array:
       specifier: 3.2.5
       version: 3.2.5
@@ -1101,7 +1101,7 @@ importers:
         version: 0.38.1(@babel/core@8.1.0)(@babel/runtime@7.29.7)(@earendil-works/chord@1.12.0(ws@8.23.4))(@earendil-works/pi-ai@1.12.0(@smithy/signature-v4@5.7.5)(google-auth-library@10.9.1(supports-color@10.2.2))(supports-color@10.2.2)(undici@8.14.0)(ws@8.23.4)(zod@4.6.7))(@earendil-works/pi-durable@1.12.0(@smithy/signature-v4@5.7.5)(google-auth-library@10.9.1(supports-color@10.2.2))(supports-color@10.2.2)(undici@8.14.0)(ws@8.23.4)(zod@4.6.7))(@earendil-works/pi-schema@1.12.0)(@modelcontextprotocol/client@2.6.0)(@modelcontextprotocol/server@2.6.0)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.2)(yaml@2.9.1))(rolldown@1.6.0)(zod@4.6.7)
       claude-code-jsonl-parser:
         specifier: 'catalog:'
-        version: 0.1.4
+        version: 0.1.5
       drizzle-orm:
         specifier: catalog:stack
         version: 1.0.0-rc.6(@cloudflare/workers-types@5.20261223.1)(@effect/sql-d1@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)))(@effect/sql-sqlite-node@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)))(@opentelemetry/api@1.10.0)(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(zod@4.6.7)
@@ -6777,8 +6777,8 @@ packages:
   cjs-module-lexer@2.3.0:
     resolution: {integrity: sha512-lmNyBzi6iYiqyrExTctfmjd8tInx+dHu9PBomTfH5RXS53c27JMFJgzNv5TyAnm3PgGf+MLy0+Ws41/HlVxdKQ==}
 
-  claude-code-jsonl-parser@0.1.4:
-    resolution: {integrity: sha512-EsPGoUAkhRF6vzYcAx5r/rj7yvUiqiTnErQy/IwfM/UsVn28X5rsJMS/6r9Jm4u7n/yFjEiAQQsEhpX6A8n4MA==}
+  claude-code-jsonl-parser@0.1.5:
+    resolution: {integrity: sha512-qnkJQBZY/a4urU+UqvTzdl6IwPYEg1jDKWE5+0CvPZxLt3URSHFG4O6cj75XQAW+LwSCpcPb6oEsb3dNtindEw==}
 
   cli-width@4.1.0:
     resolution: {integrity: sha512-ouuZd4/dm2Sw5Gmqy6bGyNNNe1qt9RpmxveLSO7KcgsTnU7RXfsw+/bukWGo1abgBiMAic068rclZsO4IWmmxQ==}
@@ -15033,7 +15033,7 @@ snapshots:
 
   cjs-module-lexer@2.3.0: {}
 
-  claude-code-jsonl-parser@0.1.4: {}
+  claude-code-jsonl-parser@0.1.5: {}
 
   cli-width@4.1.0: {}
 

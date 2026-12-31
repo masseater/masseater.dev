@@ -7,4 +7,4 @@ permissions: {}
 
 jobs:
   up-to-date:
-    uses: masseater/ecosystems/.github/workflows/up-to-date.yml@e327691d27d5b00682ece85381b0c9e30d7b86c5
+    uses: masseater/ecosystems/.github/workflows/up-to-date.yml@f984c22dbcb284d0ef817f25091c07a65eb0b84e
