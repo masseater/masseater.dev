@@ -370,8 +370,8 @@ catalogs:
       specifier: 0.38.1
       version: 0.38.1
     cborg:
-      specifier: 7.0.1
-      version: 7.0.1
+      specifier: 7.0.2
+      version: 7.0.2
     claude-code-jsonl-parser:
       specifier: 0.1.4
       version: 0.1.4
@@ -912,7 +912,7 @@ importers:
         version: 0.23.1(9195ba35a45e66fb34d552495dc00f1c)
       cborg:
         specifier: 'catalog:'
-        version: 7.0.1
+        version: 7.0.2
       drizzle-orm:
         specifier: catalog:stack
         version: 1.0.0-rc.6(@cloudflare/workers-types@5.20261223.1)(@effect/sql-d1@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)))(@effect/sql-sqlite-node@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)))(@opentelemetry/api@1.10.0)(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(zod@4.6.7)
@@ -6725,8 +6725,8 @@ packages:
   capnweb@0.12.0:
     resolution: {integrity: sha512-jgZ/LMtMVTi+RVlooIslH78Gg23XbDTdvcLghWx3oz17D6u5GuJARt+uhZk/wcTo+f81eeabfnow4d3zLBj+JQ==}
 
-  cborg@7.0.1:
-    resolution: {integrity: sha512-R4sMyRyL6ks4QsQBE4KD+NJFavdZO6zGLxJKxZuodUbzdv6PY492rUSMS8nMobEByDqS+geDCNGIGbaWvHEK3A==}
+  cborg@7.0.2:
+    resolution: {integrity: sha512-DGaniEi0WBXo7taw+OMuSTYKeXTOSQ9a0L1q6TXgqjc8XGMmYai0o2bKnpQCI2/XYTyCAh3jk36JYAEfurr31A==}
     hasBin: true
 
   ccount@1.1.0:
@@ -14603,7 +14603,7 @@ snapshots:
 
   capnweb@0.12.0: {}
 
-  cborg@7.0.1: {}
+  cborg@7.0.2: {}
 
   ccount@1.1.0: {}
 
