@@ -12,3 +12,9 @@ export const Windows = Schema.Struct({ fiveHour: Window, sevenDay: Window });
 export const ReadingJson = Schema.fromJsonString(
   Schema.Struct({ account: Schema.String, windows: Windows }),
 );
+
+/** @hime5 repositories.reading.usage-token */
+const UsageToken = Schema.Struct({ account: Schema.String, token: Schema.String });
+
+/** @hime5 repositories.reading.usage-tokens-json */
+export const UsageTokensJson = UsageToken.pipe(Schema.Array, Schema.fromJsonString);

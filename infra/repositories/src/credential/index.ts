@@ -5,7 +5,7 @@ export {
   expandProfiles,
   grantBindings,
   EXPOSURE_GRANT_KEY,
-  usageGrantKey,
+  TASK_GRANT_KEY,
   HUB_SECRETS,
   PERMISSION_LEVELS,
 } from "./credential-grants.ts";

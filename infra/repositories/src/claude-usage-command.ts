@@ -1,13 +1,13 @@
 import { mask } from "@r_masseater/node-repo/actions";
 import { run } from "@r_masseater/node-repo/process";
-import { Config, Console, Effect, Option, Redacted, Schema } from "effect";
+import { Console, Effect, Option, Schema } from "effect";
 import { Command } from "effect/cli";
 
 import { brokerIdToken, sendToBroker } from "#/credential/index.ts";
-import { ReadingJson, readWindows } from "#/measure-claude-usage/index.ts";
+import { ReadingJson, UsageTokensJson, readWindows } from "#/measure-claude-usage/index.ts";
 
-/** @hime5 repositories.claude-usage-command.path */
-const PATH = "claude/usage";
+/** @hime5 repositories.claude-usage-command.paths */
+const PATHS = { usage: "claude/usage", tokens: "claude/usage-tokens" } as const;
 
 /** @hime5 repositories.claude-usage-command.claude */
 const CLAUDE = [
@@ -28,9 +28,17 @@ const CLAUDE = [
   "--verbose",
 ] as const;
 
-const answered = Effect.fn(function* answered(token: Redacted.Redacted) {
+type UsageToken = (typeof UsageTokensJson.Type)[number];
+
+const post = Effect.fn(function* post(path: string, body: string) {
+  const oidc = yield* brokerIdToken;
+  yield* mask(oidc);
+  return yield* sendToBroker({ path, oidc, body });
+});
+
+const answered = Effect.fn(function* answered(token: string) {
   return yield* run("vp", CLAUDE, {
-    env: { CLAUDE_CODE_OAUTH_TOKEN: Redacted.value(token) },
+    env: { CLAUDE_CODE_OAUTH_TOKEN: token },
   }).pipe(
     Effect.catchTag("CommandFailed", ({ code, output }) =>
       Console.log(`Claude Code exited with ${code}`).pipe(Effect.as(output)),
@@ -38,23 +46,26 @@ const answered = Effect.fn(function* answered(token: Redacted.Redacted) {
   );
 });
 
-/** @hime5 repositories.claude-usage-command.measure */
-const measure = Effect.gen(function* measure() {
-  const account = yield* Config.String("ACCOUNT");
-  const token = yield* Config.Redacted("CLAUDE_USAGE_TOKEN");
+const measure = Effect.fn(function* measure({ account, token }: UsageToken) {
+  yield* mask(token);
   const output = yield* answered(token);
   const windows = readWindows(output);
   yield* Console.log(
-    `five_hour: ${Option.isSome(windows.fiveHour)}, seven_day: ${Option.isSome(windows.sevenDay)}`,
+    `${account}: five_hour ${Option.isSome(windows.fiveHour)}, seven_day ${Option.isSome(windows.sevenDay)}`,
   );
   const body = yield* Schema.encodeEffect(ReadingJson)({ account, windows });
-  const oidc = yield* brokerIdToken;
-  yield* mask(oidc);
-  yield* sendToBroker({ path: PATH, oidc, body });
+  yield* post(PATHS.usage, body);
+});
+
+/** @hime5 repositories.claude-usage-command.measure-all */
+const measureAll = Effect.gen(function* measureAll() {
+  const body = yield* post(PATHS.tokens, "");
+  const tokens = yield* Schema.decodeEffect(UsageTokensJson)(body);
+  yield* Effect.forEach(tokens, measure, { concurrency: "unbounded", discard: true });
 });
 
 /**
  * @hime5 repositories.claude-usage-command.command
  * @internal
  */
-export const command = Command.make("claude-usage", {}, () => measure);
+export const command = Command.make("claude-usage", {}, () => measureAll);

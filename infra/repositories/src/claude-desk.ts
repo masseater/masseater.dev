@@ -2,7 +2,7 @@ import { Effect, Option, pipe } from "effect";
 
 import type { QueuedEnv } from "#/api/index.ts";
 import type { GitHubAppEnv } from "#/credential/index.ts";
-import { dispatchWorkflow } from "#/mint-github-token/index.ts";
+import { dispatchTask } from "#/mint-github-token/index.ts";
 import { resumeWaiting, usageRoute, wakeRoute } from "#/run-claude-routine/index.ts";
 import type { Desk, WakeEnv } from "#/run-claude-routine/index.ts";
 
@@ -14,13 +14,7 @@ export type ClaudeDeskEnv = GitHubAppEnv & QueuedEnv & WakeEnv;
 
 const deskOf = (env: ClaudeDeskEnv): Desk => ({
   env,
-  measure: (accounts) =>
-    Effect.promise(() =>
-      dispatchWorkflow(env, {
-        event: "claude-usage",
-        payload: { accounts },
-      }),
-    ),
+  measure: Effect.promise(() => dispatchTask(env, "claude-usage")),
   hasUnread: Effect.promise(() => env.HOLON_REQUESTS.hasUnread(MEMBER)),
 });
 

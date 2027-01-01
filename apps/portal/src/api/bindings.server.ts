@@ -1,5 +1,4 @@
 import type {
-  ClaudeRoutineRpc,
   CredentialStatusRpc,
   MoneyPortalRpc,
   SlidesRpc,
@@ -19,7 +18,6 @@ export type UpstreamBindings = Readonly<{
   MONEY: Methods<MoneyPortalRpc>;
   SLIDES: Methods<SlidesRpc>;
   CREDENTIALS: Methods<CredentialStatusRpc>;
-  CLAUDE_ROUTINE: Methods<ClaudeRoutineRpc>;
   MCP_ACCESS_CLIENT_ID: SecretsStoreSecret;
   MCP_ACCESS_CLIENT_SECRET: SecretsStoreSecret;
 }>;

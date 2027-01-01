@@ -61,7 +61,8 @@ export const sendToBroker = Effect.fn(function* sendToBroker({ path, oidc, body 
     HttpClientRequest.bearerToken(oidc),
     HttpClientRequest.bodyText(body, "application/json"),
   );
-  yield* send(post).pipe(Effect.retry(Schedule.recurs(RETRIES)));
+  const response = yield* send(post).pipe(Effect.retry(Schedule.recurs(RETRIES)));
+  return yield* response.text;
 });
 
 /** @internal */

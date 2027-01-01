@@ -80,6 +80,12 @@ const callTool = ({
     };
   }).pipe(Effect.orDie);
 
+/** @hime5 sundries.tools.access-token.test.unused-routine */
+const unusedRoutine: BrokerBindings["CLAUDE_ROUTINE"] = {
+  register: () => Promise.reject(new Error("unused")),
+  registerUsageToken: () => Promise.reject(new Error("unused")),
+};
+
 /** @hime5 sundries.tools.access-token.test.unused-tailnet */
 const unusedTailnet: BrokerBindings["TAILNET"] = {
   join: () => Promise.reject(new Error("unused")),
@@ -104,6 +110,7 @@ const callWith = (tokens: AccessTokens, site: string): ReturnType<typeof callToo
     register: registerBrokerTools({
       ACCESS_OAUTH: tokens,
       AGENT_GITHUB: unusedGitHub,
+      CLAUDE_ROUTINE: unusedRoutine,
       TAILNET: unusedTailnet,
     }),
     name: "get_access_token",
