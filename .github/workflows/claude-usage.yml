@@ -14,14 +14,16 @@ jobs:
     name: measure
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    environment: claude-usage
+    environment: claude-usage-${{ matrix.account }}
     permissions:
       contents: read
       id-token: write
+    concurrency:
+      group: claude-usage-${{ matrix.account }}
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(toJSON(github.event.client_payload.accounts)) }}
+        account: ${{ fromJSON(toJSON(github.event.client_payload.accounts)) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -38,7 +40,7 @@ jobs:
         working-directory: ${{ steps.setup.outputs.root }}
         env:
           ACCOUNT: ${{ matrix.account }}
-          CLAUDE_USAGE_TOKEN: ${{ secrets[format('CLAUDE_USAGE_{0}', matrix.secret)] }}
+          CLAUDE_USAGE_TOKEN: ${{ secrets.CLAUDE_USAGE_TOKEN }}
 
   finished:
     needs: [measure]

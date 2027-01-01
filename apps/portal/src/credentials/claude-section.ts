@@ -20,8 +20,8 @@ import { Row, RowList, Section, messages } from "#/ui/index.ts";
 import { CredentialsMessage } from "./credentials-message.ts";
 import type { CredentialsMessageValue } from "./credentials-message.ts";
 
-/** @hime5 portal.credentials.claude-section.new-secret */
-const NEW_SECRET = "https://github.com/masseater/masseater.dev/settings/secrets/actions/new";
+/** @hime5 portal.credentials.claude-section.environments */
+const ENVIRONMENTS = "https://github.com/masseater/masseater.dev/settings/environments";
 
 /** @hime5 portal.credentials.claude-section.registering */
 export type Registering = Readonly<{
@@ -31,22 +31,21 @@ export type Registering = Readonly<{
   failure: Option.Option<string>;
 }>;
 
-const secretOf = (account: string): string =>
-  `CLAUDE_USAGE_${pipe(account, Str.replaceAll("-", "_"), Str.toUpperCase)}`;
+const environmentOf = (account: string): string => `claude-usage-${account}`;
 
 const AccountRow = (
   html: Html.H<CredentialsMessageValue>,
   account: string,
 ): ReturnType<Html.H<CredentialsMessageValue>["li"]["attr"]> => {
-  const name = verbatim(secretOf(account));
-  const secret = Code(html.code).attr("translate", "no").children(name);
-  const link = Link(html, { href: NEW_SECRET, tone: tones().primary });
+  const name = verbatim(environmentOf(account));
+  const environment = Code(html.code).attr("translate", "no").children(name);
+  const link = Link(html, { href: ENVIRONMENTS, tone: tones().primary });
   const action = Text(link, { size: "xs" }).children(messages.text("claudeUsageToken"));
   const line = Cluster(html.div, { gap: "md", align: "baseline", justify: "between" });
   return Row({
     html,
     lead: verbatim(account),
-    children: [line.children(secret, action)],
+    children: [line.children(environment, action)],
   }).key(account);
 };
 

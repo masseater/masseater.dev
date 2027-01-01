@@ -1,4 +1,4 @@
-import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
+import { Effect, Option, pipe } from "effect";
 
 import type { QueuedEnv } from "#/api/index.ts";
 import type { GitHubAppEnv } from "#/credential/index.ts";
@@ -9,11 +9,6 @@ import type { Desk, WakeEnv } from "#/run-claude-routine/index.ts";
 /** @hime5 repositories.claude-desk.member */
 const MEMBER = "claude";
 
-const measuredBy = (account: string): Readonly<{ account: string; secret: string }> => ({
-  account,
-  secret: Str.replaceAll("-", "_")(account),
-});
-
 /** @hime5 repositories.claude-desk.env */
 export type ClaudeDeskEnv = GitHubAppEnv & QueuedEnv & WakeEnv;
 
@@ -23,7 +18,7 @@ const deskOf = (env: ClaudeDeskEnv): Desk => ({
     Effect.promise(() =>
       dispatchWorkflow(env, {
         event: "claude-usage",
-        payload: { accounts: pipe(accounts, Arr.map(measuredBy)) },
+        payload: { accounts },
       }),
     ),
   hasUnread: Effect.promise(() => env.HOLON_REQUESTS.hasUnread(MEMBER)),
