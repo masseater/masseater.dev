@@ -199,6 +199,10 @@ const PUBLIC_PROFILES: Profiles = {
     description:
       "Implements three.js in Effect 4 with WebGPU and WebGL2 backends and upstream parity tests",
   },
+  nicovault: {
+    description:
+      "A browser extension that saves Niconico videos to one local pool in a click and sorts them with filters and decision models",
+  },
   kiridashi: {
     description:
       "A local studio that turns long videos into per-character dialogue transcripts and clips, with each GPU stage run on the PC or on Google Colab",
