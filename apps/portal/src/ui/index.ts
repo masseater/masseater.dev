@@ -7,6 +7,8 @@ export { ChartLegend } from "./chart-legend.ts";
 /** @stability experimental */
 export type { LegendItem } from "./chart-legend.ts";
 /** @stability experimental */
+export { FailedNote } from "./failed-note.ts";
+/** @stability experimental */
 export { Row } from "./row.ts";
 /** @stability experimental */
 export { RowList } from "./row-list.ts";

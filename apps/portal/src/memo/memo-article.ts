@@ -13,7 +13,6 @@ import {
   Surface,
   Text,
   TextArea,
-  tones,
 } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Record as Rec, pipe } from "effect";
 import type { Router, View } from "effect/ui";
@@ -21,7 +20,7 @@ import type { Html } from "effect/ui/html";
 
 import { messages } from "#/config/index.ts";
 import { shownTime } from "#/model/index.ts";
-import { RowList, Section, TagList } from "#/ui/index.ts";
+import { FailedNote, RowList, Section, TagList } from "#/ui/index.ts";
 import { ChangeMemo, RetractMemo, RetractedNote } from "#/watashi/index.ts";
 import type { MemoValue, RevisionValue } from "#/watashi/index.ts";
 
@@ -29,20 +28,6 @@ import { MemoMessage } from "./memo-message.ts";
 import type { MemoMessageValue } from "./memo-message.ts";
 
 type LocalizedText = ReturnType<typeof verbatim>;
-
-const FailedNote = (
-  html: Html.H<MemoMessageValue>,
-  failure: Option.Option<string>,
-): ReturnType<Html.H<MemoMessageValue>["p"]["attr"]> | null =>
-  pipe(
-    failure,
-    Option.map((text) =>
-      Text(html.p, { size: "sm", tone: tones().destructive })
-        .attr("role", "alert")
-        .children(verbatim(text)),
-    ),
-    Option.getOrNull,
-  );
 
 /** @hime5 portal.memo.memo-article.editing */
 export type Editing = Readonly<{
