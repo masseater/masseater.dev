@@ -1,18 +1,17 @@
-import { Access, ApiToken, CloudflareEnvironment, R2 } from "@alchemy.run/cloudflare";
+import { Access, ApiToken, CloudflareEnvironment } from "@alchemy.run/cloudflare";
 import {
   mcpAccessClientIdKey,
   mcpAccessClientSecretKey,
 } from "@masseater.dev/exposure-protocol/service-token";
 import { japanBucket } from "@r_masseater/cloudflare-site/japan-bucket";
-import { RemovalPolicy } from "alchemy";
 import { map, mapEffect } from "alchemy/Output";
 import type { Output } from "alchemy/Output";
 import { Effect, Option, Redacted } from "effect";
 
 import { BucketObject } from "./bucket-object.ts";
 
-/** @hime5 cloudflare-account.agent-credentials.bucket-before-japan */
-const BUCKET_BEFORE_JAPAN = "masseater-dev-agent-credentials";
+/** @hime5 cloudflare-account.agent-credentials.credentials-bucket */
+const CREDENTIALS_BUCKET = "masseater-dev-agent-credentials";
 
 /** @hime5 cloudflare-account.agent-credentials.workers-ai-token-key */
 const WORKERS_AI_TOKEN_KEY = "workers-ai-token";
@@ -58,10 +57,9 @@ const mcpServiceToken = Effect.fn(function* mcpServiceToken(bucketName: Output<s
 export const agentCredentials = Effect.fn(function* agentCredentials(appName: string) {
   const { accountId } = yield* yield* CloudflareEnvironment;
   const credentials = yield* japanBucket("AgentCredentials", {
-    name: BUCKET_BEFORE_JAPAN,
+    name: CREDENTIALS_BUCKET,
     lifecycleRules: Option.none(),
   });
-  yield* R2.Bucket("AgentCredentials", { name: BUCKET_BEFORE_JAPAN }).pipe(RemovalPolicy.retain());
   const token = yield* ApiToken.AccountApiToken("WorkersAiCaller", {
     name: `${appName}-workers-ai-caller`,
     accountId,

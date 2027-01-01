@@ -4,7 +4,7 @@ import { Stack } from "alchemy";
 import { Effect } from "effect";
 
 import { APP_NAME, requireAppPrefix } from "./src/app-name.ts";
-import { Batches, BatchesBeforeJapan } from "./src/batches-bucket.ts";
+import { Batches } from "./src/batches-bucket.ts";
 import TelemetryWorker from "./src/telemetry.worker.ts";
 
 export default Stack(
@@ -12,7 +12,6 @@ export default Stack(
   tracedStackProps(),
   Effect.gen(function* stack() {
     yield* Batches;
-    yield* BatchesBeforeJapan;
     const { url } = yield* TelemetryWorker;
     yield* demotionsNamespace();
     yield* requireAppPrefix;

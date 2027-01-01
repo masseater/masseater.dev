@@ -1,7 +1,7 @@
-import { AnalyticsEngine, D1, R2, RateLimit } from "@alchemy.run/cloudflare";
+import { AnalyticsEngine, RateLimit } from "@alchemy.run/cloudflare";
+import type { R2 } from "@alchemy.run/cloudflare";
 import { japanBucket } from "@r_masseater/cloudflare-site/japan-bucket";
 import { japanDatabase } from "@r_masseater/cloudflare-site/japan-database";
-import { RemovalPolicy } from "alchemy";
 import { Hash, Option } from "effect";
 
 import { APP_NAME, PREFIX } from "#/app-name.ts";
@@ -22,11 +22,6 @@ export const Index = japanDatabase("Index", {
   migrations: "./drizzle",
 });
 
-/** @hime5 task-cache.resources.index-before-japan */
-export const IndexBeforeJapan = D1.Database("Index", { migrations: "./drizzle" }).pipe(
-  RemovalPolicy.retain(),
-);
-
 /** @hime5 task-cache.resources.lifecycle-rules */
 const LIFECYCLE_RULES: R2.BucketLifecycleRule[] = [
   {
@@ -45,12 +40,6 @@ export const Objects = japanBucket("Objects", {
   name: `${PREFIX}objects`,
   lifecycleRules: Option.some(LIFECYCLE_RULES),
 });
-
-/** @hime5 task-cache.resources.objects-before-japan */
-export const ObjectsBeforeJapan = R2.Bucket("Objects", {
-  name: `${PREFIX}objects`,
-  lifecycleRules: LIFECYCLE_RULES,
-}).pipe(RemovalPolicy.retain());
 
 /** @hime5 task-cache.resources.request-metrics */
 export const RequestMetrics = AnalyticsEngine.Dataset("RequestMetrics", {
