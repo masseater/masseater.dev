@@ -199,6 +199,10 @@ const PUBLIC_PROFILES: Profiles = {
     description:
       "Implements three.js in Effect 4 with WebGPU and WebGL2 backends and upstream parity tests",
   },
+  kiridashi: {
+    description:
+      "A local studio that turns long videos into per-character dialogue transcripts and clips, with each GPU stage run on the PC or on Google Colab",
+  },
   fumx: {
     description:
       "The .fumx text music format: reader, MIDI and Ableton Live Set conversion, language server and music linter",
