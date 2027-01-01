@@ -1,5 +1,7 @@
 name: task
 
+run-name: task ${{ inputs.task }}
+
 on:
   workflow_dispatch:
     inputs:
@@ -18,6 +20,7 @@ on:
         default: repository
         options:
           - repository
+          - exposure
           - github
           - mcp-portal
           - root
@@ -52,7 +55,7 @@ jobs:
         uses: masseater/ecosystems/.github/shared-actions/credentials@93627150fceadb5ecc0f6e4d8053edf5c66d31f6
         with:
           only: ""
-      - if: inputs.credentials == 'github'
+      - if: contains(fromJSON('["exposure", "github"]'), inputs.credentials)
         working-directory: ${{ steps.setup.outputs.root }}
         run: vp run -r github-token
       - working-directory: ${{ steps.setup.outputs.root }}

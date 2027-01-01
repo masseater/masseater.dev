@@ -1,11 +1,11 @@
 import { Credentials } from "@distilled.cloud/github";
 import type { GithubOpContext } from "@distilled.cloud/github";
+import { createWorkflowDispatch } from "@distilled.cloud/github/actions";
 import { createInstallationAccessToken, getUserInstallation } from "@distilled.cloud/github/apps";
 import type {
   CreateInstallationAccessTokenError,
   Installation,
 } from "@distilled.cloud/github/apps";
-import { createDispatchEvent } from "@distilled.cloud/github/repos";
 import { runner } from "@r_masseater/workers-otel/workers-tracing/effect";
 import { DateTime, Effect, Layer, Logger, Option, Schema, pipe } from "effect";
 import { layer as fetchHttpClient } from "effect/http/FetchHttpClient";
@@ -103,16 +103,23 @@ const EXPOSURE_REPOSITORY = "masseater.dev";
 
 /** @hime5 repositories.github-token.dispatch-grant */
 const DISPATCH_GRANT: GitHubGrant = {
-  permissions: { contents: "write", metadata: "read" },
+  permissions: { actions: "write", metadata: "read" },
   repositories: [EXPOSURE_REPOSITORY],
 };
 
 const dispatchAs = (token: string): Effect.Effect<void, never, GithubOpContext> =>
-  Effect.gen(function* dispatchEvent() {
+  Effect.gen(function* dispatchTask() {
     const now = yield* DateTime.now;
     const credentials = installationCredentials({ token, issuedAt: DateTime.toEpochMillis(now) });
-    const request = { owner: OWNER, repo: EXPOSURE_REPOSITORY, event_type: "exposure" };
-    yield* createDispatchEvent(request).pipe(
+    const request = {
+      owner: OWNER,
+      repo: EXPOSURE_REPOSITORY,
+      workflow_id: "task.yml",
+      ref: "main",
+      inputs: { task: "exposure", credentials: "exposure" },
+      return_run_details: true,
+    };
+    yield* createWorkflowDispatch(request).pipe(
       Effect.provideService(Credentials, credentials),
       Effect.orDie,
     );
