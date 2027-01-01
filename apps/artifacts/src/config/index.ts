@@ -1,2 +1,1 @@
-/** @hime5 artifacts.config.site-host */
-export const SITE_HOST = "artifacts.masseater.dev";
+export { SITE_HOST } from "./config.ts";
