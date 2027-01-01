@@ -1,25 +1,14 @@
-import {
-  CronEventSourceLive,
-  R2,
-  RateLimit,
-  RateLimitBinding,
-  Worker,
-  cron,
-} from "@alchemy.run/cloudflare";
+import { R2, RateLimit, RateLimitBinding, Worker } from "@alchemy.run/cloudflare";
 import { Effect, Hash, Layer, Logger } from "effect";
 import { HttpServerRequest, toWeb } from "effect/http/HttpServerRequest";
 import { fromWeb } from "effect/http/HttpServerResponse";
 
 import { APP_NAME, PREFIX, TELEMETRY_HOST } from "#/app-name.ts";
 import { BatchStore } from "#/batch-store.ts";
-import { Batches, BatchesBeforeJapan } from "#/batches-bucket.ts";
+import { Batches } from "#/batches-bucket.ts";
 import { LIMITS } from "#/config/index.ts";
-import { copyMissing } from "#/copy-missing.ts";
 
 import { routed } from "./routes.ts";
-
-/** @hime5 telemetry-sink.telemetry.copy-cron */
-const COPY_CRON = "* * * * *";
 
 /** @hime5 telemetry-sink.telemetry.limiter */
 const LIMITER = RateLimit("LIMITER", {
@@ -40,7 +29,6 @@ const webRequest = HttpServerRequest.pipe(Effect.flatMap((request) => toWeb(requ
 const bindings = Layer.mergeAll(
   R2.ReadWriteBucketBinding,
   RateLimitBinding,
-  CronEventSourceLive,
   Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]),
 );
 
@@ -48,7 +36,7 @@ export default class TelemetryWorker extends Worker<TelemetryWorker>()(
   "Telemetry",
   {
     main: import.meta.url,
-    limits: { cpuMs: 30_000 },
+    limits: { cpuMs: 200 },
     name: `${PREFIX}worker`,
     logpush: true,
     domain: TELEMETRY_HOST,
@@ -62,18 +50,11 @@ export default class TelemetryWorker extends Worker<TelemetryWorker>()(
   },
   Effect.gen(function* telemetry() {
     const bucket = yield* R2.ReadWriteBucket(Batches);
-    const before = yield* R2.ReadWriteBucket(BatchesBeforeJapan);
     const limiter = yield* LIMITER;
     const otlpLimiter = yield* OTLP_LIMITER;
     const store = Effect.all(
       { BUCKET: bucket.raw, LIMITER: limiter.raw, OTLP_LIMITER: otlpLimiter.raw },
       { concurrency: 1 },
-    );
-    yield* cron(COPY_CRON, () =>
-      Effect.all({ from: before.raw, to: bucket.raw }, { concurrency: 1 }).pipe(
-        Effect.flatMap(copyMissing),
-        Effect.orDie,
-      ),
     );
     return {
       fetch: Effect.all([webRequest, store], { concurrency: 1 }).pipe(
