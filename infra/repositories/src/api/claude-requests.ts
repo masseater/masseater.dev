@@ -10,7 +10,7 @@ export type QueuedEnv = AppStoreEnv &
   Readonly<{
     HOLON_REQUESTS: Readonly<{
       send: (request: HolonRequest) => Promise<unknown>;
-      hasUnread: (member: string) => Promise<boolean>;
+      hasUnread: RequestsRpc["hasUnread"];
     }>;
   }>;
 

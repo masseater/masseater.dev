@@ -325,6 +325,7 @@ const worker = {
 };
 
 export { AccessOAuth } from "#/access-oauth/index.ts";
+export { ClaudeMeter } from "./claude-meter.ts";
 export { ClaudeRoutine } from "#/run-claude-routine/index.ts";
 export { CredentialStatus } from "./credential-status.ts";
 export { AgentGitHub, SloppediaGitHub } from "#/mint-github-token/index.ts";

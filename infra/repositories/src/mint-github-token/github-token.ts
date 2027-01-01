@@ -5,6 +5,7 @@ import type {
   CreateInstallationAccessTokenError,
   Installation,
 } from "@distilled.cloud/github/apps";
+import { createDispatchEvent } from "@distilled.cloud/github/repos";
 import { runner } from "@r_masseater/workers-otel/workers-tracing/effect";
 import { DateTime, Effect, Layer, Logger, Option, Schema, pipe } from "effect";
 import { layer as fetchHttpClient } from "effect/http/FetchHttpClient";
@@ -32,8 +33,6 @@ import {
   ungrantedToken,
 } from "./agent-token.ts";
 import type { AgentToken, AgentTokenRequest } from "./agent-token.ts";
-import { DISPATCH_REPOSITORY, EXPOSURE, taskOf } from "./dispatched.ts";
-import type { Dispatched } from "./dispatched.ts";
 import { installationCredentials, isSourceRepository } from "./installation-repository.ts";
 
 /** @hime5 repositories.github-token.mint-input */
@@ -99,39 +98,39 @@ const runMint = <Value>(
 ): Promise<Value> =>
   runner(Layer.mergeAll(logger, fetchHttpClient, gitHubAppCredentials(env)))(effect);
 
-const dispatchAs = (
-  { name, send }: Dispatched,
-  token: string,
-): Effect.Effect<void, never, GithubOpContext> =>
-  Effect.gen(function* dispatchWithToken() {
+/** @hime5 repositories.github-token.exposure-repository */
+const EXPOSURE_REPOSITORY = "masseater.dev";
+
+/** @hime5 repositories.github-token.dispatch-grant */
+const DISPATCH_GRANT: GitHubGrant = {
+  permissions: { contents: "write", metadata: "read" },
+  repositories: [EXPOSURE_REPOSITORY],
+};
+
+const dispatchAs = (token: string): Effect.Effect<void, never, GithubOpContext> =>
+  Effect.gen(function* dispatchEvent() {
     const now = yield* DateTime.now;
     const credentials = installationCredentials({ token, issuedAt: DateTime.toEpochMillis(now) });
-    yield* send.pipe(Effect.provideService(Credentials, credentials));
-    yield* Effect.logInfo(`${name}.dispatched`);
+    const request = { owner: OWNER, repo: EXPOSURE_REPOSITORY, event_type: "exposure" };
+    yield* createDispatchEvent(request).pipe(
+      Effect.provideService(Credentials, credentials),
+      Effect.orDie,
+    );
+    yield* Effect.logInfo("exposure.dispatched");
   });
 
-const dispatch = (
-  env: GitHubAppEnv,
-  dispatched: Dispatched,
-): Effect.Effect<void, never, GithubOpContext> =>
-  mint({
-    env,
-    grant: { permissions: dispatched.permissions, repositories: [DISPATCH_REPOSITORY] },
-  }).pipe(
+const dispatch = (env: GitHubAppEnv): Effect.Effect<void, never, GithubOpContext> =>
+  mint({ env, grant: DISPATCH_GRANT }).pipe(
     Effect.flatMap(
       Option.match({
-        onNone: () => Effect.logError(`${dispatched.name}.dispatch_unauthorized`),
-        onSome: (token) => dispatchAs(dispatched, token),
+        onNone: () => Effect.logError("exposure.dispatch_unauthorized"),
+        onSome: dispatchAs,
       }),
     ),
-    Effect.catchCause((cause) => Effect.logError(`${dispatched.name}.dispatch_failed`, cause)),
+    Effect.catchCause((cause) => Effect.logError("exposure.dispatch_failed", cause)),
   );
 
-export const dispatchExposure = (env: GitHubAppEnv): Promise<void> =>
-  runMint(env, dispatch(env, EXPOSURE));
-
-export const dispatchTask = (env: GitHubAppEnv, task: string): Promise<void> =>
-  runMint(env, dispatch(env, taskOf(task)));
+export const dispatchExposure = (env: GitHubAppEnv): Promise<void> => runMint(env, dispatch(env));
 
 export const mintGitHubToken = (input: MintInput): Promise<Option.Option<string>> =>
   runMint(input.env, mint(input).pipe(Effect.orDie));

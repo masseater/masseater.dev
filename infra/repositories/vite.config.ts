@@ -18,7 +18,6 @@ export default defineConfig({
         cache: false,
       },
       "github-token": { command: "node bin/github-token.ts", cache: false },
-      "claude-usage": { command: "node bin/claude-usage.ts", cache: false },
       "private-names": { command: "node bin/private-names.ts", cache: false },
       "delete-repositories": { command: "node bin/delete-repositories.ts", cache: false },
       "delete-access-policies": { command: "node bin/delete-access-policies.ts", cache: false },

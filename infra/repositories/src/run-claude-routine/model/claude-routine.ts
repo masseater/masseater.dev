@@ -2,7 +2,7 @@ import { Array as Arr, Clock, Duration, Effect, Option, Record as Rec, pipe } fr
 import type { HttpClient } from "effect/http";
 
 import type { AppStoreEnv } from "#/api/index.ts";
-import type { ReadingJson } from "#/measure-claude-usage/index.ts";
+import type { Reading } from "#/measure-claude-usage/index.ts";
 
 import { RESTS, postRoutine } from "./post-routine.ts";
 import {
@@ -42,7 +42,7 @@ export type FireOutcome = "fired" | "held" | "missing";
 /** @hime5 repositories.claude-routine.desk */
 export type Desk = Readonly<{
   env: AppStoreEnv;
-  measure: Effect.Effect<void>;
+  measure: (accounts: readonly string[]) => Effect.Effect<void>;
   hasUnread: Effect.Effect<boolean>;
 }>;
 
@@ -112,12 +112,12 @@ const accountsOf = (registered: readonly Registered[]): readonly string[] =>
     Arr.map(([account]) => account),
   );
 
-const ask = ({ env, measure }: Desk): Effect.Effect<FireOutcome> =>
+const ask = ({ env, measure }: Desk, accounts: readonly string[]): Effect.Effect<FireOutcome> =>
   Effect.gen(function* askForUsage() {
     const now = yield* Clock.currentTimeMillis;
     const isAsked = yield* tryReception(env, asked(now));
     if (isAsked) {
-      yield* measure;
+      yield* measure(accounts);
     }
     const outcome: FireOutcome = "held";
     return outcome;
@@ -133,7 +133,7 @@ const taking = (
   desk: Desk,
   routines: readonly Registered[],
 ): Readonly<Record<Step, Effect.Effect<FireOutcome, never, HttpClient.HttpClient>>> => ({
-  ask: ask(desk),
+  ask: ask(desk, accountsOf(routines)),
   wait: Effect.succeed("held"),
   fire: fireFirst(desk.env, routines),
 });
@@ -162,7 +162,7 @@ export const fireRoutine = (desk: Desk): Effect.Effect<FireOutcome, never, HttpC
 /** @internal */
 export const recordUsage = (
   desk: Desk,
-  { account, windows }: typeof ReadingJson.Type,
+  { account, windows }: Reading,
 ): Effect.Effect<boolean, never, HttpClient.HttpClient> =>
   Effect.gen(function* recordReading() {
     const readAt = yield* Clock.currentTimeMillis;

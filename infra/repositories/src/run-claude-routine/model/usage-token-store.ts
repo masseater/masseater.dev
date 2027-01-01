@@ -1,10 +1,8 @@
-import { Array as Arr, Effect, Option, Record as Rec, Schema } from "effect";
+import { Effect, Option, Schema } from "effect";
 
 import { readSealed, writeSealed } from "#/api/index.ts";
 import type { AppStoreEnv } from "#/api/index.ts";
-import type { UsageTokensJson } from "#/measure-claude-usage/index.ts";
 
-import { readReception } from "./reception.ts";
 import { AccountName, ClaudeToken } from "./routine-store.ts";
 
 /** @hime5 repositories.usage-token-store.prefix */
@@ -12,8 +10,6 @@ const PREFIX = "claude_usage_token:";
 
 /** @hime5 repositories.usage-token-store.registration */
 const Registration = Schema.Struct({ account: AccountName, token: ClaudeToken });
-
-type UsageToken = (typeof UsageTokensJson.Type)[number];
 
 const rowOf = (account: string): string => `${PREFIX}${account}`;
 
@@ -32,21 +28,14 @@ export const registerUsageToken = ({
     ),
   );
 
-const readToken = (env: AppStoreEnv, account: string): Effect.Effect<Option.Option<UsageToken>> =>
+export const readUsageToken = (
+  env: AppStoreEnv,
+  account: string,
+): Effect.Effect<Option.Option<string>> =>
   readSealed({ env, name: rowOf(account) }).pipe(
-    Effect.map(Option.map((token) => ({ account, token }))),
     Effect.catchCause((cause) =>
       Effect.logError("claude_usage_token.unreadable", cause).pipe(
-        Effect.as(Option.none<UsageToken>()),
+        Effect.as(Option.none<string>()),
       ),
     ),
   );
-
-export const readUsageTokens = (env: AppStoreEnv): Effect.Effect<readonly UsageToken[]> =>
-  Effect.gen(function* readRegisteredTokens() {
-    const { accounts } = yield* readReception(env);
-    const tokens = yield* Effect.forEach(Rec.keys(accounts), (account) => readToken(env, account), {
-      concurrency: 1,
-    });
-    return Arr.getSomes(tokens);
-  });

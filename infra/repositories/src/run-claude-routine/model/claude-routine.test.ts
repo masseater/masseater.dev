@@ -1,14 +1,4 @@
-import {
-  Array as Arr,
-  Effect,
-  Layer,
-  Number as Num,
-  Option,
-  Predicate,
-  Ref,
-  String as Str,
-  pipe,
-} from "effect";
+import { Array as Arr, Effect, Layer, Option, Predicate, Ref, String as Str, pipe } from "effect";
 import type { Duration } from "effect";
 import { Hex } from "effect/encoding";
 import { HttpClient, HttpClientResponse } from "effect/http";
@@ -54,9 +44,6 @@ const ACCOUNTS = { first: "first", second: "second" } as const;
 
 /** @hime5 repositories.claude-routine.test.rounds */
 const ROUNDS = 200;
-
-/** @hime5 repositories.claude-routine.test.never */
-const NEVER = 0;
 
 /** @hime5 repositories.claude-routine.test.once */
 const ONCE = 1;
@@ -154,7 +141,7 @@ type Scene = Readonly<{
   resumeAfter: (wait: Duration.Input) => Effect.Effect<readonly string[]>;
   triggers: Effect.Effect<readonly string[]>;
   requests: Effect.Effect<readonly Sent[]>;
-  asked: Effect.Effect<number>;
+  asked: Effect.Effect<readonly string[]>;
   recover: Effect.Effect<void>;
 }>;
 
@@ -163,10 +150,10 @@ const sceneOf = Effect.fn(function* sceneOf(
   { statuses = {}, isUnread = true }: Readonly<{ statuses?: Statuses; isUnread?: boolean }> = {},
 ) {
   const recorder = yield* recording(statuses);
-  const asked = yield* Ref.make(NEVER);
+  const asked = yield* Ref.make<readonly string[]>([]);
   const desk: Desk = {
     env,
-    measure: Ref.update(asked, Num.increment),
+    measure: (accounts) => Ref.update(asked, Arr.appendAll(accounts)),
     hasUnread: Effect.succeed(isUnread),
   };
   const sending = Effect.provide(recorder.layer);
@@ -295,7 +282,7 @@ test("受け口が 2 つあれば、残り容量を測ってから多いほう�
 
       expect({ outcome, asked, waiting, fired }).toStrictEqual({
         outcome: "held",
-        asked: ONCE,
+        asked: [ACCOUNTS.first, ACCOUNTS.second],
         waiting: [],
         fired: [SECOND_TRIGGER],
       });
@@ -314,7 +301,7 @@ test("測った直後の通知は、測り直さずに多いほうを起こす",
 
       expect({ outcome, asked, fired }).toStrictEqual({
         outcome: "fired",
-        asked: NEVER,
+        asked: [],
         fired: [TRIGGER],
       });
     }),

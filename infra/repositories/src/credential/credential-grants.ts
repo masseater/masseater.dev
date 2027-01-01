@@ -131,9 +131,6 @@ const grantKeyOf = (repository: GrantedRepository, environment?: string): string
 /** @hime5 repositories.credential-grants.exposure-grant-key */
 export const EXPOSURE_GRANT_KEY = grantKeyOf("masseater.dev", "exposure");
 
-/** @hime5 repositories.credential-grants.task-grant-key */
-export const TASK_GRANT_KEY = grantKeyOf("masseater.dev", "task");
-
 /** @hime5 repositories.credential-grants.credential-grants */
 const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   "1403864815": "access",
@@ -155,7 +152,7 @@ const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   [grantKeyOf("masseater.dev", "zone")]: "transforms",
   [grantKeyOf("masseater.dev", "mcp-portal")]: "access",
   [grantKeyOf("masseater.dev", "production")]: "production",
-  [TASK_GRANT_KEY]: "gateway",
+  [grantKeyOf("masseater.dev", "task")]: "gateway",
   [grantKeyOf("masseater.dev", "daily")]: "governor",
   [grantKeyOf("mirucord")]: "deploy",
 };
