@@ -9,7 +9,7 @@ import { expect, test } from "vite-plus/test";
 import type { AppStoreEnv } from "#/api/index.ts";
 import type { Windows } from "#/measure-claude-usage/index.ts";
 
-import { fireRoutine, recordUsage, resumeWake } from "./claude-routine.ts";
+import { fireRoutine, resumeWake } from "./claude-routine.ts";
 import type { Desk, FireOutcome } from "./claude-routine.ts";
 import { registerRoutine } from "./routine-store.ts";
 
@@ -134,10 +134,16 @@ const registerBoth = (env: AppStoreEnv): Effect.Effect<readonly boolean[]> =>
     { concurrency: 1 },
   );
 
+/** @hime5 repositories.claude-routine.test.usages */
+type Usages = Readonly<Record<string, typeof Windows.Type>>;
+
+/** @hime5 repositories.claude-routine.test.unread */
+const UNREAD: typeof Windows.Type = { fiveHour: Option.none(), sevenDay: Option.none() };
+
 /** @hime5 repositories.claude-routine.test.scene */
 type Scene = Readonly<{
   fire: Effect.Effect<FireOutcome>;
-  report: (account: string, windows: typeof Windows.Type) => Effect.Effect<boolean>;
+  report: (usage: Usages) => Effect.Effect<void>;
   resumeAfter: (wait: Duration.Input) => Effect.Effect<readonly string[]>;
   triggers: Effect.Effect<readonly string[]>;
   requests: Effect.Effect<readonly Sent[]>;
@@ -151,17 +157,21 @@ const sceneOf = Effect.fn(function* sceneOf(
 ) {
   const recorder = yield* recording(statuses);
   const asked = yield* Ref.make<readonly string[]>([]);
+  const usages = yield* Ref.make<Usages>({});
   const desk: Desk = {
     env,
-    measure: (accounts) => Ref.update(asked, Arr.appendAll(accounts)),
+    measure: (account) =>
+      Ref.update(asked, Arr.append(account)).pipe(
+        Effect.andThen(Ref.get(usages)),
+        Effect.map((known) => known[account] ?? UNREAD),
+      ),
     hasUnread: Effect.succeed(isUnread),
   };
   const sending = Effect.provide(recorder.layer);
   const triggers = triggersOf(recorder);
   return {
     fire: fireRoutine(desk).pipe(sending),
-    report: (account, windows): Effect.Effect<boolean> =>
-      recordUsage(desk, { account, windows }).pipe(sending),
+    report: (usage): Effect.Effect<void> => Ref.set(usages, usage),
     resumeAfter: (wait): Effect.Effect<readonly string[]> =>
       TestClock.adjust(wait).pipe(
         Effect.andThen(resumeWake(desk).pipe(sending)),
@@ -196,8 +206,7 @@ const reportBoth = (
   { report }: Scene,
   first: typeof Windows.Type,
   second: typeof Windows.Type,
-): Effect.Effect<boolean> =>
-  report(ACCOUNTS.first, first).pipe(Effect.andThen(report(ACCOUNTS.second, second)));
+): Effect.Effect<void> => report({ [ACCOUNTS.first]: first, [ACCOUNTS.second]: second });
 
 const bothScene = Effect.fn(function* bothScene(
   env: AppStoreEnv,
@@ -273,36 +282,33 @@ test("受け口が 2 つあれば、残り容量を測ってから多いほう�
     Effect.gen(function* pickRoomier() {
       const { env } = appStore();
       const scene = yield* bothScene(env);
-      const outcome = yield* scene.fire;
-      const asked = yield* scene.asked;
-      yield* scene.report(ACCOUNTS.first, USAGE.busyWeek);
-      const waiting = yield* scene.triggers;
-      yield* scene.report(ACCOUNTS.second, USAGE.roomy);
-      const fired = yield* scene.triggers;
-
-      expect({ outcome, asked, waiting, fired }).toStrictEqual({
-        outcome: "held",
-        asked: [ACCOUNTS.first, ACCOUNTS.second],
-        waiting: [],
-        fired: [SECOND_TRIGGER],
-      });
-    }),
-  ));
-
-test("測った直後の通知は、測り直さずに多いほうを起こす", ({ appStore }) =>
-  timed(
-    Effect.gen(function* reuseReading() {
-      const { env } = appStore();
-      const scene = yield* bothScene(env);
-      yield* reportBoth(scene, USAGE.roomy, USAGE.busyWeek);
+      yield* reportBoth(scene, USAGE.busyWeek, USAGE.roomy);
       const outcome = yield* scene.fire;
       const asked = yield* scene.asked;
       const fired = yield* scene.triggers;
 
       expect({ outcome, asked, fired }).toStrictEqual({
         outcome: "fired",
-        asked: [],
-        fired: [TRIGGER],
+        asked: [ACCOUNTS.first, ACCOUNTS.second],
+        fired: [SECOND_TRIGGER],
+      });
+    }),
+  ));
+
+test("測った直後の通知は、測り直さない", ({ appStore }) =>
+  timed(
+    Effect.gen(function* reuseReading() {
+      const { env } = appStore();
+      const scene = yield* bothScene(env);
+      yield* reportBoth(scene, USAGE.roomy, USAGE.busyWeek);
+      yield* scene.fire;
+      yield* scene.fire;
+      const asked = yield* scene.asked;
+      const fired = yield* scene.triggers;
+
+      expect({ asked, fired }).toStrictEqual({
+        asked: [ACCOUNTS.first, ACCOUNTS.second],
+        fired: [TRIGGER, TRIGGER],
       });
     }),
   ));
@@ -326,45 +332,28 @@ test("使い切ったアカウントは、枠が戻るまで起こさない", ({
     }),
   ));
 
-test("残り容量が届かなければ、5 分待って分かっている範囲で起こす", ({ appStore }) =>
+test("残り容量が読めないアカウントは後回しにする", ({ appStore }) =>
   timed(
-    Effect.gen(function* giveUpReading() {
+    Effect.gen(function* preferRead() {
       const { env } = appStore();
       const scene = yield* bothScene(env);
+      yield* scene.report({ [ACCOUNTS.second]: USAGE.busyWeek });
       yield* scene.fire;
-      yield* scene.report(ACCOUNTS.second, USAGE.busyWeek);
-      const early = yield* scene.resumeAfter("4 minutes");
-      const late = yield* scene.resumeAfter("1 minute");
+      const fired = yield* scene.triggers;
 
-      expect({ early, late }).toStrictEqual({ early: [], late: [SECOND_TRIGGER] });
+      expect(fired).toStrictEqual([SECOND_TRIGGER]);
     }),
   ));
 
-test("2 つの残り容量が同時に届いても、起こすのは 1 つだけ", ({ appStore }) =>
+test("どれも読めなくても 1 つだけ起こす", ({ appStore }) =>
   timed(
-    Effect.gen(function* fireOnce() {
+    Effect.gen(function* fireUnread() {
       const { env } = appStore();
       const scene = yield* bothScene(env);
       yield* scene.fire;
-      yield* Effect.forEach(
-        [ACCOUNTS.first, ACCOUNTS.second],
-        (account) => scene.report(account, USAGE.roomy),
-        { concurrency: 2 },
-      );
       const fired = yield* scene.triggers;
 
       expect(fired).toHaveLength(ONCE);
-    }),
-  ));
-
-test("登録の無いアカウントの残り容量は受け取らない", ({ appStore }) =>
-  timed(
-    Effect.gen(function* rejectUnknown() {
-      const { env } = appStore();
-      const scene = yield* bothScene(env);
-      const isKnown = yield* scene.report("nobody", USAGE.roomy);
-
-      expect(isKnown).toBe(false);
     }),
   ));
 

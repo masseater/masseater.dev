@@ -1,6 +1,6 @@
 import { Effect, Option, Schema } from "effect";
 
-import { readSealed, writeSealed } from "#/api/index.ts";
+import { readRow, readSealed, takeRow, writeSealed } from "#/api/index.ts";
 import type { AppStoreEnv } from "#/api/index.ts";
 
 import { AccountName, ClaudeToken } from "./routine-store.ts";
@@ -38,4 +38,15 @@ export const readUsageToken = (
         Effect.as(Option.none<string>()),
       ),
     ),
+  );
+
+export const forgetUsageToken = (env: AppStoreEnv, account: string): Effect.Effect<void> =>
+  readRow({ env, name: rowOf(account) }).pipe(
+    Effect.flatMap(
+      Option.match({
+        onNone: () => Effect.succeed(false),
+        onSome: (expected) => takeRow({ env, name: rowOf(account), expected }),
+      }),
+    ),
+    Effect.asVoid,
   );

@@ -2,25 +2,21 @@ import { Array as Arr, Clock, Duration, Effect, Option, Record as Rec, pipe } fr
 import type { HttpClient } from "effect/http";
 
 import type { AppStoreEnv } from "#/api/index.ts";
-import type { Reading } from "#/measure-claude-usage/index.ts";
+import type { Windows } from "#/measure-claude-usage/index.ts";
 
 import { RESTS, postRoutine } from "./post-routine.ts";
 import {
-  asked,
   changeReception,
   claimed,
   dropped,
-  isUnclaimed,
   measured,
   noticed,
   openAccounts,
-  postponed,
   readReception,
   released,
-  stepOf,
+  unreadAccounts,
   tryReception,
 } from "./reception.ts";
-import type { Step } from "./reception.ts";
 import { readRoutine } from "./routine-store.ts";
 import type { Routine } from "./routine-store.ts";
 
@@ -42,7 +38,7 @@ export type FireOutcome = "fired" | "held" | "missing";
 /** @hime5 repositories.claude-routine.desk */
 export type Desk = Readonly<{
   env: AppStoreEnv;
-  measure: (accounts: readonly string[]) => Effect.Effect<void>;
+  measure: (account: string) => Effect.Effect<typeof Windows.Type>;
   hasUnread: Effect.Effect<boolean>;
 }>;
 
@@ -78,7 +74,7 @@ const fireFirst = (
   pipe(
     Arr.head(routines),
     Option.match({
-      onNone: () => changeReception(env, postponed).pipe(Effect.as<FireOutcome>("held")),
+      onNone: () => Effect.succeed<FireOutcome>("held"),
       onSome: (first) =>
         fireOne(env, first).pipe(
           Effect.flatMap((isFired) => {
@@ -112,15 +108,23 @@ const accountsOf = (registered: readonly Registered[]): readonly string[] =>
     Arr.map(([account]) => account),
   );
 
-const ask = ({ env, measure }: Desk, accounts: readonly string[]): Effect.Effect<FireOutcome> =>
-  Effect.gen(function* askForUsage() {
+const measureAll = ({ env, measure }: Desk, accounts: readonly string[]): Effect.Effect<void> =>
+  Effect.forEach(
+    accounts,
+    (account) =>
+      Effect.gen(function* measureAccount() {
+        const windows = yield* measure(account);
+        const readAt = yield* Clock.currentTimeMillis;
+        yield* changeReception(env, measured(account, { ...windows, readAt }));
+      }),
+    { concurrency: "unbounded", discard: true },
+  );
+
+const openRoutines = (env: AppStoreEnv): Effect.Effect<readonly Registered[]> =>
+  Effect.gen(function* findOpen() {
     const now = yield* Clock.currentTimeMillis;
-    const isAsked = yield* tryReception(env, asked(now));
-    if (isAsked) {
-      yield* measure(accounts);
-    }
-    const outcome: FireOutcome = "held";
-    return outcome;
+    const state = yield* readReception(env);
+    return yield* registeredOf(env, openAccounts(state, now));
   });
 
 const missing = (env: AppStoreEnv): Effect.Effect<FireOutcome> =>
@@ -128,15 +132,6 @@ const missing = (env: AppStoreEnv): Effect.Effect<FireOutcome> =>
     Effect.andThen(changeReception(env, dropped)),
     Effect.as<FireOutcome>("missing"),
   );
-
-const taking = (
-  desk: Desk,
-  routines: readonly Registered[],
-): Readonly<Record<Step, Effect.Effect<FireOutcome, never, HttpClient.HttpClient>>> => ({
-  ask: ask(desk, accountsOf(routines)),
-  wait: Effect.succeed("held"),
-  fire: fireFirst(desk.env, routines),
-});
 
 const advance = (desk: Desk): Effect.Effect<FireOutcome, never, HttpClient.HttpClient> =>
   Effect.gen(function* advanceWake() {
@@ -146,9 +141,12 @@ const advance = (desk: Desk): Effect.Effect<FireOutcome, never, HttpClient.HttpC
     if (Arr.isReadonlyArrayEmpty(registered)) {
       return yield* missing(desk.env);
     }
-    const routines = yield* registeredOf(desk.env, openAccounts(state, now));
-    const step = stepOf(state, { open: accountsOf(routines), now });
-    return yield* taking(desk, routines)[step];
+    const routines = yield* openRoutines(desk.env);
+    if (routines.length > ONE) {
+      yield* measureAll(desk, unreadAccounts(state, { open: accountsOf(routines), now }));
+    }
+    const sorted = yield* openRoutines(desk.env);
+    return yield* fireFirst(desk.env, sorted);
   });
 
 /** @internal */
@@ -157,21 +155,6 @@ export const fireRoutine = (desk: Desk): Effect.Effect<FireOutcome, never, HttpC
     const at = yield* Clock.currentTimeMillis;
     yield* changeReception(desk.env, noticed(at));
     return yield* advance(desk);
-  });
-
-/** @internal */
-export const recordUsage = (
-  desk: Desk,
-  { account, windows }: Reading,
-): Effect.Effect<boolean, never, HttpClient.HttpClient> =>
-  Effect.gen(function* recordReading() {
-    const readAt = yield* Clock.currentTimeMillis;
-    const isKnown = yield* tryReception(desk.env, measured(account, { ...windows, readAt }));
-    const state = yield* readReception(desk.env);
-    if (isKnown && isUnclaimed(state)) {
-      yield* advance(desk);
-    }
-    return isKnown;
   });
 
 const passOn = (desk: Desk, account: string): Effect.Effect<void, never, HttpClient.HttpClient> =>

@@ -7,6 +7,3 @@ const Window = Schema.OptionFromNullOr(
 
 /** @hime5 repositories.reading.windows */
 export const Windows = Schema.Struct({ fiveHour: Window, sevenDay: Window });
-
-/** @hime5 repositories.reading.reading */
-export type Reading = Readonly<{ account: string; windows: typeof Windows.Type }>;

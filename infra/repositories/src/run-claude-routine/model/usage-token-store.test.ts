@@ -2,7 +2,7 @@ import { Effect, Option, String as Str } from "effect";
 import { Hex } from "effect/encoding";
 import { expect, test } from "vite-plus/test";
 
-import { readUsageToken, registerUsageToken } from "./usage-token-store.ts";
+import { forgetUsageToken, readUsageToken, registerUsageToken } from "./usage-token-store.ts";
 
 /** @hime5 repositories.usage-token-store.test.key-bytes */
 const KEY_BYTES = 32;
@@ -40,4 +40,14 @@ test("形の違う長期トークンは登録しない", ({ appStore }) =>
 
     expect(registered).toBe(false);
     expect(rows.names()).toStrictEqual([]);
+  }).pipe(Effect.runPromise));
+
+test("断られた長期トークンを消すと、もう読めない", ({ appStore }) =>
+  Effect.gen(function* forgetRefused() {
+    const { env } = appStore();
+    yield* registerUsageToken({ env, registration: { account: "first", token: randomToken() } });
+    yield* forgetUsageToken(env, "first");
+    const first = yield* readUsageToken(env, "first");
+
+    expect(first).toStrictEqual(Option.none());
   }).pipe(Effect.runPromise));

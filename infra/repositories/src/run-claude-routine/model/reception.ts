@@ -14,14 +14,8 @@ const FIRST_ACCOUNT = "scheduled-tasks";
 /** @hime5 repositories.reception.never */
 const NEVER = 0;
 
-/** @hime5 repositories.reception.one */
-const ONE = 1;
-
-/** @hime5 repositories.reception.limits */
-const LIMITS = {
-  fresh: Duration.toMillis(Duration.fromInputUnsafe("10 minutes")),
-  reading: Duration.toMillis(Duration.fromInputUnsafe("5 minutes")),
-} as const;
+/** @hime5 repositories.reception.fresh-limit */
+const FRESH_LIMIT = Duration.toMillis(Duration.fromInputUnsafe("10 minutes"));
 
 /** @hime5 repositories.reception.account */
 const Account = Schema.Struct({
@@ -34,7 +28,6 @@ const Account = Schema.Struct({
 const Wake = Schema.Struct({
   firedTo: Schema.OptionFromNullOr(Schema.String),
   at: Schema.Finite,
-  askedAt: Schema.OptionFromNullOr(Schema.Finite),
   unanswered: Schema.Finite,
 });
 
@@ -57,7 +50,7 @@ const FRESH = {
 } as const satisfies typeof Account.Type;
 
 /** @hime5 repositories.reception.unfired */
-const UNFIRED = { firedTo: Option.none(), askedAt: Option.none() } as const;
+const UNFIRED = { firedTo: Option.none() } as const;
 
 /** @hime5 repositories.reception.initial */
 const INITIAL: ReceptionState = { accounts: { [FIRST_ACCOUNT]: FRESH }, wake: Option.none() };
@@ -134,43 +127,19 @@ const unclaimedIn = ({ wake }: ReceptionState): Option.Option<WakeValue> =>
     Option.filter(({ firedTo }) => Option.isNone(firedTo)),
   );
 
-export const isUnclaimed = (state: ReceptionState): boolean => Option.isSome(unclaimedIn(state));
-
-/** @hime5 repositories.reception.step */
-export type Step = "ask" | "wait" | "fire";
+const isUnclaimed = (state: ReceptionState): boolean => Option.isSome(unclaimedIn(state));
 
 /** @hime5 repositories.reception.moment */
 type Moment = Readonly<{ open: readonly string[]; now: number }>;
 
-const isRead =
-  (state: ReceptionState, now: number) =>
-  (name: string): boolean =>
-    Option.exists(accountOf(state, name).usage, ({ readAt }) => now - readAt <= LIMITS.fresh);
-
-const areRead = (state: ReceptionState, { open, now }: Moment): boolean =>
+export const unreadAccounts = (state: ReceptionState, { open, now }: Moment): readonly string[] =>
   pipe(
     open,
-    Arr.every((name) => isRead(state, now)(name)),
+    Arr.filter(
+      (name) =>
+        !Option.exists(accountOf(state, name).usage, ({ readAt }) => now - readAt <= FRESH_LIMIT),
+    ),
   );
-
-export const stepOf = (state: ReceptionState, { open, now }: Moment): Step => {
-  if (open.length <= ONE || areRead(state, { open, now })) {
-    return "fire";
-  }
-  return pipe(
-    unclaimedIn(state),
-    Option.flatMap(({ askedAt }) => askedAt),
-    Option.match({
-      onNone: () => "ask",
-      onSome: (askedAt) => {
-        if (now - askedAt < LIMITS.reading) {
-          return "wait";
-        }
-        return "fire";
-      },
-    }),
-  );
-};
 
 export const opened =
   (name: string) =>
@@ -179,11 +148,8 @@ export const opened =
 
 export const measured =
   (name: string, usage: typeof Usage.Type) =>
-  (state: ReceptionState): Option.Option<ReceptionState> =>
-    pipe(
-      Option.liftPredicate(state, ({ accounts }) => Rec.has(accounts, name)),
-      Option.map((known) => withAccount(known, name, { usage: Option.some(usage) })),
-    );
+  (state: ReceptionState): ReceptionState =>
+    withAccount(state, name, { usage: Option.some(usage) });
 
 export const noticed =
   (at: number) =>
@@ -193,27 +159,6 @@ export const noticed =
     }
     return { ...state, wake: Option.some({ ...UNFIRED, at, unanswered: NEVER }) };
   };
-
-export const asked =
-  (askedAt: number) =>
-  (state: ReceptionState): Option.Option<ReceptionState> =>
-    pipe(
-      unclaimedIn(state),
-      Option.filter((wake) => Option.isNone(wake.askedAt)),
-      Option.map((wake) => ({
-        ...state,
-        wake: Option.some({ ...wake, askedAt: Option.some(askedAt) }),
-      })),
-    );
-
-export const postponed = (state: ReceptionState): ReceptionState =>
-  pipe(
-    unclaimedIn(state),
-    Option.match({
-      onNone: () => state,
-      onSome: (wake) => ({ ...state, wake: Option.some({ ...wake, askedAt: Option.none() }) }),
-    }),
-  );
 
 export const claimed =
   (name: string, at: number) =>
