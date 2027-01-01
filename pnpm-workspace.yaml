@@ -35,7 +35,7 @@ catalog:
   "@r_masseater/artifact-host": 0.4.8
   "@r_masseater/cloudflare-site": 0.7.5
   "@r_masseater/entry-markdown": 0.3.5
-  "@r_masseater/holon": 0.2.6
+  "@r_masseater/holon": 0.3.0
   "@r_masseater/kelvorin": 0.3.2
   "@r_masseater/local-rpc-server": 0.1.2
   "@r_masseater/node-repo": 0.21.3
@@ -57,7 +57,7 @@ catalog:
   vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
   "@mdx-js/mdx": 3.1.1
   "@mdx-js/rollup": 3.1.1
-  "@shikijs/rehype": 4.8.2
+  "@shikijs/rehype": 4.8.3
   "@types/hast": 3.0.5
   mdast-util-mdx-jsx: 3.2.2
   remark-frontmatter: 5.0.0
@@ -70,11 +70,11 @@ catalog:
   jose: 6.3.1
   "@stefanprobst/rehype-extract-toc": 3.0.0
   rehype-slug: 6.0.0
-  satori: 0.67.1
+  satori: 0.67.2
   "@expo-google-fonts/noto-sans-jp": 0.4.4
   "@expo-google-fonts/shippori-mincho-b1": 0.4.1
-  "@fontsource-variable/noto-sans-jp": 6.0.0
-  "@fontsource/shippori-mincho-b1": 6.0.0
+  "@fontsource-variable/noto-sans-jp": 6.0.1
+  "@fontsource/shippori-mincho-b1": 6.0.1
   "@resvg/resvg-js": 2.6.2
   yaml: 2.9.1
   mdast-util-directive: 3.2.1
