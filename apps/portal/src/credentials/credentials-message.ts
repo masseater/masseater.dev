@@ -18,7 +18,6 @@ export const CredentialsMessage = UiSchema.TaggedEnum({
 
 export type CredentialsMessageValue = typeof CredentialsMessage.Type;
 
-/** @hime5 portal.credentials.credentials-message.routine */
 type Routine = Parameters<typeof RegisterClaudeRoutine.make>[0];
 
 /** @stability experimental */

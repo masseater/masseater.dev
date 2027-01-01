@@ -14,7 +14,6 @@ export const Usage = Schema.Struct({ ...Windows.fields, readAt: Schema.Finite })
 /** @hime5 repositories.usage.window */
 type Window = Option.Option.Value<UsageValue["fiveHour"]>;
 
-/** @hime5 repositories.usage.usage-type */
 type UsageValue = typeof Usage.Type;
 
 const usedIn =

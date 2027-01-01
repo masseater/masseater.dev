@@ -44,7 +44,6 @@ const Reception = Schema.Struct({
   wake: Schema.OptionFromNullOr(Wake),
 });
 
-/** @hime5 repositories.reception.reception-type */
 export type ReceptionState = typeof Reception.Type;
 
 /** @hime5 repositories.reception.reception-json */
@@ -127,7 +126,6 @@ export const openAccounts = ({ accounts }: ReceptionState, now: number): readonl
     Arr.map(([name]) => name),
   );
 
-/** @hime5 repositories.reception.wake-value */
 type WakeValue = typeof Wake.Type;
 
 const unclaimedIn = ({ wake }: ReceptionState): Option.Option<WakeValue> =>
