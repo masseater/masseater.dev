@@ -30,7 +30,7 @@ export {
 export type { Body } from "./life-record.ts";
 export { previousPeriod, shiftDays } from "./life-calendar.ts";
 export type { Period } from "./life-calendar.ts";
-export { factStateOf } from "./life-entry.ts";
+export { factStateOf, ofRecord } from "./life-entry.ts";
 export type { Entry } from "./life-entry.ts";
 export {
   peopleFilter,

@@ -8,6 +8,7 @@ import {
   shiftDays,
   goalPeriods,
   itemOf,
+  ofRecord,
   computeStats,
   dayBound,
   jstDayOf,
@@ -29,11 +30,6 @@ const GOAL_LOOKBACK = 6;
 
 /** @hime5 watashi-mcp.life-digest.server.no-values */
 const NO_VALUES = 0;
-
-const ofRecord =
-  (record: string) =>
-  (entry: Entry): boolean =>
-    entry.row.record === record;
 
 const inPeriod =
   ({ from, to }: Period) =>

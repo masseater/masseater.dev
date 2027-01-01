@@ -3,7 +3,7 @@ import { Array as Arr, Effect, Option, Order, Record as Rec, String as Str, pipe
 import type { Database } from "#/db/index.server.ts";
 import type { StorageFailed } from "#/db/index.ts";
 
-import { stringsAt } from "./life-entry.ts";
+import { ofRecord, stringsAt } from "./life-entry.ts";
 import type { Entry } from "./life-entry.ts";
 import { refOf, textAt } from "./life-record.ts";
 import type { Body } from "./life-record.ts";
@@ -14,11 +14,6 @@ import { metricKeysOf } from "./life-vocabulary.server.ts";
 
 /** @hime5 watashi-mcp.life-vocabulary-read.server.no-use */
 const NO_USE: Usage = { count: 0, first: "", last: "" };
-
-const ofRecord =
-  (record: string) =>
-  (entry: Entry): boolean =>
-    entry.row.record === record;
 
 const definitionOf =
   (usage: Readonly<Record<string, Usage>>) =>

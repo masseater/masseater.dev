@@ -34,3 +34,8 @@ export const factStateOf =
     }
     return "current";
   };
+
+export const ofRecord =
+  (record: string) =>
+  (entry: Entry): boolean =>
+    entry.row.record === record;
