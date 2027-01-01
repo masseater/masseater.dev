@@ -11,6 +11,7 @@ import { Effect, Match, Option, pipe } from "effect";
 
 import { tool } from "#/api/index.server.ts";
 import type { ToolRun } from "#/api/index.server.ts";
+import { monthEnd } from "#/calendar.ts";
 import { settings } from "#/configure-categories/index.server.ts";
 import { importCsv } from "#/import-statements/index.server.ts";
 import {
@@ -35,7 +36,6 @@ import {
   balanceSheetReport,
   flowReport,
   listTransactions,
-  monthEnd,
   monthlyReport,
 } from "#/report-money/index.server.ts";
 

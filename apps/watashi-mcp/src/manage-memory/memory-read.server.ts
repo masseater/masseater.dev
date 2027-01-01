@@ -45,8 +45,11 @@ const withRetraction = (row: Memory): Body => {
   return { ...memoryItem(row), retracted: { at: row.retractedAt, reason: row.retractReason } };
 };
 
+const historyOf = (row: Memory): Effect.Effect<readonly HistoryEntry[], StoreFailure, Database> =>
+  listHistory({ entity: REVISION_ENTITY.memory, id: row.id, limit: HISTORY_LIMIT });
+
 const revisionsOf = (row: Memory): Effect.Effect<Body, StoreFailure, Database> =>
-  listHistory({ entity: REVISION_ENTITY.memory, id: row.id, limit: HISTORY_LIMIT }).pipe(
+  historyOf(row).pipe(
     Effect.map((entries) => ({
       ref: `memory:${row.id}`,
       revisions: pipe(entries, Arr.map(revisionItem)),
@@ -54,9 +57,7 @@ const revisionsOf = (row: Memory): Effect.Effect<Body, StoreFailure, Database> =
   );
 
 const revisionNumbers = (row: Memory): Effect.Effect<readonly number[], StoreFailure, Database> =>
-  listHistory({ entity: REVISION_ENTITY.memory, id: row.id, limit: HISTORY_LIMIT }).pipe(
-    Effect.map(Arr.map((entry) => entry.rev)),
-  );
+  historyOf(row).pipe(Effect.map(Arr.map((entry) => entry.rev)));
 
 const withRevisions = (row: Memory): Effect.Effect<Body, StoreFailure, Database> =>
   revisionNumbers(row).pipe(

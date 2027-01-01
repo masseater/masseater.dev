@@ -7,6 +7,7 @@ import type { MonthTotalValue } from "#/money/money.ts";
 import { monthLabel } from "#/money/month-label.ts";
 import { spansOf } from "#/money/month-spans.ts";
 import { yen } from "#/money/yen.ts";
+import type { LegendItem } from "#/ui/index.ts";
 
 type LocalizedText = ReturnType<typeof verbatim>;
 
@@ -19,6 +20,12 @@ export const MONEY_LABELS = {
   expense: () => messages.text("expense"),
   balance: () => messages.text("balance"),
 } as const;
+
+/** @stability experimental */
+export const barLegend = (): readonly LegendItem[] => [
+  { key: "income", label: MONEY_LABELS.income(), series: "income", shape: "swatch" },
+  { key: "expense", label: MONEY_LABELS.expense(), series: "expense", shape: "swatch" },
+];
 
 /** @hime5 portal.month-bars.half */
 const HALF = 2;

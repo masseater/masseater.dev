@@ -56,12 +56,6 @@ const sameFile = ({ kind, sessionId, file }: FileKey): ReturnType<typeof and> =>
     eq(conversationChunk.file, file),
   );
 
-const orNothing = (value: number | null): number =>
-  pipe(
-    Option.fromNullishOr(value),
-    Option.getOrElse(() => NOTHING),
-  );
-
 export const committedEnd = (key: FileKey): Effect.Effect<number, StorageFailed, Database> =>
   query((db) =>
     db
@@ -72,7 +66,7 @@ export const committedEnd = (key: FileKey): Effect.Effect<number, StorageFailed,
     Effect.map((rows) =>
       pipe(
         Arr.head(rows),
-        Option.match({ onNone: () => NOTHING, onSome: (row) => orNothing(row.end) }),
+        Option.match({ onNone: () => NOTHING, onSome: (row) => row.end ?? NOTHING }),
       ),
     ),
   );
@@ -90,7 +84,7 @@ export const chunkAt = ({
 
 const toFileSummary = ({ file, bytes, chunks, redactions }: FileTotals): FileSummary => ({
   file,
-  bytes: orNothing(bytes),
+  bytes: bytes ?? NOTHING,
   chunks,
   redactions: pipe(
     Option.fromNullishOr(redactions),

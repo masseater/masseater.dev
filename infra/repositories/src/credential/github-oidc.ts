@@ -1,3 +1,4 @@
+import { bearerToken } from "@r_masseater/quinvaro";
 import { Array as Arr, Effect, Option, Record, Schema, String as Str, pipe } from "effect";
 import { decodeProtectedHeader, jwtVerify } from "jose";
 
@@ -53,14 +54,6 @@ export class Rejected extends taggedError<Rejected, { readonly brand: unique sym
   },
 ) {}
 
-const bearer = (request: Request): string => {
-  const header = request.headers.get("authorization") ?? "";
-  if (Str.startsWith("Bearer ")(header)) {
-    return Str.slice("Bearer ".length)(header);
-  }
-  return header;
-};
-
 /** @hime5 repositories.github-oidc.trusted-claims */
 const TRUSTED_CLAIMS = {
   repository_owner_id: OWNER_ID,
@@ -85,7 +78,7 @@ export const verify = ({
   env,
 }: SignedRequest): Effect.Effect<typeof Claims.Type, VerifyError> =>
   Effect.gen(function* verifyClaims() {
-    const token = bearer(request);
+    const token = Option.getOrElse(bearerToken(request), () => "");
     const header = yield* Effect.try({ try: () => decodeProtectedHeader(token), catch: rejected });
     const keys = yield* keysFor(env, Option.fromNullishOr(header.kid));
     const { payload } = yield* Effect.tryPromise({

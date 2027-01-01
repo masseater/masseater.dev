@@ -4,18 +4,12 @@ import type { Html } from "effect/ui/html";
 
 import { messages } from "#/config/index.ts";
 import { RECENT_MONTHS } from "#/home/recent-months.ts";
-import { MONEY_LABELS, MonthBars, hasMovement, monthLines, spansOf } from "#/money/index.ts";
+import { MonthBars, barLegend, hasMovement, monthLines, spansOf } from "#/money/index.ts";
 import type { MonthTotalValue } from "#/money/index.ts";
 import { AppRoute } from "#/routes/index.ts";
 import { Card, ChartLegend, ColumnNotes } from "#/ui/index.ts";
-import type { LegendItem } from "#/ui/index.ts";
 
 import { LinkedHeader } from "./linked-header.ts";
-
-const legend = (): readonly LegendItem[] => [
-  { key: "income", label: MONEY_LABELS.income(), series: "income", shape: "swatch" },
-  { key: "expense", label: MONEY_LABELS.expense(), series: "expense", shape: "swatch" },
-];
 
 /** @hime5 portal.money-mini-card.chart */
 const CHART = { width: 320, height: 160, axis: 20, bar: 24 } as const;
@@ -119,7 +113,7 @@ export const MoneyMiniCard = <Msg>({
   }
   return Card(html).children(
     header,
-    ChartLegend({ html, items: legend() }),
+    ChartLegend({ html, items: barLegend() }),
     MoneyMiniChart({ html, months: recent }),
   );
 };
