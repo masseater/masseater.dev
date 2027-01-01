@@ -179,7 +179,7 @@ const PUBLIC_PROFILES: Profiles = {
   },
   wism: {
     description:
-      "Structure linter for TypeScript, Rust and Markdown that checks directory kinds, module trees and import rules",
+      "Structure linter for TypeScript and Rust that checks module trees, entry files, import rules and how near code sits to its users",
   },
   h56m: {
     description:
