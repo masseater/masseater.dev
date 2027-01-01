@@ -1,6 +1,7 @@
+import { isIsoDate } from "@r_masseater/quinvaro";
 import { DateTime, Effect, Option, Result, String as Str, pipe } from "effect";
 
-import { MONTH, isCalendarDay } from "#/calendar.ts";
+import { MONTH } from "#/calendar.ts";
 
 /** @hime5 watashi-mcp.life-time.precisions-by-name */
 const PRECISION = {
@@ -87,13 +88,13 @@ const precisionOf = (date: string): Precision => {
 };
 
 const isDate = (input: string): boolean =>
-  YEAR.test(input) || MONTH.test(input) || isCalendarDay(input);
+  YEAR.test(input) || MONTH.test(input) || isIsoDate(input);
 
 export const parseTime = (input: string): Result.Result<TimeValue, string> => {
   if (isDate(input)) {
     return Result.succeed({ kind: "date", date: input, precision: precisionOf(input) });
   }
-  if (!INSTANT.test(input) || !isCalendarDay(pipe(input, Str.takeLeft(DATE_LENGTH)))) {
+  if (!INSTANT.test(input) || !isIsoDate(pipe(input, Str.takeLeft(DATE_LENGTH)))) {
     return Result.fail(`"${input}" is not a valid time. ${TIME_FORMAT}`);
   }
   if (ZONE.test(input)) {

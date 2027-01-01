@@ -1,11 +1,11 @@
-import { Effect, Option, Schema, String as Str } from "effect";
+import { Array as Arr, Effect, Option, Schema, String as Str, pipe } from "effect";
 import { Hex } from "effect/encoding";
 import { expect, test } from "vite-plus/test";
 
 import { writeSealed } from "#/api/index.ts";
 import type { AppStoreEnv } from "#/api/index.ts";
 
-import { readApp } from "./github-app.ts";
+import { readApp, route } from "./github-app.ts";
 
 /** @hime5 repositories.github-app.test.memory-store */
 type MemoryStore = Readonly<{
@@ -42,6 +42,9 @@ const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 /** @hime5 repositories.github-app.test.app-json */
 const APP_JSON = Option.getOrElse(encodeJson(APP), () => "");
 
+/** @hime5 repositories.github-app.test.manifest */
+const Manifest = Schema.fromJsonString(Schema.Struct({ redirect_url: Schema.String }));
+
 const isSealed = (stored: Option.Option<string>): boolean =>
   Option.exists(
     stored,
@@ -60,6 +63,27 @@ test("App がまだ無ければ何も返さない", ({ appStore }) =>
       const app = yield* readApp(env);
 
       expect(app).toStrictEqual(Option.none());
+    }),
+  ));
+
+test("App を作るフォームの manifest は、引用符を戻すと JSON として読める", ({ appStore }) =>
+  Effect.runPromise(
+    Effect.gen(function* setupForm() {
+      const { env } = appStore();
+      const request = new Request("https://repositories.example/github-app");
+      const response = yield* Effect.fromOption(route({ request, env })).pipe(Effect.flatten);
+      const html = yield* Effect.promise(() => response.text());
+      const value = pipe(
+        Str.split(html, 'name="manifest" value="'),
+        Arr.last,
+        Option.flatMap((rest) => Arr.head(Str.split(rest, '"'))),
+        Option.map(Str.replaceAll("&quot;", '"')),
+        Option.flatMap(Schema.decodeUnknownOption(Manifest)),
+      );
+
+      expect(value).toStrictEqual(
+        Option.some({ redirect_url: "https://repositories.example/github-app/callback" }),
+      );
     }),
   ));
 

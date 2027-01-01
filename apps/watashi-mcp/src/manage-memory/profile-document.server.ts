@@ -1,13 +1,14 @@
+import { profileMarkdown } from "@masseater.dev/user-md";
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
 import type { Database } from "#/db/index.server.ts";
 import type { StorageFailed } from "#/db/index.ts";
 import { latestProfile } from "#/owner-profile/index.server.ts";
-import { DOCUMENT_TITLE, inScope, parseUserMd, renderUserMd } from "#/owner-profile/index.ts";
+import { inScope, parseUserMd, renderUserMd } from "#/owner-profile/index.ts";
 import type { ProfileSection } from "#/owner-profile/index.ts";
 
 /** @hime5 watashi-mcp.profile-document.server.not-built */
-const NOT_BUILT = `${DOCUMENT_TITLE}\n\nThe profile has not been built yet.\n`;
+const NOT_BUILT = `${profileMarkdown([])}\n\nThe profile has not been built yet.\n`;
 
 /** @hime5 watashi-mcp.manage-memory.profile-document.profile-document */
 export type ProfileDocument = Readonly<{

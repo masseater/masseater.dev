@@ -23,7 +23,7 @@ export { datedOf } from "./life-item.ts";
 export type { LifeItemValue } from "./life-item.ts";
 export type { MemoValue, ProjectValue } from "./memo.ts";
 export type { MemoChangeValue, MemoRetractValue, RevisionValue } from "./memo-input.ts";
-export { markdownOf, refsLabel, scopesOf, sectionId, sectionsOf, topicsOf } from "./profile.ts";
+export { scopesOf, sectionId, sectionsOf, topicsOf } from "./profile.ts";
 export type {
   ProfileLineValue,
   ProfileSearchValue,

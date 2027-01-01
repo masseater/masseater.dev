@@ -1,5 +1,6 @@
 import { twilogAccounts } from "@masseater.dev/repositories/oauth-targets";
-import { DateTime, Option, Schema, String as Str, pipe } from "effect";
+import { isIsoDate } from "@r_masseater/quinvaro";
+import { Option, Schema, String as Str, pipe } from "effect";
 
 /** @hime5 twilog-mcp.search-input.date */
 const DATE = /^(?<year>20\d{2})(?<month>\d{2})(?<day>\d{2})$/u;
@@ -21,12 +22,7 @@ const Timeline = Schema.Literals(["tweets", "likes", "bookmarks"]);
 
 const isoOf = (text: string): string => pipe(text, Str.replace(DATE, "$<year>-$<month>-$<day>"));
 
-const isCalendarDay = (text: string): boolean =>
-  DATE.test(text) &&
-  pipe(
-    DateTime.make(`${isoOf(text)}T00:00:00Z`),
-    Option.exists((time) => DateTime.formatIsoDateUtc(time) === isoOf(text)),
-  );
+const isCalendarDay = (text: string): boolean => DATE.test(text) && isIsoDate(isoOf(text));
 
 /** @hime5 twilog-mcp.search-input.day */
 const Day = Schema.String.check(
