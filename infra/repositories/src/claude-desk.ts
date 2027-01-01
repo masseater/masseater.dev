@@ -9,10 +9,13 @@ import type { Desk, WakeEnv } from "#/run-claude-routine/index.ts";
 /** @hime5 repositories.claude-desk.member */
 const MEMBER = "claude";
 
+/** @hime5 repositories.claude-desk.claude-meter-rpc */
+export interface ClaudeMeterRpc {
+  measure: (account: string) => Promise<void>;
+}
+
 /** @hime5 repositories.claude-desk.meters */
-type Meters = Readonly<{
-  getByName: (account: string) => Readonly<{ measure: (account: string) => Promise<void> }>;
-}>;
+type Meters = Readonly<{ getByName: (account: string) => ClaudeMeterRpc }>;
 
 /** @hime5 repositories.claude-desk.env */
 export type ClaudeDeskEnv = GitHubAppEnv & QueuedEnv & WakeEnv & Readonly<{ CLAUDE_METER: Meters }>;

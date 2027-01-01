@@ -5,7 +5,7 @@ import { machineOf, readWindows, runClaude } from "#/measure-claude-usage/index.
 import { readUsageToken, recordUsage, runSending } from "#/run-claude-routine/index.ts";
 
 import { deskOf } from "./claude-desk.ts";
-import type { ClaudeDeskEnv } from "./claude-desk.ts";
+import type { ClaudeDeskEnv, ClaudeMeterRpc } from "./claude-desk.ts";
 
 /** @hime5 repositories.claude-meter.account-key */
 const ACCOUNT_KEY = "account";
@@ -30,7 +30,7 @@ const measured = Effect.fn(function* measured({ env, container, account }: Measu
   yield* recordUsage(deskOf(env), { account, windows });
 });
 
-export class ClaudeMeter extends DurableObject<ClaudeDeskEnv> {
+export class ClaudeMeter extends DurableObject<ClaudeDeskEnv> implements ClaudeMeterRpc {
   public measure(account: string): Promise<void> {
     const { storage } = this.ctx;
     return runSending(
