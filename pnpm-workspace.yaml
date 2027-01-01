@@ -48,7 +48,7 @@ catalog:
   "@r_masseater/msch": 0.216.12
   srvx: 1.0.11
   publint: 0.3.25
-  "@cloudflare/workers-types": 5.20261223.1
+  "@cloudflare/workers-types": 5.20261225.1
   "@effect/platform-node": 4.2.2
   "miniflare": 5.20261217.1
   "playwright-core": 1.66.1
@@ -128,7 +128,7 @@ catalogs:
     typescript: 7.1.2
     vite-plus: 1.12.0
 overrides:
-  workerd: 1.20261223.1 # exit: npm:@alchemy.run/cloudflare-runtime requires workerd@>=1.20261208.1
+  workerd: 1.20261225.1 # exit: npm:@alchemy.run/cloudflare-runtime requires workerd@>=1.20261208.1
   vite@*: "catalog:" # exit: unused
   "capnp-es>typescript": "-" # exit: npm:capnp-es drops typescript || npm:capnp-es allows typescript@>=7
   zod@<4.6.6: ^4.6.6 # exit: unused
