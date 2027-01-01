@@ -45,7 +45,7 @@ const landedNumbers = (outcome: Outcome): readonly number[] =>
   );
 
 /** @hime5 repositories.land.test.passed */
-const PASSED = [{ name: "up-to-date", result: "SUCCESS", at: "2026-11-27T00:10:00Z" }];
+const PASSED = [{ name: "pr-title", result: "SUCCESS", at: "2026-11-27T00:10:00Z" }];
 
 const ready = (number: number): PullRequest => ({ ...pull(number), checks: PASSED });
 
@@ -246,7 +246,7 @@ const DEFAULTS: Options = {
 };
 
 /** @hime5 repositories.land.test.required */
-const REQUIRED: ReadonlySet<string> = new Set(["up-to-date"]);
+const REQUIRED: ReadonlySet<string> = new Set(["pr-title"]);
 
 /** @hime5 repositories.land.test.context */
 const CONTEXT = { defaultBranch: MAIN, redMain: false, required: REQUIRED };
@@ -289,7 +289,7 @@ test("a pull request still being checked holds the batch until the settle time",
       const waiting = {
         ...pull(SECOND),
         state: "BLOCKED",
-        checks: [{ name: "up-to-date", result: "PENDING", at: "2026-11-27T00:10:00Z" }],
+        checks: [{ name: "pr-title", result: "PENDING", at: "2026-11-27T00:10:00Z" }],
       };
       const { outcome, calls } = yield* scenario({ pulls: [ready(FIRST), waiting] });
       const merged = yield* Ref.get(calls.merged);

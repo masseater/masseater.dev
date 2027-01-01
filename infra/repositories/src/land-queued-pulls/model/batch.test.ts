@@ -46,7 +46,7 @@ const ORDERING = { defaultBranch: MAIN, redMain: false };
 const PASSED_AT = Date.parse("2026-11-27T00:10:00Z");
 
 /** @hime5 repositories.batch.test.passed */
-const PASSED = [{ name: "up-to-date", result: "SUCCESS", at: "2026-11-27T00:10:00Z" }];
+const PASSED = [{ name: "pr-title", result: "SUCCESS", at: "2026-11-27T00:10:00Z" }];
 const ready = (number: number): PullRequest => ({ ...pull(number), checks: PASSED });
 const slow = (number: number): PullRequest => ({ ...pull(number), state: "BLOCKED" });
 
@@ -90,7 +90,7 @@ test("a pull request that failed its check does not hold the batch", () => {
   const failed = {
     ...pull(SECOND),
     state: "BLOCKED",
-    checks: [{ name: "up-to-date", result: "FAILURE", at: "2026-11-27T00:10:00Z" }],
+    checks: [{ name: "pr-title", result: "FAILURE", at: "2026-11-27T00:10:00Z" }],
   };
   const plan = planBatch({ open: [ready(FIRST), failed], ordering: ORDERING, now: PASSED_AT });
 
@@ -119,7 +119,7 @@ test("only a blocked pull request with no required check after the settle time l
   const unchecked = slow(FIRST);
   const running = {
     ...slow(SECOND),
-    checks: [{ name: "up-to-date", result: "PENDING", at: "2026-11-27T00:10:00Z" }],
+    checks: [{ name: "pr-title", result: "PENDING", at: "2026-11-27T00:10:00Z" }],
   };
 
   expect([
