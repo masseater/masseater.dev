@@ -21,7 +21,7 @@ const CLAIMS: typeof Claims.Type = {
   ref: "refs/heads/main",
   run_id: "7",
   run_attempt: "1",
-  workflow_ref: "masseater/masseater.dev/.github/workflows/exposure.yml@refs/heads/main",
+  workflow_ref: "masseater/masseater.dev/.github/workflows/task.yml@refs/heads/main",
   environment: "exposure",
 };
 
