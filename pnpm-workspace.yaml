@@ -40,12 +40,12 @@ catalog:
   "@r_masseater/local-rpc-server": 0.1.2
   "@r_masseater/node-repo": 0.21.3
   "@r_masseater/og-card": 0.4.2
-  "@r_masseater/plover": 0.12.2
+  "@r_masseater/plover": 0.12.4
   "@r_masseater/quinvaro": 0.5.5
   "@r_masseater/sloppedia": 0.3.13
   "@r_masseater/tarnivel": 0.1.1
-  "@r_masseater/workers-otel": 0.23.1
-  "@r_masseater/msch": 0.216.11
+  "@r_masseater/workers-otel": 0.23.2
+  "@r_masseater/msch": 0.216.12
   srvx: 1.0.11
   publint: 0.3.25
   "@cloudflare/workers-types": 5.20261223.1
