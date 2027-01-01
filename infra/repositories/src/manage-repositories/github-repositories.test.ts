@@ -4,7 +4,7 @@ import { http } from "msw/http";
 import { setupServer } from "msw/node";
 import { afterAll, afterEach, beforeAll, expect, test, vi } from "vite-plus/test";
 
-import { unarchive, updateRepository } from "./github-repositories.ts";
+import { hide, unarchive, updateRepository } from "./github-repositories.ts";
 import type { RepositoryLabel, RepositorySettingsProps } from "./github-repositories.ts";
 
 /** @hime5 repositories.github-repositories.test.api */
@@ -254,9 +254,12 @@ const RESTING_ID = 2;
 /** @hime5 repositories.github-repositories.test.active-id */
 const ACTIVE_ID = 3;
 
+/** @hime5 repositories.github-repositories.test.hidden-id */
+const HIDDEN_ID = 4;
+
 /** @hime5 repositories.github-repositories.test.listed */
 const LISTED = {
-  total_count: ACTIVE_ID,
+  total_count: HIDDEN_ID,
   repositories: [
     {
       id: REVIVED_ID,
@@ -282,6 +285,14 @@ const LISTED = {
       fork: false,
       owner: { login: "masseater" },
     },
+    {
+      id: HIDDEN_ID,
+      name: "hidden",
+      private: true,
+      archived: true,
+      fork: false,
+      owner: { login: "masseater" },
+    },
   ],
 };
 
@@ -291,8 +302,8 @@ const Archived = Schema.fromJsonString(Schema.Struct({ archived: Schema.Boolean 
 const archivedOf = ({ body }: Call): Option.Option<typeof Archived.Type> =>
   Schema.decodeOption(Archived)(body);
 
-const unarchiveCalls = (ids: ReadonlySet<number>): Effect.Effect<readonly Call[]> =>
-  Effect.gen(function* revive() {
+const patchesBy = (act: Effect.Effect<void>): Effect.Effect<readonly Call[]> =>
+  Effect.gen(function* patches() {
     const calls = yield* Ref.make<readonly Call[]>([]);
     const context = yield* Effect.context();
     const record = (request: StrictRequest<DefaultBodyType>): Promise<Response> => {
@@ -309,17 +320,48 @@ const unarchiveCalls = (ids: ReadonlySet<number>): Effect.Effect<readonly Call[]
       http.get(`${API}/installation/repositories`, () => Response.json(LISTED)),
       http.patch(`${API}/repos/*`, ({ request }) => record(request)),
     );
-    yield* unarchive(ids);
+    yield* act;
     return yield* Ref.get(calls);
   });
 
 test("unarchives only the archived repositories whose ids it is given", () =>
   Effect.runPromise(
     Effect.gen(function* revived() {
-      const calls = yield* unarchiveCalls(new Set([REVIVED_ID, ACTIVE_ID]));
+      const calls = yield* patchesBy(unarchive(new Set([REVIVED_ID, ACTIVE_ID])));
 
       expect(routesOf(calls)).toStrictEqual(["PATCH /repos/masseater/revived"]);
       expect(pipe(calls, Arr.map(archivedOf))).toStrictEqual([Option.some({ archived: false })]);
+    }),
+  ));
+
+/** @hime5 repositories.github-repositories.test.hidden-patch */
+const HiddenPatch = Schema.fromJsonString(
+  Schema.Struct({
+    archived: Schema.optionalKey(Schema.Boolean),
+    private: Schema.optionalKey(Schema.Boolean),
+  }),
+);
+
+test("makes a given public repository private and archives it again", () =>
+  Effect.runPromise(
+    Effect.gen(function* hidden() {
+      const calls = yield* patchesBy(hide(new Set([REVIVED_ID, HIDDEN_ID])));
+
+      expect(routesOf(calls)).toStrictEqual([
+        "PATCH /repos/masseater/revived",
+        "PATCH /repos/masseater/revived",
+        "PATCH /repos/masseater/revived",
+      ]);
+      expect(
+        pipe(
+          calls,
+          Arr.map(({ body }) => Schema.decodeOption(HiddenPatch)(body)),
+        ),
+      ).toStrictEqual([
+        Option.some({ archived: false }),
+        Option.some({ private: true }),
+        Option.some({ archived: true }),
+      ]);
     }),
   ));
 

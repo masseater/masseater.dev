@@ -83,7 +83,7 @@ const PROFILES = {
 /** @hime5 repositories.credential-grants.repository-ids */
 const REPOSITORY_IDS = {
   "agent-plugins": "1416128320",
-  "ai-produced": "1403877758",
+  pelgorna: "1403877758",
   "awesome-effect-ts-libraries": "1492112809",
   "decision-bench": "1504377893",
   ecosystems: "1473813525",
@@ -134,7 +134,7 @@ export const EXPOSURE_GRANT_KEY = grantKeyOf("masseater.dev", "exposure");
 /** @hime5 repositories.credential-grants.credential-grants */
 const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   "1403864815": "access",
-  [grantKeyOf("ai-produced")]: "deploy",
+  [grantKeyOf("pelgorna")]: "deploy",
   [grantKeyOf("decision-bench")]: "deploy",
   [grantKeyOf("fallow-wind")]: "deploy",
   [grantKeyOf("labs")]: "deploy",

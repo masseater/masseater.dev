@@ -90,6 +90,30 @@ const unarchiveFrom = Effect.fn(function* unarchiveFrom(ids: ReadonlySet<number>
 export const unarchive = (ids: ReadonlySet<number>): Effect.Effect<void> =>
   Effect.promise(() => gitHubApi.runPromise(unarchiveFrom(ids)));
 
+const isHiding =
+  (ids: ReadonlySet<number>) =>
+  (repository: ManagedRepository): boolean =>
+    ids.has(repository.id) && !(repository.private && repository.archived);
+
+const conceal = ({ name }: ManagedRepository): Effect.Effect<unknown, never, GithubOpContext> =>
+  Effect.forEach(
+    [{ archived: false }, { private: true }, { archived: true }],
+    (change) => update({ owner: OWNER, repo: name, ...change }),
+    { concurrency: 1, discard: true },
+  ).pipe(Effect.orDie);
+
+const hideFrom = Effect.fn(function* hideFrom(ids: ReadonlySet<number>) {
+  const listed = yield* listFrom(FIRST_PAGE);
+  const exposed = pipe(listed, Arr.filter(isHiding(ids)));
+  yield* Effect.forEach(exposed, conceal, {
+    concurrency: 1,
+    discard: true,
+  });
+});
+
+export const hide = (ids: ReadonlySet<number>): Effect.Effect<void> =>
+  Effect.promise(() => gitHubApi.runPromise(hideFrom(ids)));
+
 export const workflowFilesOf = (
   repository: ManagedRepository,
 ): Effect.Effect<ReadonlySet<string>> =>
