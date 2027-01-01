@@ -55,7 +55,10 @@ const withQueue = (appStore: TestContext["appStore"]): Effect.Effect<Queue> =>
       Ref.update(sent, Arr.append(request));
     const send = (request: HolonRequest): Promise<void> =>
       Effect.runPromiseWith(context)(record(request));
-    const env: QueuedEnv = { ...store, HOLON_REQUESTS: { send } };
+    const env: QueuedEnv = {
+      ...store,
+      HOLON_REQUESTS: { send, hasUnread: () => Promise.resolve(false) },
+    };
     return { env, sent };
   });
 

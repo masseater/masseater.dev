@@ -131,6 +131,9 @@ const grantKeyOf = (repository: GrantedRepository, environment?: string): string
 /** @hime5 repositories.credential-grants.exposure-grant-key */
 export const EXPOSURE_GRANT_KEY = grantKeyOf("masseater.dev", "exposure");
 
+/** @hime5 repositories.credential-grants.usage-grant-key */
+export const USAGE_GRANT_KEY = grantKeyOf("masseater.dev", "claude-usage");
+
 /** @hime5 repositories.credential-grants.credential-grants */
 const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   "1403864815": "access",

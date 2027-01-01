@@ -1,4 +1,5 @@
 import { Array as Arr, Effect, Layer, Option, Predicate, Ref, String as Str, pipe } from "effect";
+import type { Duration } from "effect";
 import { Hex } from "effect/encoding";
 import { HttpClient, HttpClientResponse } from "effect/http";
 import type { HttpClientRequest } from "effect/http";
@@ -6,8 +7,10 @@ import { TestClock } from "effect/testing";
 import { expect, test } from "vite-plus/test";
 
 import type { AppStoreEnv } from "#/api/index.ts";
+import type { Windows } from "#/measure-claude-usage/index.ts";
 
-import { answerRoutine, fireRoutine, resumeWake } from "./claude-routine.ts";
+import { fireRoutine, recordUsage, resumeWake } from "./claude-routine.ts";
+import type { Desk, FireOutcome } from "./claude-routine.ts";
 import { registerRoutine } from "./routine-store.ts";
 
 /** @hime5 repositories.claude-routine.test.key-bytes */
@@ -40,7 +43,10 @@ const RETRY_AFTER = "7200";
 const ACCOUNTS = { first: "first", second: "second" } as const;
 
 /** @hime5 repositories.claude-routine.test.rounds */
-const ROUNDS = 100;
+const ROUNDS = 200;
+
+/** @hime5 repositories.claude-routine.test.once */
+const ONCE = 1;
 
 /** @hime5 repositories.claude-routine.test.fires */
 const FIRES = 6;
@@ -128,8 +134,84 @@ const registerBoth = (env: AppStoreEnv): Effect.Effect<readonly boolean[]> =>
     { concurrency: 1 },
   );
 
+/** @hime5 repositories.claude-routine.test.scene */
+type Scene = Readonly<{
+  fire: Effect.Effect<FireOutcome>;
+  report: (account: string, windows: typeof Windows.Type) => Effect.Effect<boolean>;
+  resumeAfter: (wait: Duration.Input) => Effect.Effect<readonly string[]>;
+  triggers: Effect.Effect<readonly string[]>;
+  requests: Effect.Effect<readonly Sent[]>;
+  asked: Effect.Effect<readonly string[]>;
+  recover: Effect.Effect<void>;
+}>;
+
+const sceneOf = Effect.fn(function* sceneOf(
+  env: AppStoreEnv,
+  { statuses = {}, isUnread = true }: Readonly<{ statuses?: Statuses; isUnread?: boolean }> = {},
+) {
+  const recorder = yield* recording(statuses);
+  const asked = yield* Ref.make<readonly string[]>([]);
+  const desk: Desk = {
+    env,
+    measure: (accounts) => Ref.update(asked, Arr.appendAll(accounts)),
+    hasUnread: Effect.succeed(isUnread),
+  };
+  const sending = Effect.provide(recorder.layer);
+  const triggers = triggersOf(recorder);
+  return {
+    fire: fireRoutine(desk).pipe(sending),
+    report: (account, windows): Effect.Effect<boolean> =>
+      recordUsage(desk, { account, windows }).pipe(sending),
+    resumeAfter: (wait): Effect.Effect<readonly string[]> =>
+      TestClock.adjust(wait).pipe(
+        Effect.andThen(resumeWake(desk).pipe(sending)),
+        Effect.andThen(triggers),
+      ),
+    triggers,
+    requests: Ref.get(recorder.sent),
+    asked: Ref.get(asked),
+    recover: Ref.set(recorder.statuses, {}),
+  } satisfies Scene;
+});
+
+/** @hime5 repositories.claude-routine.test.resets-at */
+const RESETS_AT = 18_000_000;
+
+/** @hime5 repositories.claude-routine.test.used */
+const USED = { little: 0.1, much: 0.9, all: 1 } as const;
+
+const windowsOf = (fiveHour: number, sevenDay: number): typeof Windows.Type => ({
+  fiveHour: Option.some({ used: fiveHour, resetsAt: RESETS_AT }),
+  sevenDay: Option.some({ used: sevenDay, resetsAt: RESETS_AT }),
+});
+
+/** @hime5 repositories.claude-routine.test.usage */
+const USAGE = {
+  roomy: windowsOf(USED.little, USED.little),
+  busyWeek: windowsOf(USED.little, USED.much),
+  full: windowsOf(USED.all, USED.much),
+} as const;
+
+const reportBoth = (
+  { report }: Scene,
+  first: typeof Windows.Type,
+  second: typeof Windows.Type,
+): Effect.Effect<boolean> =>
+  report(ACCOUNTS.first, first).pipe(Effect.andThen(report(ACCOUNTS.second, second)));
+
+const bothScene = Effect.fn(function* bothScene(
+  env: AppStoreEnv,
+  options: Parameters<typeof sceneOf>[1] = {},
+) {
+  yield* registerBoth(env);
+  return yield* sceneOf(env, options);
+});
+
+/** @hime5 repositories.claude-routine.test.clock */
+const clock = TestClock.layer();
+
 const timed = <Value>(effect: Effect.Effect<Value>): Promise<Value> =>
-  Effect.runPromise(effect.pipe(Effect.provide(TestClock.layer())));
+  effect.pipe(Effect.provide(clock), Effect.runPromise);
 
 test("登録したルーティンを封をして置き、押すと API に Bearer で本文なしの起動を送る", ({
   appStore,
@@ -141,9 +223,9 @@ test("登録したルーティンを封をして置き、押すと API に Beare
         env,
         routine: { account: ACCOUNTS.first, triggerId: TRIGGER, token: TOKEN },
       });
-      const recorder = yield* recording();
-      const outcome = yield* fireRoutine(env).pipe(Effect.provide(recorder.layer));
-      const requests = yield* Ref.get(recorder.sent);
+      const scene = yield* sceneOf(env);
+      const outcome = yield* scene.fire;
+      const requests = yield* scene.requests;
 
       expect(registered).toBe(true);
       expect(Option.exists(rows.get(ROW), (stored) => !Str.includes(TOKEN)(stored))).toBe(true);
@@ -177,128 +259,192 @@ test("未登録なら送らずに missing を返す", ({ appStore }) =>
   timed(
     Effect.gen(function* missing() {
       const { env } = appStore();
-      const recorder = yield* recording();
-      const outcome = yield* fireRoutine(env).pipe(Effect.provide(recorder.layer));
-      const requests = yield* Ref.get(recorder.sent);
+      const scene = yield* sceneOf(env);
+      const outcome = yield* scene.fire;
+      const requests = yield* scene.requests;
 
       expect(outcome).toBe("missing");
       expect(requests).toStrictEqual([]);
     }),
   ));
 
-test("通知 1 件につき 1 つのアカウントだけを、順に起こす", ({ appStore }) =>
+test("受け口が 2 つあれば、残り容量を測ってから多いほうだけを起こす", ({ appStore }) =>
   timed(
-    Effect.gen(function* rotate() {
+    Effect.gen(function* pickRoomier() {
       const { env } = appStore();
-      yield* registerBoth(env);
-      const recorder = yield* recording();
-      const firing = fireRoutine(env).pipe(Effect.provide(recorder.layer));
-      yield* TestClock.adjust("1 minute");
-      yield* firing;
-      yield* TestClock.adjust("1 minute");
-      yield* firing;
-      const triggers = yield* triggersOf(recorder);
+      const scene = yield* bothScene(env);
+      const outcome = yield* scene.fire;
+      const asked = yield* scene.asked;
+      yield* scene.report(ACCOUNTS.first, USAGE.busyWeek);
+      const waiting = yield* scene.triggers;
+      yield* scene.report(ACCOUNTS.second, USAGE.roomy);
+      const fired = yield* scene.triggers;
 
-      expect(triggers).toStrictEqual([TRIGGER, SECOND_TRIGGER]);
+      expect({ outcome, asked, waiting, fired }).toStrictEqual({
+        outcome: "held",
+        asked: [ACCOUNTS.first, ACCOUNTS.second],
+        waiting: [],
+        fired: [SECOND_TRIGGER],
+      });
     }),
   ));
 
-test("上限のアカウントは Retry-After まで休ませ、もう一方を起こす", ({ appStore }) =>
+test("測った直後の通知は、測り直さずに多いほうを起こす", ({ appStore }) =>
+  timed(
+    Effect.gen(function* reuseReading() {
+      const { env } = appStore();
+      const scene = yield* bothScene(env);
+      yield* reportBoth(scene, USAGE.roomy, USAGE.busyWeek);
+      const outcome = yield* scene.fire;
+      const asked = yield* scene.asked;
+      const fired = yield* scene.triggers;
+
+      expect({ outcome, asked, fired }).toStrictEqual({
+        outcome: "fired",
+        asked: [],
+        fired: [TRIGGER],
+      });
+    }),
+  ));
+
+test("使い切ったアカウントは、枠が戻るまで起こさない", ({ appStore }) =>
+  timed(
+    Effect.gen(function* skipFull() {
+      const { env } = appStore();
+      const scene = yield* bothScene(env);
+      yield* reportBoth(scene, USAGE.full, USAGE.full);
+      const outcome = yield* scene.fire;
+      const early = yield* scene.resumeAfter("4 hours");
+      yield* scene.resumeAfter("1 hour");
+      const late = yield* scene.resumeAfter("5 minutes");
+
+      expect({ outcome, early, late }).toStrictEqual({
+        outcome: "held",
+        early: [],
+        late: [TRIGGER],
+      });
+    }),
+  ));
+
+test("残り容量が届かなければ、5 分待って分かっている範囲で起こす", ({ appStore }) =>
+  timed(
+    Effect.gen(function* giveUpReading() {
+      const { env } = appStore();
+      const scene = yield* bothScene(env);
+      yield* scene.fire;
+      yield* scene.report(ACCOUNTS.second, USAGE.busyWeek);
+      const early = yield* scene.resumeAfter("4 minutes");
+      const late = yield* scene.resumeAfter("1 minute");
+
+      expect({ early, late }).toStrictEqual({ early: [], late: [SECOND_TRIGGER] });
+    }),
+  ));
+
+test("2 つの残り容量が同時に届いても、起こすのは 1 つだけ", ({ appStore }) =>
+  timed(
+    Effect.gen(function* fireOnce() {
+      const { env } = appStore();
+      const scene = yield* bothScene(env);
+      yield* scene.fire;
+      yield* Effect.forEach(
+        [ACCOUNTS.first, ACCOUNTS.second],
+        (account) => scene.report(account, USAGE.roomy),
+        { concurrency: 2 },
+      );
+      const fired = yield* scene.triggers;
+
+      expect(fired).toHaveLength(ONCE);
+    }),
+  ));
+
+test("登録の無いアカウントの残り容量は受け取らない", ({ appStore }) =>
+  timed(
+    Effect.gen(function* rejectUnknown() {
+      const { env } = appStore();
+      const scene = yield* bothScene(env);
+      const isKnown = yield* scene.report("nobody", USAGE.roomy);
+
+      expect(isKnown).toBe(false);
+    }),
+  ));
+
+test("起動を断られたアカウントは Retry-After まで休ませ、もう一方を起こす", ({ appStore }) =>
   timed(
     Effect.gen(function* skipLimited() {
       const { env } = appStore();
-      yield* registerBoth(env);
-      const recorder = yield* recording({ [TRIGGER]: LIMITED });
-      const firing = fireRoutine(env).pipe(Effect.provide(recorder.layer));
-      yield* firing;
+      const scene = yield* bothScene(env, { statuses: { [TRIGGER]: LIMITED } });
+      yield* reportBoth(scene, USAGE.roomy, USAGE.busyWeek);
+      yield* scene.fire;
       yield* TestClock.adjust("1 hour");
-      yield* firing;
-      yield* Ref.set(recorder.statuses, {});
-      yield* TestClock.adjust("1 hour");
-      yield* firing;
-      const triggers = yield* triggersOf(recorder);
+      yield* scene.fire;
+      const fired = yield* scene.triggers;
 
-      expect(triggers).toStrictEqual([TRIGGER, SECOND_TRIGGER, SECOND_TRIGGER, TRIGGER]);
+      expect(fired).toStrictEqual([TRIGGER, SECOND_TRIGGER, SECOND_TRIGGER]);
     }),
   ));
 
-test("全部が上限なら預かり、枠が戻ったら起こす", ({ appStore }) =>
+test("全部に断られたら預かり、休みが明けたら起こす", ({ appStore }) =>
   timed(
     Effect.gen(function* holdAndResume() {
       const { env } = appStore();
-      yield* registerBoth(env);
-      const recorder = yield* recording({ [TRIGGER]: LIMITED, [SECOND_TRIGGER]: LIMITED });
-      const outcome = yield* fireRoutine(env).pipe(Effect.provide(recorder.layer));
-      const resuming = resumeWake(env).pipe(Effect.provide(recorder.layer));
-      yield* Ref.set(recorder.statuses, {});
-      yield* TestClock.adjust("1 hour");
-      yield* resuming;
-      const early = yield* triggersOf(recorder);
-      yield* TestClock.adjust("1 hour");
-      yield* resuming;
-      const late = yield* triggersOf(recorder);
+      const scene = yield* bothScene(env, {
+        statuses: { [TRIGGER]: LIMITED, [SECOND_TRIGGER]: LIMITED },
+      });
+      yield* reportBoth(scene, USAGE.roomy, USAGE.roomy);
+      const outcome = yield* scene.fire;
+      yield* scene.recover;
+      const early = yield* scene.resumeAfter("1 hour");
+      yield* scene.resumeAfter("1 hour");
+      const late = yield* scene.resumeAfter("5 minutes");
 
-      expect(outcome).toBe("held");
-      expect(early).toStrictEqual([TRIGGER, SECOND_TRIGGER]);
-      expect(late).toStrictEqual([TRIGGER, SECOND_TRIGGER, TRIGGER]);
+      expect({ outcome, early, late }).toStrictEqual({
+        outcome: "held",
+        early: [TRIGGER, SECOND_TRIGGER],
+        late: [TRIGGER, SECOND_TRIGGER, TRIGGER],
+      });
     }),
   ));
 
-test("起きた返事が無ければ、もう一方へ回す", ({ appStore }) =>
+test("起こして 10 分たっても依頼が未読なら、もう一方へ回す", ({ appStore }) =>
   timed(
     Effect.gen(function* passOn() {
       const { env } = appStore();
-      yield* registerBoth(env);
-      const recorder = yield* recording();
-      const resuming = resumeWake(env).pipe(Effect.provide(recorder.layer));
-      yield* fireRoutine(env).pipe(Effect.provide(recorder.layer));
-      yield* TestClock.adjust("9 minutes");
-      yield* resuming;
-      const waiting = yield* triggersOf(recorder);
-      yield* TestClock.adjust("1 minute");
-      yield* resuming;
-      const passed = yield* triggersOf(recorder);
+      const scene = yield* bothScene(env);
+      yield* reportBoth(scene, USAGE.roomy, USAGE.busyWeek);
+      yield* scene.fire;
+      const waiting = yield* scene.resumeAfter("9 minutes");
+      const passed = yield* scene.resumeAfter("1 minute");
 
-      expect(waiting).toStrictEqual([TRIGGER]);
-      expect(passed).toStrictEqual([TRIGGER, SECOND_TRIGGER]);
+      expect({ waiting, passed }).toStrictEqual({
+        waiting: [TRIGGER],
+        passed: [TRIGGER, SECOND_TRIGGER],
+      });
     }),
   ));
 
-test("起きた返事があれば、ほかを起こさない", ({ appStore }) =>
+test("依頼が読まれていれば、ほかを起こさない", ({ appStore }) =>
   timed(
-    Effect.gen(function* answer() {
+    Effect.gen(function* alreadyRead() {
       const { env } = appStore();
-      yield* registerBoth(env);
-      const recorder = yield* recording();
-      yield* fireRoutine(env).pipe(Effect.provide(recorder.layer));
-      const known = yield* answerRoutine(env, ACCOUNTS.first);
-      const unknown = yield* answerRoutine(env, "nobody");
-      yield* TestClock.adjust("1 hour");
-      yield* resumeWake(env).pipe(Effect.provide(recorder.layer));
-      const triggers = yield* triggersOf(recorder);
+      const scene = yield* bothScene(env, { isUnread: false });
+      yield* reportBoth(scene, USAGE.roomy, USAGE.busyWeek);
+      yield* scene.fire;
+      yield* scene.resumeAfter("10 minutes");
+      const fired = yield* scene.resumeAfter("1 hour");
 
-      expect([known, unknown]).toStrictEqual([true, false]);
-      expect(triggers).toStrictEqual([TRIGGER]);
+      expect(fired).toStrictEqual([TRIGGER]);
     }),
   ));
 
-test("だれも返事をしないときは、6 回で止める", ({ appStore }) =>
+test("だれも依頼を読まないときは、6 回で止める", ({ appStore }) =>
   timed(
     Effect.gen(function* giveUp() {
       const { env } = appStore();
-      yield* registerBoth(env);
-      const recorder = yield* recording();
-      yield* fireRoutine(env).pipe(Effect.provide(recorder.layer));
-      yield* Effect.forEach(
-        Arr.makeBy(ROUNDS, () => "10 minutes" as const),
-        (wait) =>
-          TestClock.adjust(wait).pipe(
-            Effect.andThen(resumeWake(env).pipe(Effect.provide(recorder.layer))),
-          ),
-        { concurrency: 1 },
-      );
-      const triggers = yield* triggersOf(recorder);
+      const scene = yield* bothScene(env);
+      yield* scene.fire;
+      yield* scene.resumeAfter("5 minutes").pipe(Effect.repeat({ times: ROUNDS }));
+      const fired = yield* scene.triggers;
 
-      expect(triggers).toHaveLength(FIRES);
+      expect(fired).toHaveLength(FIRES);
     }),
   ));

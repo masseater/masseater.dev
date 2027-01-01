@@ -52,5 +52,17 @@ const issuedBy = Effect.fn(function* issuedBy(
  */
 export const brokerIdToken = idToken;
 
+/** @hime5 repositories.broker-client.sending */
+type Sending = Readonly<{ path: string; oidc: string; body: string }>;
+
+/** @internal */
+export const sendToBroker = Effect.fn(function* sendToBroker({ path, oidc, body }: Sending) {
+  const post = HttpClientRequest.post(`${BROKER}${path}`).pipe(
+    HttpClientRequest.bearerToken(oidc),
+    HttpClientRequest.bodyText(body, "application/json"),
+  );
+  yield* send(post).pipe(Effect.retry(Schedule.recurs(RETRIES)));
+});
+
 /** @internal */
 export const issued = issuedBy;

@@ -86,12 +86,6 @@ type Request = Parameters<GitHubTokens["token"]>[number];
 
 type Answer = Awaited<ReturnType<GitHubTokens["token"]>>;
 
-/** @hime5 sundries.tools.github-token.test.unused-routine */
-const unusedRoutine: BrokerBindings["CLAUDE_ROUTINE"] = {
-  register: () => Promise.reject(new Error("unused")),
-  answer: () => Promise.reject(new Error("unused")),
-};
-
 /** @hime5 sundries.tools.github-token.test.unused-tailnet */
 const unusedTailnet: BrokerBindings["TAILNET"] = {
   join: () => Promise.reject(new Error("unused")),
@@ -133,7 +127,6 @@ const callWith = (tokens: GitHubTokens, input: unknown): ReturnType<typeof callT
     register: registerBrokerTools({
       ACCESS_OAUTH: unusedAccess,
       AGENT_GITHUB: tokens,
-      CLAUDE_ROUTINE: unusedRoutine,
       TAILNET: unusedTailnet,
     }),
     name: "mint_github_token",

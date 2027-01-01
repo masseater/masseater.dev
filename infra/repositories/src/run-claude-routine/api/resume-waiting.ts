@@ -1,11 +1,11 @@
 import { Effect } from "effect";
-import { layer as fetchHttpClient } from "effect/http/FetchHttpClient";
 
-import type { AppStoreEnv } from "#/api/index.ts";
 import { resumeWake } from "#/run-claude-routine/model/index.ts";
+import type { Desk } from "#/run-claude-routine/model/index.ts";
 
-export const resumeWaiting = (env: AppStoreEnv): Effect.Effect<void> =>
-  resumeWake(env).pipe(
-    Effect.provide(fetchHttpClient),
+import { runSending } from "./run-sending.ts";
+
+export const resumeWaiting = (desk: Desk): Effect.Effect<void> =>
+  Effect.promise(() => runSending(resumeWake(desk))).pipe(
     Effect.catchCause((cause) => Effect.logError("claude_routine.resume_failed", cause)),
   );

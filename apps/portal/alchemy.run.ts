@@ -1,6 +1,7 @@
 import { SecretsStore, Workers } from "@alchemy.run/cloudflare";
 import type { InferEnv } from "@alchemy.run/cloudflare";
 import type {
+  ClaudeRoutineRpc,
   CredentialStatusRpc,
   MoneyPortalRpc,
   SlidesRpc,
@@ -47,6 +48,7 @@ const upstreams = Effect.gen(function* upstreams() {
     MONEY: Workers.WorkerEntrypoint<MoneyPortalRpc>(watashi, "MoneyPortal"),
     SLIDES: Workers.WorkerEntrypoint<SlidesRpc>(sundries, "Slides"),
     CREDENTIALS: Workers.WorkerEntrypoint<CredentialStatusRpc>(broker, "CredentialStatus"),
+    CLAUDE_ROUTINE: Workers.WorkerEntrypoint<ClaudeRoutineRpc>(broker, "ClaudeRoutine"),
     MCP_ACCESS_CLIENT_ID,
     MCP_ACCESS_CLIENT_SECRET,
   };

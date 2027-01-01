@@ -1,4 +1,5 @@
 import type {
+  ClaudeRoutineRpc,
   CredentialStatusRpc,
   MoneyPortalRpc,
   SlidesRpc,
@@ -14,6 +15,7 @@ type BoundEnv = Omit<
   | "MONEY"
   | "SLIDES"
   | "CREDENTIALS"
+  | "CLAUDE_ROUTINE"
   | "MCP_ACCESS_CLIENT_ID"
   | "MCP_ACCESS_CLIENT_SECRET"
 > &
@@ -23,6 +25,7 @@ type BoundEnv = Omit<
     MONEY: Service<MoneyPortalRpc>;
     SLIDES: Service<SlidesRpc>;
     CREDENTIALS: Service<CredentialStatusRpc>;
+    CLAUDE_ROUTINE: Service<ClaudeRoutineRpc>;
     MCP_ACCESS_CLIENT_ID: SecretsStoreSecret;
     MCP_ACCESS_CLIENT_SECRET: SecretsStoreSecret;
   }>;

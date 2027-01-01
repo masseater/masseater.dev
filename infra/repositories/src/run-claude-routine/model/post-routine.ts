@@ -46,6 +46,7 @@ const restOf = ({ status, headers }: HttpClientResponse.HttpClientResponse): num
   );
 };
 
+/** @internal */
 export const postRoutine = (
   routine: Routine,
 ): Effect.Effect<Posted, never, HttpClient.HttpClient> =>

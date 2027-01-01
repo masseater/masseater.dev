@@ -1,3 +1,5 @@
+export { ClaudeRoutineSchema } from "#/register-claude/index.ts";
+export type { ClaudeRoutineRpc } from "#/register-claude/index.ts";
 export { CredentialStateSchema } from "#/list-credentials/index.ts";
 export type { CredentialStatusRpc } from "#/list-credentials/index.ts";
 export { BALANCE_SHEET_SECTION, FLOW_NODE_TYPE } from "#/read-money/index.ts";

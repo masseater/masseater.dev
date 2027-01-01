@@ -5,6 +5,7 @@ export {
   expandProfiles,
   grantBindings,
   EXPOSURE_GRANT_KEY,
+  USAGE_GRANT_KEY,
   HUB_SECRETS,
   PERMISSION_LEVELS,
 } from "./credential-grants.ts";
@@ -31,4 +32,4 @@ export {
 export type { Claims, VerifyError } from "./github-oidc.ts";
 export { refreshJwks } from "./github-jwks.ts";
 export { answeredAs, postRoute } from "./route-response.ts";
-export { brokerIdToken, issued } from "./broker-client.ts";
+export { brokerIdToken, issued, sendToBroker } from "./broker-client.ts";

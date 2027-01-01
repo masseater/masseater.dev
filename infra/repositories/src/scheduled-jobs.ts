@@ -4,8 +4,8 @@ import { Effect } from "effect";
 import { QUEUE_CRON } from "#/config/index.ts";
 import { sweepIssuedTokens } from "#/issue-cloudflare-token/index.ts";
 import { sweepAll } from "#/land-queued-pulls/index.ts";
-import { resumeWaiting } from "#/run-claude-routine/index.ts";
 
+import { resumeClaude } from "./claude-desk.ts";
 import type { CredentialBrokerEnv } from "./credential-broker-env.ts";
 import { hourlyJobs } from "./hourly-jobs.ts";
 import { queueMinter } from "./queue-minter.ts";
@@ -19,7 +19,7 @@ export const scheduledJobs = ({
   env,
 }: Scheduled): Effect.Effect<void, never, CloudflareOpContext> => {
   if (cron === QUEUE_CRON) {
-    return Effect.andThen(resumeWaiting(env), sweepAll({ env, minter: queueMinter(env) }));
+    return Effect.andThen(resumeClaude(env), sweepAll({ env, minter: queueMinter(env) }));
   }
   return Effect.andThen(sweepIssuedTokens(env.ACCOUNT_ID), hourlyJobs(env));
 };
