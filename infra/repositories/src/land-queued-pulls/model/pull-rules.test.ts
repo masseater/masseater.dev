@@ -41,15 +41,15 @@ const judged = (target: ReturnType<typeof pull>): Option.Option<string> =>
 
 test("only the latest result of each required check counts, and a pending run wins", () => {
   const entries = [
-    { name: "up-to-date", result: "FAILURE", at: "2026-11-27T00:00:01Z" },
-    { name: "up-to-date", result: "SUCCESS", at: "2026-11-27T00:00:02Z" },
+    { name: "pr-title", result: "FAILURE", at: "2026-11-27T00:00:01Z" },
+    { name: "pr-title", result: "SUCCESS", at: "2026-11-27T00:00:02Z" },
     { name: "other", result: "FAILURE", at: "2026-11-27T00:00:01Z" },
     { name: "verify", result: "SUCCESS", at: "2026-11-27T00:00:01Z" },
     { name: "verify", result: "PENDING", at: "2026-11-27T00:00:00Z" },
   ];
 
-  expect(latestChecks({ entries, required: new Set(["up-to-date", "verify"]) })).toStrictEqual([
-    { name: "up-to-date", result: "SUCCESS", at: "2026-11-27T00:00:02Z" },
+  expect(latestChecks({ entries, required: new Set(["pr-title", "verify"]) })).toStrictEqual([
+    { name: "pr-title", result: "SUCCESS", at: "2026-11-27T00:00:02Z" },
     { name: "verify", result: "PENDING", at: "2026-11-27T00:00:00Z" },
   ]);
 });
@@ -62,10 +62,10 @@ test("a conflict or a failed required check is a problem, a draft never is", () 
   const failed = {
     ...pull(SECOND),
     state: "BLOCKED",
-    checks: [{ name: "up-to-date", result: "FAILURE", at: "" }],
+    checks: [{ name: "pr-title", result: "FAILURE", at: "" }],
   };
 
-  expect(Option.getOrThrow(judged(failed))).toContain("`up-to-date`");
+  expect(Option.getOrThrow(judged(failed))).toContain("`pr-title`");
 
   const draft = { ...pull(THIRD), draft: true, state: "DIRTY" };
   const clean = pull(FOURTH);
@@ -119,9 +119,9 @@ test("a workspace whose name extends another is a different workspace", () => {
 });
 
 test("a job that is not completed is pending, a completed one carries its upper-cased conclusion", () => {
-  const running = checkOf({ name: "up-to-date", status: "in_progress", started_at: "t1" });
+  const running = checkOf({ name: "pr-title", status: "in_progress", started_at: "t1" });
   const finished = checkOf({
-    name: "up-to-date",
+    name: "pr-title",
     status: "completed",
     conclusion: "success",
     started_at: "t1",
@@ -130,8 +130,8 @@ test("a job that is not completed is pending, a completed one carries its upper-
   const unfinished = checkOf({ name: "verify", status: "queued" });
   const vanished = checkOf({ name: "verify", status: "completed", started_at: "t1" });
 
-  expect(running).toStrictEqual({ name: "up-to-date", result: "PENDING", at: "t1" });
-  expect(finished).toStrictEqual({ name: "up-to-date", result: "SUCCESS", at: "t2" });
+  expect(running).toStrictEqual({ name: "pr-title", result: "PENDING", at: "t1" });
+  expect(finished).toStrictEqual({ name: "pr-title", result: "SUCCESS", at: "t2" });
   expect(unfinished).toStrictEqual({ name: "verify", result: "PENDING", at: "" });
   expect(vanished).toStrictEqual({ name: "verify", result: "", at: "t1" });
 });

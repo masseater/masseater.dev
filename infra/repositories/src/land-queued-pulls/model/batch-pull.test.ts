@@ -32,7 +32,7 @@ const FIRST = 1;
 const SECOND = 2;
 
 /** @hime5 repositories.land-queued-pulls.batch-pull.test.required */
-const REQUIRED: ReadonlySet<string> = new Set(["up-to-date"]);
+const REQUIRED: ReadonlySet<string> = new Set(["pr-title"]);
 
 /** @hime5 repositories.land-queued-pulls.batch-pull.test.late */
 const LATE = BATCH_TIMEOUT + FIRST;
@@ -69,13 +69,13 @@ test("the title names every pull request", () => {
 });
 
 test("the batch passes when every required check succeeded", () => {
-  const checks = [{ name: "up-to-date", result: "SUCCESS", at: AT }];
+  const checks = [{ name: "pr-title", result: "SUCCESS", at: AT }];
 
   expect(verdictOf({ checks, required: REQUIRED, age: 0 }).status).toBe("passed");
 });
 
 test("the batch waits while a required check has not finished", () => {
-  const checks = [{ name: "up-to-date", result: "PENDING", at: AT }];
+  const checks = [{ name: "pr-title", result: "PENDING", at: AT }];
 
   expect(verdictOf({ checks, required: REQUIRED, age: 0 }).status).toBe("pending");
 });
@@ -85,7 +85,7 @@ test("the batch waits while the required check has not started", () => {
 });
 
 test("the batch fails when a check failed", () => {
-  const checks = [{ name: "up-to-date", result: "FAILURE", at: AT }];
+  const checks = [{ name: "pr-title", result: "FAILURE", at: AT }];
 
   expect(verdictOf({ checks, required: REQUIRED, age: 0 }).status).toBe("failed");
 });
