@@ -36,10 +36,10 @@ const statusOf = Effect.fn(function* statusOf(wake: Wake) {
     return STATUSES.accepted;
   }
   const outcome = yield* wake.fire;
-  if (outcome === "fired") {
-    return STATUSES.accepted;
+  if (outcome === "missing") {
+    return STATUSES.unavailable;
   }
-  return STATUSES.unavailable;
+  return STATUSES.accepted;
 });
 
 export const receiveWake = (wake: Wake): Effect.Effect<Response, Rejected> =>

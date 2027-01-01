@@ -59,7 +59,13 @@ it.effect("the server serves the credential tools that threads call", () =>
     const bindings = yield* unbound;
     const { text } = yield* listed(sundriesFactory(registerTools(bindings)));
     const missing = Arr.filter(
-      ["get_access_token", "mint_github_token", "join_tailnet", "register_claude_routine"],
+      [
+        "get_access_token",
+        "mint_github_token",
+        "join_tailnet",
+        "register_claude_routine",
+        "answer_claude_routine",
+      ],
       (name) => !Str.includes(`"${name}"`)(text),
     );
 

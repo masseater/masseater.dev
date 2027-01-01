@@ -67,7 +67,12 @@ test("署名が合わない通知は断る", () =>
     Effect.runPromise(received({ notify: ["claude"], phrase: "another phrase" })),
   ).rejects.toMatchObject({ reason: "the wake notice has no valid signature" }));
 
-test("ルーティンが起きなければ、送り直しを受けられるように失敗を返す", () =>
+test("受け口が 1 つも無ければ、送り直しを受けられるように失敗を返す", () =>
   expect(
-    Effect.runPromise(received({ notify: ["claude"], outcome: "rejected" })),
+    Effect.runPromise(received({ notify: ["claude"], outcome: "missing" })),
   ).resolves.toStrictEqual({ status: STATUSES.unavailable, fired: TIMES.once }));
+
+test("全部の受け口が休んでいるときは、預かって受け付ける", () =>
+  expect(
+    Effect.runPromise(received({ notify: ["claude"], outcome: "held" })),
+  ).resolves.toStrictEqual({ status: STATUSES.accepted, fired: TIMES.once }));
