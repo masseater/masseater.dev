@@ -134,7 +134,6 @@ const registerBoth = (env: AppStoreEnv): Effect.Effect<readonly boolean[]> =>
     { concurrency: 1 },
   );
 
-/** @hime5 repositories.claude-routine.test.usages */
 type Usages = Readonly<Record<string, typeof Windows.Type>>;
 
 /** @hime5 repositories.claude-routine.test.unread */
