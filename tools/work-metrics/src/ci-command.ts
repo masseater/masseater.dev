@@ -44,4 +44,8 @@ export const ciCommand = Command.make(
   "ci",
   { repo: repositoryFlag, workflow: workflowFlag, days: daysFlag, out: outFlag, top: topFlag },
   runCi,
+).pipe(
+  Command.withDescription(
+    "Downloads the ci.jsonl artifact of each recent run of a workflow and prints the time per queued, job, step, composite action and vp task span",
+  ),
 );

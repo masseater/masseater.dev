@@ -34,4 +34,8 @@ const runLint = Effect.fn(function* runLint(
  * @hime5 work-metrics.lint-command.lint-command
  * @internal
  */
-export const lintCommand = Command.make("lint", { dir: dirsFlag, out: outFlag }, runLint);
+export const lintCommand = Command.make("lint", { dir: dirsFlag, out: outFlag }, runLint).pipe(
+  Command.withDescription(
+    "Prints the time per lint rule from the spans that linters send to a collector",
+  ),
+);
