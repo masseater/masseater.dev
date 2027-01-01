@@ -88,6 +88,12 @@ const withTagOwners =
       return edited({ path: ["tagOwners", tag], value: owners })(current);
     });
 
+const eachGrant =
+  (edit: (grant: Grant) => (body: string) => string) =>
+  ({ grants }: PolicyEntries) =>
+  (body: string): string =>
+    Arr.reduce(grants, body, (current, grant) => edit(grant)(current));
+
 const withGrant =
   (grant: Grant) =>
   (current: string): string =>
@@ -106,10 +112,7 @@ const withGrant =
       },
     });
 
-const withGrants =
-  (entries: PolicyEntries) =>
-  (body: string): string =>
-    Arr.reduce(entries.grants, body, (current, grant) => withGrant(grant)(current));
+const withGrants = eachGrant(withGrant);
 
 export const ensureEntries =
   (entries: PolicyEntries) =>
@@ -128,10 +131,7 @@ const withoutGrant =
       }),
     );
 
-const withoutGrants =
-  (entries: PolicyEntries) =>
-  (body: string): string =>
-    Arr.reduce(entries.grants, body, (current, grant) => withoutGrant(grant)(current));
+const withoutGrants = eachGrant(withoutGrant);
 
 const withoutTagOwners =
   (entries: PolicyEntries) =>

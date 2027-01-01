@@ -1,13 +1,13 @@
 import { shownList, verbatim } from "@r_masseater/plover";
 import { Cluster, Link, Stack, Text, tones } from "@r_masseater/plover/ui";
-import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
+import { Array as Arr, Option, Schema, pipe } from "effect";
 import { Html } from "effect/ui/html";
 
 import { messages } from "#/config/index.ts";
 import { dayOf } from "#/model/index.ts";
-import { AppRoute } from "#/routes/index.ts";
+import { AppRoute, keywordArgs, keywordOf } from "#/routes/index.ts";
 import {
-  HitRow,
+  HitList,
   ReadDecks,
   SearchSlides,
   deckUrl,
@@ -15,7 +15,7 @@ import {
   tagsOf,
   withTag,
 } from "#/slide/index.ts";
-import type { DeckValue, HitValue } from "#/slide/index.ts";
+import type { DeckValue } from "#/slide/index.ts";
 import {
   Card,
   Chip,
@@ -33,19 +33,9 @@ const ACTION = AppRoute.print(AppRoute.Slides({ search: {} }));
 /** @hime5 portal.slides-page.no-args */
 const NO_ARGS = {} as const;
 
-const keywordOf = (keyword: string | undefined): Option.Option<string> =>
-  pipe(Option.fromUndefinedOr(keyword), Option.filter(Str.isNonEmpty));
-
 const decksArgs = (keyword: string | undefined): typeof NO_ARGS | undefined =>
   pipe(
     Option.liftPredicate(NO_ARGS, () => Option.isNone(keywordOf(keyword))),
-    Option.getOrUndefined,
-  );
-
-const hitsArgs = (keyword: string | undefined): Readonly<{ keyword: string }> | undefined =>
-  pipe(
-    keywordOf(keyword),
-    Option.map((found) => ({ keyword: found })),
     Option.getOrUndefined,
   );
 
@@ -135,19 +125,6 @@ const DeckList = <Msg>({
   );
 };
 
-const HitList = <Msg>({
-  html,
-  hits,
-}: Readonly<{ html: Html.H<Msg>; hits: readonly HitValue[] }>): ReturnType<
-  Html.H<Msg>["ul"]["attr"]
-> =>
-  RowList({ html, label: messages.text("slidesPageHits") }).children(
-    pipe(
-      hits,
-      Arr.map((hit) => HitRow({ html, hit })),
-    ),
-  );
-
 /** @stability experimental */
 export const SlidesPage = Html.component({
   name: "SlidesPage",
@@ -161,7 +138,7 @@ export const SlidesPage = Html.component({
     },
     hits: {
       query: SearchSlides,
-      args: ({ props }) => hitsArgs(props.route.search.keyword),
+      args: ({ props }) => keywordArgs(props.route.search.keyword),
     },
   },
 }).make({
@@ -186,7 +163,7 @@ export const SlidesPage = Html.component({
         onSome: () =>
           shownList(html, html.queries.hits, {
             empty: messages.text("slidesPageNoHits"),
-            ready: (hits) => HitList({ html, hits }),
+            ready: (hits) => HitList({ html, hits, label: messages.text("slidesPageHits") }),
           }),
       }),
     );

@@ -1,7 +1,7 @@
 import { isIsoDate } from "@r_masseater/quinvaro";
 import { DateTime, Effect, Option, Result, String as Str, pipe } from "effect";
 
-import { MONTH } from "#/calendar.ts";
+import { MONTH, monthEnd } from "#/calendar.ts";
 
 /** @hime5 watashi-mcp.life-time.precisions-by-name */
 const PRECISION = {
@@ -141,20 +141,6 @@ export const timeOut = (stored: string): TimeOut => {
   return { date: stored, precision: precisionOf(stored) };
 };
 
-const lastDayOfMonth = (month: string): string =>
-  pipe(
-    DateTime.make(`${month}-${FIRST_DAY}T00:00:00Z`),
-    Option.map((start) =>
-      pipe(
-        start,
-        DateTime.add({ months: 1 }),
-        DateTime.add({ days: -1 }),
-        DateTime.formatIsoDateUtc,
-      ),
-    ),
-    Option.getOrElse(() => `${month}-${LAST_DAY}`),
-  );
-
 export const dayRangeOf = (stored: string): DayRange => {
   if (isInstant(stored)) {
     const day = jstDayOf(stored);
@@ -168,7 +154,7 @@ export const dayRangeOf = (stored: string): DayRange => {
     };
   }
   if (precision === "month") {
-    return { start: `${stored}-${FIRST_DAY}`, end: lastDayOfMonth(stored) };
+    return { start: `${stored}-${FIRST_DAY}`, end: monthEnd(stored) };
   }
   return { start: stored, end: stored };
 };

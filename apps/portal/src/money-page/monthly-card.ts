@@ -17,6 +17,7 @@ import { messages } from "#/config/index.ts";
 import {
   MONEY_LABELS,
   MonthBars,
+  barLegend,
   moneyLine,
   signedYen,
   hasMovement,
@@ -32,8 +33,7 @@ import { MonthlyTable } from "./monthly-table.ts";
 type LocalizedText = ReturnType<typeof verbatim>;
 
 const legend = (): readonly LegendItem[] => [
-  { key: "income", label: MONEY_LABELS.income(), series: "income", shape: "swatch" },
-  { key: "expense", label: MONEY_LABELS.expense(), series: "expense", shape: "swatch" },
+  ...barLegend(),
   { key: "balance", label: MONEY_LABELS.balance(), series: "balance", shape: "bar" },
 ];
 

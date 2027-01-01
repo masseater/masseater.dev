@@ -1,14 +1,13 @@
 import { shown } from "@r_masseater/plover";
 import type { verbatim } from "@r_masseater/plover";
 import { Grid, Stack, Text } from "@r_masseater/plover/ui";
-import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
+import { Array as Arr, Option, Schema, pipe } from "effect";
 import type { AsyncResult } from "effect/reactivity";
 import type { View } from "effect/ui";
 import { Html } from "effect/ui/html";
 
-import { AppRoute } from "#/routes/index.ts";
-import { HitRow, SearchSlides } from "#/slide/index.ts";
-import type { HitValue } from "#/slide/index.ts";
+import { AppRoute, keywordArgs, keywordOf } from "#/routes/index.ts";
+import { HitList, SearchSlides } from "#/slide/index.ts";
 import { RowList, SearchField, Section, messages } from "#/ui/index.ts";
 import { LifeList, MemoRow, ReadMemos, ReadRecords } from "#/watashi/index.ts";
 import type { MemoValue } from "#/watashi/index.ts";
@@ -17,15 +16,6 @@ type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @hime5 portal.search-page.action */
 const ACTION = AppRoute.print(AppRoute.Search({ search: {} }));
-
-const keywordOf = (keyword: string | undefined): Option.Option<string> =>
-  Option.filter(Option.fromUndefinedOr(keyword), Str.isNonEmpty);
-
-const argsOf = (keyword: string | undefined): { keyword: string } | undefined =>
-  keywordOf(keyword).pipe(
-    Option.map((word) => ({ keyword: word })),
-    Option.getOrUndefined,
-  );
 
 const countMeta = (count: number): LocalizedText => messages.text("itemCount", { count });
 
@@ -62,17 +52,6 @@ const MemoList = <Msg>(
     ),
   );
 
-const HitList = <Msg>(
-  html: Html.H<Msg>,
-  hits: readonly HitValue[],
-): ReturnType<Html.H<Msg>["ul"]["attr"]> =>
-  RowList({ html, label: messages.text("searchPageSlides") }).children(
-    pipe(
-      hits,
-      Arr.map((hit) => HitRow({ html, hit })),
-    ),
-  );
-
 const Results = <Msg>({
   html,
   children,
@@ -82,6 +61,12 @@ const Results = <Msg>({
 }>): ReturnType<Html.H<Msg>["div"]["attr"]> =>
   Grid(html.div, { gap: "lg", min: "md" }).children(...children);
 
+const searchArgs = ({
+  props,
+}: Readonly<{
+  props: Readonly<{ route: Readonly<{ search: Readonly<{ keyword?: string | undefined }> }> }>;
+}>): ReturnType<typeof keywordArgs> => keywordArgs(props.route.search.keyword);
+
 /** @stability experimental */
 export const SearchPage = Html.component({
   name: "SearchPage",
@@ -89,9 +74,9 @@ export const SearchPage = Html.component({
   model: Schema.Struct({}),
   message: Schema.Never,
   queries: {
-    records: { query: ReadRecords, args: ({ props }) => argsOf(props.route.search.keyword) },
-    memos: { query: ReadMemos, args: ({ props }) => argsOf(props.route.search.keyword) },
-    slides: { query: SearchSlides, args: ({ props }) => argsOf(props.route.search.keyword) },
+    records: { query: ReadRecords, args: searchArgs },
+    memos: { query: ReadMemos, args: searchArgs },
+    slides: { query: SearchSlides, args: searchArgs },
   },
 }).make({
   init: () => ({}),
@@ -132,7 +117,7 @@ export const SearchPage = Html.component({
                 title: messages.text("searchPageSlides"),
                 result: html.queries.slides,
                 count: Arr.length,
-                list: (hits) => HitList(html, hits),
+                list: (hits) => HitList({ html, hits, label: messages.text("searchPageSlides") }),
               }),
             ],
           }),

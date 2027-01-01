@@ -21,4 +21,4 @@ export { spansOf } from "./month-spans.ts";
 /** @stability experimental */
 export { MoneyLink } from "./money-link.ts";
 /** @stability experimental */
-export { MONEY_LABELS, MonthBars, moneyLine, monthLines } from "./month-bars.ts";
+export { MONEY_LABELS, MonthBars, barLegend, moneyLine, monthLines } from "./month-bars.ts";

@@ -126,12 +126,16 @@ const classOf = (row: Memory): Body => ({
   ...groupOf(row),
 });
 
-export const memoryItem = (row: Memory): Body => ({
+const headOf = (row: Memory): Body => ({
   ref: `memory:${row.id}`,
   store: "memory",
   project: row.project,
   name: row.name,
   description: row.description,
+});
+
+export const memoryItem = (row: Memory): Body => ({
+  ...headOf(row),
   content: row.content,
   evidence: evidenceOf(row),
   sources: sourcesOf(row),
@@ -141,11 +145,7 @@ export const memoryItem = (row: Memory): Body => ({
 });
 
 export const indexItem = (row: Memory): Body => ({
-  ref: `memory:${row.id}`,
-  store: "memory",
-  project: row.project,
-  name: row.name,
-  description: row.description,
+  ...headOf(row),
   ...classOf(row),
   updatedAt: timeOut(row.updatedAt),
 });

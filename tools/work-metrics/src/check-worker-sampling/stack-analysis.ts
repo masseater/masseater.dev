@@ -199,17 +199,6 @@ const isLocalAlchemySpecifier = (specifier: string): boolean => {
   return Str.startsWith(ALCHEMY_PREFIX)(base) && Str.endsWith(TS_SUFFIX)(base);
 };
 
-const firstNonSpreadArg = (call: CallExprNode): Option.Option<ExprNode> =>
-  pipe(
-    Arr.get(call.arguments, ZERO),
-    Option.flatMap((arg) => {
-      if (arg.type === "SpreadElement") {
-        return Option.none();
-      }
-      return Option.some(arg);
-    }),
-  );
-
 const workerFromCall = (
   node: CallExprNode,
   bindings: ReadonlyMap<string, ExprNode>,
@@ -239,7 +228,7 @@ const inspectStackCall = (
     }
   }
   const isTracing = isIdentifierCallee(node, "withWorkersTracing");
-  const optionsObj = resolveObject(firstNonSpreadArg(node), bindings);
+  const optionsObj = resolveObject(nonSpreadArgAt(node, ZERO), bindings);
   const hasRates = isTracing && hasSamplingRateInOptions(optionsObj, bindings);
   return {
     traced,
