@@ -1,4 +1,4 @@
-import { Effect, Logger, Option, References } from "effect";
+import { Effect, Logger, Option, References, String as Str } from "effect";
 import { http } from "msw/http";
 import { setupServer } from "msw/node";
 import { afterAll, afterEach, beforeAll, expect, test, vi } from "vite-plus/test";
@@ -78,6 +78,32 @@ test("a repository with open pull requests but no queue workflow is skipped and 
       expect(errors).not.toHaveBeenCalled();
     }),
   ));
+
+test.for(["pr-title.yml", "update-branches.yml"])(
+  "a public repository that has %s is swept",
+  (workflow, { appStore }) =>
+    Effect.runPromise(
+      Effect.gen(function* joined() {
+        network.use(
+          http.get(`${API}/installation/repositories`, () => installation.clone()),
+          http.get(`${API}${REPOSITORY}/contents/*`, ({ request }) => {
+            if (Str.endsWith(workflow)(request.url)) {
+              return Response.json({ name: workflow });
+            }
+            return Response.json({ message: "Not Found" }, { status: NOT_FOUND });
+          }),
+        );
+        const { env } = appStore({
+          "queue_lease:1": `{"until":${String(FAR_FUTURE)},"holder":${String(HOLDER)}}`,
+        });
+        const swept = yield* sweepQueues({ token: TOKEN, env });
+
+        expect(swept).toStrictEqual([
+          { repositoryId: "1", outcome: { landed: [], waitUntil: Option.none() } },
+        ]);
+      }),
+    ),
+);
 
 test("a repository whose queue workflow GitHub fails to look up is named in a warning, and the sweep goes on", ({
   appStore,

@@ -1,5 +1,5 @@
 import type { Octokit } from "@octokit/rest";
-import { Array as Arr, Effect, pipe } from "effect";
+import { Array as Arr, Effect, Option, pipe } from "effect";
 
 import type { AppStoreEnv } from "#/api/index.ts";
 import { OWNER } from "#/credential/index.ts";
@@ -9,8 +9,11 @@ import { landRepository } from "./land-repository.ts";
 import { NOT_FOUND, PAGE_SIZE, clientOf, github } from "./scope.ts";
 import type { Target } from "./scope.ts";
 
-/** @hime5 repositories.queue-sweep.queue-workflow */
-const QUEUE_WORKFLOW = ".github/workflows/update-branches.yml";
+/** @hime5 repositories.queue-sweep.queue-workflows */
+const QUEUE_WORKFLOWS = [
+  ".github/workflows/pr-title.yml",
+  ".github/workflows/update-branches.yml",
+] as const;
 
 /** @hime5 repositories.queue-sweep.none-open */
 const NONE_OPEN = 0;
@@ -48,13 +51,22 @@ const orUnswept =
       ),
     );
 
-const hasQueue = (client: Octokit, repo: string): Effect.Effect<boolean> =>
-  github(() => client.rest.repos.getContent({ owner: OWNER, repo, path: QUEUE_WORKFLOW })).pipe(
+const hasFile = (
+  client: Octokit,
+  repo: string,
+  path: string,
+): Effect.Effect<boolean, GitHubRequestFailed> =>
+  github(() => client.rest.repos.getContent({ owner: OWNER, repo, path })).pipe(
     Effect.as(true),
     Effect.catchIf(
       (failure) => failure.status === NOT_FOUND,
       () => Effect.succeed(false),
     ),
+  );
+
+const hasQueue = (client: Octokit, repo: string): Effect.Effect<boolean> =>
+  Effect.findFirst(QUEUE_WORKFLOWS, (path) => hasFile(client, repo, path)).pipe(
+    Effect.map(Option.isSome),
     orUnswept(repo),
   );
 

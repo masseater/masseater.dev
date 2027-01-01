@@ -32,7 +32,7 @@ const pull = (number: number): PullRequest => ({
 const BATCH_NUMBER = 99;
 
 /** @hime5 repositories.land-batch.test.passed */
-const PASSED = [{ name: "up-to-date", result: "SUCCESS", at: "2026-11-27T00:10:00Z" }];
+const PASSED = [{ name: "pr-title", result: "SUCCESS", at: "2026-11-27T00:10:00Z" }];
 
 /** @hime5 repositories.land-batch.test.built */
 type Built = Readonly<{ members: readonly PullRequest[]; checks: Batch["checks"] }>;
@@ -245,7 +245,7 @@ const DEFAULTS: Options = {
 };
 
 /** @hime5 repositories.land-batch.test.required */
-const REQUIRED: ReadonlySet<string> = new Set(["up-to-date"]);
+const REQUIRED: ReadonlySet<string> = new Set(["pr-title"]);
 
 /** @hime5 repositories.land-batch.test.context */
 const CONTEXT = { defaultBranch: MAIN, redMain: false, required: REQUIRED };
@@ -284,10 +284,10 @@ const ONE = 1;
 const AT = "2026-11-27T00:10:00Z";
 
 /** @hime5 repositories.land-batch.test.red */
-const RED = [{ name: "up-to-date", result: "FAILURE", at: AT }];
+const RED = [{ name: "pr-title", result: "FAILURE", at: AT }];
 
 /** @hime5 repositories.land-batch.test.running */
-const RUNNING = [{ name: "up-to-date", result: "PENDING", at: AT }];
+const RUNNING = [{ name: "pr-title", result: "PENDING", at: AT }];
 
 test("ready pull requests are tested together as one batch before anything lands", () =>
   check(
