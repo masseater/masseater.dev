@@ -313,8 +313,8 @@ catalogs:
       specifier: 0.1.2
       version: 0.1.2
     '@r_masseater/msch':
-      specifier: 0.216.12
-      version: 0.216.12
+      specifier: 0.216.13
+      version: 0.216.13
     '@r_masseater/node-repo':
       specifier: 0.21.3
       version: 0.21.3
@@ -550,7 +550,7 @@ importers:
         version: 0.303.0(@opentelemetry/api@1.10.0)(supports-color@10.2.2)
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.216.12(3eca33a0fc8fab3827b58387d8a72d17)
+        version: 0.216.13(3eca33a0fc8fab3827b58387d8a72d17)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
         version: 0.23.2(9247372749c7ff219eae0f1d80dcf045)
@@ -1811,7 +1811,7 @@ importers:
         version: link:../../libs/public-checkouts
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.216.12(3eca33a0fc8fab3827b58387d8a72d17)
+        version: 0.216.13(3eca33a0fc8fab3827b58387d8a72d17)
       '@r_masseater/node-repo':
         specifier: 'catalog:'
         version: 0.21.3(@effect/platform-node-shared@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)))(@effect/sql-sqlite-node@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)))(@r_masseater/quinvaro@0.5.5(@r_masseater/glossary@0.2.3)(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(minimatch@11.0.31))(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(string-width@9.0.0)
@@ -4573,8 +4573,8 @@ packages:
       srvx:
         optional: true
 
-  '@r_masseater/msch@0.216.12':
-    resolution: {integrity: sha512-5jCThCRD5Vzp/PwS/cq8hMJP9l81D8BN8/znA/91ZWuzWvIIWMliAqJ/c3ZqTlAp6yJNilyPkbDUI8fpdeFCvQ==}
+  '@r_masseater/msch@0.216.13':
+    resolution: {integrity: sha512-oltAhSgBAN6KDb/Lg+IcOUVXRLrv182EILmpT2Sxps5iQdnN5oM5QGuWwjlBCRKZibAG9mOxGvxiKimVMP4wBw==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
@@ -12832,7 +12832,7 @@ snapshots:
       '@r_masseater/node-repo': 0.21.3(@effect/platform-node-shared@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)))(@effect/sql-sqlite-node@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)))(@r_masseater/quinvaro@0.5.5(@r_masseater/glossary@0.2.3)(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(minimatch@11.0.31))(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(string-width@9.0.0)
       srvx: 1.0.11
 
-  '@r_masseater/msch@0.216.12(3eca33a0fc8fab3827b58387d8a72d17)':
+  '@r_masseater/msch@0.216.13(3eca33a0fc8fab3827b58387d8a72d17)':
     dependencies:
       '@commitlint/config-conventional': 21.3.0
       '@effect/platform-node-shared': 4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))
