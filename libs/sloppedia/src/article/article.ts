@@ -1,6 +1,6 @@
+import { isIsoDate } from "@r_masseater/quinvaro";
 import {
   Array as Arr,
-  DateTime,
   Effect,
   Option,
   Order,
@@ -9,9 +9,6 @@ import {
   String as Str,
   pipe,
 } from "effect";
-
-const isIsoDate = (value: string): boolean =>
-  Option.exists(DateTime.make(value), (dateTime) => DateTime.formatIsoDateUtc(dateTime) === value);
 
 /** @hime5 sloppedia.article.date-string-schema */
 const DateString = Schema.String.check(

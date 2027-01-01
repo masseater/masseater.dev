@@ -1,15 +1,15 @@
-import { expect, it } from "@effect/vitest";
+import { expect, it } from "vite-plus/test";
 
-import { markdownOf } from "./profile.ts";
+import { profileMarkdown } from "./profile.ts";
 
-/** @hime5 portal.profile.test.plan */
+/** @hime5 user-md.profile.test.plan */
 const PLAN = 26;
 
-/** @hime5 portal.profile.test.writing */
+/** @hime5 user-md.profile.test.writing */
 const WRITING = 118;
 
 it("小見出しの行を節の行の後に ### で書く", () => {
-  const markdown = markdownOf([
+  const markdown = profileMarkdown([
     { title: "Summary", lines: [{ text: "The owner builds tools.", refs: [] }] },
     {
       title: "How to work with me",

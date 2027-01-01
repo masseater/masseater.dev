@@ -408,6 +408,9 @@ catalogs:
     mdast-util-mdx-jsx:
       specifier: 3.2.2
       version: 3.2.2
+    mdast-util-to-string:
+      specifier: 4.0.0
+      version: 4.0.0
     miniflare:
       specifier: 5.20261217.1
       version: 5.20261217.1
@@ -667,12 +670,18 @@ importers:
       '@masseater.dev/portal-protocol':
         specifier: workspace:*
         version: link:../../libs/portal-protocol
+      '@masseater.dev/user-md':
+        specifier: workspace:*
+        version: link:../../libs/user-md
       '@masseater.dev/watashi-protocol':
         specifier: workspace:*
         version: link:../../libs/watashi-protocol
       '@r_masseater/plover':
         specifier: 'catalog:'
         version: 0.12.4(67f5f187cd5552b7fa7efb3f41a1300d)
+      '@r_masseater/quinvaro':
+        specifier: 'catalog:'
+        version: 0.5.5(@r_masseater/glossary@0.2.3)(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(minimatch@11.0.31)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
         version: 0.23.2(9247372749c7ff219eae0f1d80dcf045)
@@ -1078,6 +1087,9 @@ importers:
       '@masseater.dev/portal-protocol':
         specifier: workspace:*
         version: link:../../libs/portal-protocol
+      '@masseater.dev/user-md':
+        specifier: workspace:*
+        version: link:../../libs/user-md
       '@masseater.dev/watashi-protocol':
         specifier: workspace:*
         version: link:../../libs/watashi-protocol
@@ -1111,6 +1123,9 @@ importers:
       fastest-levenshtein:
         specifier: 'catalog:'
         version: 1.0.16
+      mdast-util-to-string:
+        specifier: 'catalog:'
+        version: 4.0.0
       parse5:
         specifier: 'catalog:'
         version: 8.1.1
@@ -1184,6 +1199,9 @@ importers:
       '@r_masseater/cloudflare-site':
         specifier: 'catalog:'
         version: 0.7.5(567aef1fe58e666e007802d8fe86afc4)
+      '@r_masseater/quinvaro':
+        specifier: 'catalog:'
+        version: 0.5.5(@r_masseater/glossary@0.2.3)(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(minimatch@11.0.31)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
         version: 0.23.2(9247372749c7ff219eae0f1d80dcf045)
@@ -1288,6 +1306,9 @@ importers:
       '@r_masseater/node-repo':
         specifier: 'catalog:'
         version: 0.21.3(@effect/platform-node-shared@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)))(@effect/sql-sqlite-node@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)))(@r_masseater/quinvaro@0.5.5(@r_masseater/glossary@0.2.3)(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(minimatch@11.0.31))(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(string-width@9.0.0)
+      '@r_masseater/quinvaro':
+        specifier: 'catalog:'
+        version: 0.5.5(@r_masseater/glossary@0.2.3)(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(minimatch@11.0.31)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
         version: 0.23.2(9247372749c7ff219eae0f1d80dcf045)
@@ -1516,6 +1537,9 @@ importers:
       '@r_masseater/plover':
         specifier: 'catalog:'
         version: 0.12.4(67f5f187cd5552b7fa7efb3f41a1300d)
+      '@r_masseater/quinvaro':
+        specifier: 'catalog:'
+        version: 0.5.5(@r_masseater/glossary@0.2.3)(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(minimatch@11.0.31)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
         version: 0.23.2(9247372749c7ff219eae0f1d80dcf045)
@@ -1543,6 +1567,19 @@ importers:
       vite:
         specifier: 'catalog:'
         version: '@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.2)(yaml@2.9.1)'
+      vite-plus:
+        specifier: catalog:stack
+        version: 1.12.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.13(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.2)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.2))(playwright@1.66.1)(publint@0.3.25)(typescript@7.1.2)(yaml@2.9.1)
+
+  libs/user-md:
+    dependencies:
+      effect:
+        specifier: catalog:stack
+        version: 4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)
+    devDependencies:
+      '@r_masseater/workers-otel':
+        specifier: 'catalog:'
+        version: 0.23.2(9247372749c7ff219eae0f1d80dcf045)
       vite-plus:
         specifier: catalog:stack
         version: 1.12.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.13(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.2)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.2))(playwright@1.66.1)(publint@0.3.25)(typescript@7.1.2)(yaml@2.9.1)

@@ -1,9 +1,10 @@
+import { profileMarkdown } from "@masseater.dev/user-md";
 import { settled, shown } from "@r_masseater/plover";
 import { Option, Schema } from "effect";
 import { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/routes/index.ts";
-import { ReadProfile, markdownOf, sectionsOf } from "#/watashi/index.ts";
+import { ReadProfile, sectionsOf } from "#/watashi/index.ts";
 
 import { CopyProfile, WaitBeforeClear } from "./copy-profile.ts";
 import { ProfileLayout } from "./profile-layout.ts";
@@ -32,7 +33,7 @@ export const ProfilePage = Html.component({
         Option.match({
           onNone: () => step.model,
           onSome: (profile) => {
-            const markdown = markdownOf(sectionsOf(step.props.route.search)(profile));
+            const markdown = profileMarkdown(sectionsOf(step.props.route.search)(profile));
             return step
               .evolve({ notice: CLEARED, turn: (turn) => turn + NEXT })
               .run(CopyProfile.make({ markdown }));

@@ -60,6 +60,7 @@ catalog:
   "@shikijs/rehype": 4.8.3
   "@types/hast": 3.0.5
   mdast-util-mdx-jsx: 3.2.2
+  mdast-util-to-string: 4.0.0
   remark-frontmatter: 5.0.0
   remark-gfm: 4.0.1
   remark-mdx-frontmatter: 6.0.0

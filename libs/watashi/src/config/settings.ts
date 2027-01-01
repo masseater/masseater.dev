@@ -1,5 +1,6 @@
 import { CONVERSATION_SOURCES, SITE_ORIGIN } from "@masseater.dev/watashi-protocol";
-import { Config, String as Str } from "effect";
+import { trimSlashes } from "@r_masseater/quinvaro";
+import { Config } from "effect";
 import type { Option, Redacted } from "effect";
 
 type ConversationSource = (typeof CONVERSATION_SOURCES)[number];
@@ -52,18 +53,10 @@ const home = Config.String("WATASHI_HOME").pipe(
   Config.orElse(() => configDirectory.pipe(Config.map((directory) => `${directory}/watashi`))),
 );
 
-const withoutTrailingSlashes = (value: string): string => {
-  let result = value;
-  while (Str.endsWith("/")(result)) {
-    result = Str.takeLeft(result.length - "/".length)(result);
-  }
-  return result;
-};
-
 /** @hime5 watashi.settings.url */
 const url = Config.String("WATASHI_URL").pipe(
   Config.withDefault(SITE_ORIGIN),
-  Config.map(withoutTrailingSlashes),
+  Config.map(trimSlashes({ trailing: true })),
 );
 
 /** @hime5 watashi.settings.service */

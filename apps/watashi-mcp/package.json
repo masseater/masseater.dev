@@ -17,6 +17,7 @@
     "@effect/sql-d1": "catalog:",
     "@masseater.dev/mcp-tool-call": "workspace:*",
     "@masseater.dev/portal-protocol": "workspace:*",
+    "@masseater.dev/user-md": "workspace:*",
     "@masseater.dev/watashi-protocol": "workspace:*",
     "@modelcontextprotocol/server": "catalog:",
     "@r_masseater/plover": "catalog:",
@@ -28,6 +29,7 @@
     "drizzle-orm": "catalog:stack",
     "effect": "catalog:stack",
     "fastest-levenshtein": "catalog:",
+    "mdast-util-to-string": "catalog:",
     "parse5": "catalog:",
     "remark-parse": "catalog:",
     "unified": "catalog:"

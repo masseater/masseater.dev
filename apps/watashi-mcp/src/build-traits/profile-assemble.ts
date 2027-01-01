@@ -1,3 +1,4 @@
+import { scopeTitle } from "@masseater.dev/user-md";
 import { Array as Arr, HashSet, Option, Record as Rec, String as Str, pipe } from "effect";
 
 import type { ProfileSection, ProfileTopic } from "#/owner-profile/index.ts";
@@ -30,9 +31,6 @@ const KEEP_WEIGHT = 3;
 /** @hime5 watashi-mcp.profile-assemble.other-topic */
 const OTHER_TOPIC = "Other";
 
-/** @hime5 watashi-mcp.profile-assemble.scope-mark */
-const SCOPE_MARK = "In ";
-
 /** @hime5 watashi-mcp.profile-assemble.shared-titles */
 const SHARED_TITLES = {
   limits: "Hard limits",
@@ -60,11 +58,13 @@ const placedWeight = sumOf((placed: Placed) => placed.weight);
 
 const groupWeight = (group: Group): number => placedWeight(group.placed);
 
-const scopeTitle = (repo: string): string => `${SCOPE_MARK}${Str.trim(repo)}`;
-
 const titleOfRule = (section: RuleSection, repo: string): Option.Option<string> => {
   if (section === RULE_SECTION.repo) {
-    return pipe(Option.liftPredicate(repo, Str.isNonEmpty), Option.map(scopeTitle));
+    return pipe(
+      Option.liftPredicate(repo, Str.isNonEmpty),
+      Option.map(Str.trim),
+      Option.map(scopeTitle),
+    );
   }
   if (section === RULE_SECTION.who) {
     return Option.none();
