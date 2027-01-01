@@ -5,7 +5,7 @@ import { run } from "@r_masseater/node-repo/process";
 import { Array as Arr, Console, Effect, Schema, String as Str, pipe } from "effect";
 import { Command } from "effect/cli";
 
-import { ORDINARY_NAMES } from "#/config/index.ts";
+import { HIDES, ORDINARY_NAMES } from "#/config/index.ts";
 import { installedRepositories } from "#/manage-repositories/index.ts";
 import { patternsOf } from "#/private-name-patterns.ts";
 
@@ -61,7 +61,9 @@ const privateRegex = Effect.gen(function* privateRegex() {
   yield* Effect.forEach(hidden, ({ name }) => mask(name), { concurrency: 1, discard: true });
   return pipe(
     hidden,
-    Arr.flatMap(({ id, name }) => patternsOf({ name, ordinary: ORDINARY_NAMES.has(id) })),
+    Arr.flatMap(({ id, name }) =>
+      patternsOf({ name, ordinary: ORDINARY_NAMES.has(id) || HIDES.has(id) }),
+    ),
     Arr.join("|"),
   );
 });

@@ -15,6 +15,7 @@ import type { ConfigError } from "effect/Config";
 
 import {
   ARCHIVES,
+  HIDES,
   PREFIX,
   RENAMES,
   REQUIRED_WORKFLOWS,
@@ -24,6 +25,7 @@ import {
 } from "./src/config/index.ts";
 import {
   OWNER,
+  hide,
   isProtected,
   repositories,
   settingsOf,
@@ -61,7 +63,7 @@ const PUBLIC_PROFILES: Profiles = {
       "Read-only Discord MCP server with semantic search, hosted on Cloudflare. Self-hostable.",
     homepage: "https://mirucord.masseater.dev",
   },
-  "ai-produced": {
+  pelgorna: {
     description:
       "An experiment on whether an AI can make a song by following the same steps as a Vocaloid producer",
   },
@@ -320,6 +322,7 @@ const github: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: 
   },
   Effect.gen(function* stack() {
     yield* unarchive(UNARCHIVES);
+    yield* hide(HIDES);
     const managed = yield* repositories;
     yield* Effect.forEach(
       targetsOf(PLAN, managed),
