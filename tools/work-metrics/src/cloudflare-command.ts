@@ -221,4 +221,6 @@ export const cloudflareCommand = Command.make(
   "cloudflare",
   { days: daysFlag, since: sinceFlag, out: outFlag },
   runCloudflare,
+).pipe(
+  Command.withDescription("Prints the usage of the Cloudflare account per resource and meter"),
 );

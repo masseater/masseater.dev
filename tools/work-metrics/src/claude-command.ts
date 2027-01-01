@@ -43,4 +43,8 @@ const runClaude = Effect.fn(function* runClaude(input: Readonly<{ dir: string; o
  * @hime5 work-metrics.claude-command.claude-command
  * @internal
  */
-export const claudeCommand = Command.make("claude", { dir: dirFlag, out: outFlag }, runClaude);
+export const claudeCommand = Command.make("claude", { dir: dirFlag, out: outFlag }, runClaude).pipe(
+  Command.withDescription(
+    "Prints the tokens, cost and failed tool calls per session from the telemetry that Claude Code exports",
+  ),
+);

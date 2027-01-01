@@ -41,4 +41,4 @@ export const translationsCommand = Command.make(
   "translations",
   { repo: repoFlag, days: daysFlag, out: outFlag },
   runTranslations,
-);
+).pipe(Command.withDescription("Lists the hand fixes made to PLaMo translations"));
