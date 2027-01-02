@@ -1,7 +1,7 @@
 import { expect, it } from "@effect/vitest";
 import { Effect, Exit } from "effect";
 
-import { parseSettings } from "./parse-settings.ts";
+import { maskedPartsOf, parseSettings } from "./parse-settings.ts";
 
 it.effect("reads every NAME=value and keeps the later equals signs in the value", () =>
   Effect.gen(function* readsSettings() {
@@ -26,3 +26,12 @@ it.effect("fails on a word that sets nothing", () =>
     expect(Exit.isFailure(exit)).toBe(true);
   }),
 );
+
+it("hides a list as a whole and each of its names", () => {
+  expect(maskedPartsOf("one,two")).toStrictEqual(["one,two", "one", "two"]);
+});
+
+it("hides a single name once and an empty value not at all", () => {
+  expect(maskedPartsOf("one")).toStrictEqual(["one"]);
+  expect(maskedPartsOf("")).toStrictEqual([]);
+});

@@ -13,6 +13,10 @@ on:
         description: Space-separated NAME=value settings the task reads from its environment
         required: false
         default: ""
+      hidden-settings:
+        description: Settings whose values, such as the name of a private resource, must stay out of the public log
+        required: false
+        default: ""
       credentials:
         description: The credentials the task gets. root is the account token in the repository secrets
         required: true

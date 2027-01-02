@@ -215,11 +215,8 @@ const PUBLIC_PROFILES: Profiles = {
   },
 };
 
-/** @hime5 repositories.alchemy.github.retiring-private-id */
-const RETIRING_PRIVATE_ID = 1_478_157_433;
-
 /** @hime5 repositories.alchemy.github.unarchives */
-const UNARCHIVES: ReadonlySet<number> = new Set([RETIRING_PRIVATE_ID]);
+const UNARCHIVES: ReadonlySet<number> = new Set<number>();
 
 /** @hime5 repositories.alchemy.github.workflows-directory */
 const WORKFLOWS_DIRECTORY = ".github/workflows";
