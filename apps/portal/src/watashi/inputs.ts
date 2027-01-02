@@ -1,4 +1,4 @@
-import { Option, Record as Rec, String as Str, pipe } from "effect";
+import { Option, String as Str, pipe } from "effect";
 
 /** @hime5 portal.inputs.record-limit */
 const RECORD_LIMIT = 200;
@@ -6,22 +6,34 @@ const RECORD_LIMIT = 200;
 /** @hime5 portal.inputs.memo-limit */
 const MEMO_LIMIT = 100;
 
-const wanted = (keyword: string | undefined): Option.Option<string> =>
-  Option.filter(Option.fromUndefinedOr(keyword), Str.isNonEmpty);
+/** @hime5 portal.inputs.records-query */
+type RecordsQuery = Readonly<{ query?: string; limit: number }>;
 
-export const recordsInput = (
-  search: Readonly<{ keyword?: string | undefined }>,
-): Readonly<Record<string, unknown>> => ({
-  ...Rec.getSomes({ query: wanted(search.keyword) }),
+/** @hime5 portal.inputs.memos-query */
+type MemosQuery = RecordsQuery & Readonly<{ project?: string }>;
+
+const queryOf = (keyword: string | undefined): Pick<RecordsQuery, "query"> =>
+  pipe(
+    Option.fromUndefinedOr(keyword),
+    Option.filter(Str.isNonEmpty),
+    Option.match({ onNone: () => ({}), onSome: (query) => ({ query }) }),
+  );
+
+const projectOf = (project: string | undefined): Pick<MemosQuery, "project"> =>
+  Option.match(Option.fromUndefinedOr(project), {
+    onNone: () => ({}),
+    onSome: (named) => ({ project: named }),
+  });
+
+export const recordsInput = (search: Readonly<{ keyword?: string | undefined }>): RecordsQuery => ({
+  ...queryOf(search.keyword),
   limit: RECORD_LIMIT,
 });
 
 export const memosInput = (
   search: Readonly<{ project?: string | undefined; keyword?: string | undefined }>,
-): Readonly<Record<string, unknown>> => ({
-  ...pipe(
-    { project: Option.fromUndefinedOr(search.project), query: wanted(search.keyword) },
-    Rec.getSomes,
-  ),
+): MemosQuery => ({
+  ...projectOf(search.project),
+  ...queryOf(search.keyword),
   limit: MEMO_LIMIT,
 });

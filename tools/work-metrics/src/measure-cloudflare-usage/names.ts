@@ -59,7 +59,10 @@ const readNames = Effect.fn(function* readNames({
 const namesOrNone = (
   scope: Readonly<{ account: string; bearer: Redacted.Redacted }>,
 ): Effect.Effect<Readonly<Record<string, string>>, never, HttpClient.HttpClient> =>
-  readNames(scope).pipe(Effect.orElseSucceed(() => Record.empty<string, string>()));
+  readNames(scope).pipe(
+    Effect.tapError((failure) => Effect.logWarning("resource_names.unreadable", failure)),
+    Effect.orElseSucceed(() => Record.empty<string, string>()),
+  );
 
 /** @internal */
 export const resourceNames = namesOrNone;

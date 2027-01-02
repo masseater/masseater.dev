@@ -1,4 +1,4 @@
-import { Array as Arr, Option, Predicate, Record as Rec, pipe } from "effect";
+import { Array as Arr, Option, Predicate, Record as Rec, Schema, pipe } from "effect";
 
 import type { AccessApp, AccessPolicy } from "#/exposure/index.ts";
 
@@ -17,7 +17,7 @@ const stringField = (value: unknown, field: string): Option.Option<string> =>
 const textField = (value: unknown, field: string): string =>
   Option.getOrElse(stringField(value, field), () => "");
 
-const isList = (value: unknown): value is readonly unknown[] => Arr.isArray(value);
+const isList = Schema.is(Schema.Array(Schema.Unknown));
 
 const listField = (value: unknown, field: string): readonly unknown[] =>
   pipe(

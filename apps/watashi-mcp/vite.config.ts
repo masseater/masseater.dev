@@ -12,21 +12,6 @@ import { MCP_URL, SITE_NAME } from "./src/config/index.ts";
 import { theme } from "./src/theme.ts";
 
 export default defineConfig(() => ({
-  msch: {
-    lint: {
-      overrides: [
-        {
-          files: ["src/**/*.{ts,tsx}"],
-          excludeFiles: [
-            "src/**/*-writer.server.ts",
-            "src/ledger/**",
-            "src/{categorize,import-statements,report}/**",
-          ],
-          rules: { "msch-lint/db-writes-in-writers": "error" },
-        },
-      ],
-    },
-  },
   run: {
     tasks: {
       ...alchemyTasks(),

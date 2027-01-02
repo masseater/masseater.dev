@@ -6,9 +6,10 @@ export {
   grantBindings,
   EXPOSURE_GRANT_KEY,
   HUB_SECRETS,
-  PERMISSION_LEVELS,
 } from "./credential-grants.ts";
-export type { GitHubGrant, HubSecretName, PermissionLevel } from "./credential-grants.ts";
+export type { GitHubGrant, HubSecretName } from "./credential-grants.ts";
+export { PERMISSION_LEVELS } from "#/permission-level.ts";
+export type { PermissionLevel } from "#/permission-level.ts";
 export { issueHubSecrets } from "./hub-secrets.ts";
 export { issueSharedKeys } from "./shared-keys.ts";
 export { issueKinds, selectKinds } from "./credential-kinds.ts";

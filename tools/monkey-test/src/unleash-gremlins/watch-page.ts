@@ -2,9 +2,11 @@ import { Effect, Queue } from "effect";
 import type { Page } from "playwright";
 
 import { inBrowser } from "#/browser.ts";
-import { REPORT_BLOCKED, blockedScript } from "#/unleash-gremlins/guard-script.ts";
 import type { LogItem } from "#/unleash-gremlins/observation-log.ts";
 import { isMissing, originOf } from "#/unleash-gremlins/request-rules.ts";
+
+import { PHASE } from "./observation.ts";
+import { REPORT_BLOCKED, blockedScript } from "./page-scripts/index.ts";
 
 /** @hime5 monkey-test.watch-page.server-error */
 const SERVER_ERROR = 500;
@@ -38,7 +40,7 @@ const watchPage = Effect.fn(function* watchPage({
   });
   page.on("framenavigated", (frame) => {
     if (frame === page.mainFrame()) {
-      offer({ _tag: "phase", phase: "load" });
+      offer({ _tag: "phase", phase: PHASE.load });
     }
   });
   yield* inBrowser(() =>

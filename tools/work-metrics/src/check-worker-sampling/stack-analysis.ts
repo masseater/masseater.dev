@@ -1,3 +1,4 @@
+import { SCRIPT_EXTENSION } from "@r_masseater/glossary";
 import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 import { Visitor, parse } from "vite-plus";
 
@@ -16,14 +17,11 @@ import type { CallExprNode, ExprNode, ObjExprNode, ProgramNode } from "./ast-hel
 /** @hime5 work-metrics.stack-analysis.full-sample-rate */
 const FULL_SAMPLE_RATE = 1;
 
-/** @hime5 work-metrics.stack-analysis.zero */
-const ZERO = 0;
+/** @hime5 work-metrics.stack-analysis.options-position */
+const OPTIONS_POSITION = 0;
 
 /** @hime5 work-metrics.stack-analysis.alchemy-prefix */
 const ALCHEMY_PREFIX = "alchemy";
-
-/** @hime5 work-metrics.stack-analysis.ts-suffix */
-const TS_SUFFIX = ".ts";
 
 /** @hime5 work-metrics.stack-analysis.traced-props */
 const TRACED_PROPS = "tracedStackProps";
@@ -182,7 +180,7 @@ const extractWorkerDeclaration = (
   call: CallExprNode,
   bindings: ReadonlyMap<string, ExprNode>,
 ): Option.Option<WorkerDeclaration> => {
-  const firstArg = nonSpreadArgAt(call, ZERO);
+  const firstArg = nonSpreadArgAt(call, OPTIONS_POSITION);
   const configObj = resolveObject(nonSpreadArgAt(call, FULL_SAMPLE_RATE), bindings);
   if (Option.isNone(firstArg) || Option.isNone(configObj)) {
     return Option.none();
@@ -196,7 +194,7 @@ const isLocalAlchemySpecifier = (specifier: string): boolean => {
     return false;
   }
   const base = basenamePosix(specifier);
-  return Str.startsWith(ALCHEMY_PREFIX)(base) && Str.endsWith(TS_SUFFIX)(base);
+  return Str.startsWith(ALCHEMY_PREFIX)(base) && Str.endsWith(SCRIPT_EXTENSION.ts)(base);
 };
 
 const workerFromCall = (
@@ -228,7 +226,7 @@ const inspectStackCall = (
     }
   }
   const isTracing = isIdentifierCallee(node, "withWorkersTracing");
-  const optionsObj = resolveObject(nonSpreadArgAt(node, ZERO), bindings);
+  const optionsObj = resolveObject(nonSpreadArgAt(node, OPTIONS_POSITION), bindings);
   const hasRates = isTracing && hasSamplingRateInOptions(optionsObj, bindings);
   return {
     traced,

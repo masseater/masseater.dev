@@ -10,15 +10,16 @@ import {
 import type { Browser, BrowserContextOptions, Page } from "playwright";
 
 import { inBrowser } from "#/browser.ts";
-import { layoutProblemsOf } from "#/layout-problem/index.ts";
-import type { LayoutProblem } from "#/layout-problem/index.ts";
 import {
   dialogScript,
   navigationScript,
   NARROW_LIMIT,
   SEARCH_QUERY_LENGTH,
 } from "#/probe-doc-generator/shell-script.ts";
-import { SERVED_ORIGIN, serveDirectory } from "#/serve-directory.ts";
+
+import { layoutProblemsOf } from "./layout-problem/index.ts";
+import type { LayoutProblem } from "./layout-problem/index.ts";
+import { SERVED_ORIGIN, serveDirectory } from "./serve-directory.ts";
 
 /** @hime5 monkey-test.probe-site.small-phone */
 const SMALL_PHONE = 320;
@@ -35,8 +36,8 @@ const LAPTOP = 1280;
 /** @hime5 monkey-test.probe-site.desktop */
 const DESKTOP = 1920;
 
-/** @hime5 monkey-test.probe-site.none */
-const NONE = 0;
+/** @hime5 monkey-test.probe-site.no-matches */
+const NO_MATCHES = 0;
 
 /** @hime5 monkey-test.probe-site.widths */
 const WIDTHS = [SMALL_PHONE, PHONE, TABLET, LAPTOP, DESKTOP];
@@ -94,7 +95,7 @@ const stateOf = Effect.fn(function* stateOf(
 
 const present = (page: Page, selector: string): Effect.Effect<boolean> =>
   inBrowser(() => page.locator(selector).count()).pipe(
-    Effect.map((count) => count > NONE),
+    Effect.map((count) => count > NO_MATCHES),
     Effect.orElseSucceed(() => false),
   );
 

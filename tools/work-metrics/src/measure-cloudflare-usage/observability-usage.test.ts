@@ -15,11 +15,20 @@ import type { ObservabilityUsageEntry } from "./observability-usage.ts";
 /** @hime5 work-metrics.observability-usage.test.runs */
 const RUNS = 100;
 
-/** @hime5 work-metrics.observability-usage.test.zero */
-const ZERO = 0;
+/** @hime5 work-metrics.observability-usage.test.no-events */
+const NO_EVENTS = 0;
 
-/** @hime5 work-metrics.observability-usage.test.one */
-const ONE = 1;
+/** @hime5 work-metrics.observability-usage.test.no-days */
+const NO_DAYS = 0;
+
+/** @hime5 work-metrics.observability-usage.test.no-traffic */
+const NO_TRAFFIC = 0;
+
+/** @hime5 work-metrics.observability-usage.test.min-entries */
+const MIN_ENTRIES = 0;
+
+/** @hime5 work-metrics.observability-usage.test.sampled-seed */
+const SAMPLED_SEED = 1;
 
 /** @hime5 work-metrics.observability-usage.test.bytes-per-gb */
 const BYTES_PER_GB = 1_000_000_000;
@@ -55,7 +64,7 @@ const MAX_GB = 20;
 const MAX_EVENTS = 1_000_000;
 
 /** @hime5 work-metrics.observability-usage.test.fixed-seeds */
-const FIXED_SEEDS: readonly number[] = [ONE];
+const FIXED_SEEDS: readonly number[] = [SAMPLED_SEED];
 
 /** @hime5 work-metrics.observability-usage.test.authority */
 const AUTHORITY = "tools/work-metrics/AGENTS.md and repository#2281";
@@ -104,7 +113,7 @@ const rankBucketNames = (
   const bytesByKey = new Map<string, number>();
   for (const entry of entries) {
     const key = normalizeLabel(pick(entry));
-    const prev = bytesByKey.get(key) ?? ZERO;
+    const prev = bytesByKey.get(key) ?? NO_TRAFFIC;
     bytesByKey.set(key, prev + entry.gb * BYTES_PER_GB);
   }
   const pairs = Arr.map([...bytesByKey.entries()], ([name, bytes]): RankedPair => ({
@@ -118,22 +127,22 @@ const rankBucketNames = (
 };
 
 const retentionFor = (totalGb: number, windowDays: number): number => {
-  if (windowDays > ZERO) {
+  if (windowDays > NO_DAYS) {
     return (totalGb / windowDays) * ROLLING_DAYS;
   }
-  return ZERO;
+  return NO_TRAFFIC;
 };
 
 const bpeFor = (totalBytes: number, totalEvents: number): number => {
-  if (totalEvents > ZERO) {
+  if (totalEvents > NO_EVENTS) {
     return totalBytes / totalEvents;
   }
-  return ZERO;
+  return NO_TRAFFIC;
 };
 
 const modelUsage = (plan: UsagePlan): ExpectedUsage => {
-  let totalGb = ZERO;
-  let totalEvents = ZERO;
+  let totalGb = NO_TRAFFIC;
+  let totalEvents = NO_EVENTS;
   for (const entry of plan.entries) {
     totalGb += entry.gb;
     totalEvents += entry.events;
@@ -147,8 +156,8 @@ const modelUsage = (plan: UsagePlan): ExpectedUsage => {
     ingestionPercentFixed: ingestionPct.toFixed(RATE_DIGITS),
     retentionPercentFixed: retentionPct.toFixed(RATE_DIGITS),
     bpeRounded: Math.round(bpeFor(totalGb * BYTES_PER_GB, totalEvents)),
-    zeroEventsBpe: ZERO,
-    zeroWindowRetention: ZERO,
+    zeroEventsBpe: NO_TRAFFIC,
+    zeroWindowRetention: NO_TRAFFIC,
     directGb: totalGb,
     datasets: rankBucketNames(plan.entries, (entry) => entry.dataset),
     services: rankBucketNames(plan.entries, (entry) => entry.service),
@@ -183,14 +192,14 @@ const checkResult = (
 const entrySpecArb = record({
   dataset: constantFrom("workers-logs", "workers-traces", ""),
   service: constantFrom("worker-alpha", "worker-beta", ""),
-  gb: integer({ min: ZERO, max: MAX_GB }),
-  events: integer({ min: ZERO, max: MAX_EVENTS }),
+  gb: integer({ min: NO_TRAFFIC, max: MAX_GB }),
+  events: integer({ min: NO_EVENTS, max: MAX_EVENTS }),
 });
 
 /** @hime5 work-metrics.observability-usage.test.usage-plan-arb */
 const usagePlanArb = record({
-  windowDays: integer({ min: ZERO, max: MAX_WINDOW_DAYS }),
-  entries: array(entrySpecArb, { minLength: ZERO, maxLength: MAX_ENTRIES }),
+  windowDays: integer({ min: NO_DAYS, max: MAX_WINDOW_DAYS }),
+  entries: array(entrySpecArb, { minLength: MIN_ENTRIES, maxLength: MAX_ENTRIES }),
 });
 
 oracleProperty({
@@ -227,8 +236,8 @@ oracleProperty({
       ingestionPercentFixed,
       retentionPercentFixed,
       bpeRounded: Math.round(toBytesPerEvent(report.totalBytes, report.totalEvents)),
-      zeroEventsBpe: toBytesPerEvent(report.totalBytes, ZERO),
-      zeroWindowRetention: toRollingRetentionGbMonth(report.totalBytes, ZERO),
+      zeroEventsBpe: toBytesPerEvent(report.totalBytes, NO_EVENTS),
+      zeroWindowRetention: toRollingRetentionGbMonth(report.totalBytes, NO_DAYS),
       directGb: toIngestedGb(report.totalBytes),
       datasets: pipe(
         report.byDataset,

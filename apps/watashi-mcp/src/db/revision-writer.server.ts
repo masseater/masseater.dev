@@ -9,7 +9,7 @@ import type { StorageFailed } from "./storage-failed.ts";
 import { atomic, attempt, encodeJson, nextAfterMax, toStorageFailed } from "./storage.server.ts";
 import type { WriteFailure } from "./storage.server.ts";
 
-type Batched = Parameters<Context.Service.Shape<typeof Database>["atomically"]>[0][0];
+export type Batched = Parameters<Context.Service.Shape<typeof Database>["atomically"]>[0][0];
 
 /** @hime5 watashi-mcp.db.revision-writer.revision-record */
 export type RevisionRecord = Readonly<{
@@ -23,11 +23,8 @@ export type RevisionRecord = Readonly<{
 
 type RecordKey = Pick<RevisionRecord, "entity" | "entityId">;
 
-/** @hime5 watashi-mcp.db.revision-writer.statement */
-export type Statement = Batched;
-
 /** @hime5 watashi-mcp.db.revision-writer.revised-write */
-export type RevisedWrite = Readonly<{ record: RevisionRecord; write: Statement }>;
+export type RevisedWrite = Readonly<{ record: RevisionRecord; write: Batched }>;
 
 /** @hime5 watashi-mcp.revision-writer.server.collision-retries */
 const COLLISION_RETRIES = 2;
@@ -40,21 +37,20 @@ const nextRev = ({ entity, entityId }: RecordKey): Effect.Effect<number, WriteFa
       .where(and(eq(revision.entity, entity), eq(revision.entityId, entityId))),
   ).pipe(Effect.map(nextAfterMax));
 
-const statementsOf = ({
+const statementsOf = Effect.fn(function* statementsOf({
   record,
   write,
-}: RevisedWrite): Effect.Effect<Arr.NonEmptyReadonlyArray<Statement>, WriteFailure, Database> =>
-  Effect.gen(function* withRevision() {
-    const { db } = yield* Database;
-    const rev = yield* nextRev(record);
-    const body = yield* encodeJson(record.body);
-    return [write, db.insert(revision).values({ ...record, rev, body })];
-  });
+}: RevisedWrite): Effect.fn.Return<Arr.NonEmptyReadonlyArray<Batched>, WriteFailure, Database> {
+  const { db } = yield* Database;
+  const rev = yield* nextRev(record);
+  const body = yield* encodeJson(record.body);
+  return [write, db.insert(revision).values({ ...record, rev, body })];
+});
 
 /** @hime5 watashi-mcp.db.revision-writer.commit */
 export type Commit = Readonly<{
   writes: Arr.NonEmptyReadonlyArray<RevisedWrite>;
-  extra: readonly Statement[];
+  extra: readonly Batched[];
 }>;
 
 export const commitWith = ({
@@ -74,7 +70,7 @@ export const commitAll = (
 
 export const commit =
   (record: RevisionRecord) =>
-  (write: Statement): Effect.Effect<void, WriteFailure, Database> =>
+  (write: Batched): Effect.Effect<void, WriteFailure, Database> =>
     commitAll([{ record, write }]);
 
 export const numbered = <Value, Services>(

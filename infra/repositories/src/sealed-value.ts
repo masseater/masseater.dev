@@ -87,16 +87,19 @@ const envelope = (iv: Uint8Array, ciphertext: ArrayBuffer): string =>
     Arr.join(SEPARATOR),
   );
 
-export const seal = ({ key, name, plaintext }: Sealable): Effect.Effect<string, SealFailed> =>
-  Effect.gen(function* sealValue() {
-    const cryptoKey = yield* importKey(key);
-    const iv = crypto.getRandomValues(new Uint8Array(IV_BYTES));
-    const ciphertext = yield* Effect.tryPromise({
-      try: () => crypto.subtle.encrypt(parameters(name, iv), cryptoKey, encoder.encode(plaintext)),
-      catch: unsealable,
-    });
-    return envelope(iv, ciphertext);
+export const seal = Effect.fn(function* seal({
+  key,
+  name,
+  plaintext,
+}: Sealable): Effect.fn.Return<string, SealFailed> {
+  const cryptoKey = yield* importKey(key);
+  const iv = crypto.getRandomValues(new Uint8Array(IV_BYTES));
+  const ciphertext = yield* Effect.tryPromise({
+    try: () => crypto.subtle.encrypt(parameters(name, iv), cryptoKey, encoder.encode(plaintext)),
+    catch: unsealable,
   });
+  return envelope(iv, ciphertext);
+});
 
 const decodePart = (part: string): Effect.Effect<Uint8Array, SealFailed> =>
   pipe(Effect.fromResult(Base64Url.decode(part)), Effect.mapError(malformed));
@@ -117,16 +120,19 @@ const parse = (stored: string): Effect.Effect<Envelope, SealFailed> =>
     Effect.mapError(malformed),
   );
 
-const open = ({ key, name, stored }: Stored): Effect.Effect<string, SealFailed> =>
-  Effect.gen(function* openValue() {
-    const cryptoKey = yield* importKey(key);
-    const { iv, ciphertext } = yield* parse(stored);
-    const plaintext = yield* Effect.tryPromise({
-      try: () => crypto.subtle.decrypt(parameters(name, iv), cryptoKey, new Uint8Array(ciphertext)),
-      catch: unopenable,
-    });
-    return yield* Effect.try({ try: () => decoder.decode(plaintext), catch: malformed });
+const open = Effect.fn(function* open({
+  key,
+  name,
+  stored,
+}: Stored): Effect.fn.Return<string, SealFailed> {
+  const cryptoKey = yield* importKey(key);
+  const { iv, ciphertext } = yield* parse(stored);
+  const plaintext = yield* Effect.tryPromise({
+    try: () => crypto.subtle.decrypt(parameters(name, iv), cryptoKey, new Uint8Array(ciphertext)),
+    catch: unopenable,
   });
+  return yield* Effect.try({ try: () => decoder.decode(plaintext), catch: malformed });
+});
 
 export const unseal = (sealed: Stored): Effect.Effect<Unsealed, SealFailed> => {
   if (Str.startsWith(ENVELOPE_PREFIX)(sealed.stored)) {

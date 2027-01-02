@@ -2,14 +2,12 @@ import { McpServer } from "@modelcontextprotocol/server";
 import type { McpServerFactory } from "@modelcontextprotocol/server";
 import { SkillsExtension, memorySkillFiles } from "@modelcontextprotocol/server/ext/skills";
 import type { SkillCatalog } from "@modelcontextprotocol/server/ext/skills";
+import { SKILL_FILE } from "@r_masseater/glossary";
 import { run } from "@r_masseater/workers-otel/workers-tracing/effect";
 import { Array as Arr, Effect, Record as Rec, Schema, pipe } from "effect";
 
 /** @hime5 mcp-tool-call.server-skills.server-skill */
 export type ServerSkill = Readonly<{ name: string; description: string; body: string }>;
-
-/** @hime5 mcp-tool-call.server-skills.skill-file */
-const SKILL_FILE = "SKILL.md";
 
 const quoted = Schema.encodeEffect(Schema.fromJsonString(Schema.String));
 
@@ -22,7 +20,7 @@ const entryOf = Effect.fn(function* entryOf({ name, description, body }: ServerS
   ] as const;
 });
 
-export const skillCatalog = (skills: readonly ServerSkill[]): Promise<SkillCatalog> =>
+export const skillCatalog = (skills: readonly ServerSkill[]): Effect.Effect<SkillCatalog> =>
   pipe(
     skills,
     Arr.map(entryOf),
@@ -32,7 +30,6 @@ export const skillCatalog = (skills: readonly ServerSkill[]): Promise<SkillCatal
       Effect.promise(() => SkillsExtension.load(memorySkillFiles(files), { strict: true })),
     ),
     Effect.orDie,
-    run,
   );
 
 export const withSkills =

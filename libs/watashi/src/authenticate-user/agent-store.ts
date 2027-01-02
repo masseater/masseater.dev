@@ -39,4 +39,7 @@ export const storedServiceToken = (
       secret: objectText(store)(mcpAccessClientSecretKey()).pipe(Effect.map(Redacted.make)),
     },
     { concurrency: 2 },
-  ).pipe(Effect.option);
+  ).pipe(
+    Effect.tapError((failure) => Effect.logWarning("agent_store.unreadable", failure)),
+    Effect.option,
+  );

@@ -117,7 +117,7 @@ it.effect("取り消した記録は一覧から消え、リビジョンには残
 
       const history = yield* routeLifeRead({ ref, revisions: true });
 
-      expect(history["revisions"]).toHaveLength(REVISIONS_AFTER_RETRACT);
+      expect(history).toHaveProperty("revisions.length", REVISIONS_AFTER_RETRACT);
     }),
   ),
 );

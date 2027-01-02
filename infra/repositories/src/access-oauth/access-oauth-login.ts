@@ -116,34 +116,36 @@ const remember = (
     Effect.mapError(failed),
   );
 
-const login = ({ request, env }: RouteInput): Effect.Effect<Response, AccessOAuthFailed> =>
-  Effect.gen(function* startLogin() {
-    const site = yield* siteOf(request);
-    const connection = yield* connect({ env, site });
-    const createdAt = yield* Clock.currentTimeMillis;
-    const state = stateAt(createdAt);
-    const verifier = generateRandomCodeVerifier();
-    const challenge = yield* promised(() => calculatePKCECodeChallenge(verifier));
-    yield* remember(env, state, { site, verifier, createdAt });
-    const url = yield* authorizationUrl({
-      site,
-      authorizationEndpoint: connection.server.authorization_endpoint,
-      fields: {
-        client_id: connection.client.client_id,
-        redirect_uri: CALLBACK_URL,
-        response_type: "code",
-        state,
-        code_challenge: challenge,
-        code_challenge_method: "S256",
-        resource: resourceOf(site),
-        ...Option.match(targetOf(site).scope, {
-          onNone: () => ({}),
-          onSome: (scope) => ({ scope }),
-        }),
-      },
-    });
-    return new Response("", { status: FOUND, headers: { location: url } });
+const login = Effect.fn(function* login({
+  request,
+  env,
+}: RouteInput): Effect.fn.Return<Response, AccessOAuthFailed> {
+  const site = yield* siteOf(request);
+  const connection = yield* connect({ env, site });
+  const createdAt = yield* Clock.currentTimeMillis;
+  const state = stateAt(createdAt);
+  const verifier = generateRandomCodeVerifier();
+  const challenge = yield* promised(() => calculatePKCECodeChallenge(verifier));
+  yield* remember(env, state, { site, verifier, createdAt });
+  const url = yield* authorizationUrl({
+    site,
+    authorizationEndpoint: connection.server.authorization_endpoint,
+    fields: {
+      client_id: connection.client.client_id,
+      redirect_uri: CALLBACK_URL,
+      response_type: "code",
+      state,
+      code_challenge: challenge,
+      code_challenge_method: "S256",
+      resource: resourceOf(site),
+      ...Option.match(targetOf(site).scope, {
+        onNone: () => ({}),
+        onSome: (scope) => ({ scope }),
+      }),
+    },
   });
+  return new Response("", { status: FOUND, headers: { location: url } });
+});
 
 const openPending = (
   env: AppStoreEnv,
@@ -155,24 +157,23 @@ const openPending = (
     Effect.mapError(failed),
   );
 
-const takePending = (
+const takePending = Effect.fn(function* takePending(
   env: AppStoreEnv,
   state: string,
-): Effect.Effect<PendingLogin, AccessOAuthFailed> =>
-  Effect.gen(function* take() {
-    const name = pendingKey(state);
-    const stored = yield* readRow({ env, name }).pipe(
-      Effect.flatMap(Effect.fromOption),
-      Effect.mapError(() => failedWith("the login state is unknown or already used")),
-    );
-    const pending = yield* openPending(env, state, stored);
-    const taken = yield* takeRow({ env, name, expected: stored });
-    const now = yield* Clock.currentTimeMillis;
-    if (!taken || now - pending.createdAt > PENDING_LIFETIME_MS) {
-      return yield* failedWith("the login state was used or expired");
-    }
-    return pending;
-  });
+): Effect.fn.Return<PendingLogin, AccessOAuthFailed> {
+  const name = pendingKey(state);
+  const stored = yield* readRow({ env, name }).pipe(
+    Effect.flatMap(Effect.fromOption),
+    Effect.mapError(() => failedWith("the login state is unknown or already used")),
+  );
+  const pending = yield* openPending(env, state, stored);
+  const taken = yield* takeRow({ env, name, expected: stored });
+  const now = yield* Clock.currentTimeMillis;
+  if (!taken || now - pending.createdAt > PENDING_LIFETIME_MS) {
+    return yield* failedWith("the login state was used or expired");
+  }
+  return pending;
+});
 
 /** @hime5 repositories.access-oauth-login.taken-login */
 type TakenLogin = Readonly<{
@@ -219,19 +220,21 @@ const exchange = ({
     ),
   );
 
-const callback = ({ request, env }: RouteInput): Effect.Effect<Response, AccessOAuthFailed> =>
-  Effect.gen(function* finishLogin() {
-    const callbackUrl = request.url;
-    const state = new URL(callbackUrl).searchParams.get("state") ?? NO_STATE;
-    const pending = yield* takePending(env, state);
-    const tokens = yield* exchange({ env, callbackUrl, state, pending });
-    const grant = yield* grantFrom({ tokens, previous: Option.none() });
-    yield* saveGrant({ env, site: pending.site, expected: Option.none(), grant });
-    yield* Effect.logInfo("access_oauth.granted").pipe(Effect.annotateLogs({ site: pending.site }));
-    return new Response(`${pending.site} に接続しました`, {
-      headers: { "content-type": "text/plain; charset=utf-8" },
-    });
+const callback = Effect.fn(function* callback({
+  request,
+  env,
+}: RouteInput): Effect.fn.Return<Response, AccessOAuthFailed> {
+  const callbackUrl = request.url;
+  const state = new URL(callbackUrl).searchParams.get("state") ?? NO_STATE;
+  const pending = yield* takePending(env, state);
+  const tokens = yield* exchange({ env, callbackUrl, state, pending });
+  const grant = yield* grantFrom({ tokens, previous: Option.none() });
+  yield* saveGrant({ env, site: pending.site, expected: Option.none(), grant });
+  yield* Effect.logInfo("access_oauth.granted").pipe(Effect.annotateLogs({ site: pending.site }));
+  return new Response(`${pending.site} に接続しました`, {
+    headers: { "content-type": "text/plain; charset=utf-8" },
   });
+});
 
 /** @hime5 repositories.access-oauth-login.login-urls */
 const LOGIN_URLS = pipe(

@@ -1,4 +1,4 @@
-import { Array as Arr, Effect, Option, Predicate, Record as Rec, pipe } from "effect";
+import { Array as Arr, Effect, Option, Predicate, Record as Rec, Schema, pipe } from "effect";
 
 import type { InvalidRecord } from "#/api/index.ts";
 import { MEDIA_ID_KEYS, MEDIA_TYPES, SHARED_MEDIA_ID_KEYS } from "#/life-record/life-body.ts";
@@ -6,11 +6,7 @@ import type { MediaType } from "#/life-record/life-body.ts";
 
 import type { Body } from "./life-record.ts";
 
-const isMediaType = (value: unknown): value is MediaType =>
-  pipe(
-    MEDIA_TYPES,
-    Arr.some((mediaType) => mediaType === value),
-  );
+const isMediaType = Schema.is(Schema.Literals(MEDIA_TYPES));
 
 const allowedFor = (mediaType: MediaType): readonly string[] => [
   ...MEDIA_ID_KEYS[mediaType],

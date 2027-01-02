@@ -44,8 +44,11 @@ export type Referable = (typeof REFERABLE)[number];
 /** @hime5 watashi-mcp.life-record.life-record.ref */
 export type Ref = Readonly<{ record: Referable; id: number }>;
 
-/** @hime5 watashi-mcp.life-record.none */
-export const NONE = "";
+/** @hime5 watashi-mcp.life-record.no-text */
+export const NO_TEXT = "";
+
+/** @hime5 watashi-mcp.life-record.absent-field */
+export const ABSENT_FIELD = "";
 
 /** @hime5 watashi-mcp.life-record.self */
 export const SELF = "self";
@@ -73,8 +76,8 @@ const SPANS: Readonly<Record<LifeRecordName, Span>> = {
   metric_goal: { start: "since", end: "until", open: true, untilStart: false },
   owner_reflection: { start: "from", end: "to", open: true, untilStart: false },
   todo: { start: "dueAt", end: "dueAt", open: false, untilStart: false },
-  event_kind: { start: NONE, end: NONE, open: true, untilStart: false },
-  metric_definition: { start: NONE, end: NONE, open: true, untilStart: false },
+  event_kind: { start: ABSENT_FIELD, end: ABSENT_FIELD, open: true, untilStart: false },
+  metric_definition: { start: ABSENT_FIELD, end: ABSENT_FIELD, open: true, untilStart: false },
 };
 
 /** @hime5 watashi-mcp.life-record.label-fields */
@@ -83,7 +86,7 @@ const LABEL_FIELDS: Readonly<Record<LifeRecordName, string>> = {
   media_item: "mediaType",
   profile_fact: "topic",
   metric_goal: "metric",
-  owner_reflection: NONE,
+  owner_reflection: ABSENT_FIELD,
   todo: "status",
   event_kind: "kind",
   metric_definition: "metric",
@@ -91,14 +94,14 @@ const LABEL_FIELDS: Readonly<Record<LifeRecordName, string>> = {
 
 /** @hime5 watashi-mcp.life-record.about-fields */
 const ABOUT_FIELDS: Readonly<Record<LifeRecordName, string>> = {
-  life_event: NONE,
+  life_event: ABSENT_FIELD,
   media_item: "title",
   profile_fact: "about",
   metric_goal: "name",
-  owner_reflection: NONE,
+  owner_reflection: ABSENT_FIELD,
   todo: "title",
-  event_kind: NONE,
-  metric_definition: NONE,
+  event_kind: ABSENT_FIELD,
+  metric_definition: ABSENT_FIELD,
 };
 
 /** @hime5 watashi-mcp.life-record.defaults */
@@ -123,7 +126,7 @@ export const textAt =
   (body: Body): string =>
     pipe(
       stringAt(key)(body),
-      Option.getOrElse(() => NONE),
+      Option.getOrElse(() => NO_TEXT),
     );
 
 const assumedOf = (key: string, time: TimeValue): readonly string[] => {
@@ -200,7 +203,7 @@ const endOf = ({ start, end, open, untilStart }: Span, body: Body): string => {
   return pipe(
     own,
     Option.orElse(() => fallback),
-    Option.getOrElse(() => NONE),
+    Option.getOrElse(() => NO_TEXT),
   );
 };
 
@@ -208,7 +211,7 @@ const startOf = ({ start }: Span, body: Body): string =>
   pipe(
     rangeAt(start)(body),
     Option.map((range) => range.start),
-    Option.getOrElse(() => NONE),
+    Option.getOrElse(() => NO_TEXT),
   );
 
 const stringsIn = (value: unknown): readonly string[] => {
@@ -250,7 +253,7 @@ export const refOf = ({ record, id }: Readonly<{ record: string; id: number }>):
 export const parseRef = (ref: string): Option.Option<Ref> =>
   pipe(
     groupsOf(REF_PATTERN)(ref),
-    Option.flatMap(({ record = NONE, id = NONE }) =>
+    Option.flatMap(({ record = NO_TEXT, id = NO_TEXT }) =>
       pipe(
         Option.liftPredicate(record, isReferable),
         Option.map((name) => ({ record: name, id: Number(id) })),

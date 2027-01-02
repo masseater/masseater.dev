@@ -12,7 +12,7 @@ import { Array as Arr, Predicate, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
 import { messages } from "#/config/index.ts";
-import { jstMinute } from "#/model/index.ts";
+import { jstMinute } from "#/show-time/index.ts";
 import { sectionId } from "#/watashi/index.ts";
 import type { ProfileSearchValue, ProfileSectionValue } from "#/watashi/index.ts";
 

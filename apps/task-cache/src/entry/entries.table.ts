@@ -18,8 +18,3 @@ export const entries = sqliteTable(
     index("entries_sizes_idx").on(table.valueBytes, table.blobBytes),
   ],
 );
-
-/** @hime5 task-cache.entries.table.public-namespaces */
-export const publicNamespaces = sqliteTable("public_namespaces", {
-  name: text("name").primaryKey(),
-});

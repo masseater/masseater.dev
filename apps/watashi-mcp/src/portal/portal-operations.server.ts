@@ -25,4 +25,4 @@ export const memoryWrite: (input: unknown) => Effect.Effect<unknown, ToolFailure
 ) => decoded(MemoryWriteInput)(input).pipe(Effect.flatMap(ownerWrite));
 
 /** @hime5 watashi-mcp.portal-operations.server.profile */
-export const profile: Effect.Effect<unknown, ToolFailure, Database> = profileDocument;
+export const profile: typeof profileDocument = profileDocument;

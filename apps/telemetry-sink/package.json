@@ -8,6 +8,7 @@
     "#/*": "./src/*"
   },
   "dependencies": {
+    "@r_masseater/glossary": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "effect": "catalog:stack"
   },
@@ -21,5 +22,6 @@
     "alchemy": "catalog:stack",
     "typescript": "catalog:stack",
     "vite-plus": "catalog:stack"
-  }
+  },
+  "traffic": "high-frequency"
 }

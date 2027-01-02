@@ -54,16 +54,16 @@ const requestOf = (probe: Probe): HttpClientRequest.HttpClientRequest =>
     Match.orElse(({ url }) => HttpClientRequest.post(url)),
   );
 
-const answer = (
+const answer: (
   probe: Probe,
-): Effect.Effect<ProbeOutcome, HttpClientError.HttpClientError, HttpClient.HttpClient> =>
-  Effect.gen(function* answerProbe() {
+) => Effect.Effect<ProbeOutcome, HttpClientError.HttpClientError, HttpClient.HttpClient> =
+  Effect.fn(function* answer(probe: Probe) {
     const base = yield* HttpClient.HttpClient;
     const client = HttpClient.timeout(base, TIMEOUT);
     const response = yield* HttpClient.withScope(client).execute(requestOf(probe));
     const location = Option.getOrElse(Option.fromNullishOr(response.headers["location"]), () => "");
     return { _tag: "Answered", status: response.status, location } satisfies ProbeOutcome;
-  }).pipe(Effect.scoped);
+  }, Effect.scoped);
 
 const failedOutcome = (error: unknown): ProbeOutcome =>
   Option.match(Option.liftPredicate(error, isDnsMissing), {

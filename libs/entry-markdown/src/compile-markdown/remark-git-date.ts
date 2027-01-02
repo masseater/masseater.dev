@@ -27,12 +27,14 @@ const outputOf = (git: SimpleGit, args: readonly string[]): Effect.Effect<string
 const isShallow = (git: SimpleGit): Effect.Effect<boolean> =>
   outputOf(git, ["rev-parse", "--is-shallow-repository"]).pipe(
     Effect.map((stdout) => Str.trim(stdout) === SHALLOW),
+    Effect.tapError((failure) => Effect.logWarning("git.shallow_unknown", failure)),
     Effect.orElseSucceed(() => false),
   );
 
 const commitDates = (git: SimpleGit, path: string): Effect.Effect<readonly string[]> =>
   outputOf(git, ["log", "--follow", "--format=%cs", "--", path]).pipe(
     Effect.map((stdout) => pipe(stdout, Str.split("\n"), Arr.filter(Str.isNonEmpty))),
+    Effect.tapError((failure) => Effect.logWarning("git.dates_unreadable", failure)),
     Effect.orElseSucceed(() => []),
   );
 

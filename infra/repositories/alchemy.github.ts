@@ -253,7 +253,7 @@ const rulesOf = (
 const protect = (
   target: Target,
   name: Input<string>,
-): Effect.Effect<unknown, never, GitHubProviders> =>
+): Effect.Effect<Ruleset, never, GitHubProviders> =>
   workflowFilesOf(target.listed).pipe(
     Effect.flatMap((workflows) =>
       Ruleset(`Ruleset${target.repository.id}`, {
@@ -269,16 +269,16 @@ const protect = (
 const configure = (
   target: Target,
   declared: RepositoryResource,
-): Effect.Effect<unknown, never, GitHubProviders | Provider<RepositorySettingsResource>> => {
+): Effect.Effect<void, never, GitHubProviders | Provider<RepositorySettingsResource>> => {
   if (target.archiving) {
     return Effect.void;
   }
   const name = mapOutput(declared.fullName, () => target.name);
   const settings = settingsOf(target, name);
   if (!isProtected(target)) {
-    return settings;
+    return settings.pipe(Effect.asVoid);
   }
-  return Effect.andThen(settings, protect(target, name));
+  return settings.pipe(Effect.andThen(protect(target, name)), Effect.asVoid);
 };
 
 /** @hime5 repositories.alchemy.github.plan */

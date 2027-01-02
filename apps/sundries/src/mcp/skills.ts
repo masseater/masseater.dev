@@ -1,5 +1,6 @@
 import { skillCatalog, withSkills } from "@masseater.dev/mcp-tool-call";
 import type { McpServer, McpServerFactory } from "@modelcontextprotocol/server";
+import { run } from "@r_masseater/workers-otel/workers-tracing/effect";
 
 import { SERVER_NAME } from "#/config/index.ts";
 
@@ -24,13 +25,15 @@ const SUNDRIES_BODY = `# Using the sundries tools
 `;
 
 /** @hime5 sundries.skills.sundries-skills */
-const sundriesSkills = skillCatalog([
-  {
-    name: "using-sundries",
-    description: "How to use the sundries tools: references, analytics, slides and credentials",
-    body: SUNDRIES_BODY,
-  },
-]);
+const sundriesSkills = run(
+  skillCatalog([
+    {
+      name: "using-sundries",
+      description: "How to use the sundries tools: references, analytics, slides and credentials",
+      body: SUNDRIES_BODY,
+    },
+  ]),
+);
 
 /** @hime5 sundries.skills.server-info */
 const SERVER_INFO = { name: SERVER_NAME, version: "0.0.0" };

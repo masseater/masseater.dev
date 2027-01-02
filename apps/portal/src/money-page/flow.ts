@@ -115,14 +115,14 @@ export const flowHeight = (flow: MoneyFlowValue): number => {
 /** @hime5 portal.flow.percent */
 const PERCENT = 100;
 
-/** @hime5 portal.flow.none */
-const NONE = 0;
+/** @hime5 portal.flow.no-total */
+const NO_TOTAL = 0;
 
 /** @hime5 portal.flow.tiny */
 const TINY = 1;
 
 export const shareOf = ({ value, whole }: Readonly<{ value: number; whole: number }>): string => {
-  if (whole <= NONE) {
+  if (whole <= NO_TOTAL) {
     return "";
   }
   const share = (value / whole) * PERCENT;

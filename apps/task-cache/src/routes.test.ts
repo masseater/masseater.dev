@@ -159,8 +159,11 @@ const BYTE_VALUES = 256;
 /** @hime5 task-cache.routes.test.no-objects */
 const NO_OBJECTS = 0;
 
-/** @hime5 task-cache.routes.test.one-object */
-const ONE_OBJECT = 1;
+/** @hime5 task-cache.routes.test.expected-reads */
+const EXPECTED_READS = 1;
+
+/** @hime5 task-cache.routes.test.shared-objects */
+const SHARED_OBJECTS = 1;
 
 /** @hime5 task-cache.routes.test.first-version */
 const FIRST_VERSION = 1;
@@ -177,8 +180,8 @@ const OTHER_KEY = encoder.encode("other key");
 /** @hime5 task-cache.routes.test.small */
 const SMALL = encoder.encode("v");
 
-/** @hime5 task-cache.routes.test.binary */
-const BINARY = encoder.encode("\u0000ÿ\r\n--\u0080\r\n\r\nÈ");
+/** @hime5 task-cache.routes.test.multipart-like-bytes */
+const MULTIPART_LIKE_BYTES = encoder.encode("\u0000ÿ\r\n--\u0080\r\n\r\nÈ");
 
 const patterned = (length: number): Uint8Array =>
   Uint8Array.from({ length }, (_unused, index) => index % BYTE_VALUES);
@@ -200,14 +203,14 @@ const statusOf = (response: Response): number => response.status;
 
 /** @hime5 task-cache.routes.test.returns-a-stored-value */
 const returnsAStoredValue = Effect.gen(function* returnsAStoredValue() {
-  const stored = yield* store({ key: KEY, value: BINARY, blob: Option.none() });
+  const stored = yield* store({ key: KEY, value: MULTIPART_LIKE_BYTES, blob: Option.none() });
 
   expect(stored.status).toBe(OK);
 
   const hit = yield* found(KEY);
 
   expect(hit.kind).toBe("exact");
-  expect(valuesOf(hit)).toStrictEqual([BINARY]);
+  expect(valuesOf(hit)).toStrictEqual([MULTIPART_LIKE_BYTES]);
   expect(blobIdOf(hit.entries)).toBe(NO_BLOB);
 
   const objectsLeft = yield* objectCount;
@@ -233,7 +236,7 @@ const answersARepeatFromTheStoredAnswer = Effect.gen(function* answersARepeatFro
 
   expect(first.headers.get(SOURCE_HEADER)).toBe("computed");
   expect(second.headers.get(SOURCE_HEADER)).toBe("cached");
-  expect(reads).toBe(ONE_OBJECT);
+  expect(reads).toBe(EXPECTED_READS);
   expect(secondBody).toStrictEqual(firstBody);
 });
 
@@ -242,18 +245,18 @@ const answersAgainAfterAnotherVersion = Effect.gen(function* answersAgainAfterAn
   yield* store({ key: KEY, value: SMALL, blob: Option.none() });
   yield* lookup(KEY);
   const repeated = yield* lookup(KEY);
-  yield* store({ key: KEY, value: BINARY, blob: Option.none() });
+  yield* store({ key: KEY, value: MULTIPART_LIKE_BYTES, blob: Option.none() });
   const renewed = yield* lookup(KEY);
   const hit = yield* candidatesOf(renewed);
 
   expect(repeated.headers.get(SOURCE_HEADER)).toBe("cached");
   expect(renewed.headers.get(SOURCE_HEADER)).toBe("computed");
-  expect(valuesOf(hit)).toStrictEqual([BINARY, SMALL]);
+  expect(valuesOf(hit)).toStrictEqual([MULTIPART_LIKE_BYTES, SMALL]);
 });
 
 /** @hime5 task-cache.routes.test.misses-an-unknown-key */
 const missesAnUnknownKey = Effect.gen(function* missesAnUnknownKey() {
-  yield* store({ key: KEY, value: BINARY, blob: Option.none() });
+  yield* store({ key: KEY, value: MULTIPART_LIKE_BYTES, blob: Option.none() });
   const missed = yield* lookup(OTHER_KEY);
 
   expect(missed.status).toBe(NOT_FOUND);
@@ -261,11 +264,11 @@ const missesAnUnknownKey = Effect.gen(function* missesAnUnknownKey() {
 
 /** @hime5 task-cache.routes.test.hands-back-a-blob */
 const handsBackABlob = Effect.gen(function* handsBackABlob() {
-  yield* store({ key: KEY, value: SMALL, blob: Option.some(BINARY) });
+  yield* store({ key: KEY, value: SMALL, blob: Option.some(MULTIPART_LIKE_BYTES) });
   const hit = yield* found(KEY);
   const bytes = yield* blobOf(blobIdOf(hit.entries));
 
-  expect(bytes).toStrictEqual(BINARY);
+  expect(bytes).toStrictEqual(MULTIPART_LIKE_BYTES);
 });
 
 /** @hime5 task-cache.routes.test.key-hex */
@@ -279,7 +282,7 @@ const WRONG_KEY = pipe("0", Str.repeat(KEY_HEX_LENGTH));
 
 /** @hime5 task-cache.routes.test.refuses-a-blob-id-without-its-key */
 const refusesABlobIdWithoutItsKey = Effect.gen(function* refusesABlobIdWithoutItsKey() {
-  yield* store({ key: KEY, value: SMALL, blob: Option.some(BINARY) });
+  yield* store({ key: KEY, value: SMALL, blob: Option.some(MULTIPART_LIKE_BYTES) });
   const hit = yield* found(KEY);
   const id = blobIdOf(hit.entries);
 
@@ -297,18 +300,18 @@ const refusesABlobIdWithoutItsKey = Effect.gen(function* refusesABlobIdWithoutIt
 /** @hime5 task-cache.routes.test.keeps-a-large-value-and-its-blob-apart */
 const keepsALargeValueAndItsBlobApart = Effect.gen(function* keepsALargeValueAndItsBlobApart() {
   const value = patterned(LARGE);
-  yield* store({ key: KEY, value, blob: Option.some(BINARY) });
+  yield* store({ key: KEY, value, blob: Option.some(MULTIPART_LIKE_BYTES) });
   const hit = yield* found(KEY);
 
   expect(valuesOf(hit)).toStrictEqual([value]);
 
   const bytes = yield* blobOf(blobIdOf(hit.entries));
 
-  expect(bytes).toStrictEqual(BINARY);
+  expect(bytes).toStrictEqual(MULTIPART_LIKE_BYTES);
 
   const objectsLeft = yield* objectCount;
 
-  expect(objectsLeft).toBe(ONE_OBJECT);
+  expect(objectsLeft).toBe(SHARED_OBJECTS);
 });
 
 const versioned = (version: number): Uint8Array => encoder.encode(`version ${String(version)}`);
@@ -317,7 +320,8 @@ const versioned = (version: number): Uint8Array => encoder.encode(`version ${Str
 const listsTheNewestFirst = Effect.gen(function* listsTheNewestFirst() {
   yield* Effect.forEach(
     Arr.range(FIRST_VERSION, STORED_PER_KEY),
-    (version) => store({ key: KEY, value: versioned(version), blob: Option.some(BINARY) }),
+    (version) =>
+      store({ key: KEY, value: versioned(version), blob: Option.some(MULTIPART_LIKE_BYTES) }),
     { concurrency: 1 },
   );
   const hit = yield* found(KEY);
@@ -335,7 +339,7 @@ const listsTheNewestFirst = Effect.gen(function* listsTheNewestFirst() {
 /** @hime5 task-cache.routes.test.refuses-a-store-without-a-main-branch-run */
 const refusesAStoreWithoutAMainBranchRun = Effect.gen(
   function* refusesAStoreWithoutAMainBranchRun() {
-    const entry = { key: KEY, value: BINARY, blob: Option.none() };
+    const entry = { key: KEY, value: MULTIPART_LIKE_BYTES, blob: Option.none() };
     const callers = [
       anonymous,
       Option.some("forged"),
@@ -358,7 +362,7 @@ const refusesAStoreWithoutAMainBranchRun = Effect.gen(
 
 /** @hime5 task-cache.routes.test.admits-every-storing-event */
 const admitsEveryStoringEvent = Effect.gen(function* admitsEveryStoringEvent() {
-  const entry = { key: KEY, value: BINARY, blob: Option.none() };
+  const entry = { key: KEY, value: MULTIPART_LIKE_BYTES, blob: Option.none() };
   const admitted = yield* Effect.forEach(
     STORING_EVENTS,
     (event) => storeAs(Option.some(eventToken(event)))(entry),
@@ -371,12 +375,12 @@ const admitsEveryStoringEvent = Effect.gen(function* admitsEveryStoringEvent() {
 /** @hime5 task-cache.routes.test.hides-a-private-repository */
 const hidesAPrivateRepository = Effect.gen(function* hidesAPrivateRepository() {
   const privateRun = Option.some(PRIVATE_CI_TOKEN);
-  yield* storeAs(privateRun)({ key: KEY, value: BINARY, blob: Option.none() });
+  yield* storeAs(privateRun)({ key: KEY, value: MULTIPART_LIKE_BYTES, blob: Option.none() });
   const hidden = yield* lookup(KEY);
 
   expect(hidden.status).toBe(NOT_FOUND);
 
-  yield* store({ key: KEY, value: BINARY, blob: Option.none() });
+  yield* store({ key: KEY, value: MULTIPART_LIKE_BYTES, blob: Option.none() });
   const open = yield* lookup(KEY);
 
   expect(open.status).toBe(OK);
@@ -384,7 +388,7 @@ const hidesAPrivateRepository = Effect.gen(function* hidesAPrivateRepository() {
 
 /** @hime5 task-cache.routes.test.refuses-a-flood */
 const refusesAFlood = Effect.gen(function* refusesAFlood() {
-  yield* store({ key: KEY, value: BINARY, blob: Option.none() });
+  yield* store({ key: KEY, value: MULTIPART_LIKE_BYTES, blob: Option.none() });
   yield* flood;
   const refused = yield* lookup(KEY);
 

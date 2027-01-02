@@ -3,8 +3,9 @@ import { Array as Arr, Effect } from "effect";
 
 import { queried } from "#/cache-store.ts";
 import type { CacheStore } from "#/cache-store.ts";
-import { publicNamespaces } from "#/entry/entries.table.ts";
 import type { StoreFailed } from "#/store-failed.ts";
+
+import { publicNamespaces } from "./public-namespaces.table.ts";
 
 export const isPublic = (name: string): Effect.Effect<boolean, StoreFailed, CacheStore> =>
   queried((db) => db.select().from(publicNamespaces).where(eq(publicNamespaces.name, name))).pipe(

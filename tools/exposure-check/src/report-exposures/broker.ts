@@ -53,7 +53,7 @@ const idToken = Effect.gen(function* requestIdToken() {
   return value;
 });
 
-const post = <
+const post = Effect.fn(function* post<
   Body extends Schema.Codec<unknown, unknown>,
   Answer extends Schema.Codec<unknown, unknown>,
 >({
@@ -61,20 +61,19 @@ const post = <
   body,
   value,
   answer,
-}: Posted<Body, Answer>): Effect.Effect<Answer["Type"], BrokerError, HttpClient.HttpClient> =>
-  Effect.gen(function* postToBroker() {
-    const client = yield* HttpClient.HttpClient;
-    const oidc = yield* idToken;
-    const request = yield* pipe(
-      HttpClientRequest.post(`${BROKER}${path}`),
-      HttpClientRequest.bearerToken(oidc),
-      HttpClientRequest.schemaBodyJson(body)(value),
-    );
-    const response = yield* client
-      .execute(request)
-      .pipe(Effect.flatMap(HttpClientResponse.filterStatusOk));
-    return yield* HttpClientResponse.schemaBodyJson(answer)(response);
-  });
+}: Posted<Body, Answer>): Effect.fn.Return<Answer["Type"], BrokerError, HttpClient.HttpClient> {
+  const client = yield* HttpClient.HttpClient;
+  const oidc = yield* idToken;
+  const request = yield* pipe(
+    HttpClientRequest.post(`${BROKER}${path}`),
+    HttpClientRequest.bearerToken(oidc),
+    HttpClientRequest.schemaBodyJson(body)(value),
+  );
+  const response = yield* client
+    .execute(request)
+    .pipe(Effect.flatMap(HttpClientResponse.filterStatusOk));
+  return yield* HttpClientResponse.schemaBodyJson(answer)(response);
+});
 
 const entriesOf =
   (kind: LedgerEntryValue["kind"]) =>

@@ -46,25 +46,24 @@ export type IssuedTokens = Readonly<{
   previous: Option.Option<string>;
 }>;
 
-export const grantFrom = ({
+export const grantFrom = Effect.fn(function* grantFrom({
   tokens,
   previous,
-}: IssuedTokens): Effect.Effect<AccessGrant, AccessOAuthFailed> =>
-  Effect.gen(function* toGrant() {
-    const refreshToken = yield* pipe(
-      Option.fromNullishOr(tokens.refresh_token),
-      Option.orElse(() => previous),
-      Effect.fromOption,
-      Effect.mapError(() => failedWith("the authorization server returned no refresh token")),
-    );
-    const now = yield* Clock.currentTimeMillis;
-    const lifetime = tokens.expires_in ?? NO_LIFETIME;
-    return {
-      accessToken: tokens.access_token,
-      refreshToken,
-      expiresAt: now + lifetime * MILLISECONDS,
-    };
-  });
+}: IssuedTokens): Effect.fn.Return<AccessGrant, AccessOAuthFailed> {
+  const refreshToken = yield* pipe(
+    Option.fromNullishOr(tokens.refresh_token),
+    Option.orElse(() => previous),
+    Effect.fromOption,
+    Effect.mapError(() => failedWith("the authorization server returned no refresh token")),
+  );
+  const now = yield* Clock.currentTimeMillis;
+  const lifetime = tokens.expires_in ?? NO_LIFETIME;
+  return {
+    accessToken: tokens.access_token,
+    refreshToken,
+    expiresAt: now + lifetime * MILLISECONDS,
+  };
+});
 
 export const readGrant = ({
   env,

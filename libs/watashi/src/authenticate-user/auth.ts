@@ -2,7 +2,7 @@ import { Effect, Option } from "effect";
 
 import type { Credential } from "#/api/index.ts";
 import type { ServiceToken, Settings } from "#/config/index.ts";
-import { WatashiFailed } from "#/errors.ts";
+import { WatashiFailed, REASON } from "#/errors.ts";
 import type { Services } from "#/services.ts";
 
 import { storedServiceToken } from "./agent-store.ts";
@@ -11,7 +11,7 @@ import type { CredentialsError } from "./credentials.ts";
 
 /** @hime5 watashi.auth.not-logged-in */
 const notLoggedIn = WatashiFailed.make({
-  reason: "NotLoggedIn",
+  reason: REASON.notLoggedIn,
   message:
     "ログインしていない。watashi login を実行するか、MCP_ACCESS_CLIENT_ID と MCP_ACCESS_CLIENT_SECRET を設定するか、agent-credentials バケットを読める CLOUDFLARE_API_TOKEN と CLOUDFLARE_ACCOUNT_ID を設定する。",
 });

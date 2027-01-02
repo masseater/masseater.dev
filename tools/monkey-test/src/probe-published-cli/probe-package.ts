@@ -16,7 +16,7 @@ import { AUDIT_MARKER, AccessSchema } from "#/probe-published-cli/permission-aud
 import type { Access } from "#/probe-published-cli/permission-audit.ts";
 import { findingOfRun, probesOf } from "#/probe-published-cli/probes.ts";
 import { writeInvalidUtf8Inputs } from "#/probe-published-cli/write-bad-inputs.ts";
-import { installPublished } from "#/published-package/index.ts";
+import { installPublished, installedBinOf } from "#/published-package/index.ts";
 import type { PublishedBin } from "#/published-package/index.ts";
 import { runProcess } from "#/run-process.ts";
 import type { ProcessResult } from "#/run-process.ts";
@@ -93,7 +93,7 @@ const probeBins = Effect.fn(function* probeBins(work: Workplace) {
     ({ bin, probe }) =>
       Effect.gen(function* probeRun() {
         const raw = yield* runProcess({
-          command: path.join(work.directory, "node_modules", ".bin", bin),
+          command: path.join(work.directory, installedBinOf(bin)),
           args: probe.args,
           cwd: work.directory,
           env: auditedEnv(work),

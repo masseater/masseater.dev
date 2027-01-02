@@ -7,10 +7,10 @@ import githubAppJwt from "universal-github-app-jwt";
 import { readSealed, writeSealed } from "#/api/index.ts";
 import type { AppStoreEnv } from "#/api/index.ts";
 import { GITHUB_APP_NAME } from "#/config/index.ts";
-import { toPkcs8 } from "#/pkcs8.ts";
 
 import { GITHUB_APP_PERMISSIONS } from "./credential-grants.ts";
 import { OWNER_ID, verify } from "./github-oidc.ts";
+import { toPkcs8 } from "./pkcs8.ts";
 
 /** @hime5 repositories.github-app.app-key */
 export const APP_KEY = "app";

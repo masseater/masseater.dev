@@ -18,9 +18,13 @@ const appIn = Effect.fn(function* appIn(parent: string, name: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const dir = path.join(parent, name);
-  const config = yield* fs
-    .readFileString(path.join(dir, CONFIG))
-    .pipe(Effect.flatMap(decodeConfig), Effect.option);
+  const config = yield* fs.readFileString(path.join(dir, CONFIG)).pipe(
+    Effect.flatMap(decodeConfig),
+    Effect.asSome,
+    Effect.catchReason("PlatformError", "NotFound", () => Effect.succeedNone),
+    Effect.tapError((failure) => Effect.logWarning("tauri_config.unreadable", failure)),
+    Effect.orElseSucceed(() => Option.none()),
+  );
   return pipe(
     config,
     Option.flatMap(devServerOf),
@@ -34,7 +38,7 @@ const appsOf = Effect.fn(function* appsOf({ directory }: Checkout) {
   const parent = path.join(directory, APPS);
   const names = yield* fs
     .readDirectory(parent)
-    .pipe(Effect.orElseSucceed((): readonly string[] => []));
+    .pipe(Effect.catchReason("PlatformError", "NotFound", () => Effect.succeed<string[]>([])));
   const apps = yield* Effect.forEach(names, (name) => appIn(parent, name), { concurrency: 1 });
   return Arr.getSomes(apps);
 });

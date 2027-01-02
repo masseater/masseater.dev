@@ -27,7 +27,6 @@ export const SHEET_SERIES: Readonly<Record<BalanceSheetSection, SheetSeries>> = 
 };
 
 /**
- * @hime5 portal.sheet-chart.stack-order
  * @stability experimental
  */
 export const STACK_ORDER: readonly BalanceSheetSection[] = [

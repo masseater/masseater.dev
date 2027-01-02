@@ -31,7 +31,17 @@ export class TraitTranslator extends Context.Service<
   { readonly toJapanese: (english: string) => Effect.Effect<string, UpstreamFailed> }
 >()("watashi-mcp/trait/trait-translator/TraitTranslator") {}
 
-const inputsOf = (english: string): object => ({
+/** @hime5 watashi-mcp.trait.trait-translator.chat-message */
+type ChatMessage = Readonly<{ role: string; content: string }>;
+
+/** @hime5 watashi-mcp.trait.trait-translator.chat-inputs */
+type ChatInputs = Readonly<{
+  messages: readonly ChatMessage[];
+  max_tokens: number;
+  chat_template_kwargs: Readonly<{ enable_thinking: boolean }>;
+}>;
+
+const inputsOf = (english: string): ChatInputs => ({
   messages: [
     { role: "system", content: INSTRUCTIONS },
     { role: "user", content: english },

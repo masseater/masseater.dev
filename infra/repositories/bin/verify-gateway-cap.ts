@@ -3,4 +3,4 @@ import { start } from "@r_masseater/node-repo/command";
 
 import manifest from "#package.json" with { type: "json" };
 
-start(manifest, import("#/verify-gateway-cap-command.ts"));
+start(manifest, import("#/verify-gateway-cap/index.ts"));

@@ -1,22 +1,23 @@
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
-import { digestOf } from "#/bytes.ts";
 import { answeredBefore, rememberAnswer } from "#/cache-store.ts";
 import type { CacheStore } from "#/cache-store.ts";
 import { Limits } from "#/config/index.ts";
 import { blobIdOf, entriesOf, isInline, newestIds, valueOf } from "#/entry/index.ts";
 import type { Entry } from "#/entry/index.ts";
-import { decodeLookup, encodeCandidates } from "#/envelope.ts";
-import type { Candidate } from "#/envelope.ts";
 import { CACHED_SOURCE, STATUS, answered, status } from "#/responses.ts";
 import { spendObjectReads } from "#/spending/index.ts";
 import type { StoreFailed } from "#/store-failed.ts";
 
+import { digestOf } from "./digest.ts";
+import { decodeLookup, encodeCandidates } from "./envelope.ts";
+import type { Candidate } from "./envelope.ts";
+
 /** @hime5 task-cache.fetch.nothing */
 const NOTHING = 0;
 
-/** @hime5 task-cache.fetch.first */
-const FIRST = 0;
+/** @hime5 task-cache.fetch.leading-entry-index */
+const LEADING_ENTRY_INDEX = 0;
 
 /** @hime5 task-cache.fetch.self */
 const SELF = 1;
@@ -33,7 +34,7 @@ const withinBudget =
     const totals = Arr.scan(found, NOTHING, (bytes, entry) => bytes + entry.valueBytes);
     return pipe(
       Arr.zip(found, Arr.drop(totals, SELF)),
-      Arr.takeWhile(([, bytes], index) => index === FIRST || bytes <= responseBytes),
+      Arr.takeWhile(([, bytes], index) => index === LEADING_ENTRY_INDEX || bytes <= responseBytes),
       Arr.map(([entry]) => entry),
     );
   };

@@ -4,13 +4,15 @@ import type { Page } from "playwright";
 import { inBrowser } from "#/browser.ts";
 import { findingOf } from "#/finding/index.ts";
 import type { Finding } from "#/finding/index.ts";
-import { linksScript } from "#/unleash-gremlins/guard-script.ts";
 import { hordeScript } from "#/unleash-gremlins/horde-script.ts";
 import { observationsOf } from "#/unleash-gremlins/observation-log.ts";
 import type { LogItem } from "#/unleash-gremlins/observation-log.ts";
 import { findingsOfObservations } from "#/unleash-gremlins/observation.ts";
 import type { Surface } from "#/unleash-gremlins/observation.ts";
 import { brokenPreviews } from "#/unleash-gremlins/preview-images.ts";
+
+import { PHASE } from "./observation.ts";
+import { linksScript } from "./page-scripts/index.ts";
 
 /** @hime5 monkey-test.unleash-page.load-timeout-seconds */
 const LOAD_TIMEOUT_SECONDS = 30;
@@ -69,16 +71,15 @@ const entered = (run: PageRun): Effect.Effect<Option.Option<Finding>> =>
     }),
   );
 
-const chunk = (run: PageRun, index: number): Effect.Effect<void> =>
-  Effect.gen(function* oneChunk() {
-    yield* Queue.offer(run.log, { _tag: "phase", phase: "monkey" });
-    yield* inBrowser(() =>
-      run.page.evaluate(hordeScript({ seed: run.seed + index, actions: ACTIONS_PER_CHUNK })),
-    ).pipe(Effect.timeout(Duration.seconds(HORDE_TIMEOUT_SECONDS)), Effect.ignore);
-    yield* inBrowser(() => run.page.waitForLoadState("load")).pipe(Effect.ignore);
-    yield* Queue.offer(run.log, { _tag: "phase", phase: "load" });
-    yield* Effect.sleep(Duration.seconds(SETTLE_SECONDS));
-  });
+const chunk = Effect.fn(function* chunk(run: PageRun, index: number): Effect.fn.Return<void> {
+  yield* Queue.offer(run.log, { _tag: "phase", phase: PHASE.monkey });
+  yield* inBrowser(() =>
+    run.page.evaluate(hordeScript({ seed: run.seed + index, actions: ACTIONS_PER_CHUNK })),
+  ).pipe(Effect.timeout(Duration.seconds(HORDE_TIMEOUT_SECONDS)), Effect.ignore({ log: "Warn" }));
+  yield* inBrowser(() => run.page.waitForLoadState("load")).pipe(Effect.ignore({ log: "Warn" }));
+  yield* Queue.offer(run.log, { _tag: "phase", phase: PHASE.load });
+  yield* Effect.sleep(Duration.seconds(SETTLE_SECONDS));
+});
 
 const settled = (run: PageRun): Effect.Effect<readonly Finding[]> =>
   Queue.clear(run.log).pipe(
@@ -92,7 +93,7 @@ const settled = (run: PageRun): Effect.Effect<readonly Finding[]> =>
   );
 
 const unleashPage = Effect.fn(function* unleashPage(run: PageRun) {
-  yield* Queue.offer(run.log, { _tag: "phase", phase: "load" });
+  yield* Queue.offer(run.log, { _tag: "phase", phase: PHASE.load });
   const loadFailure = yield* entered(run);
   yield* Effect.sleep(Duration.seconds(SETTLE_SECONDS));
   const previews = yield* brokenPreviews(run);
@@ -110,6 +111,7 @@ const unleashPage = Effect.fn(function* unleashPage(run: PageRun) {
 const linksOf = (page: Page): Effect.Effect<readonly string[]> =>
   inBrowser(() => page.evaluate(linksScript)).pipe(
     Effect.flatMap(Schema.decodeUnknownEffect(Links)),
+    Effect.tapError((failure) => Effect.logWarning("links.unreadable", failure)),
     Effect.orElseSucceed((): readonly string[] => []),
   );
 

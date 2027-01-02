@@ -1,4 +1,5 @@
 import { WorkerEntrypoint } from "cloudflare:workers";
+import { Effect } from "effect";
 
 import type { GitHubAppEnv } from "#/credential/index.ts";
 
@@ -12,6 +13,6 @@ export interface AgentGitHubRpc extends Rpc.WorkerEntrypointBranded {
 
 export class AgentGitHub extends WorkerEntrypoint<GitHubAppEnv> implements AgentGitHubRpc {
   public token(request: AgentTokenRequest): Promise<AgentToken> {
-    return mintAgentToken({ env: this.env, request });
+    return Effect.runPromise(mintAgentToken({ env: this.env, request }));
   }
 }

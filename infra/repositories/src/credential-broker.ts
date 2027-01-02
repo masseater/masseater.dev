@@ -36,7 +36,7 @@ import type { TokenValueMissing } from "#/issue-cloudflare-token/index.ts";
 import { mintGitHubToken, ownsSource } from "#/mint-github-token/index.ts";
 
 import type { CredentialBrokerEnv } from "./credential-broker-env.ts";
-import { scheduledJobs } from "./scheduled-jobs.ts";
+import { scheduledJobs } from "./scheduled-jobs/index.ts";
 import { sideRoute } from "./side-routes.ts";
 
 /** @hime5 repositories.credential-broker.token-lifetime */
@@ -85,8 +85,8 @@ const decodeProfiles = (json: string): Effect.Effect<typeof Profiles.Type, Schem
     Effect.flatMap(Schema.decodeUnknownEffect(Profiles)),
   );
 
-/** @hime5 repositories.credential-broker.string-list */
-const StringList = Schema.Array(Schema.String);
+/** @hime5 repositories.credential-broker.granted-repositories */
+const GrantedRepositories = Schema.Array(Schema.String);
 
 /** @hime5 repositories.credential-broker.grants */
 const Grants = Schema.fromJsonString(
@@ -95,8 +95,8 @@ const Grants = Schema.fromJsonString(
     github: Schema.Record(Schema.String, GitHubGrant),
     npm: Schema.Array(Schema.String),
     atproto: Schema.Array(Schema.String),
-    secrets: Schema.Record(Schema.String, StringList),
-    shared: Schema.Record(Schema.String, StringList),
+    secrets: Schema.Record(Schema.String, GrantedRepositories),
+    shared: Schema.Record(Schema.String, GrantedRepositories),
   }),
 );
 
@@ -121,9 +121,6 @@ const toTokenTime = flow(DateTime.add(TOKEN_LIFETIME), formatUtcSeconds);
 
 /** @hime5 repositories.credential-broker.expiry */
 const expiry: Effect.Effect<string> = DateTime.now.pipe(Effect.map(toTokenTime));
-
-/** @hime5 repositories.credential-broker.broker-context */
-type BrokerContext = CloudflareOpContext;
 
 /** @hime5 repositories.credential-broker.issue-error */
 type IssueError = CreateTokenError | GitHubAppFailed | Schema.SchemaError | TokenValueMissing;
@@ -150,49 +147,47 @@ const decodeGrants = (
     { concurrency: 1 },
   ).pipe(Effect.map(({ grants, profiles, workflows }) => ({ ...grants, profiles, workflows })));
 
-const issueCloudflareToken = (
+const issueCloudflareToken = Effect.fn(function* issueCloudflareToken(
   env: CredentialBrokerEnv,
   claims: typeof Claims.Type,
-): Effect.Effect<Option.Option<Issued>, IssueError, CloudflareOpContext> =>
-  Effect.gen(function* createCloudflareToken() {
-    const repository = repositoryName(claims);
-    const grants = yield* decodeGrants(env);
-    const policies = Arr.findFirst(grantKeys(claims), (key) =>
-      Option.fromNullishOr(grants.profiles[grants.repositories[key] ?? ""]),
-    );
-    if (Option.isNone(policies)) {
-      return Option.none();
-    }
-    const created = yield* createToken({
-      accountId: env.ACCOUNT_ID,
-      name: `${ISSUED_TOKEN_PREFIX}${repository}:${claims.run_id}:${claims.run_attempt}`,
-      policies: policies.value,
-      expiresOn: yield* expiry,
-    });
-    yield* Effect.logInfo("credential.issued").pipe(
-      Effect.annotateLogs({ repository, runId: claims.run_id, tokenId: created.id }),
-    );
-    const token = yield* issuedToken(created);
-    return Option.some({ token, accountId: env.ACCOUNT_ID });
+): Effect.fn.Return<Option.Option<Issued>, IssueError, CloudflareOpContext> {
+  const repository = repositoryName(claims);
+  const grants = yield* decodeGrants(env);
+  const policies = Arr.findFirst(grantKeys(claims), (key) =>
+    Option.fromNullishOr(grants.profiles[grants.repositories[key] ?? ""]),
+  );
+  if (Option.isNone(policies)) {
+    return Option.none();
+  }
+  const created = yield* createToken({
+    accountId: env.ACCOUNT_ID,
+    name: `${ISSUED_TOKEN_PREFIX}${repository}:${claims.run_id}:${claims.run_attempt}`,
+    policies: policies.value,
+    expiresOn: yield* expiry,
   });
+  yield* Effect.logInfo("credential.issued").pipe(
+    Effect.annotateLogs({ repository, runId: claims.run_id, tokenId: created.id }),
+  );
+  const token = yield* issuedToken(created);
+  return Option.some({ token, accountId: env.ACCOUNT_ID });
+});
 
-const issueGitHubToken = (
+const issueGitHubToken = Effect.fn(function* issueGitHubToken(
   env: CredentialBrokerEnv,
   claims: typeof Claims.Type,
   workflows: typeof WorkflowGrants.Type,
-): Effect.Effect<Option.Option<Issued>, IssueError> =>
-  Effect.gen(function* createGitHubToken() {
-    const grants = yield* decodeGrants(env);
-    const grant = githubGrantOf({ github: grants.github, workflows })(claims);
-    if (Option.isNone(grant)) {
-      return Option.none();
-    }
-    const minted = yield* Effect.promise(() => mintGitHubToken({ env, grant: grant.value }));
-    return pipe(
-      minted,
-      Option.map((githubToken) => ({ githubToken })),
-    );
-  });
+): Effect.fn.Return<Option.Option<Issued>, IssueError> {
+  const grants = yield* decodeGrants(env);
+  const grant = githubGrantOf({ github: grants.github, workflows })(claims);
+  if (Option.isNone(grant)) {
+    return Option.none();
+  }
+  const minted = yield* mintGitHubToken({ env, grant: grant.value });
+  return pipe(
+    minted,
+    Option.map((githubToken) => ({ githubToken })),
+  );
+});
 
 const issueNpmToken = (
   env: CredentialBrokerEnv,
@@ -244,16 +239,13 @@ const sharedKeys = (
 /** @hime5 repositories.credential-broker.bad-request */
 const BAD_REQUEST = 400;
 
-const issue = (
-  request: Request,
-  env: CredentialBrokerEnv,
-): Effect.Effect<Response, never, BrokerContext> =>
-  Effect.gen(function* issueToken() {
+const issue = Effect.fn(
+  function* issue(request: Request, env: CredentialBrokerEnv) {
     const claims = yield* verify({ request, env });
     const listed = yield* decodeGrants(env);
     const workflows = yield* sourceWorkflows({
       workflows: listed.workflows,
-      isSource: (repository) => Effect.promise(() => ownsSource({ env, repository })),
+      isSource: (repository) => ownsSource({ env, repository }),
     })(claims);
     if (!isGranted({ ...listed, workflows })(claims)) {
       return yield* Rejected.make({ reason: `no grant for ${claims.repository}` });
@@ -271,30 +263,28 @@ const issue = (
       },
     });
     return Response.json(issued);
-  }).pipe(
-    Effect.catchTags({
-      Rejected: (rejected) =>
-        Effect.logWarning("credential.unauthorized").pipe(
-          Effect.annotateLogs({ reason: rejected.reason }),
-          Effect.as(new Response("", { status: 401 })),
-        ),
-      UnknownKind: ({ names }) =>
-        Effect.logWarning("credential.unknown_kind").pipe(
-          Effect.annotateLogs({ names }),
-          Effect.as(new Response("", { status: BAD_REQUEST })),
-        ),
-    }),
-    Effect.catchCause((cause) =>
-      Effect.logError("credential.failed", cause).pipe(
-        Effect.as(new Response("", { status: 502 })),
+  },
+  Effect.catchTags({
+    Rejected: (rejected) =>
+      Effect.logWarning("credential.unauthorized").pipe(
+        Effect.annotateLogs({ reason: rejected.reason }),
+        Effect.as(new Response("", { status: 401 })),
       ),
-    ),
-  );
+    UnknownKind: ({ names }) =>
+      Effect.logWarning("credential.unknown_kind").pipe(
+        Effect.annotateLogs({ names }),
+        Effect.as(new Response("", { status: BAD_REQUEST })),
+      ),
+  }),
+  Effect.catchCause((cause) =>
+    Effect.logError("credential.failed", cause).pipe(Effect.as(new Response("", { status: 502 }))),
+  ),
+);
 
 const handle = (
   request: Request,
   env: CredentialBrokerEnv,
-): Effect.Effect<Response, never, BrokerContext> =>
+): Effect.Effect<Response, never, CloudflareOpContext> =>
   Option.match(route({ request, env }), {
     onNone: () =>
       pipe(
@@ -311,17 +301,15 @@ const handle = (
       ),
   });
 
-const run = <Value>(
-  env: CredentialBrokerEnv,
-  effect: Effect.Effect<Value, never, BrokerContext>,
-): Promise<Value> => runner(Layer.mergeAll(logger, cloudflare(env)))(effect);
+const servicesOf = (env: CredentialBrokerEnv): Layer.Layer<CloudflareOpContext> =>
+  Layer.mergeAll(logger, cloudflare(env));
 
 /** @hime5 repositories.credential-broker.worker */
 const worker = {
   fetch: (request: Request, env: CredentialBrokerEnv): Promise<Response> =>
-    run(env, handle(request, env)),
+    runner(servicesOf(env))(handle(request, env)),
   scheduled: (controller: Readonly<{ cron: string }>, env: CredentialBrokerEnv): Promise<void> =>
-    run(env, scheduledJobs({ cron: controller.cron, env })),
+    runner(servicesOf(env))(scheduledJobs({ cron: controller.cron, env })),
 };
 
 export { AccessOAuth } from "#/access-oauth/index.ts";

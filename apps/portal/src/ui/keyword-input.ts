@@ -8,7 +8,6 @@ import { Html } from "effect/ui/html";
 const KeywordMessage = UiSchema.TaggedEnum({ EditedKeyword: { value: Schema.String } });
 
 /**
- * @hime5 portal.ui.keyword-input.keyword-input
  * @stability experimental
  */
 export const KeywordInput = Html.component({

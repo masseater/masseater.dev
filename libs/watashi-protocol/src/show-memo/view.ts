@@ -31,8 +31,8 @@ const Headline = Schema.Struct({
 /** @hime5 watashi-protocol.view.text-schema */
 const Text = Schema.Struct({ type: Schema.Literal("Text"), text: Line });
 
-/** @hime5 watashi-protocol.view.list-schema */
-const List = Schema.Struct({
+/** @hime5 watashi-protocol.view.bullet-list */
+const BulletList = Schema.Struct({
   type: Schema.Literal("List"),
   items: Schema.NonEmptyArray(Line),
 });
@@ -76,7 +76,7 @@ const unionOf = (child: () => Schema.Codec<ViewNode>): Schema.Codec<ViewNode> =>
     title: Line,
     children,
   }).annotate({ description: "A titled group, used inside a Fold or a Point detail" });
-  return Schema.Union([Headline, point, fold, section, Text, List, Links]);
+  return Schema.Union([Headline, point, fold, section, Text, BulletList, Links]);
 };
 
 /** @hime5 watashi-protocol.view.view-node-schema */

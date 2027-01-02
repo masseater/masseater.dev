@@ -34,8 +34,8 @@ export type ToolCalls<Failure> = Readonly<{
   runTool: ToolRunner<Failure, never>;
 }>;
 
-/** @hime5 mcp-tool-call.tool-call.one */
-const ONE = 1;
+/** @hime5 mcp-tool-call.tool-call.sole-result */
+const SOLE_RESULT = 1;
 
 /** @hime5 mcp-tool-call.tool-call.no-project */
 export const NO_PROJECT = "";
@@ -57,7 +57,7 @@ export const READ_ONLY = { readOnlyHint: true, openWorldHint: false };
 
 export const readOnlyHints = (): typeof READ_ONLY => READ_ONLY;
 
-export const one = (): number => ONE;
+export const one = (): number => SOLE_RESULT;
 
 export const encodeJson = (value: unknown): Effect.Effect<string> =>
   Schema.encodeUnknownEffect(Schema.fromJsonString(Schema.Unknown))(value).pipe(Effect.orDie);

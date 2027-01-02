@@ -4,8 +4,9 @@ import { Hex } from "effect/encoding";
 import { readSealed, swapSealed } from "#/api/index.ts";
 import type { AppStoreEnv } from "#/api/index.ts";
 import { SealFailed } from "#/sealed-value.ts";
-import { SSH_ALGORITHM } from "#/ssh-certificate.ts";
-import type { SigningPair } from "#/ssh-certificate.ts";
+
+import { SSH_ALGORITHM } from "./ssh-certificate.ts";
+import type { SigningPair } from "./ssh-certificate.ts";
 
 /** @hime5 repositories.signing-keys.jwt-algorithm */
 export const JWT_ALGORITHM = "RS256";
@@ -118,20 +119,22 @@ const stored = (
     ),
   );
 
-const created = (env: AppStoreEnv, kind: SigningKeyKind): Effect.Effect<SigningPair, SealFailed> =>
-  Effect.gen(function* create() {
-    const pair = yield* generated(kind);
-    const plaintext = yield* exported(pair);
-    const saved = yield* swapSealed({ env, name: kind.name, plaintext, expected: Option.none() });
-    if (saved) {
-      yield* Effect.logInfo("signing_key.created").pipe(Effect.annotateLogs({ name: kind.name }));
-      return pair;
-    }
-    return yield* stored(env, kind).pipe(
-      Effect.flatMap(Effect.fromOption),
-      Effect.mapError(unusable(`${kind.name} was neither saved nor found`)),
-    );
-  });
+const created = Effect.fn(function* created(
+  env: AppStoreEnv,
+  kind: SigningKeyKind,
+): Effect.fn.Return<SigningPair, SealFailed> {
+  const pair = yield* generated(kind);
+  const plaintext = yield* exported(pair);
+  const saved = yield* swapSealed({ env, name: kind.name, plaintext, expected: Option.none() });
+  if (saved) {
+    yield* Effect.logInfo("signing_key.created").pipe(Effect.annotateLogs({ name: kind.name }));
+    return pair;
+  }
+  return yield* stored(env, kind).pipe(
+    Effect.flatMap(Effect.fromOption),
+    Effect.mapError(unusable(`${kind.name} was neither saved nor found`)),
+  );
+});
 
 export const signingKey =
   (kind: SigningKeyKind) =>

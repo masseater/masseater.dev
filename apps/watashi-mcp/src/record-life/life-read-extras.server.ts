@@ -1,10 +1,15 @@
 import { Array as Arr, Effect, Option, Record as Rec, pipe } from "effect";
 
 import type { Database } from "#/db/index.server.ts";
+import { READ_RECORD } from "#/db/index.ts";
 import type { LifeRecordName, StorageFailed } from "#/db/index.ts";
-import { loadStatsData, scanAll, readVocabulary } from "#/life-record/index.server.ts";
-import { peopleFilter, goalPeriods, itemOf, SELF, refOf, textAt } from "#/life-record/index.ts";
-import type { Entry, Body } from "#/life-record/index.ts";
+import { scanAll, readVocabulary } from "#/life-record/index.server.ts";
+import { peopleFilter, itemOf, SELF, refOf, textAt } from "#/life-record/index.ts";
+import type { Entry, Body, LifeItem } from "#/life-record/index.ts";
+
+import { loadStatsData } from "./stats/index.server.ts";
+import { goalPeriods } from "./stats/index.ts";
+import type { GoalPeriod } from "./stats/index.ts";
 
 /** @hime5 watashi-mcp.record-life.life-read-extras.extras-input */
 export type ExtrasInput = Readonly<{
@@ -25,12 +30,27 @@ type Extra = (input: ExtrasInput) => Effect.Effect<Extras, StorageFailed, Databa
 /** @hime5 watashi-mcp.life-read-extras.server.recent-events */
 const RECENT_EVENTS = 5;
 
-const plainItems = ({ page, today }: ExtrasInput): readonly Body[] =>
+/** @hime5 watashi-mcp.record-life.life-read-extras.person-summary */
+type PersonSummary = Readonly<{
+  recentEvents: readonly LifeItem[];
+  lastByKind: Readonly<Record<string, LifeItem>>;
+}>;
+
+/** @hime5 watashi-mcp.record-life.life-read-extras.linked-events */
+type LinkedEvents = Readonly<{ count: number; last?: string }>;
+
+/** @hime5 watashi-mcp.record-life.life-read-extras.media */
+type Media = LifeItem & Readonly<{ events: LinkedEvents }>;
+
+/** @hime5 watashi-mcp.record-life.life-read-extras.goal */
+type Goal = LifeItem & Readonly<{ periods: readonly GoalPeriod[] }>;
+
+const plainItems = ({ page, today }: ExtrasInput): readonly LifeItem[] =>
   pipe(page, Arr.map(itemOf(today)));
 
 const plain: Extra = (input) => Effect.succeed({ items: plainItems(input), summary: {} });
 
-const lastByKind = (events: readonly Entry[], today: string): Body =>
+const lastByKind = (events: readonly Entry[], today: string): PersonSummary["lastByKind"] =>
   pipe(
     events,
     Arr.groupBy((entry: Entry) => entry.row.label),
@@ -39,9 +59,9 @@ const lastByKind = (events: readonly Entry[], today: string): Body =>
 
 const personSummary =
   (input: ExtrasInput) =>
-  (about: string): Effect.Effect<Body, StorageFailed, Database> => {
+  (about: string): Effect.Effect<PersonSummary, StorageFailed, Database> => {
     const mentions = peopleFilter([about]);
-    return scanAll(["life_event"]).pipe(
+    return scanAll([READ_RECORD.lifeEvent]).pipe(
       Effect.map(Arr.filter(mentions)),
       Effect.map((events) => ({
         recentEvents: pipe(events, Arr.take(RECENT_EVENTS), Arr.map(itemOf(input.today))),
@@ -50,17 +70,21 @@ const personSummary =
     );
   };
 
-const factExtras: Extra = (input) =>
+const aboutSummary = (
+  input: ExtrasInput,
+): Effect.Effect<Partial<PersonSummary>, StorageFailed, Database> =>
   pipe(
     input.about,
     Option.filter((about) => about !== SELF),
     Option.match({ onNone: () => Effect.succeed({}), onSome: personSummary(input) }),
-    Effect.map((summary) => ({ items: plainItems(input), summary })),
   );
+
+const factExtras: Extra = (input) =>
+  aboutSummary(input).pipe(Effect.map((summary) => ({ items: plainItems(input), summary })));
 
 const linkedEvents =
   (events: readonly Entry[]) =>
-  (ref: string): Body => {
+  (ref: string): LinkedEvents => {
     const linked = pipe(
       events,
       Arr.filter((entry) => textAt("mediaItem")(entry.body) === ref),
@@ -76,7 +100,7 @@ const linkedEvents =
 
 const mediaItem =
   (events: readonly Entry[], today: string) =>
-  (entry: Entry): Body => ({
+  (entry: Entry): Media => ({
     ...itemOf(today)(entry),
     events: linkedEvents(events)(refOf(entry.row)),
   });
@@ -85,7 +109,7 @@ const mediaKey = (entry: Entry): string =>
   `${textAt("mediaType")(entry.body)}/${textAt("status")(entry.body)}`;
 
 const mediaExtras: Extra = (input) =>
-  scanAll(["life_event"]).pipe(
+  scanAll([READ_RECORD.lifeEvent]).pipe(
     Effect.map((events) => ({
       items: pipe(input.page, Arr.map(mediaItem(events, input.today))),
       summary: {
@@ -95,14 +119,14 @@ const mediaExtras: Extra = (input) =>
   );
 
 const goalItem =
-  (input: ExtrasInput, goalsOf: (entry: Entry) => readonly Body[]) =>
-  (entry: Entry): Body => ({ ...itemOf(input.today)(entry), periods: goalsOf(entry) });
+  (input: ExtrasInput, goalsOf: (entry: Entry) => readonly GoalPeriod[]) =>
+  (entry: Entry): Goal => ({ ...itemOf(input.today)(entry), periods: goalsOf(entry) });
 
 const goalExtras: Extra = (input) =>
   loadStatsData.pipe(
     Effect.map((data) => {
       const periodsOf = goalPeriods({ data, today: input.today, count: input.periods });
-      const goalsOf = (entry: Entry): readonly Body[] =>
+      const goalsOf = (entry: Entry): readonly GoalPeriod[] =>
         periodsOf({ body: entry.body, dayStart: entry.row.dayStart, dayEnd: entry.row.dayEnd });
       return { items: pipe(input.page, Arr.map(goalItem(input, goalsOf))), summary: {} };
     }),

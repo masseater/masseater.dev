@@ -147,13 +147,13 @@ export const dayRangeOf = (stored: string): DayRange => {
     return { start: day, end: day };
   }
   const precision = precisionOf(stored);
-  if (precision === "year") {
+  if (precision === PRECISION.year) {
     return {
       start: `${stored}-${FIRST_DAY}-${FIRST_DAY}`,
       end: `${stored}-${LAST_MONTH}-${LAST_DAY}`,
     };
   }
-  if (precision === "month") {
+  if (precision === PRECISION.month) {
     return { start: `${stored}-${FIRST_DAY}`, end: monthEnd(stored) };
   }
   return { start: stored, end: stored };

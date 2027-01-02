@@ -35,7 +35,6 @@ const DIGITS = /^\d+$/u;
 /** @hime5 watashi-mcp.user-md.ref-separator */
 const REF_SEPARATOR = /[\s,]+/u;
 
-/** @hime5 watashi-mcp.user-md.markdown-parser */
 const markdownParser = unified().use(remarkParse);
 
 const refNumbers = (inside: string): Option.Option<readonly number[]> => {

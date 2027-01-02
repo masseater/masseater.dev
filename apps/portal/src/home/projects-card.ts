@@ -4,8 +4,8 @@ import { Array as Arr, Order, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
 import { messages } from "#/config/index.ts";
-import { dayOf, shownTime, sortKey } from "#/model/index.ts";
 import { AppRoute } from "#/routes/index.ts";
+import { dayOf, shownTime, sortKey } from "#/show-time/index.ts";
 import { RowList, Section } from "#/ui/index.ts";
 import type { ProjectValue } from "#/watashi/index.ts";
 

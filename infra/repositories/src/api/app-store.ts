@@ -91,16 +91,19 @@ export const deleteRows = ({ env, from, to }: RowRange): Effect.Effect<void> =>
 const mismatched = (): SealFailed =>
   SealFailed.make({ message: "the sealed value did not open to what was sealed" });
 
-const sealChecked = ({ env, name, plaintext }: SealedEntry): Effect.Effect<string, SealFailed> =>
-  Effect.gen(function* sealAndOpen() {
-    const sealing = { key: env.SEAL_KEY, name };
-    const stored = yield* seal({ ...sealing, plaintext });
-    const opened = yield* unseal({ ...sealing, stored });
-    if (opened.status === "sealed" && opened.plaintext === plaintext) {
-      return stored;
-    }
-    return yield* mismatched();
-  });
+const sealChecked = Effect.fn(function* sealChecked({
+  env,
+  name,
+  plaintext,
+}: SealedEntry): Effect.fn.Return<string, SealFailed> {
+  const sealing = { key: env.SEAL_KEY, name };
+  const stored = yield* seal({ ...sealing, plaintext });
+  const opened = yield* unseal({ ...sealing, stored });
+  if (opened.status === "sealed" && opened.plaintext === plaintext) {
+    return stored;
+  }
+  return yield* mismatched();
+});
 
 export const writeSealed = (entry: SealedEntry): Effect.Effect<void, SealFailed> =>
   sealChecked(entry).pipe(

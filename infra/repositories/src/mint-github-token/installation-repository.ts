@@ -45,5 +45,5 @@ const readSource = ({
     Effect.orElseSucceed(() => false),
   );
 
-export const isSourceRepository = (input: InstallationRepository): Promise<boolean> =>
-  runner(Layer.mergeAll(logger, fetchHttpClient))(readSource(input));
+export const isSourceRepository = (input: InstallationRepository): Effect.Effect<boolean> =>
+  Effect.promise(() => runner(Layer.mergeAll(logger, fetchHttpClient))(readSource(input)));

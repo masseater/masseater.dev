@@ -3,9 +3,8 @@ import { http } from "msw/http";
 import { setupServer } from "msw/node";
 import { afterAll, afterEach, beforeAll, expect, test } from "vite-plus/test";
 
-import type { GitHubRequestFailed, PullRequest } from "#/land-queued-pulls/model/index.ts";
-
 import { listOpenPulls } from "./open-pulls.ts";
+import type { GitHubRequestFailed, PullRequest } from "./queue/index.ts";
 import { clientOf } from "./scope.ts";
 
 /** @hime5 repositories.open-pulls.test.api */

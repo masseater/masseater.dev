@@ -11,14 +11,14 @@ import {
 } from "#/trait/index.ts";
 import type { AnalysisRequestValue, AnalysisResultValue } from "#/trait/index.ts";
 
-import { profileAuthorOf } from "./profile-ai.server.ts";
-import type { ProfileModel } from "./profile-ai.server.ts";
-import { buildProfile } from "./profile-build.server.ts";
-import type { ProfileRunOutcome } from "./profile-save.server.ts";
 import { buildStep } from "./trait-build.server.ts";
 import type { StepFailure, StepOutcome, StepServices } from "./trait-build.server.ts";
 import { TRAIT_MODEL, missingCallText, readTranscript } from "./trait-pi.ts";
 import { translateTraits } from "./trait-translate.server.ts";
+import { profileAuthorOf, buildProfile } from "./write-profile/index.server.ts";
+import type { ProfileRunOutcome } from "./write-profile/index.server.ts";
+
+type ChatModel = Parameters<typeof translatorOf>[0];
 
 /** @hime5 watashi-mcp.build-traits.trait-run.answer */
 export type Answer = Readonly<{ status: string; reason?: string; messages: readonly unknown[] }>;
@@ -63,10 +63,11 @@ const missingCall = (answer: Answer): AnalystFailed =>
     }),
   });
 
-const analyze =
-  (conversation: Conversation) =>
-  (request: AnalysisRequestValue): Effect.Effect<AnalysisResultValue, AnalystFailed> =>
-    Effect.gen(function* analyzeSources() {
+const analyze = (
+  conversation: Conversation,
+): ((request: AnalysisRequestValue) => Effect.Effect<AnalysisResultValue, AnalystFailed>) =>
+  Effect.fnUntraced(
+    function* analyzeSources(request: AnalysisRequestValue) {
       const input = yield* encodeJson(request);
       yield* Effect.tryPromise({ try: () => conversation.pickModel(), catch: analystFailed });
       yield* Effect.tryPromise({ try: () => conversation.reset(), catch: analystFailed });
@@ -82,48 +83,48 @@ const analyze =
       return yield* Effect.fromOption(transcript.result).pipe(
         Effect.mapError(() => missingCall(answer)),
       );
-    }).pipe(
-      Effect.withSpan(`invoke_agent ${AGENT}`, {
-        kind: "client",
-        attributes: {
-          "gen_ai.operation.name": "invoke_agent",
-          "gen_ai.agent.name": AGENT,
-          "gen_ai.provider.name": "cloudflare.workers_ai",
-          "gen_ai.request.model": TRAIT_MODEL,
-        },
-      }),
-    );
+    },
+    Effect.withSpan(`invoke_agent ${AGENT}`, {
+      kind: "client",
+      attributes: {
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.agent.name": AGENT,
+        "gen_ai.provider.name": "cloudflare.workers_ai",
+        "gen_ai.request.model": TRAIT_MODEL,
+      },
+    }),
+  );
 
 const analystOf = (conversation: Conversation): TraitAnalyst["Service"] =>
   TraitAnalyst.of({ analyze: analyze(conversation) });
 
-const stepsUntil = (
+const stepsUntil = Effect.fn(function* nextStep(
   deadline: number,
   done: number,
-): Effect.Effect<BuildSummary, StepFailure, TraitAnalyst | StepServices> =>
-  Effect.gen(function* nextStep() {
-    const outcome: StepOutcome = yield* buildStep;
-    yield* Effect.logInfo("watashi.traits.step").pipe(Effect.annotateLogs(outcome));
-    if (outcome.status === "idle") {
-      return { steps: done, idle: true };
-    }
-    const now = yield* Clock.currentTimeMillis;
-    if (now >= deadline) {
-      return { steps: done + ONE_MORE, idle: false };
-    }
-    return yield* stepsUntil(deadline, done + ONE_MORE);
-  });
+): Effect.fn.Return<BuildSummary, StepFailure, TraitAnalyst | StepServices> {
+  const outcome: StepOutcome = yield* buildStep;
+  yield* Effect.logInfo("watashi.traits.step").pipe(Effect.annotateLogs(outcome));
+  if (outcome.status === "idle") {
+    return { steps: done, idle: true };
+  }
+  const now = yield* Clock.currentTimeMillis;
+  if (now >= deadline) {
+    return { steps: done + ONE_MORE, idle: false };
+  }
+  return yield* stepsUntil(deadline, done + ONE_MORE);
+});
 
-export const buildTraits = ({
-  conversation,
-  translator,
-  ai,
-}: Readonly<{
+/** @hime5 watashi-mcp.build-traits.trait-run.build-models */
+type BuildModels = Readonly<{
   conversation: Conversation;
-  translator: ProfileModel;
-  ai: ProfileModel;
-}>): Effect.Effect<RunSummary, StepFailure, StepServices> =>
-  Effect.gen(function* buildAll() {
+  translator: ChatModel;
+  ai: ChatModel;
+}>;
+
+export const buildTraits: (
+  models: BuildModels,
+) => Effect.Effect<RunSummary, StepFailure, StepServices> = Effect.fnUntraced(
+  function* buildAll(_models: BuildModels) {
     const start = yield* Clock.currentTimeMillis;
     const deadline = start + Duration.toMillis(BUDGET);
     const earlier = yield* translateTraits(deadline);
@@ -139,9 +140,12 @@ export const buildTraits = ({
     );
     const built = yield* attempted;
     return { ...built, translated: earlier + later, profile };
-  }).pipe(
-    Effect.provideService(TraitAnalyst, analystOf(conversation)),
-    Effect.provideService(TraitTranslator, translatorOf(translator)),
-    Effect.provideService(ProfileAuthor, profileAuthorOf(ai)),
-    Effect.withSpan("watashi.traits.build"),
-  );
+  },
+  (effect, { conversation, translator, ai }) =>
+    effect.pipe(
+      Effect.provideService(TraitAnalyst, analystOf(conversation)),
+      Effect.provideService(TraitTranslator, translatorOf(translator)),
+      Effect.provideService(ProfileAuthor, profileAuthorOf(ai)),
+    ),
+  Effect.withSpan("watashi.traits.build"),
+);

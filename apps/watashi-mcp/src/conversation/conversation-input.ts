@@ -148,5 +148,5 @@ export const readRequestOf = (
   file: request.input.file ?? request.sessionId,
   cursor: request.input.cursor ?? FIRST_OFFSET,
   maxBytes: request.input.maxBytes ?? DEFAULT_MAX_BYTES,
-  view: request.input.view ?? "raw",
+  view: request.input.view ?? CONVERSATION_VIEW.raw,
 });

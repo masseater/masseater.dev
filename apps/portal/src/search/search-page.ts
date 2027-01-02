@@ -61,12 +61,6 @@ const Results = <Msg>({
 }>): ReturnType<Html.H<Msg>["div"]["attr"]> =>
   Grid(html.div, { gap: "lg", min: "md" }).children(...children);
 
-const searchArgs = ({
-  props,
-}: Readonly<{
-  props: Readonly<{ route: Readonly<{ search: Readonly<{ keyword?: string | undefined }> }> }>;
-}>): ReturnType<typeof keywordArgs> => keywordArgs(props.route.search.keyword);
-
 /** @stability experimental */
 export const SearchPage = Html.component({
   name: "SearchPage",
@@ -74,9 +68,18 @@ export const SearchPage = Html.component({
   model: Schema.Struct({}),
   message: Schema.Never,
   queries: {
-    records: { query: ReadRecords, args: searchArgs },
-    memos: { query: ReadMemos, args: searchArgs },
-    slides: { query: SearchSlides, args: searchArgs },
+    records: {
+      query: ReadRecords,
+      args: ({ props }) => Option.getOrUndefined(keywordArgs(props.route.search.keyword)),
+    },
+    memos: {
+      query: ReadMemos,
+      args: ({ props }) => Option.getOrUndefined(keywordArgs(props.route.search.keyword)),
+    },
+    slides: {
+      query: SearchSlides,
+      args: ({ props }) => Option.getOrUndefined(keywordArgs(props.route.search.keyword)),
+    },
   },
 }).make({
   init: () => ({}),

@@ -86,14 +86,17 @@ export const anyTermMatches =
     return Option.fromNullishOr(or(...matches));
   };
 
-/** @hime5 watashi-mcp.storage.server.first */
-const FIRST = 1;
+/** @hime5 watashi-mcp.storage.server.key-step */
+const KEY_STEP = 1;
+
+/** @hime5 watashi-mcp.storage.server.initial-key */
+const INITIAL_KEY = 1;
 
 export const nextAfterMax = (rows: readonly Readonly<{ max: number | null }>[]): number =>
   pipe(
     Arr.head(rows),
     Option.flatMap((row) => Option.fromNullishOr(row.max)),
-    Option.match({ onNone: () => FIRST, onSome: (value) => value + FIRST }),
+    Option.match({ onNone: () => INITIAL_KEY, onSome: (value) => value + KEY_STEP }),
   );
 
 export const encodeJson = (value: unknown): Effect.Effect<string> =>

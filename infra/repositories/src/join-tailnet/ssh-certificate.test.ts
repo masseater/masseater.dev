@@ -3,9 +3,8 @@ import { parseCertificate, parseKey } from "sshpk";
 import type { TestContext } from "vite-plus/test";
 import { expect, test } from "vite-plus/test";
 
-import { authorizedKey, signCertificate } from "#/ssh-certificate.ts";
-
 import { SSH_CA, signingKey } from "./signing-keys.ts";
+import { authorizedKey, signCertificate } from "./ssh-certificate.ts";
 
 const fails = <Value, Failure>(effect: Effect.Effect<Value, Failure>): Effect.Effect<boolean> =>
   effect.pipe(Effect.result, Effect.map(Result.isFailure));
@@ -34,7 +33,6 @@ const ExtensionNames = Schema.Array(Schema.Struct({ name: Schema.String }));
 
 const extensionNames = Schema.decodeUnknownEffect(ExtensionNames);
 
-/** @hime5 repositories.ssh-certificate.test.issue */
 const issue = Effect.fn(function* issued(appStore: TestContext["appStore"]) {
   const ca = yield* generateKey(appStore);
   const subject = yield* generateKey(appStore);

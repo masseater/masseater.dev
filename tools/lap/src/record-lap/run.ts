@@ -1,7 +1,7 @@
 import { Clock, Effect } from "effect";
 import { ChildProcess } from "effect/process";
 
-import { ENDPOINT, PROFILES_ENDPOINT } from "#/config/index.ts";
+import { ENDPOINT, PROFILES_ENDPOINT } from "./config/index.ts";
 
 /** @internal */
 export const runCommand = Effect.fn(function* runCommand(command: readonly [string, ...string[]]) {

@@ -59,7 +59,9 @@ const Group = Schema.NonEmptyString.annotate({
 });
 
 /** @hime5 watashi-mcp.memory.memory-input.detail */
-const Detail = Schema.Literals(["index", "full"]).annotate({
+export const MEMORY_DETAIL = { index: "index", full: "full" } as const;
+
+const Detail = Schema.Literals([MEMORY_DETAIL.index, MEMORY_DETAIL.full]).annotate({
   description: "index omits content, for browsing. Default full",
 });
 

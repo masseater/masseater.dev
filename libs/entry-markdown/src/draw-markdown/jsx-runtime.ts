@@ -84,7 +84,6 @@ export const drawChildren =
   };
 
 /**
- * @hime5 entry-markdown.jsx-runtime.fragment
  * @stability experimental
  */
 export const Fragment: Component<ElementProps> =

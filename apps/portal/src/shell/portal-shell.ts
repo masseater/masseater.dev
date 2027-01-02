@@ -2,7 +2,6 @@ import { Option, Schema, pipe } from "effect";
 import { Router } from "effect/ui";
 import { Html, HtmlSubscription } from "effect/ui/html";
 
-import { DEFAULT_SIDEBAR_WIDTH } from "#/model/index.ts";
 import { AppRoute } from "#/routes/index.ts";
 
 import { ShellMessage } from "./shell-message.ts";
@@ -10,6 +9,7 @@ import { SidebarSchema, isOpen, sidebarOf } from "./shell-state.ts";
 import type { Sidebar } from "./shell-state.ts";
 import { Shell } from "./shell.ts";
 import { SaveSidebar } from "./sidebar-store.ts";
+import { DEFAULT_SIDEBAR_WIDTH } from "./sidebar-width.ts";
 
 /** @hime5 portal.portal-shell.desktop */
 const DESKTOP = "(min-width: 48rem)";

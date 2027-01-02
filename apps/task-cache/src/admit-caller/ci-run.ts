@@ -2,7 +2,6 @@ import { ownerId } from "@masseater.dev/repositories/github-oidc";
 import { bearerToken } from "@r_masseater/quinvaro";
 import { Effect, Option, Schema, String as Str, pipe } from "effect";
 
-import { malformed } from "#/malformed.ts";
 import { TokenVerifier } from "#/token.ts";
 
 /** @hime5 task-cache.ci-run.default-branch */
@@ -56,16 +55,17 @@ const runOf = (claims: Claimed): CiRun => ({
 export const ciRunOf = Effect.fn(function* ciRunOf(request: Request, target: Target) {
   const verify = yield* TokenVerifier;
   const token = Option.getOrElse(bearerToken(request), () => NO_TOKEN);
-  const verified = yield* Effect.tryPromise({
-    try: () => verify({ token, audience: target.audience }),
-    catch: malformed,
-  }).pipe(
+  return yield* verify({ token, audience: target.audience }).pipe(
     Effect.flatMap(({ payload }) => Schema.decodeUnknownEffect(Claims)(payload)),
-    Effect.option,
-  );
-  return pipe(
-    verified,
-    Option.filter((claims) => ownsNamespace(claims, target.namespace)),
-    Option.map(runOf),
+    Effect.map((claims) =>
+      pipe(
+        Option.liftPredicate(claims, (claimed) => ownsNamespace(claimed, target.namespace)),
+        Option.map(runOf),
+      ),
+    ),
+    Effect.catchTags({
+      Malformed: () => Effect.succeedNone,
+      SchemaError: () => Effect.succeedNone,
+    }),
   );
 });

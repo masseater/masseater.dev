@@ -35,10 +35,8 @@ export const cloudflare: (env: RootEnv) => Layer.Layer<CloudflareOpContext> = fl
 );
 
 /** @internal */
-export const sweepIssuedTokens = (
-  accountId: string,
-): Effect.Effect<void, never, CloudflareOpContext> =>
-  Effect.gen(function* sweepExpired() {
+export const sweepIssuedTokens = Effect.fn(
+  function* sweepIssuedTokens(accountId: string) {
     const now = yield* DateTime.now;
     const expired = yield* pipe(
       listTokens.items({ accountId }),
@@ -53,4 +51,6 @@ export const sweepIssuedTokens = (
       concurrency: 1,
     });
     yield* Effect.logInfo("credential.swept").pipe(Effect.annotateLogs({ count: expired.length }));
-  }).pipe(Effect.catchCause((cause) => Effect.logError("credential.sweep_failed", cause)));
+  },
+  Effect.catchCause((cause) => Effect.logError("credential.sweep_failed", cause)),
+);

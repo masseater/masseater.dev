@@ -1,4 +1,5 @@
 import { WorkerEntrypoint } from "cloudflare:workers";
+import { Effect } from "effect";
 
 import type { GitHubAppEnv } from "#/credential/index.ts";
 
@@ -11,6 +12,6 @@ export interface SloppediaGitHubRpc extends Rpc.WorkerEntrypointBranded {
 
 export class SloppediaGitHub extends WorkerEntrypoint<GitHubAppEnv> implements SloppediaGitHubRpc {
   public override fetch(): Promise<Response> {
-    return sloppediaResponse(this.env);
+    return Effect.runPromise(sloppediaResponse(this.env));
   }
 }

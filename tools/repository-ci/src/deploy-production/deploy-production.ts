@@ -31,7 +31,9 @@ class StacksFailed extends taggedError<StacksFailed, { readonly brand: unique sy
 
 const deploy = Effect.fn(function* deploy(root: string, { name, filter }: Stack) {
   yield* Effect.annotateCurrentSpan({ stack: name });
-  yield* Effect.forkScoped(snapshotAfter(name, SNAPSHOT_AFTER).pipe(Effect.ignore));
+  yield* Effect.forkScoped(
+    snapshotAfter(name, SNAPSHOT_AFTER).pipe(Effect.ignore({ log: "Warn" })),
+  );
   const inherited = yield* Config.String("NODE_OPTIONS").pipe(Config.withDefault(""));
   const reports = yield* hangDirectory;
   yield* run("vp", ["run", "--log", "labeled", "--filter", filter, "deploy:production"], {

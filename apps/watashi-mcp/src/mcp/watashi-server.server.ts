@@ -1,5 +1,6 @@
 import { skillCatalog, withSkills } from "@masseater.dev/mcp-tool-call";
 import type { McpServer, McpServerFactory } from "@modelcontextprotocol/server";
+import { run } from "@r_masseater/workers-otel/workers-tracing/effect";
 
 import { SITE_NAME, SITE_ORIGIN } from "#/config/index.ts";
 
@@ -37,14 +38,16 @@ watashi holds the owner's life records, AI work memos, past conversations and ho
 `;
 
 /** @hime5 watashi-mcp.watashi-server.server.watashi-skills */
-const watashiSkills = skillCatalog([
-  {
-    name: "using-watashi",
-    description:
-      "How to record and recall the owner's life, work memos, conversations and money with the watashi tools",
-    body: BODY,
-  },
-]);
+const watashiSkills = run(
+  skillCatalog([
+    {
+      name: "using-watashi",
+      description:
+        "How to record and recall the owner's life, work memos, conversations and money with the watashi tools",
+      body: BODY,
+    },
+  ]),
+);
 
 /** @hime5 watashi-mcp.watashi-server.server.server-info */
 const SERVER_INFO = { name: SITE_NAME, version: "0.0.0", websiteUrl: SITE_ORIGIN };

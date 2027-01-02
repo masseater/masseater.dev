@@ -2,6 +2,7 @@ import type { Octokit } from "@octokit/rest";
 import { Array as Arr, Duration, Effect, Option, Schedule, String as Str } from "effect";
 
 import { OWNER } from "#/credential/index.ts";
+
 import {
   BATCH_BRANCH,
   BLOCKED,
@@ -9,9 +10,8 @@ import {
   isMergeable,
   latestChecks,
   unmetChecks,
-} from "#/land-queued-pulls/model/index.ts";
-import type { GitHubRequestFailed, Check, PullRequest } from "#/land-queued-pulls/model/index.ts";
-
+} from "./queue/index.ts";
+import type { GitHubRequestFailed, Check, PullRequest } from "./queue/index.ts";
 import { PAGE_SIZE, github } from "./scope.ts";
 import type { Scope } from "./scope.ts";
 

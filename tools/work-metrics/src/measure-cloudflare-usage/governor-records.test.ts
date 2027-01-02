@@ -18,8 +18,8 @@ const BYTES_PER_GB = 1_000_000_000;
 /** @hime5 work-metrics.governor-records.test.limit-gb */
 const LIMIT_GB = 0.41;
 
-/** @hime5 work-metrics.governor-records.test.half */
-const HALF = 2;
+/** @hime5 work-metrics.governor-records.test.restore-margin */
+const RESTORE_MARGIN = 2;
 
 /** @hime5 work-metrics.governor-records.test.max-bytes */
 const MAX_BYTES = 300_000_000;
@@ -30,11 +30,23 @@ const MIN_RATE = 0.001;
 /** @hime5 work-metrics.governor-records.test.names */
 const NAMES: readonly string[] = ["site-a", "site-b", "site-c"];
 
-/** @hime5 work-metrics.governor-records.test.zero */
-const ZERO = 0;
+/** @hime5 work-metrics.governor-records.test.no-bytes */
+const NO_BYTES = 0;
 
-/** @hime5 work-metrics.governor-records.test.one */
-const ONE = 1;
+/** @hime5 work-metrics.governor-records.test.unsampled-rate */
+const UNSAMPLED_RATE = 0;
+
+/** @hime5 work-metrics.governor-records.test.full-rate */
+const FULL_RATE = 1;
+
+/** @hime5 work-metrics.governor-records.test.sampled-seed */
+const SAMPLED_SEED = 1;
+
+/** @hime5 work-metrics.governor-records.test.event-count */
+const EVENT_COUNT = 1;
+
+/** @hime5 work-metrics.governor-records.test.window-days */
+const WINDOW_DAYS = 1;
 
 /** @hime5 work-metrics.governor-records.test.max-usage */
 const MAX_USAGE = 4;
@@ -46,10 +58,10 @@ const MAX_DEMOTED = 3;
 const RUNS = 100;
 
 /** @hime5 work-metrics.governor-records.test.fixed-seeds */
-const FIXED_SEEDS: readonly number[] = [ONE];
+const FIXED_SEEDS: readonly number[] = [SAMPLED_SEED];
 
 /** @hime5 work-metrics.governor-records.test.rate */
-const rateArb = double({ min: MIN_RATE, max: ONE, noNaN: true });
+const rateArb = double({ min: MIN_RATE, max: FULL_RATE, noNaN: true });
 
 /** @hime5 work-metrics.governor-records.test.optional-rate */
 const NO_RATE = Option.getOrUndefined(Option.none<number>());
@@ -61,7 +73,7 @@ const optionalRate = oneof(constant(NO_RATE), rateArb);
 const nameArb = constantFrom(...NAMES);
 
 /** @hime5 work-metrics.governor-records.test.usage-item */
-const usageItem = record({ service: nameArb, bytes: integer({ min: ZERO, max: MAX_BYTES }) });
+const usageItem = record({ service: nameArb, bytes: integer({ min: NO_BYTES, max: MAX_BYTES }) });
 
 /** @hime5 work-metrics.governor-records.test.demoted-item */
 const demotedItem = record({
@@ -90,7 +102,7 @@ const entriesOf = (plan: Plan): readonly ObservabilityUsageEntry[] =>
       dataset: "cloudflare-workers",
       service,
       bytes,
-      events: ONE,
+      events: EVENT_COUNT,
     })),
   );
 
@@ -103,7 +115,7 @@ const recordsOf = (plan: Plan): ReadonlyMap<string, DemotionRecord> =>
   );
 
 const configuredOf = (demotion: DemotionRecord): number =>
-  Math.max(demotion.logsRate ?? ZERO, demotion.tracesRate ?? ZERO) || ONE;
+  Math.max(demotion.logsRate ?? UNSAMPLED_RATE, demotion.tracesRate ?? UNSAMPLED_RATE) || FULL_RATE;
 
 const restoredOf =
   (records: ReadonlyMap<string, DemotionRecord>) =>
@@ -125,7 +137,7 @@ const expectedCleared = (plan: Plan): readonly string[] => {
     Arr.map(({ bytes }) => bytes),
     Num.sumAll,
   );
-  if (total > limit || restored >= limit / HALF) {
+  if (total > limit || restored >= limit / RESTORE_MARGIN) {
     return [];
   }
   return Arr.sort([...records.keys()], Str.Order);
@@ -163,7 +175,7 @@ oracleProperty({
   model: expectedCleared,
   driver: (plan, observe) => {
     const result = planDemotions({
-      usage24h: summarizeObservabilityUsage({ entries: entriesOf(plan), windowDays: ONE }),
+      usage24h: summarizeObservabilityUsage({ entries: entriesOf(plan), windowDays: WINDOW_DAYS }),
       workers: [],
       records: recordsOf(plan),
       dailyLimitGb: LIMIT_GB,

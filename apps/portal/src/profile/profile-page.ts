@@ -13,8 +13,8 @@ import { ProfileMessage } from "./profile-message.ts";
 /** @hime5 portal.profile-page.cleared */
 const CLEARED = "";
 
-/** @hime5 portal.profile-page.next */
-const NEXT = 1;
+/** @hime5 portal.profile-page.turn-step */
+const TURN_STEP = 1;
 
 /** @stability experimental */
 export const ProfilePage = Html.component({
@@ -35,7 +35,7 @@ export const ProfilePage = Html.component({
           onSome: (profile) => {
             const markdown = profileMarkdown(sectionsOf(step.props.route.search)(profile));
             return step
-              .evolve({ notice: CLEARED, turn: (turn) => turn + NEXT })
+              .evolve({ notice: CLEARED, turn: (turn) => turn + TURN_STEP })
               .run(CopyProfile.make({ markdown }));
           },
         }),

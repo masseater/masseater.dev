@@ -3,11 +3,11 @@ import { Schema } from "effect";
 /** @hime5 watashi-mcp.life-record.life-tool-output.body */
 const Body = Schema.Record(Schema.String, Schema.Unknown);
 
-/** @hime5 watashi-mcp.life-record.life-tool-output.items */
-const Items = Schema.Array(Body);
+/** @hime5 watashi-mcp.life-record.life-tool-output.body-list */
+const BodyList = Schema.Array(Body);
 
 /** @hime5 watashi-mcp.life-record.life-tool-output.notices */
-const Notices = Schema.optionalKey(Items);
+const Notices = Schema.optionalKey(BodyList);
 
 /** @hime5 watashi-mcp.life-record.life-tool-output.count */
 const Count = Schema.Int;
@@ -53,7 +53,7 @@ const Buckets = Schema.Array(Bucket);
 /** @hime5 watashi-mcp.life-record.life-tool-output.life-write-output */
 export const LifeWriteOutput = Schema.Struct({
   written: Names.annotate({ description: "Refs of the written records" }),
-  notices: Items,
+  notices: BodyList,
 });
 
 /** @hime5 watashi-mcp.life-record.life-tool-output.life-recall-output */
@@ -67,15 +67,15 @@ export const LifeRecallOutput = Schema.Struct({
 export const LifeReviewOutput = Schema.Struct({
   period: Period,
   kindCounts: Schema.Record(Schema.String, Count),
-  metrics: Items,
-  goals: Items,
-  todosDone: Items,
-  todosAdded: Items,
-  openTodos: Items,
-  upcoming: Items,
-  factChanges: Items,
-  media: Items,
-  eventsWithoutValues: Items,
+  metrics: BodyList,
+  goals: BodyList,
+  todosDone: BodyList,
+  todosAdded: BodyList,
+  openTodos: BodyList,
+  upcoming: BodyList,
+  factChanges: BodyList,
+  media: BodyList,
+  eventsWithoutValues: BodyList,
   lastReflection: Schema.NullOr(Body),
 });
 

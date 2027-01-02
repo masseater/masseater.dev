@@ -1,3 +1,4 @@
+import { PACKAGE_JSON_FILE } from "@r_masseater/glossary";
 import { Array as Arr, Boolean as Bool, Record as Rec, String as Str, pipe } from "effect";
 
 import { kitchenSinkBody, nameLengthOf } from "./kitchen-sink-body.ts";
@@ -48,8 +49,8 @@ const BULK_LONG_EVERY = 7;
 /** @hime5 monkey-test.hostile-packages.bulk-name-length */
 const BULK_NAME_LENGTH = 60;
 
-/** @hime5 monkey-test.hostile-packages.none */
-const NONE = 0;
+/** @hime5 monkey-test.hostile-packages.no-remainder */
+const NO_REMAINDER = 0;
 
 /** @hime5 monkey-test.hostile-packages.index-width */
 const INDEX_WIDTH = 3;
@@ -97,7 +98,7 @@ const packageOf = (
   directory: input.directory,
   files: pipe(
     [
-      ["package.json", manifestOf(input)] as const,
+      [PACKAGE_JSON_FILE, manifestOf(input)] as const,
       ...pipe(
         Rec.toEntries(input.skills),
         Arr.flatMap(([name, skill]) => skillFiles(name, skill)),
@@ -150,7 +151,7 @@ const hostileSkills = (seed: number): Readonly<Record<string, Skill>> => {
 
 const bulkName = (index: number): string => {
   const number = pipe(String(index), Str.padStart(INDEX_WIDTH, "0"));
-  return Bool.match(index % BULK_LONG_EVERY === NONE, {
+  return Bool.match(index % BULK_LONG_EVERY === NO_REMAINDER, {
     onTrue: () => `skill-${number}-${repeated("x", BULK_NAME_LENGTH)}`,
     onFalse: () => `skill-${number}`,
   });

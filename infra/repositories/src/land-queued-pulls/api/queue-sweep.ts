@@ -3,9 +3,9 @@ import { Array as Arr, Effect, Option, pipe } from "effect";
 
 import type { AppStoreEnv } from "#/api/index.ts";
 import { OWNER } from "#/credential/index.ts";
-import type { GitHubRequestFailed, Outcome } from "#/land-queued-pulls/model/index.ts";
 
 import { landRepository } from "./land-repository.ts";
+import type { GitHubRequestFailed, Outcome } from "./queue/index.ts";
 import { NOT_FOUND, PAGE_SIZE, clientOf, github } from "./scope.ts";
 import type { Target } from "./scope.ts";
 
@@ -104,13 +104,14 @@ const busy = (client: Octokit): Effect.Effect<readonly Listed[], GitHubRequestFa
     ),
   );
 
-const queued = (client: Octokit): Effect.Effect<readonly Listed[], GitHubRequestFailed> =>
-  Effect.gen(function* queuedTargets() {
-    const targets = yield* busy(client);
-    return yield* Effect.filter(targets, (target) => opted(client, target), {
-      concurrency: BUSY_AT_ONCE,
-    });
+const queued = Effect.fn(function* queued(
+  client: Octokit,
+): Effect.fn.Return<readonly Listed[], GitHubRequestFailed> {
+  const targets = yield* busy(client);
+  return yield* Effect.filter(targets, (target) => opted(client, target), {
+    concurrency: BUSY_AT_ONCE,
   });
+});
 
 export const sweepQueues = ({ token, env }: Sweeping): Effect.Effect<readonly Swept[]> =>
   queued(clientOf(token)).pipe(

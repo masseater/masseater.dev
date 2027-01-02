@@ -20,11 +20,14 @@ const LABEL_BASE = 4;
 /** @hime5 portal.money-mini-card.label */
 const LABEL = { y: CHART.height - LABEL_BASE } as const;
 
-/** @hime5 portal.money-mini-card.half */
-const HALF = 2;
+/** @hime5 portal.money-mini-card.center-divisor */
+const CENTER_DIVISOR = 2;
 
-/** @hime5 portal.money-mini-card.none */
-const NONE = 0;
+/** @hime5 portal.money-mini-card.baseline-amount */
+const BASELINE_AMOUNT = 0;
+
+/** @hime5 portal.money-mini-card.plot-left */
+const PLOT_LEFT = 0;
 
 /** @hime5 portal.money-mini-card.min-columns */
 const MIN_COLUMNS = 1;
@@ -32,7 +35,7 @@ const MIN_COLUMNS = 1;
 const peakOf = (
   months: readonly MonthTotalValue[],
   pick: (month: MonthTotalValue) => number,
-): number => Math.max(NONE, ...pipe(months, Arr.map(pick)));
+): number => Math.max(BASELINE_AMOUNT, ...pipe(months, Arr.map(pick)));
 
 const scaleOf = (months: readonly MonthTotalValue[]): ((value: number) => number) => {
   const top = peakOf(months, (month) => month.income);
@@ -49,7 +52,7 @@ const MiniSvg = <Msg>({
   months: readonly MonthTotalValue[];
 }>): Html.SvgElement<Msg, never, SVGSVGElement, "svg"> => {
   const y = scaleOf(months);
-  const zero = String(y(NONE));
+  const zero = String(y(BASELINE_AMOUNT));
   const step = CHART.width / Math.max(months.length, MIN_COLUMNS);
   const bars = pipe(
     months,
@@ -57,7 +60,7 @@ const MiniSvg = <Msg>({
       MonthBars({
         html,
         month,
-        center: step * index + step / HALF,
+        center: step * index + step / CENTER_DIVISOR,
         width: CHART.bar,
         y,
         label: LABEL,
@@ -65,7 +68,7 @@ const MiniSvg = <Msg>({
     ),
   );
   const axis = PlotRule(html.line).attrs({
-    x1: String(NONE),
+    x1: String(PLOT_LEFT),
     x2: String(CHART.width),
     y1: zero,
     y2: zero,

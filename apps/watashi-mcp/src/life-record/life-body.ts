@@ -115,8 +115,8 @@ export const Ref = Schema.String.check(Schema.isPattern(/^[a-z_]+:[1-9]\d{0,14}$
 /** @hime5 watashi-mcp.life-record.life-body.names */
 const Names = Schema.Array(Text);
 
-/** @hime5 watashi-mcp.life-record.life-body.values */
-const Values = Schema.Record(Schema.String, Schema.Unknown).annotate({
+/** @hime5 watashi-mcp.life-record.life-body.record-values */
+const RecordValues = Schema.Record(Schema.String, Schema.Unknown).annotate({
   description:
     "Numbers to count, following the kind's valuesSchema, such as {drinks, yen} for kind met",
 });
@@ -151,7 +151,7 @@ export const LifeEventBody = Schema.Struct({
   at: Time,
   until: Schema.optionalKey(Time),
   kind: Schema.optionalKey(Text),
-  values: Schema.optionalKey(Values),
+  values: Schema.optionalKey(RecordValues),
   timeOfDay: Schema.optionalKey(Schema.Literals(TIMES_OF_DAY)),
   people: Schema.optionalKey(Names),
   place: Schema.optionalKey(Text),

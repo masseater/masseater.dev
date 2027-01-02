@@ -21,15 +21,15 @@ const SUFFIXES: Readonly<Record<string, string>> = {
   zstd: ".jsonl.zst",
 };
 
-/** @hime5 telemetry-sink.otlp.object */
-export interface OtlpObject {
+/** @hime5 telemetry-sink.otlp.otlp-key-parts */
+export interface OtlpKeyParts {
   readonly signal: string;
   readonly now: DateTime.Utc;
   readonly id: string;
   readonly suffix: string;
 }
 
-export const otlpKey = ({ signal, now, id, suffix }: OtlpObject): string => {
+export const otlpKey = ({ signal, now, id, suffix }: OtlpKeyParts): string => {
   const day = now.pipe(DateTime.formatIso, Str.slice(DATE_START, DATE_WIDTH));
   return `${ROOT}${signal}/${day}/${id}${suffix}`;
 };

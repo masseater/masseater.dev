@@ -1,11 +1,9 @@
+import { MARKDOWN_EXTENSION } from "@r_masseater/glossary";
 import { Array as Arr, Option, Record as Rec, Schema, String as Str, pipe } from "effect";
 import { Route } from "effect/ui";
 
 /** @hime5 sloppedia.routes.content-prefix */
 const CONTENT_PREFIX = "/content/";
-
-/** @hime5 sloppedia.routes.markdown-extension */
-const MARKDOWN_EXTENSION = ".md";
 
 const slugOfFile = (file: string): Option.Option<string> => {
   if (!Str.startsWith(CONTENT_PREFIX)(file) || !Str.endsWith(MARKDOWN_EXTENSION)(file)) {

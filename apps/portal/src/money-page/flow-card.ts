@@ -11,7 +11,7 @@ import {
 import { Array as Arr, Option, Struct, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
-import { messages } from "#/config/index.ts";
+import { messages, FLOW_VIEW } from "#/config/index.ts";
 import { flowLayout } from "#/money-page/flow-layout.ts";
 import type { PlacedNode } from "#/money-page/flow-layout.ts";
 import {
@@ -39,8 +39,8 @@ const SHARE_GAP = 6;
 /** @hime5 portal.flow-card.amount-line */
 const AMOUNT_LINE = 16;
 
-/** @hime5 portal.flow-card.half */
-const HALF = 2;
+/** @hime5 portal.flow-card.center-divisor */
+const CENTER_DIVISOR = 2;
 
 /** @hime5 portal.flow-card.flow */
 const FLOW = ["flow"] as const;
@@ -65,7 +65,7 @@ const nameLines = <Msg>({
   const left = String(x);
   return [
     PlotLabel(html.tspan, { strong: true })
-      .attrs({ x: left, dy: String(-AMOUNT_LINE / HALF) })
+      .attrs({ x: left, dy: String(-AMOUNT_LINE / CENTER_DIVISOR) })
       .children(verbatim(placed.node.label)),
     PlotLabel(html.tspan)
       .attrs({ x: left, dy: String(AMOUNT_LINE) })
@@ -100,7 +100,7 @@ const NodeMark = <Msg>({
       numeric: true,
     })
       .attrs({
-        x: String(placed.x + placed.width / HALF),
+        x: String(placed.x + placed.width / CENTER_DIVISOR),
         y: String(placed.y - SHARE_GAP),
         "text-anchor": "middle",
       })
@@ -108,7 +108,7 @@ const NodeMark = <Msg>({
     PlotLabel(html.svgText, { halo: true })
       .attrs({
         x: String(x),
-        y: String(placed.y + placed.height / HALF),
+        y: String(placed.y + placed.height / CENTER_DIVISOR),
         "dominant-baseline": "middle",
         "text-anchor": PLACEMENTS[placed.node.nodeType],
       })
@@ -160,7 +160,11 @@ const FlowTabs = <Msg>({
   summary: boolean;
 }>): ReturnType<Html.H<Msg>["nav"]["attr"]> => {
   const detail = MoneyLink({ html, search: Struct.omit(search, FLOW), current: !summary });
-  const whole = MoneyLink({ html, search: { ...search, flow: "summary" }, current: summary });
+  const whole = MoneyLink({
+    html,
+    search: { ...search, flow: FLOW_VIEW.summary },
+    current: summary,
+  });
   return Cluster(html.nav, { gap: "xs" })
     .attr("aria-label", messages.text("flowCardTabs"))
     .children(
@@ -188,7 +192,7 @@ export const FlowCard = <Msg>({
   flow: MoneyFlowValue;
   search: MoneySearchValue;
 }>): ReturnType<Html.H<Msg>["section"]["attr"]> => {
-  const summary = search.flow === "summary";
+  const summary = search.flow === FLOW_VIEW.summary;
   return Section({
     html,
     title: messages.text("flowCardTitle"),

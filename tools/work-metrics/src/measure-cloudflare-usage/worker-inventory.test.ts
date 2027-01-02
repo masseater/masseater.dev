@@ -13,11 +13,11 @@ import type { WorkerSettingsRecord } from "./worker-inventory.ts";
 /** @hime5 work-metrics.worker-inventory.test.runs */
 const RUNS = 100;
 
-/** @hime5 work-metrics.worker-inventory.test.zero */
-const ZERO = 0;
+/** @hime5 work-metrics.worker-inventory.test.min-workers */
+const MIN_WORKERS = 0;
 
-/** @hime5 work-metrics.worker-inventory.test.one */
-const ONE = 1;
+/** @hime5 work-metrics.worker-inventory.test.sampled-seed */
+const SAMPLED_SEED = 1;
 
 /** @hime5 work-metrics.worker-inventory.test.low-rate */
 const LOW_RATE = 0.1;
@@ -29,7 +29,7 @@ const FULL_RATE = 1;
 const MAX_WORKERS = 6;
 
 /** @hime5 work-metrics.worker-inventory.test.fixed-seeds */
-const FIXED_SEEDS: readonly number[] = [ONE];
+const FIXED_SEEDS: readonly number[] = [SAMPLED_SEED];
 
 /** @hime5 work-metrics.worker-inventory.test.authority */
 const AUTHORITY = "tools/work-metrics/AGENTS.md and repository#2281";
@@ -203,7 +203,7 @@ oracleProperty({
       "Evaluated over generated WorkerSettingsRecord lists covering unset, 0.1, and 1.0 sampling rates and root/logs/traces/issues enable toggles.",
   },
   histories: {
-    arbitrary: array(workerSpecArb, { minLength: ZERO, maxLength: MAX_WORKERS }),
+    arbitrary: array(workerSpecArb, { minLength: MIN_WORKERS, maxLength: MAX_WORKERS }),
     runs: RUNS,
     fixedSeeds: FIXED_SEEDS,
   },

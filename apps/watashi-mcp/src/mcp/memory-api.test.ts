@@ -1,5 +1,5 @@
 import { expect, it } from "@effect/vitest";
-import { Effect } from "effect";
+import { Effect, Schema } from "effect";
 
 import type { Database } from "#/db/index.server.ts";
 import { readMemoryAsOwner as readMemory } from "#/manage-memory/index.server.ts";
@@ -62,9 +62,14 @@ const put = (body: unknown): Effect.Effect<Reply> =>
     Effect.flatMap(replyOf),
   );
 
+const decodeRevised = Schema.decodeUnknownEffect(
+  Schema.Struct({ revisions: Schema.Array(Schema.Unknown) }),
+);
+
 const revisionsOf = (name: string): Effect.Effect<unknown, never, Database> =>
   readMemory({ project: "個人PJ", name, revisions: true }).pipe(
-    Effect.map((read) => read["revisions"]),
+    Effect.flatMap(decodeRevised),
+    Effect.map((read) => read.revisions),
     Effect.orDie,
   );
 

@@ -3,7 +3,8 @@ import { Effect, Option, Schema, pipe } from "effect";
 import { constVoid } from "effect/Function";
 
 import { GITHUB_APP_NAME } from "#/config/index.ts";
-import { GitHubRequestFailed } from "#/land-queued-pulls/model/index.ts";
+
+import { GitHubRequestFailed } from "./queue/index.ts";
 
 /** @hime5 repositories.scope.scope */
 export type Scope = Readonly<{ client: Octokit; repo: string; defaultBranch: string }>;

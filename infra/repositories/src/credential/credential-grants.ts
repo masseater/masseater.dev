@@ -3,6 +3,8 @@ import type { PermissionGroupName } from "@alchemy.run/cloudflare/ApiToken";
 import { Array as Arr, Option, Record as Rec, String as Str, pipe } from "effect";
 
 import { ARCHIVES } from "#/config/index.ts";
+import { PERMISSION_LEVEL } from "#/permission-level.ts";
+import type { PermissionLevel } from "#/permission-level.ts";
 
 /** @hime5 repositories.credential-grants.grant */
 type Grant = Readonly<{
@@ -159,44 +161,39 @@ const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   [grantKeyOf("mirucord")]: "deploy",
 };
 
-/** @hime5 github-permission-level */
-export const PERMISSION_LEVELS = ["read", "write"] as const;
-
-export type PermissionLevel = (typeof PERMISSION_LEVELS)[number];
-
 /** @hime5 repositories.credential-grants.github-app-permissions */
 export const GITHUB_APP_PERMISSIONS = {
-  actions: "write",
-  actions_variables: "write",
-  administration: "write",
-  checks: "write",
-  contents: "write",
-  deployments: "write",
-  environments: "write",
-  issues: "write",
-  metadata: "read",
-  pages: "write",
-  pull_requests: "write",
-  secrets: "write",
-  statuses: "write",
-  workflows: "write",
+  actions: PERMISSION_LEVEL.write,
+  actions_variables: PERMISSION_LEVEL.write,
+  administration: PERMISSION_LEVEL.write,
+  checks: PERMISSION_LEVEL.write,
+  contents: PERMISSION_LEVEL.write,
+  deployments: PERMISSION_LEVEL.write,
+  environments: PERMISSION_LEVEL.write,
+  issues: PERMISSION_LEVEL.write,
+  metadata: PERMISSION_LEVEL.read,
+  pages: PERMISSION_LEVEL.write,
+  pull_requests: PERMISSION_LEVEL.write,
+  secrets: PERMISSION_LEVEL.write,
+  statuses: PERMISSION_LEVEL.write,
+  workflows: PERMISSION_LEVEL.write,
 } as const satisfies Readonly<Record<string, PermissionLevel>>;
 
 /** @hime5 repositories.credential-grants.agent-permissions */
 export const AGENT_PERMISSIONS = {
   read: {
-    actions: "read",
-    actions_variables: "read",
-    administration: "read",
-    checks: "read",
-    contents: "read",
-    deployments: "read",
-    environments: "read",
-    issues: "read",
-    metadata: "read",
-    pages: "read",
-    pull_requests: "read",
-    statuses: "read",
+    actions: PERMISSION_LEVEL.read,
+    actions_variables: PERMISSION_LEVEL.read,
+    administration: PERMISSION_LEVEL.read,
+    checks: PERMISSION_LEVEL.read,
+    contents: PERMISSION_LEVEL.read,
+    deployments: PERMISSION_LEVEL.read,
+    environments: PERMISSION_LEVEL.read,
+    issues: PERMISSION_LEVEL.read,
+    metadata: PERMISSION_LEVEL.read,
+    pages: PERMISSION_LEVEL.read,
+    pull_requests: PERMISSION_LEVEL.read,
+    statuses: PERMISSION_LEVEL.read,
   },
   write: GITHUB_APP_PERMISSIONS,
 } as const satisfies Readonly<Record<PermissionLevel, Readonly<Record<string, PermissionLevel>>>>;
@@ -277,22 +274,22 @@ const GITHUB_GRANTS: Readonly<Record<string, GitHubGrant>> = {
 
 /** @hime5 repositories.credential-grants.bot-permissions */
 const BOT_PERMISSIONS = {
-  contents: "write",
-  pull_requests: "write",
-  metadata: "read",
+  contents: PERMISSION_LEVEL.write,
+  pull_requests: PERMISSION_LEVEL.write,
+  metadata: PERMISSION_LEVEL.read,
 } as const satisfies Readonly<Record<string, PermissionLevel>>;
 
 /** @hime5 repositories.credential-grants.merge-queue-permissions */
 const MERGE_QUEUE_PERMISSIONS = {
   ...BOT_PERMISSIONS,
-  workflows: "write",
+  workflows: PERMISSION_LEVEL.write,
 } as const satisfies Readonly<Record<string, PermissionLevel>>;
 
 /** @hime5 repositories.credential-grants.release-tag-permissions */
 const RELEASE_TAG_PERMISSIONS = {
-  contents: "write",
-  workflows: "write",
-  metadata: "read",
+  contents: PERMISSION_LEVEL.write,
+  workflows: PERMISSION_LEVEL.write,
+  metadata: PERMISSION_LEVEL.read,
 } as const satisfies Readonly<Record<string, PermissionLevel>>;
 
 /** @hime5 repositories.credential-grants.workflow-github-grants */

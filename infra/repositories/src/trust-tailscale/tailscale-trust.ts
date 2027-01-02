@@ -132,17 +132,16 @@ const ifMatch = (eTag: string | undefined): Readonly<{ ifMatch?: string }> =>
 /** @hime5 repositories.tailscale-trust.policy-file */
 type PolicyFile = Readonly<{ body: string; eTag?: string | undefined }>;
 
-const savePolicy = (
+const savePolicy = Effect.fn(function* savePolicy(
   current: PolicyFile,
   body: string,
-): Effect.Effect<void, ValidateAndTestPolicyFileError | SetPolicyFileError, TailscaleOpContext> =>
-  Effect.gen(function* save() {
-    if (body === current.body) {
-      return;
-    }
-    yield* validateAndTestPolicyFile({ tailnet: TAILNET, body });
-    yield* setPolicyFile({ tailnet: TAILNET, body, ...ifMatch(current.eTag) });
-  });
+): Effect.fn.Return<void, ValidateAndTestPolicyFileError | SetPolicyFileError, TailscaleOpContext> {
+  if (body === current.body) {
+    return;
+  }
+  yield* validateAndTestPolicyFile({ tailnet: TAILNET, body });
+  yield* setPolicyFile({ tailnet: TAILNET, body, ...ifMatch(current.eTag) });
+});
 
 const destinationMissing = (): ConfigError =>
   new ConfigError({
@@ -163,22 +162,20 @@ const entriesIn = (
 
 /** @hime5 repositories.tailscale-trust.policy-entries-provider */
 const policyEntriesProvider = succeed(TailnetPolicyEntries, {
-  reconcile: ({ news, output }) =>
-    Effect.gen(function* reconcile() {
-      const current = yield* getPolicyFile({ tailnet: TAILNET });
-      const entries = yield* entriesIn(news, current.body);
-      const edit = Option.match(Option.fromNullishOr(output), {
-        onNone: () => ensureEntries(entries),
-        onSome: (previous) => replaceEntries(previous)(entries),
-      });
-      yield* savePolicy(current, edit(current.body));
-      return entries;
-    }),
-  delete: ({ output }) =>
-    Effect.gen(function* remove() {
-      const current = yield* getPolicyFile({ tailnet: TAILNET });
-      yield* savePolicy(current, removeEntries(output)(current.body));
-    }),
+  reconcile: Effect.fn(function* reconcile({ news, output }) {
+    const current = yield* getPolicyFile({ tailnet: TAILNET });
+    const entries = yield* entriesIn(news, current.body);
+    const edit = Option.match(Option.fromNullishOr(output), {
+      onNone: () => ensureEntries(entries),
+      onSome: (previous) => replaceEntries(previous)(entries),
+    });
+    yield* savePolicy(current, edit(current.body));
+    return entries;
+  }),
+  delete: Effect.fn(function* remove({ output }) {
+    const current = yield* getPolicyFile({ tailnet: TAILNET });
+    yield* savePolicy(current, removeEntries(output)(current.body));
+  }),
 });
 
 /** @hime5 repositories.tailscale-trust.git-hub-id-token */

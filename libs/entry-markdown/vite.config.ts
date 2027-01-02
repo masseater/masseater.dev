@@ -5,8 +5,8 @@ import { defineConfig } from "vite-plus";
 
 export default defineConfig(
   withOtelEnv({
-    msch: {
-      publish: { installSize: "190 MB" },
+    presets: {
+      "published-library": { installSize: "190 MB" },
     },
     pack: await library({ directory: import.meta.dirname }),
     run: {

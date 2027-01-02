@@ -3,14 +3,14 @@ import { Array as Arr, Number as Num, Option, pipe } from "effect";
 /** @hime5 work-metrics.stats.percent */
 const PERCENT = 100;
 
-/** @hime5 work-metrics.stats.first */
-const FIRST = 0;
+/** @hime5 work-metrics.stats.lowest-index */
+const LOWEST_INDEX = 0;
 
 /** @hime5 work-metrics.stats.nothing */
 const NOTHING = 0;
 
-/** @hime5 work-metrics.stats.one */
-const ONE = 1;
+/** @hime5 work-metrics.stats.rank-offset */
+const RANK_OFFSET = 1;
 
 /** @hime5 work-metrics.stats.median */
 export const MEDIAN = 50;
@@ -25,8 +25,8 @@ export const percentile =
   (rank: number) =>
   (values: readonly number[]): Option.Option<number> => {
     const sorted = Arr.sort(values, Num.Order);
-    const index = Math.ceil((rank / PERCENT) * sorted.length) - ONE;
-    return Arr.get(sorted, Math.max(index, FIRST));
+    const index = Math.ceil((rank / PERCENT) * sorted.length) - RANK_OFFSET;
+    return Arr.get(sorted, Math.max(index, LOWEST_INDEX));
   };
 
 export const shareOf =

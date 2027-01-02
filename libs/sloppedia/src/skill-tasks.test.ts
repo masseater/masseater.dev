@@ -35,7 +35,7 @@ import {
   DIRECTORY_SLASH,
   MISSING_PUBLISHED,
   NO_SOURCE,
-  NUMBER_VALUE,
+  NUMERIC_VALUE_ARTICLE,
   OTHER_EXTENSION,
   REPOSITORY_SLASH,
   SLASH_DATE,
@@ -283,7 +283,7 @@ const ARTICLE_MISTAKES = [
   },
   {
     name: "an infobox value that is a number",
-    input: NUMBER_VALUE,
+    input: NUMERIC_VALUE_ARTICLE,
     shown: ["articlesOf rejected the frontmatter", '["infobox"][0]["value"]'],
   },
   {

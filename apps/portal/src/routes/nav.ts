@@ -172,8 +172,8 @@ const pairsOf = (group: NavGroup): readonly (readonly [NavGroup, NavItem])[] =>
     Arr.map((item) => [group, item] as const),
   );
 
-/** @hime5 portal.nav.items */
-const ITEMS: readonly (readonly [NavGroup, NavItem])[] = pipe(
+/** @hime5 portal.nav.nav-items */
+const NAV_ITEMS: readonly (readonly [NavGroup, NavItem])[] = pipe(
   NAV_GROUPS,
   Arr.flatMap((group) => pairsOf(group)),
 );
@@ -185,7 +185,7 @@ export const isActive = (route: AppRouteValue, item: NavItem): boolean =>
 /** @stability experimental */
 export const sectionOf = (route: AppRouteValue): Option.Option<readonly [NavGroup, NavItem]> =>
   pipe(
-    ITEMS,
+    NAV_ITEMS,
     Arr.findFirst(([, item]) => isActive(route, item)),
   );
 

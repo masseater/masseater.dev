@@ -73,31 +73,30 @@ export type SignedRequest = Readonly<{ request: Request; env: AppStoreEnv }>;
 
 const rejected = (error: unknown): Rejected => Rejected.make({ reason: String(error) });
 
-export const verify = ({
+export const verify = Effect.fn(function* verify({
   request,
   env,
-}: SignedRequest): Effect.Effect<typeof Claims.Type, VerifyError> =>
-  Effect.gen(function* verifyClaims() {
-    const token = Option.getOrElse(bearerToken(request), () => "");
-    const header = yield* Effect.try({ try: () => decodeProtectedHeader(token), catch: rejected });
-    const keys = yield* keysFor(env, Option.fromNullishOr(header.kid));
-    const { payload } = yield* Effect.tryPromise({
-      try: () =>
-        jwtVerify(token, keys, {
-          issuer: ISSUER,
-          audience: CREDENTIAL_BROKER_AUDIENCE,
-          algorithms: ALGORITHMS,
-        }),
-      catch: rejected,
-    });
-    const claims = yield* Schema.decodeUnknownEffect(Claims)(payload);
-    if (!isTrusted(claims)) {
-      return yield* Rejected.make({
-        reason: `rejected ${claims.repository} at ${claims.ref} on ${claims.event_name}`,
-      });
-    }
-    return claims;
+}: SignedRequest): Effect.fn.Return<typeof Claims.Type, VerifyError> {
+  const token = Option.getOrElse(bearerToken(request), () => "");
+  const header = yield* Effect.try({ try: () => decodeProtectedHeader(token), catch: rejected });
+  const keys = yield* keysFor(env, Option.fromNullishOr(header.kid));
+  const { payload } = yield* Effect.tryPromise({
+    try: () =>
+      jwtVerify(token, keys, {
+        issuer: ISSUER,
+        audience: CREDENTIAL_BROKER_AUDIENCE,
+        algorithms: ALGORITHMS,
+      }),
+    catch: rejected,
   });
+  const claims = yield* Schema.decodeUnknownEffect(Claims)(payload);
+  if (!isTrusted(claims)) {
+    return yield* Rejected.make({
+      reason: `rejected ${claims.repository} at ${claims.ref} on ${claims.event_name}`,
+    });
+  }
+  return claims;
+});
 
 export const repositoryName = (claims: typeof Claims.Type): string =>
   Str.replace(`${OWNER}/`, "")(claims.repository);

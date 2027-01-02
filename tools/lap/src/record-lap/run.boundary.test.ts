@@ -30,11 +30,11 @@ const envOption = (
     onSome: (present) => ({ env: present }),
   });
 
-const runLapCli = (
+const runLapCli: (
   args: readonly string[],
   env?: Readonly<Record<string, string>>,
-): Effect.Effect<number, PlatformError, Path.Path | ChildProcessSpawner.ChildProcessSpawner> =>
-  Effect.gen(function* spawnLap() {
+) => Effect.Effect<number, PlatformError, Path.Path | ChildProcessSpawner.ChildProcessSpawner> =
+  Effect.fn(function* runLapCli(args: readonly string[], env?: Readonly<Record<string, string>>) {
     const bin = yield* lapBinPath;
     const handle = yield* ChildProcess.make(process.execPath, [bin, ...args], {
       ...envOption(env),
@@ -44,24 +44,23 @@ const runLapCli = (
     });
     const code = yield* handle.exitCode;
     return Number(code);
-  }).pipe(Effect.scoped);
+  }, Effect.scoped);
 
-const readOnlyRunTrace = (
+const readOnlyRunTrace = Effect.fn(function* readOnlyRunTrace(
   cacheHome: string,
-): Effect.Effect<
+): Effect.fn.Return<
   Readonly<{ runs: readonly string[]; content: string }>,
   PlatformError,
   FileSystem.FileSystem | Path.Path
-> =>
-  Effect.gen(function* readTrace() {
-    const fileSystem = yield* FileSystem.FileSystem;
-    const path = yield* Path.Path;
-    const lapRoot = path.join(cacheHome, "lap");
-    const runs = yield* fileSystem.readDirectory(lapRoot);
-    const firstRun = Option.getOrThrow(Arr.head(runs));
-    const content = yield* fileSystem.readFileString(path.join(lapRoot, firstRun, "traces.jsonl"));
-    return { runs, content };
-  });
+> {
+  const fileSystem = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const lapRoot = path.join(cacheHome, "lap");
+  const runs = yield* fileSystem.readDirectory(lapRoot);
+  const firstRun = Option.getOrThrow(Arr.head(runs));
+  const content = yield* fileSystem.readFileString(path.join(lapRoot, firstRun, "traces.jsonl"));
+  return { runs, content };
+});
 
 layer(nodeServices)("lap CLI boundary", (it) => {
   it.effect("runCommand spawns a child process with OTLP env and measures elapsed millis", () =>

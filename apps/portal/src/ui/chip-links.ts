@@ -10,8 +10,8 @@ type AppHref = ReturnType<typeof hrefOf<typeof AppRoute>>;
 
 type LocalizedText = ReturnType<typeof verbatim>;
 
-export const currentOf = (current: boolean): "page" | undefined =>
-  Option.getOrUndefined(Option.liftPredicate("page" as const, () => current));
+export const currentOf = (current: boolean): Option.Option<"page"> =>
+  Option.liftPredicate("page" as const, () => current);
 
 /** @stability experimental */
 export const Chip = <Msg>({
@@ -23,7 +23,7 @@ export const Chip = <Msg>({
 > =>
   Badge(Link(html, { href, quiet: true }), { outline: true }).attr(
     "aria-current",
-    currentOf(current),
+    Option.getOrUndefined(currentOf(current)),
   );
 
 /** @stability experimental */

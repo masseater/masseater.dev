@@ -16,8 +16,8 @@ import type { Database } from "#/db/index.server.ts";
 import { anyTermMatches, query, termsOf } from "#/db/index.server.ts";
 import { memory, NO_GROUP } from "#/db/index.ts";
 import type { Memory, MemoryKind, StorageFailed } from "#/db/index.ts";
-import type { Body } from "#/life-record/index.ts";
 import { timeOut } from "#/life-record/index.ts";
+import type { TimeOut } from "#/life-record/index.ts";
 
 import { MemorySource } from "./memory-source.ts";
 import type { MemorySourceValue } from "./memory-source.ts";
@@ -80,75 +80,107 @@ const CONTENT_WEIGHT = 1;
 /** @hime5 watashi-mcp.memory-store.server.no-score */
 const NO_SCORE = 0;
 
-const decodeEvidence = Schema.decodeUnknownOption(
-  Schema.fromJsonString(Schema.Array(Schema.String)),
-);
+const decodeStrings = Schema.decodeEffect(Schema.fromJsonString(Schema.Array(Schema.String)));
 
-const decodeStrings = Schema.decodeUnknownOption(
-  Schema.fromJsonString(Schema.Array(Schema.String)),
-);
-
-const decodeSources = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Array(MemorySource)));
+const decodeSources = Schema.decodeEffect(Schema.fromJsonString(Schema.Array(MemorySource)));
 
 const decodeView = Schema.decodeUnknownOption(Schema.fromJsonString(MemoView));
 
-const viewOf = (row: Memory): Body =>
+/** @hime5 watashi-mcp.memory.memory-store.list-column */
+type ListColumn = "evidence" | "tags" | "sources";
+
+const listIn =
+  <Value>(decode: (text: string) => Effect.Effect<readonly Value[], Schema.SchemaError>) =>
+  (row: Memory, column: ListColumn): Effect.Effect<readonly Value[]> =>
+    decode(row[column]).pipe(
+      Effect.tapError(() =>
+        Effect.logWarning("watashi.memory.column_unreadable").pipe(
+          Effect.annotateLogs({ id: row.id, column }),
+        ),
+      ),
+      Effect.orElseSucceed(() => []),
+    );
+
+const stringsIn = listIn(decodeStrings);
+
+const sourcesIn = listIn(decodeSources);
+
+/** @hime5 watashi-mcp.memory.memory-store.memory-lists */
+export type MemoryLists = Readonly<{
+  evidence: readonly string[];
+  tags: readonly string[];
+  sources: readonly MemorySourceValue[];
+}>;
+
+const tagsOf = (row: Memory): Effect.Effect<readonly string[]> => stringsIn(row, "tags");
+
+export const listsOf = (row: Memory): Effect.Effect<MemoryLists> =>
+  Effect.all(
+    {
+      evidence: stringsIn(row, "evidence"),
+      tags: tagsOf(row),
+      sources: sourcesIn(row, "sources"),
+    },
+    { concurrency: 1 },
+  );
+
+/** @hime5 watashi-mcp.memory.memory-store.viewed */
+type Viewed = Readonly<{ view?: typeof MemoView.Type }>;
+
+/** @hime5 watashi-mcp.memory.memory-store.grouped */
+type Grouped = Readonly<{ group?: string }>;
+
+/** @hime5 watashi-mcp.memory.memory-store.index-item */
+export type IndexItem = Grouped &
+  Readonly<{
+    ref: string;
+    store: string;
+    project: string;
+    name: string;
+    description: string;
+    kind: MemoryKind;
+    tags: readonly string[];
+    asOf: string;
+    updatedAt: TimeOut;
+  }>;
+
+/** @hime5 watashi-mcp.memory.memory-store.memory-item */
+export type MemoryItem = IndexItem & MemoryLists & Viewed & Readonly<{ content: string }>;
+
+const viewOf = (row: Memory): Viewed =>
   Option.match(decodeView(row.view), { onNone: () => ({}), onSome: (view) => ({ view }) });
 
-export const evidenceOf = (row: Memory): readonly string[] =>
-  pipe(
-    decodeEvidence(row.evidence),
-    Option.getOrElse((): readonly string[] => []),
-  );
-
-export const tagsOf = (row: Memory): readonly string[] =>
-  pipe(
-    decodeStrings(row.tags),
-    Option.getOrElse((): readonly string[] => []),
-  );
-
-export const sourcesOf = (row: Memory): readonly MemorySourceValue[] =>
-  pipe(
-    decodeSources(row.sources),
-    Option.getOrElse((): readonly MemorySourceValue[] => []),
-  );
-
-const groupOf = (row: Memory): Body =>
+const groupOf = (row: Memory): Grouped =>
   Option.match(
     Option.liftPredicate(row.groupName, (name) => name !== NO_GROUP),
     { onNone: () => ({}), onSome: (group) => ({ group }) },
   );
 
-const classOf = (row: Memory): Body => ({
-  kind: row.kind,
-  tags: tagsOf(row),
-  asOf: row.asOf,
-  ...groupOf(row),
-});
-
-const headOf = (row: Memory): Body => ({
+const indexed = (row: Memory, tags: readonly string[]): IndexItem => ({
   ref: `memory:${row.id}`,
   store: "memory",
   project: row.project,
   name: row.name,
   description: row.description,
-});
-
-export const memoryItem = (row: Memory): Body => ({
-  ...headOf(row),
-  content: row.content,
-  evidence: evidenceOf(row),
-  sources: sourcesOf(row),
-  ...classOf(row),
-  ...viewOf(row),
+  kind: row.kind,
+  tags,
+  asOf: row.asOf,
+  ...groupOf(row),
   updatedAt: timeOut(row.updatedAt),
 });
 
-export const indexItem = (row: Memory): Body => ({
-  ...headOf(row),
-  ...classOf(row),
-  updatedAt: timeOut(row.updatedAt),
-});
+export const memoryItem = (row: Memory): Effect.Effect<MemoryItem> =>
+  listsOf(row).pipe(
+    Effect.map((lists) => ({
+      ...indexed(row, lists.tags),
+      ...lists,
+      content: row.content,
+      ...viewOf(row),
+    })),
+  );
+
+export const indexItem = (row: Memory): Effect.Effect<IndexItem> =>
+  tagsOf(row).pipe(Effect.map((tags) => indexed(row, tags)));
 
 const weightOf =
   (term: string) =>
@@ -202,10 +234,10 @@ const reachCondition = (reach: Reach): Option.Option<SQL> => {
 
 const hasTag =
   (tag: Option.Option<string>) =>
-  (row: Memory): boolean =>
+  (row: Memory): Effect.Effect<boolean> =>
     Option.match(tag, {
-      onNone: () => true,
-      onSome: (value) => Arr.contains(tagsOf(row), value),
+      onNone: () => Effect.succeed(true),
+      onSome: (value) => tagsOf(row).pipe(Effect.map(Arr.contains(value))),
     });
 
 const tagCondition = (tag: Option.Option<string>): Option.Option<SQL> =>
@@ -253,5 +285,5 @@ export const searchMemories = ({
       .where(and(...conditions))
       .orderBy(desc(memory.updatedAt))
       .limit(CANDIDATE_LIMIT),
-  ).pipe(Effect.map((rows) => pipe(rows, Arr.filter(hasWanted), rank)));
+  ).pipe(Effect.flatMap(Effect.filter(hasWanted)), Effect.map(rank));
 };

@@ -35,10 +35,10 @@ const testD1 = makeD1({
   ],
 });
 
-const unusedEmbedder: Embed = () => Promise.reject(new Error("these tests do not embed"));
+const unusedEmbedder: Embed = () => Effect.die(new Error("these tests do not embed"));
 
-/** @hime5 watashi-mcp.vitest-setup.first */
-const FIRST = 0;
+/** @hime5 watashi-mcp.vitest-setup.character-start */
+const CHARACTER_START = 0;
 
 /** @hime5 watashi-mcp.vitest-setup.dimensions */
 const DIMENSIONS = 64;
@@ -46,7 +46,7 @@ const DIMENSIONS = 64;
 const slotsOf = (text: string): readonly number[] =>
   pipe(
     Arr.fromIterable(text),
-    Arr.flatMap((char) => pipe(char, Str.codePointAt(FIRST), Option.toArray)),
+    Arr.flatMap((char) => pipe(char, Str.codePointAt(CHARACTER_START), Option.toArray)),
     Arr.map((code) => code % DIMENSIONS),
   );
 
@@ -62,7 +62,7 @@ const vectorOf = (text: string): number[] => {
   );
 };
 
-const vectorEmbedder: Embed = (text) => Promise.resolve({ data: pipe(text, Arr.map(vectorOf)) });
+const vectorEmbedder: Embed = (text) => Effect.succeed(pipe(text, Arr.map(vectorOf)));
 
 /** @hime5 watashi-mcp.vitest-setup.transcripts */
 const transcripts = new Map<string, string>();
@@ -70,11 +70,10 @@ const transcripts = new Map<string, string>();
 const gzipped = (text: string): StoredObject["body"] =>
   new Blob([text]).stream().pipeThrough(new CompressionStream("gzip"));
 
-const storedAt = (key: string): StoredObject | null =>
+const storedAt = (key: string): Option.Option<StoredObject> =>
   pipe(
     Option.fromUndefinedOr(transcripts.get(key)),
     Option.map((text) => ({ body: gzipped(text) })),
-    Option.getOrNull,
   );
 
 /** @hime5 watashi-mcp.vitest-setup.uploads */
@@ -85,7 +84,7 @@ const refusedPuts = new Set<string>();
 
 /** @hime5 watashi-mcp.vitest-setup.objects */
 const objects: ObjectStore = {
-  get: (key) => Promise.resolve(storedAt(key)),
+  get: (key) => Promise.resolve(Option.getOrNull(storedAt(key))),
   put: (key, body) => {
     if (refusedPuts.has(key)) {
       return Promise.reject(new Error("R2 is down"));
@@ -128,9 +127,10 @@ const providing =
       ),
     );
 
-const sql = (statement: string): Effect.Effect<unknown> =>
+const sql = (statement: string): Effect.Effect<void> =>
   testD1.database.pipe(
     Effect.flatMap((database) => Effect.promise(() => database.prepare(statement).run())),
+    Effect.asVoid,
   );
 
 /** @hime5 watashi-mcp.vitest-setup.drizzled */
