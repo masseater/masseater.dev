@@ -29,8 +29,8 @@ export const WikiLink: Component<WikiLinkProps> =
     const href = pipe(
       Option.fromUndefinedOr(hash),
       Option.match({
-        onNone: () => `${BASE_PATH}/${slug}`,
-        onSome: (anchor) => `${BASE_PATH}/${slug}#${anchor}`,
+        onNone: () => `${BASE_PATH}/${slug}` as const,
+        onSome: (anchor) => `${BASE_PATH}/${slug}#${anchor}` as const,
       }),
     );
     return [Link(html, { href, tone: tones().primary }).children(...content)];

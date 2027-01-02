@@ -1,3 +1,4 @@
+import { SCRIPT_EXTENSION, PACKAGE_JSON_FILE } from "@r_masseater/glossary";
 import {
   Array as Arr,
   Console,
@@ -12,35 +13,29 @@ import {
 } from "effect";
 import { Command } from "effect/cli";
 
-import { normalizePosixPath, resolveRelativePosix } from "./ast-helpers.ts";
+import { resolveRelativePosix } from "./ast-helpers.ts";
 import type { ReadSourceFile } from "./ast-helpers.ts";
 import { exportsWorkerEntrypoint } from "./entrypoint-check.ts";
 import { analyzeStackFile } from "./stack-analysis.ts";
 import type { WorkerDeclaration } from "./stack-analysis.ts";
 
-/** @hime5 work-metrics.sampling-guard.zero */
-const ZERO = 0;
+/** @hime5 work-metrics.sampling-guard.no-violations */
+const NO_VIOLATIONS = 0;
+
+/** @hime5 work-metrics.sampling-guard.no-reasons */
+const NO_REASONS = 0;
 
 /** @hime5 work-metrics.sampling-guard.sequential */
 const SEQUENTIAL = 1;
 
-/** @hime5 work-metrics.sampling-guard.parent-offset */
-const PARENT_OFFSET = 2;
-
 /** @hime5 work-metrics.sampling-guard.repository-root */
 const REPOSITORY_ROOT = "../../../..";
-
-/** @hime5 work-metrics.sampling-guard.high-frequency-stacks */
-const HIGH_FREQUENCY_STACKS: ReadonlySet<string> = new Set(["task-cache", "telemetry-sink"]);
 
 /** @hime5 work-metrics.sampling-guard.stack-roots */
 const STACK_ROOTS: readonly string[] = ["apps", "infra"];
 
 /** @hime5 work-metrics.sampling-guard.alchemy-prefix */
 const ALCHEMY_PREFIX = "alchemy";
-
-/** @hime5 work-metrics.sampling-guard.ts-suffix */
-const TS_SUFFIX = ".ts";
 
 /** @hime5 work-metrics.sampling-guard.empty-strings */
 const EMPTY_STRINGS: readonly string[] = [];
@@ -56,7 +51,6 @@ export type SamplingViolation = Readonly<{
   message: string;
 }>;
 
-/** @hime5 work-metrics.sampling-guard.tagged-error */
 const taggedError = Schema.TaggedError;
 
 class UnsampledWorkersError extends taggedError<
@@ -65,15 +59,6 @@ class UnsampledWorkersError extends taggedError<
 >()("UnsampledWorkersError", {
   message: Schema.String,
 }) {}
-
-const stackDirectoryName = (filePath: string): string => {
-  const segments = Str.split("/")(normalizePosixPath(filePath));
-  const parentIndex = segments.length - PARENT_OFFSET;
-  if (parentIndex < ZERO) {
-    return "";
-  }
-  return Option.getOrElse(Arr.get(segments, parentIndex), () => "");
-};
 
 const byFileAndWorker: Order.Order<SamplingViolation> = Order.combine(
   Order.mapInput(Str.Order, (violation: SamplingViolation) => violation.filePath),
@@ -133,7 +118,7 @@ const collectWorkerViolation = Effect.fn(function* collectWorkerViolation({
   if (yield* hasRpcEntrypoint(stackFilePath, worker.mainPath, readSource)) {
     allReasons.push("rpc-entrypoint");
   }
-  if (allReasons.length === ZERO) {
+  if (allReasons.length === NO_REASONS) {
     return Option.none<SamplingViolation>();
   }
   return Option.some({
@@ -171,6 +156,28 @@ const shouldInspectWorkers = (
     Arr.some((worker) => worker.enablesExplicitObservability),
   );
 
+/** @hime5 work-metrics.sampling-guard.high-frequency-traffic */
+const HIGH_FREQUENCY_TRAFFIC = "high-frequency";
+
+/** @hime5 work-metrics.sampling-guard.stack-manifest */
+const StackManifest = Schema.Struct({
+  traffic: Schema.optionalKey(Schema.Literal(HIGH_FREQUENCY_TRAFFIC)),
+});
+
+const decodeManifest = Schema.decodeEffect(Schema.fromJsonString(StackManifest));
+
+const receivesHighTraffic = Effect.fn(function* receivesHighTraffic(
+  stackFilePath: string,
+  readSource: ReadSourceFile,
+) {
+  const manifest = yield* readSource(resolveRelativePosix(stackFilePath, `./${PACKAGE_JSON_FILE}`));
+  if (Option.isNone(manifest)) {
+    return false;
+  }
+  const { traffic } = yield* decodeManifest(manifest.value).pipe(Effect.orDie);
+  return traffic === HIGH_FREQUENCY_TRAFFIC;
+});
+
 export const checkStackFileSampling = Effect.fn(function* checkStackFileSampling(
   stackFilePath: string,
   readSource: ReadSourceFile,
@@ -180,15 +187,14 @@ export const checkStackFileSampling = Effect.fn(function* checkStackFileSampling
     return [];
   }
   const analysis = yield* analyzeStackFile(stackFilePath, source.value);
-  const imported = yield* loadImportedWorkers(
-    stackFilePath,
-    analysis.localAlchemyImports,
-    readSource,
-  );
-  const allWorkers = [...analysis.workers, ...imported];
+  const allWorkers = [
+    ...analysis.workers,
+    ...(yield* loadImportedWorkers(stackFilePath, analysis.localAlchemyImports, readSource)),
+  ];
   if (!shouldInspectWorkers(analysis.usesDefaultFullRecording, allWorkers)) {
     return [];
   }
+  const isHighFrequencyStack = yield* receivesHighTraffic(stackFilePath, readSource);
   const checked = yield* Effect.forEach(
     allWorkers,
     (worker) =>
@@ -196,7 +202,7 @@ export const checkStackFileSampling = Effect.fn(function* checkStackFileSampling
         stackFilePath,
         worker,
         stackFullRecording: analysis.usesDefaultFullRecording,
-        isHighFrequencyStack: HIGH_FREQUENCY_STACKS.has(stackDirectoryName(stackFilePath)),
+        isHighFrequencyStack,
         readSource,
       }),
     { concurrency: SEQUENTIAL },
@@ -209,10 +215,12 @@ const listAlchemyFilesInDir = Effect.fn(function* listAlchemyFilesInDir(stackDir
   const path = yield* Path.Path;
   const children = yield* fs
     .readDirectory(stackDir)
-    .pipe(Effect.orElseSucceed(() => EMPTY_STRINGS));
+    .pipe(Effect.catchReason("PlatformError", "NotFound", () => Effect.succeed(EMPTY_STRINGS)));
   return pipe(
     children,
-    Arr.filter((name) => Str.startsWith(ALCHEMY_PREFIX)(name) && Str.endsWith(TS_SUFFIX)(name)),
+    Arr.filter(
+      (name) => Str.startsWith(ALCHEMY_PREFIX)(name) && Str.endsWith(SCRIPT_EXTENSION.ts)(name),
+    ),
     Arr.map((name) => path.join(stackDir, name)),
   );
 });
@@ -226,7 +234,9 @@ export const discoverAlchemyStackFiles = Effect.fn(function* discoverAlchemyStac
   const files: string[] = [];
   for (const root of STACK_ROOTS) {
     const rootDir = path.join(repoRoot, root);
-    const dirs = yield* fs.readDirectory(rootDir).pipe(Effect.orElseSucceed(() => EMPTY_STRINGS));
+    const dirs = yield* fs
+      .readDirectory(rootDir)
+      .pipe(Effect.catchReason("PlatformError", "NotFound", () => Effect.succeed(EMPTY_STRINGS)));
     for (const dirName of dirs) {
       const found = yield* listAlchemyFilesInDir(path.join(rootDir, dirName));
       files.push(...found);
@@ -240,7 +250,8 @@ const makeDiskReader =
   (filePath) =>
     fs.readFileString(filePath).pipe(
       Effect.asSome,
-      Effect.orElseSucceed(() => Option.none()),
+      Effect.catchReason("PlatformError", "NotFound", () => Effect.succeedNone),
+      Effect.orDie,
     );
 
 const relativizeViolation =
@@ -276,7 +287,7 @@ const sampled = Effect.gen(function* sampled() {
   const path = yield* Path.Path;
   const repoRoot = path.resolve(import.meta.dirname, REPOSITORY_ROOT);
   const violations = yield* checkRepositoryWorkerSampling(repoRoot);
-  if (violations.length > ZERO) {
+  if (violations.length > NO_VIOLATIONS) {
     yield* Effect.forEach(violations, (violation) => Console.error(violation.message), {
       concurrency: SEQUENTIAL,
     });

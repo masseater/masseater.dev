@@ -1,4 +1,4 @@
-export { OWNER, repositories, unarchive, workflowFilesOf } from "./github-repositories.ts";
+export { OWNER, hide, repositories, unarchive, workflowFilesOf } from "./github-repositories.ts";
 export { settingsOf, settingsProvider } from "./github-repository-settings.ts";
 export type { RepositorySettingsResource } from "./github-repository-settings.ts";
 export { installedRepositories } from "./installed-repositories.ts";

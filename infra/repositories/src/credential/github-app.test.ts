@@ -1,11 +1,11 @@
-import { Effect, Option, Schema, String as Str } from "effect";
+import { Array as Arr, Effect, Option, Schema, String as Str, pipe } from "effect";
 import { Hex } from "effect/encoding";
 import { expect, test } from "vite-plus/test";
 
 import { writeSealed } from "#/api/index.ts";
 import type { AppStoreEnv } from "#/api/index.ts";
 
-import { readApp } from "./github-app.ts";
+import { readApp, route } from "./github-app.ts";
 
 /** @hime5 repositories.github-app.test.memory-store */
 type MemoryStore = Readonly<{
@@ -26,9 +26,6 @@ const randomKey = (): string => Hex.encode(crypto.getRandomValues(new Uint8Array
 /** @hime5 repositories.github-app.test.app-row */
 const APP_ROW = "app";
 
-/** @hime5 repositories.github-app.test.sealed-prefix */
-const SEALED_PREFIX = "v1.";
-
 /** @hime5 repositories.github-app.test.fake-pem */
 const FAKE_PEM = "obviously-fake-pem";
 
@@ -42,11 +39,8 @@ const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 /** @hime5 repositories.github-app.test.app-json */
 const APP_JSON = Option.getOrElse(encodeJson(APP), () => "");
 
-const isSealed = (stored: Option.Option<string>): boolean =>
-  Option.exists(
-    stored,
-    (value) => Str.startsWith(SEALED_PREFIX)(value) && !Str.includes(FAKE_PEM)(value),
-  );
+/** @hime5 repositories.github-app.test.manifest */
+const Manifest = Schema.fromJsonString(Schema.Struct({ redirect_url: Schema.String }));
 
 const failureOf = (env: Env): Effect.Effect<string> =>
   readApp(env).pipe(
@@ -63,17 +57,24 @@ test("App がまだ無ければ何も返さない", ({ appStore }) =>
     }),
   ));
 
-test("変更前に平文で置かれた App はそのまま読め、読んだときに封筒へ書き換わる", ({ appStore }) =>
+test("App を作るフォームの manifest は、引用符を戻すと JSON として読める", ({ appStore }) =>
   Effect.runPromise(
-    Effect.gen(function* legacy() {
-      const { env, rows } = appStore({ [APP_ROW]: APP_JSON });
-      const first = yield* readApp(env);
-      const migrated = rows.get(APP_ROW);
-      const second = yield* readApp(env);
+    Effect.gen(function* setupForm() {
+      const { env } = appStore();
+      const request = new Request("https://repositories.example/github-app");
+      const response = yield* Effect.fromOption(route({ request, env })).pipe(Effect.flatten);
+      const html = yield* Effect.promise(() => response.text());
+      const value = pipe(
+        Str.split(html, 'name="manifest" value="'),
+        Arr.last,
+        Option.flatMap((rest) => Arr.head(Str.split(rest, '"'))),
+        Option.map(Str.replaceAll("&quot;", '"')),
+        Option.flatMap(Schema.decodeUnknownOption(Manifest)),
+      );
 
-      expect(first).toStrictEqual(Option.some(APP));
-      expect(isSealed(migrated)).toBe(true);
-      expect(second).toStrictEqual(Option.some(APP));
+      expect(value).toStrictEqual(
+        Option.some({ redirect_url: "https://repositories.example/github-app/callback" }),
+      );
     }),
   ));
 
@@ -102,7 +103,8 @@ test("復号できない封筒は GitHubAppFailed になり、暗号文を App �
 test("中身が App の形でないときの失敗は、保管していた値を含まない", ({ appStore }) =>
   Effect.runPromise(
     Effect.gen(function* malformed() {
-      const { env } = appStore({ [APP_ROW]: `${FAKE_PEM}-that-is-not-json` });
+      const { env } = appStore();
+      yield* writeSealed({ env, name: APP_ROW, plaintext: `${FAKE_PEM}-that-is-not-json` });
       const failure = yield* failureOf(env);
 
       expect(failure).toBe("the stored GitHub App is malformed");

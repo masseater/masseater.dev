@@ -12,6 +12,12 @@ const SPACE = /\s+/u;
 /** @hime5 repository-ci.parse-settings.assign */
 const ASSIGN = "=";
 
+/** @hime5 repository-ci.parse-settings.list-separator */
+const LIST_SEPARATOR = ",";
+
+export const maskedPartsOf = (value: string): readonly string[] =>
+  pipe([value, ...Str.split(value, LIST_SEPARATOR)], Arr.filter(Str.isNonEmpty), Arr.dedupe);
+
 export const parseSettings = (
   text: string,
 ): Effect.Effect<Readonly<Record<string, string>>, Schema.SchemaError> =>

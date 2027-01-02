@@ -20,8 +20,8 @@ const ENDPOINT = "https://watashi.masseater.dev/api/conversations";
 /** @hime5 watashi-mcp.conversation-api.test.file */
 const FILE = "kind=claude-code&session=session-1&file=main";
 
-/** @hime5 watashi-mcp.conversation-api.test.first-object */
-const FIRST_OBJECT = "claude-code/session-1/main/000000000000-10.jsonl.zst";
+/** @hime5 watashi-mcp.conversation-api.test.opening-object-key */
+const OPENING_OBJECT_KEY = "claude-code/session-1/main/000000000000-10.jsonl.zst";
 
 /** @hime5 watashi-mcp.conversation-api.test.gzip-first */
 const GZIP_FIRST = 31;
@@ -56,11 +56,11 @@ const SERVER_ERROR = 500;
 /** @hime5 watashi-mcp.conversation-api.test.no-objects */
 const NO_OBJECTS = 0;
 
-/** @hime5 watashi-mcp.conversation-api.test.last */
-const LAST = -1;
+/** @hime5 watashi-mcp.conversation-api.test.latest-index */
+const LATEST_INDEX = -1;
 
-/** @hime5 watashi-mcp.conversation-api.test.one-object */
-const ONE_OBJECT = 1;
+/** @hime5 watashi-mcp.conversation-api.test.shared-objects */
+const SHARED_OBJECTS = 1;
 
 /** @hime5 watashi-mcp.conversation-api.test.refuse-chunks */
 const REFUSE_CHUNKS = `CREATE TRIGGER refuse_chunks BEFORE INSERT ON conversation_chunk
@@ -89,8 +89,8 @@ const chunk = (range: Readonly<{ start: number; end: number }>, body = ZSTD): Re
     { method: "PUT", headers: SIGNED, body },
   );
 
-/** @hime5 watashi-mcp.conversation-api.test.first */
-const FIRST = { start: 0, end: 10 };
+/** @hime5 watashi-mcp.conversation-api.test.opening-chunk */
+const OPENING_CHUNK = { start: 0, end: 10 };
 
 /** @hime5 watashi-mcp.conversation-api.test.reset */
 const reset = Effect.sync(() => {
@@ -116,12 +116,12 @@ it.effect("Access を通った要求は受け、保存済みの末尾を返す",
       yield* reset;
       const before = yield* offset;
 
-      expect(before).toStrictEqual({ status: OK, body: { committed: FIRST.start } });
+      expect(before).toStrictEqual({ status: OK, body: { committed: OPENING_CHUNK.start } });
 
-      const stored = yield* send(chunk(FIRST));
+      const stored = yield* send(chunk(OPENING_CHUNK));
 
-      expect(stored).toStrictEqual({ status: OK, body: { committed: FIRST.end } });
-      expect([...objects.keys()]).toStrictEqual([FIRST_OBJECT]);
+      expect(stored).toStrictEqual({ status: OK, body: { committed: OPENING_CHUNK.end } });
+      expect([...objects.keys()]).toStrictEqual([OPENING_OBJECT_KEY]);
     }),
   ),
 );
@@ -130,7 +130,7 @@ it.effect("zstd でない本文は 400 で断り、何も置かない", () =>
   provided(
     Effect.gen(function* refusesGzip() {
       yield* reset;
-      const refused = yield* send(chunk(FIRST, GZIP));
+      const refused = yield* send(chunk(OPENING_CHUNK, GZIP));
 
       expect(refused).toStrictEqual({ status: BAD_REQUEST, body: { error: "body must be zstd" } });
       expect([...objects.keys()]).toStrictEqual([]);
@@ -142,11 +142,11 @@ it.effect("start が保存済みの末尾と違えば、409 で末尾を返す",
   provided(
     Effect.gen(function* refusesWrongOffset() {
       yield* reset;
-      yield* send(chunk(FIRST));
-      const again = yield* send(chunk(FIRST));
+      yield* send(chunk(OPENING_CHUNK));
+      const again = yield* send(chunk(OPENING_CHUNK));
 
-      expect(again).toStrictEqual({ status: CONFLICT, body: { expected: FIRST.end } });
-      expect(objects.size).toBe(ONE_OBJECT);
+      expect(again).toStrictEqual({ status: CONFLICT, body: { expected: OPENING_CHUNK.end } });
+      expect(objects.size).toBe(SHARED_OBJECTS);
     }),
   ),
 );
@@ -155,15 +155,15 @@ it.effect("R2 に置けなければ storage failed を返し、何も確定し�
   provided(
     Effect.gen(function* reportsPutFailure() {
       yield* reset;
-      refusedPuts.add(FIRST_OBJECT);
-      const reply = yield* send(chunk(FIRST));
+      refusedPuts.add(OPENING_OBJECT_KEY);
+      const reply = yield* send(chunk(OPENING_CHUNK));
 
       expect(reply).toStrictEqual({ status: SERVER_ERROR, body: { error: "storage failed" } });
-      expect(points.at(LAST)).toMatchObject({ indexes: ["error"] });
+      expect(points.at(LATEST_INDEX)).toMatchObject({ indexes: ["error"] });
 
       const after = yield* offset;
 
-      expect(after).toStrictEqual({ status: OK, body: { committed: FIRST.start } });
+      expect(after).toStrictEqual({ status: OK, body: { committed: OPENING_CHUNK.start } });
     }),
   ),
 );
@@ -173,7 +173,7 @@ it.effect("D1 に記録できなければ、置いたオブジェクトを消す
     Effect.gen(function* discardsOrphan() {
       yield* reset;
       yield* sql(REFUSE_CHUNKS);
-      const reply = yield* send(chunk(FIRST));
+      const reply = yield* send(chunk(OPENING_CHUNK));
       yield* sql("DROP TRIGGER refuse_chunks");
 
       expect(reply).toStrictEqual({ status: SERVER_ERROR, body: { error: "storage failed" } });

@@ -18,10 +18,22 @@ import type { WorkerSettingsRecord } from "./worker-inventory.ts";
 
 /** @hime5 work-metrics.governor.test.runs */
 const RUNS = 100;
-/** @hime5 work-metrics.governor.test.zero */
-const ZERO = 0;
-/** @hime5 work-metrics.governor.test.one */
-const ONE = 1;
+/** @hime5 work-metrics.governor.test.no-traffic */
+const NO_TRAFFIC = 0;
+
+/** @hime5 work-metrics.governor.test.no-notices */
+const NO_NOTICES = 0;
+/** @hime5 work-metrics.governor.test.daily-notices */
+const DAILY_NOTICES = 1;
+
+/** @hime5 work-metrics.governor.test.sampled-seed */
+const SAMPLED_SEED = 1;
+
+/** @hime5 work-metrics.governor.test.window-days */
+const WINDOW_DAYS = 1;
+
+/** @hime5 work-metrics.governor.test.ingested-gb */
+const INGESTED_GB = 1;
 /** @hime5 work-metrics.governor.test.bytes-per-tenth-gb */
 const BYTES_PER_TENTH_GB = 100_000_000;
 /** @hime5 work-metrics.governor.test.tenths-per-gb */
@@ -39,7 +51,7 @@ const TEN_PERCENT = 0.1;
 /** @hime5 work-metrics.governor.test.max-tenths */
 const MAX_TENTHS = 20;
 /** @hime5 work-metrics.governor.test.fixed-seeds */
-const FIXED_SEEDS: readonly number[] = [ONE];
+const FIXED_SEEDS: readonly number[] = [SAMPLED_SEED];
 /** @hime5 work-metrics.governor.test.authority */
 const AUTHORITY = "tools/work-metrics/AGENTS.md and repository#2281";
 
@@ -80,7 +92,7 @@ const byCandidateOrder: Order.Order<Candidate> = Order.combine(
 
 const savedGbFor = (item: Candidate): number => {
   const gb = item.tenths / TENTHS_PER_GB;
-  return Math.max(ZERO, gb - gb * (TARGET_RATE / item.rate));
+  return Math.max(NO_TRAFFIC, gb - gb * (TARGET_RATE / item.rate));
 };
 
 const selectModelDemotions = (
@@ -94,7 +106,7 @@ const selectModelDemotions = (
       break;
     }
     if (item.rate > TARGET_RATE) {
-      projectedGb = Math.max(ZERO, projectedGb - savedGbFor(item));
+      projectedGb = Math.max(NO_TRAFFIC, projectedGb - savedGbFor(item));
       demotedNames.push(item.name);
     }
   }
@@ -160,7 +172,7 @@ const workerSpecOf = (scriptName: string, tier: RateTier): WorkerSettingsRecord 
 /** @hime5 work-metrics.governor.test.tier-arb */
 const tierArb = constantFrom<RateTier>("low", "mid", "full");
 /** @hime5 work-metrics.governor.test.tenths-arb */
-const tenthsArb = integer({ min: ZERO, max: MAX_TENTHS });
+const tenthsArb = integer({ min: NO_TRAFFIC, max: MAX_TENTHS });
 
 /** @hime5 work-metrics.governor.test.demotion-scenario-arb */
 const demotionScenarioArb = record({
@@ -185,7 +197,7 @@ oracleProperty({
   model: (scenario) => modelDemotions(scenario),
   driver: (scenario, observe) => {
     const usage24h = summarizeObservabilityUsage({
-      windowDays: ONE,
+      windowDays: WINDOW_DAYS,
       entries: [
         usageEntryOf("heavy-worker", scenario.heavyTenths),
         usageEntryOf("medium-worker", scenario.mediumTenths),
@@ -267,7 +279,7 @@ const runNotifyChecks = (scenario: NotifyScenario): Readonly<Record<string, unkn
   const item: PlannedDemotion = {
     scriptName: "heavy-worker",
     bytes24h: TENTHS_PER_GB * BYTES_PER_TENTH_GB,
-    ingestedGb24h: ONE,
+    ingestedGb24h: INGESTED_GB,
     beforeLogsRate: Option.some(beforeLogs),
     beforeTracesRate: Option.some(beforeTraces),
     afterRate: TARGET_RATE,
@@ -322,9 +334,9 @@ oracleProperty({
     patchTracesRate: TARGET_RATE,
     preservedPersist: scenario.keepPersist,
     preservedIssues: scenario.keepIssues,
-    firstNotifyCount: ONE,
-    secondNotifyCount: ZERO,
-    nextDayNotifyCount: ONE,
+    firstNotifyCount: DAILY_NOTICES,
+    secondNotifyCount: NO_NOTICES,
+    nextDayNotifyCount: DAILY_NOTICES,
     keyIncludesDay: true,
     messageHasRates: true,
   }),

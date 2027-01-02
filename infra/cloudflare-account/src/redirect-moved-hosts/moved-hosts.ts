@@ -1,22 +1,12 @@
 import type { Ruleset } from "@alchemy.run/cloudflare";
 import { portfolio } from "@r_masseater/cloudflare-site/portfolio";
-import { Array as Arr, Record as Rec, String as Str, pipe } from "effect";
+import { withoutSuffix } from "@r_masseater/quinvaro";
+import { Array as Arr, Record as Rec, pipe } from "effect";
 
 /** @hime5 cloudflare-account.moved-hosts.moved-status */
 const MOVED_STATUS = 301;
 
-/** @hime5 cloudflare-account.moved-hosts.trailing-slash */
-const TRAILING_SLASH = "/";
-
-/** @hime5 cloudflare-account.moved-hosts.start */
-const START = 0;
-
-const withoutTrailingSlash = (url: string): string => {
-  if (Str.endsWith(TRAILING_SLASH)(url)) {
-    return Str.slice(START, url.length - TRAILING_SLASH.length)(url);
-  }
-  return url;
-};
+const withoutTrailingSlash = withoutSuffix("/");
 
 /** @hime5 cloudflare-account.moved-hosts.moved-host */
 export type MovedHost = Readonly<{ id: string; host: string; target: string }>;

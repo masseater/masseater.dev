@@ -29,12 +29,13 @@ afterAll(() => {
   network.close();
 });
 
-const lookUp = (): Promise<boolean> => isSourceRepository({ token: TOKEN, repository: "site" });
+/** @hime5 repositories.installation-repository.test.look-up */
+const lookUp = isSourceRepository({ token: TOKEN, repository: "site" });
 
 const answeredWith = (respond: () => Response): Effect.Effect<boolean> =>
   Effect.sync(() => {
     network.use(http.get(REPOSITORY, respond));
-  }).pipe(Effect.andThen(Effect.promise(lookUp)));
+  }).pipe(Effect.andThen(lookUp));
 
 test("a repository GitHub does not call a fork is the owner's own", () =>
   Effect.runPromise(
@@ -74,7 +75,7 @@ test("the lookup is made with the installation token it was given", () =>
           record(Option.fromNullishOr(request.headers.get("authorization"))),
         ),
       );
-      yield* Effect.promise(lookUp);
+      yield* lookUp;
       const authorization = yield* Ref.get(seen);
 
       expect(authorization).toStrictEqual(Option.some(`Bearer ${TOKEN}`));

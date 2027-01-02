@@ -1,12 +1,9 @@
-import { pathSitePages } from "@r_masseater/cloudflare-site/path-site-pages";
-import { page, pages } from "@r_masseater/plover";
+import { hrefOf, page, pages } from "@r_masseater/plover";
 import { Array as Arr, Effect } from "effect";
 
 import { articleSlugs, preloadBody } from "#/article/index.ts";
-import { BASE_PATH, site } from "#/config/index.ts";
 import { messages } from "#/messages.ts";
 import { AppRoute } from "#/routes.ts";
-import { theme } from "#/theme.ts";
 import {
   ArticlePage,
   CategoriesPage,
@@ -37,13 +34,7 @@ export const app = pages(AppRoute, {
   },
   notFound: { head: notFoundHead, view: (html) => NotFoundView({ html }) },
   i18n: messages,
-  theme,
-  ...pathSitePages({
-    basePath: BASE_PATH,
-    name: site.name,
-    indexed: false,
-    routes: ["/", "/:slug", "/categories"],
-  }),
+  published: true,
   preload: (route) =>
     AppRoute.match(route, {
       Article: ({ params }) => preloadBody(params.slug),
@@ -52,8 +43,8 @@ export const app = pages(AppRoute, {
       Unknown: () => Effect.void,
     }),
   prerender: [
-    AppRoute.print(AppRoute.Main()),
-    AppRoute.print(AppRoute.Categories()),
-    ...Arr.map(articleSlugs(), (slug) => AppRoute.print(AppRoute.Article({ params: { slug } }))),
+    "/",
+    "/categories",
+    ...Arr.map(articleSlugs(), (slug) => hrefOf(AppRoute, AppRoute.Article({ params: { slug } }))),
   ],
 });

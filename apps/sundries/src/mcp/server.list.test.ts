@@ -24,26 +24,23 @@ const unbound = Effect.succeed(candidate).pipe(
   Effect.orDie,
 );
 
-const listed = (
-  factory: McpServerFactory,
-): Effect.Effect<Readonly<{ status: number; text: string }>> =>
-  Effect.gen(function* listTools() {
-    const body = yield* encodeJson({ jsonrpc: "2.0", id: 1, method: "tools/list" });
-    const response = yield* Effect.promise(() =>
-      createMcpHandler(factory).fetch(
-        new Request("https://sundries.masseater.dev/mcp", {
-          method: "POST",
-          headers: {
-            "content-type": "application/json",
-            accept: "application/json, text/event-stream",
-          },
-          body,
-        }),
-      ),
-    );
-    const text = yield* Effect.promise(() => response.text());
-    return { status: response.status, text };
-  }).pipe(Effect.orDie);
+const listed = Effect.fn(function* listed(factory: McpServerFactory) {
+  const body = yield* encodeJson({ jsonrpc: "2.0", id: 1, method: "tools/list" });
+  const response = yield* Effect.promise(() =>
+    createMcpHandler(factory).fetch(
+      new Request("https://sundries.masseater.dev/mcp", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          accept: "application/json, text/event-stream",
+        },
+        body,
+      }),
+    ),
+  );
+  const text = yield* Effect.promise(() => response.text());
+  return { status: response.status, text };
+}, Effect.orDie);
 
 it.effect("the sundries server answers requests with its skills attached", () =>
   Effect.gen(function* sundries() {

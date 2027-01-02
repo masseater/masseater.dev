@@ -40,8 +40,11 @@ const SOURCE = "memory:1";
 /** @hime5 watashi-mcp.trait-run.test.once */
 const ONCE = 1;
 
-/** @hime5 watashi-mcp.trait-run.test.none */
-const NONE = 0;
+/** @hime5 watashi-mcp.trait-run.test.no-steps */
+const NO_STEPS = 0;
+
+/** @hime5 watashi-mcp.trait-run.test.no-translations */
+const NO_TRANSLATIONS = 0;
 
 const assistant = (content: readonly unknown[]): unknown => ({
   kind: "pi.assistant",
@@ -208,9 +211,9 @@ it.effect("会話の最後の正しい記録の呼び出しから特性を作る
       const again = yield* buildTraits({ conversation, translator, ai });
 
       expect(again).toStrictEqual({
-        steps: NONE,
+        steps: NO_STEPS,
         idle: true,
-        translated: NONE,
+        translated: NO_TRANSLATIONS,
         profile: "unchanged",
       });
     }),

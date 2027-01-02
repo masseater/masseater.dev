@@ -12,6 +12,7 @@
     "./access-sites": "./src/access-sites.ts",
     "./oauth-targets": "./src/oauth-targets.ts",
     "./github-oidc": "./src/github-oidc.ts",
+    "./permission-level": "./src/permission-level-schema.ts",
     "./credential-broker": "./src/credential-broker-contracts.ts"
   },
   "dependencies": {
@@ -28,8 +29,10 @@
     "@peculiar/asn1-pkcs8": "catalog:",
     "@peculiar/asn1-rsa": "catalog:",
     "@peculiar/asn1-schema": "catalog:",
+    "@r_masseater/glossary": "catalog:",
     "@r_masseater/holon": "catalog:",
     "@r_masseater/node-repo": "catalog:",
+    "@r_masseater/quinvaro": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "alchemy": "catalog:stack",
     "effect": "catalog:stack",

@@ -2,10 +2,10 @@ import { Clock, Effect, Path } from "effect";
 import { Command, Flag } from "effect/cli";
 
 import { repositoryOf } from "#/api/index.ts";
-import { sinceDays } from "#/output.ts";
 import { downloadCiTraces } from "#/time-spans/index.ts";
 
 import { daysFlag, outFlag, topFlag } from "./flags.ts";
+import { sinceDays } from "./since-days.ts";
 import { reportSpans } from "./span-report.ts";
 
 /** @hime5 work-metrics.ci-command.default-workflow */
@@ -44,4 +44,8 @@ export const ciCommand = Command.make(
   "ci",
   { repo: repositoryFlag, workflow: workflowFlag, days: daysFlag, out: outFlag, top: topFlag },
   runCi,
+).pipe(
+  Command.withDescription(
+    "Downloads the ci.jsonl artifact of each recent run of a workflow and prints the time per queued, job, step, composite action and vp task span",
+  ),
 );

@@ -55,13 +55,16 @@ export const chunkText = (
 /** @hime5 watashi-mcp.conversation-read.server.first-index */
 const FIRST_INDEX = 0;
 
-/** @hime5 watashi-mcp.conversation-read.server.previous */
-const PREVIOUS = 1;
+/** @hime5 watashi-mcp.conversation-read.server.adjacent-offset */
+const ADJACENT_OFFSET = 1;
 
 const continues =
   (chunks: readonly ConversationChunk[]) =>
   (chunk: ConversationChunk, index: number): boolean =>
-    Option.exists(Arr.get(chunks, index - PREVIOUS), (previous) => previous.end === chunk.start);
+    Option.exists(
+      Arr.get(chunks, index - ADJACENT_OFFSET),
+      (previous) => previous.end === chunk.start,
+    );
 
 const withinBudget =
   (chunks: readonly ConversationChunk[], maxBytes: number) =>

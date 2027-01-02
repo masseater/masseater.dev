@@ -3,12 +3,14 @@ import type { SQL } from "drizzle-orm";
 import { Array as Arr, Effect, Number as Num, Option, pipe } from "effect";
 import { Base64 } from "effect/encoding";
 
-import { byteLength, fromBase64, joined } from "#/bytes.ts";
+import { byteLength, joined } from "#/bytes.ts";
 import { inBucket, queried } from "#/cache-store.ts";
 import type { CacheStore, StoredObject } from "#/cache-store.ts";
 import { Limits } from "#/config/index.ts";
 import { entries } from "#/entry/entries.table.ts";
 import { StoreFailed, storeFailed } from "#/store-failed.ts";
+
+import { fromBase64 } from "./base64.ts";
 
 export type Entry = typeof entries.$inferSelect;
 

@@ -1,5 +1,6 @@
 /** @stability experimental */
-export { articlePageHead, articleTimes, categoriesHead, mainHead, notFoundHead } from "./head.ts";
+export { articlePageHead, categoriesHead, mainHead, notFoundHead } from "./head.ts";
+export { articleTimes } from "./article-times.ts";
 /** @stability experimental */
 export { NotFoundView } from "./not-found-view.ts";
 /** @stability experimental */

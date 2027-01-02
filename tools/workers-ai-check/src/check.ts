@@ -18,12 +18,12 @@ class ModelsRetiring extends taggedError<ModelsRetiring, { readonly brand: uniqu
   },
 ) {}
 
-/** @hime5 workers-ai-check.check.none */
-const NONE = 0;
+/** @hime5 workers-ai-check.check.no-failures */
+const NO_FAILURES = 0;
 
 const judge = (findings: readonly Finding[]): Effect.Effect<number, ModelsRetiring> =>
   Arr.match(findings, {
-    onEmpty: () => Effect.succeed(NONE),
+    onEmpty: () => Effect.succeed(NO_FAILURES),
     onNonEmpty: (some) => ModelsRetiring.make({ findings: some }),
   });
 

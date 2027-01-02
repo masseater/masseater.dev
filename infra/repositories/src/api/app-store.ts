@@ -91,16 +91,19 @@ export const deleteRows = ({ env, from, to }: RowRange): Effect.Effect<void> =>
 const mismatched = (): SealFailed =>
   SealFailed.make({ message: "the sealed value did not open to what was sealed" });
 
-const sealChecked = ({ env, name, plaintext }: SealedEntry): Effect.Effect<string, SealFailed> =>
-  Effect.gen(function* sealAndOpen() {
-    const sealing = { key: env.SEAL_KEY, name };
-    const stored = yield* seal({ ...sealing, plaintext });
-    const opened = yield* unseal({ ...sealing, stored });
-    if (opened.status === "sealed" && opened.plaintext === plaintext) {
-      return stored;
-    }
-    return yield* mismatched();
-  });
+const sealChecked = Effect.fn(function* sealChecked({
+  env,
+  name,
+  plaintext,
+}: SealedEntry): Effect.fn.Return<string, SealFailed> {
+  const sealing = { key: env.SEAL_KEY, name };
+  const stored = yield* seal({ ...sealing, plaintext });
+  const opened = yield* unseal({ ...sealing, stored });
+  if (opened === plaintext) {
+    return stored;
+  }
+  return yield* mismatched();
+});
 
 export const writeSealed = (entry: SealedEntry): Effect.Effect<void, SealFailed> =>
   sealChecked(entry).pipe(
@@ -113,21 +116,6 @@ export const writeSealed = (entry: SealedEntry): Effect.Effect<void, SealFailed>
 export const swapSealed = (entry: SealedSwap): Effect.Effect<boolean, SealFailed> =>
   sealChecked(entry).pipe(Effect.flatMap((value) => swapRow({ ...entry, value })));
 
-const migrationFailed = (name: string, reason: string): Effect.Effect<void> =>
-  Effect.logWarning("app_store.migration_failed").pipe(Effect.annotateLogs({ name, reason }));
-
-const migrate = (entry: SealedEntry): Effect.Effect<void> =>
-  sealChecked(entry).pipe(
-    Effect.flatMap((value) => swapRow({ ...entry, expected: Option.some(entry.plaintext), value })),
-    Effect.flatMap((migrated) =>
-      Effect.logInfo("app_store.migrated").pipe(
-        Effect.annotateLogs({ name: entry.name, migrated }),
-      ),
-    ),
-    Effect.catchTag("SealFailed", ({ message }) => migrationFailed(entry.name, message)),
-    Effect.catchCause(() => migrationFailed(entry.name, "the store rejected the write")),
-  );
-
 const opened = (row: StoreRow, stored: string): Effect.Effect<Option.Option<string>, SealFailed> =>
   unseal({ key: row.env.SEAL_KEY, name: row.name, stored }).pipe(
     Effect.tapError(({ message }) =>
@@ -135,13 +123,7 @@ const opened = (row: StoreRow, stored: string): Effect.Effect<Option.Option<stri
         Effect.annotateLogs({ name: row.name, reason: message }),
       ),
     ),
-    Effect.tap(({ status, plaintext }) => {
-      if (status === "legacy") {
-        return migrate({ ...row, plaintext });
-      }
-      return Effect.void;
-    }),
-    Effect.map(({ plaintext }) => Option.some(plaintext)),
+    Effect.asSome,
   );
 
 export const readSealed = (row: StoreRow): Effect.Effect<Option.Option<string>, SealFailed> =>

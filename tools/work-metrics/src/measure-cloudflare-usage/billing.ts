@@ -9,8 +9,11 @@ const API = "https://api.cloudflare.com/client/v4/accounts";
 /** @hime5 work-metrics.billing.iso-date-length */
 const ISO_DATE_LENGTH = 10;
 
-/** @hime5 work-metrics.billing.zero */
-const ZERO = 0;
+/** @hime5 work-metrics.billing.no-cost */
+const NO_COST = 0;
+
+/** @hime5 work-metrics.billing.text-start */
+const TEXT_START = 0;
 
 /** @hime5 work-metrics.billing.ms-per-day */
 const MS_PER_DAY = 86_400_000;
@@ -19,7 +22,13 @@ const MS_PER_DAY = 86_400_000;
 const MIN_WINDOW_DAYS = 1;
 
 /** @hime5 work-metrics.billing.window-source */
-export type WindowSource = "billing-period" | "custom" | "days-fallback";
+export const WINDOW_SOURCE = {
+  billingPeriod: "billing-period",
+  custom: "custom",
+  daysFallback: "days-fallback",
+} as const;
+
+export type WindowSource = (typeof WINDOW_SOURCE)[keyof typeof WINDOW_SOURCE];
 
 /** @hime5 work-metrics.billing.billing-window */
 export type BillingWindow = Readonly<{
@@ -54,7 +63,7 @@ const SpendPoliciesResponse = Schema.Struct({
   result: Schema.Union([SpendPolicy, SpendPolicyList]),
 });
 
-const toIsoDate = (value: string): string => Str.slice(ZERO, ISO_DATE_LENGTH)(value);
+const toIsoDate = (value: string): string => Str.slice(TEXT_START, ISO_DATE_LENGTH)(value);
 
 const subtractDays = (isoDate: string, days: number): string =>
   Option.match(DateTime.make(isoDate), {
@@ -73,7 +82,7 @@ export const countWindowDays = (since: string, until: string): number => {
 
 const epochMillisOf = (value: string): number =>
   Option.match(DateTime.make(toIsoDate(value)), {
-    onNone: () => ZERO,
+    onNone: () => NO_COST,
     onSome: DateTime.toEpochMillis,
   });
 
@@ -107,7 +116,7 @@ const resolveCustomWindow = ({
     since: resolvedSince,
     until: resolvedUntil,
     windowDays: countWindowDays(resolvedSince, resolvedUntil),
-    source: "custom",
+    source: WINDOW_SOURCE.custom,
   };
 };
 
@@ -128,7 +137,7 @@ export const resolveBillingWindow = ({
       since: resolvedSince,
       until: today,
       windowDays: countWindowDays(resolvedSince, today),
-      source: "billing-period",
+      source: WINDOW_SOURCE.billingPeriod,
     };
   }
   const fallbackSince = subtractDays(today, days);
@@ -136,7 +145,7 @@ export const resolveBillingWindow = ({
     since: fallbackSince,
     until: today,
     windowDays: countWindowDays(fallbackSince, today),
-    source: "days-fallback",
+    source: WINDOW_SOURCE.daysFallback,
   };
 };
 
@@ -177,4 +186,7 @@ const fetchBillingPeriodStart = Effect.fn(function* fetchBillingPeriodStart({
 export const readBillingPeriodStart = (
   credentials: CloudflareCredentials,
 ): Effect.Effect<Option.Option<string>, never, HttpClient.HttpClient> =>
-  fetchBillingPeriodStart(credentials).pipe(Effect.orElseSucceed(() => Option.none()));
+  fetchBillingPeriodStart(credentials).pipe(
+    Effect.tapError((failure) => Effect.logWarning("billing.unreadable", failure)),
+    Effect.orElseSucceed(() => Option.none()),
+  );

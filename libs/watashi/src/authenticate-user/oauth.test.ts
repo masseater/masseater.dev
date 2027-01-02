@@ -61,8 +61,8 @@ const NOT_FOUND = 404;
 /** @hime5 watashi.oauth.test.expires-in */
 const EXPIRES_IN = 3600;
 
-/** @hime5 watashi.oauth.test.one */
-const ONE = 1;
+/** @hime5 watashi.oauth.test.refresh-step */
+const REFRESH_STEP = 1;
 
 /** @hime5 watashi.oauth.test.metadata */
 const METADATA = {
@@ -110,7 +110,7 @@ const exchange = (state: Ref.Ref<AuthState>, form: Form): Effect.Effect<Response
 
 const refresh = (state: Ref.Ref<AuthState>): Effect.Effect<Response> =>
   Ref.modify(state, (current): readonly [Response, AuthState] => {
-    const refreshes = current.refreshes + ONE;
+    const refreshes = current.refreshes + REFRESH_STEP;
     return [issued(`r${String(refreshes)}`), { ...current, refreshes }];
   });
 

@@ -52,33 +52,6 @@ test("行が無ければ何も返さない", ({ appStore }) =>
     }),
   ));
 
-test("変更前に置かれた平文の行はそのまま読め、読んだときに封筒へ書き換わる", ({ appStore }) =>
-  Effect.runPromise(
-    Effect.gen(function* legacy() {
-      const { env, rows } = appStore({ [NAME]: PLAINTEXT });
-      const first = yield* readSealed({ env, name: NAME });
-      const migrated = rows.get(NAME);
-      const second = yield* readSealed({ env, name: NAME });
-
-      expect(first).toStrictEqual(Option.some(PLAINTEXT));
-      expect(isSealed(migrated)).toBe(true);
-      expect(second).toStrictEqual(Option.some(PLAINTEXT));
-      expect(rows.get(NAME)).toStrictEqual(migrated);
-    }),
-  ));
-
-test("鍵が壊れていて書き換えに失敗しても、平文の行は読め、行はそのまま残る", ({ appStore }) =>
-  Effect.runPromise(
-    Effect.gen(function* brokenKey() {
-      const { env, rows } = appStore({ [NAME]: PLAINTEXT });
-      const broken = { ...env, SEAL_KEY: "not-a-key" };
-      const read = yield* readSealed({ env: broken, name: NAME });
-
-      expect(read).toStrictEqual(Option.some(PLAINTEXT));
-      expect(rows.get(NAME)).toStrictEqual(Option.some(PLAINTEXT));
-    }),
-  ));
-
 test("別の鍵で封をした行は失敗し、暗号文を平文として返さない", ({ appStore }) =>
   Effect.runPromise(
     Effect.gen(function* otherKey() {

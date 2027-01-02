@@ -15,8 +15,8 @@ export type Source = Readonly<{ accountId: string; entries: readonly Entry[] }>;
 /** @hime5 watashi-mcp.fingerprint.separator */
 const SEPARATOR = "\u0000";
 
-/** @hime5 watashi-mcp.fingerprint.first */
-const FIRST = 0;
+/** @hime5 watashi-mcp.fingerprint.unseen-count */
+const UNSEEN_COUNT = 0;
 
 /** @hime5 watashi-mcp.fingerprint.step */
 const STEP = 1;
@@ -35,7 +35,7 @@ const occurrences = (keys: readonly string[]): readonly number[] =>
     Arr.mapAccum(HashMap.empty<string, number>(), (seen, key) => {
       const count = pipe(
         HashMap.get(seen, key),
-        Option.getOrElse(() => FIRST),
+        Option.getOrElse(() => UNSEEN_COUNT),
       );
       return [HashMap.set(seen, key, count + STEP), count];
     }),

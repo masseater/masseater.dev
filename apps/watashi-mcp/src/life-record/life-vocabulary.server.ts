@@ -13,7 +13,7 @@ import { distance } from "fastest-levenshtein";
 import { InvalidRecord } from "#/api/index.ts";
 import type { Database } from "#/db/index.server.ts";
 import type { LifeRecordName, StorageFailed } from "#/db/index.ts";
-import { LIFE_RECORD, RECORD_SOURCE } from "#/db/index.ts";
+import { LIFE_RECORD, RECORD_SOURCE, READ_RECORD } from "#/db/index.ts";
 
 import { lower, refOf, stringAt } from "./life-record.ts";
 import type { Body } from "./life-record.ts";
@@ -89,24 +89,27 @@ const similarTo =
       Arr.take(MAX_SIMILAR),
     );
 
-const registered =
-  (writer: Writer, definition: Definition) =>
-  (name: string): Effect.Effect<Notice, StorageFailed, Database> =>
-    Effect.gen(function* registerDefinition() {
-      const existing = yield* scanAll([definition]);
-      const id = yield* insertRecord(writer)({
-        record: definition,
-        source: RECORD_SOURCE.definition,
-        body: Rec.singleton(NAME_FIELDS[definition], name),
-      });
-      return {
-        type: NOTICE_TYPES[definition],
-        ref: refOf({ record: definition, id }),
-        name,
-        similar: similarTo(name)(existing),
-        hint: HINTS[definition],
-      };
+const registered = (
+  writer: Writer,
+  definition: Definition,
+): ((name: string) => Effect.Effect<Notice, StorageFailed, Database>) =>
+  Effect.fn(function* registerDefinition(
+    name: string,
+  ): Effect.fn.Return<Notice, StorageFailed, Database> {
+    const existing = yield* scanAll([definition]);
+    const id = yield* insertRecord(writer)({
+      record: definition,
+      source: RECORD_SOURCE.definition,
+      body: Rec.singleton(NAME_FIELDS[definition], name),
     });
+    return {
+      type: NOTICE_TYPES[definition],
+      ref: refOf({ record: definition, id }),
+      name,
+      similar: similarTo(name)(existing),
+      hint: HINTS[definition],
+    };
+  });
 
 const ensureDefined =
   (writer: Writer, definition: Definition) =>
@@ -180,7 +183,7 @@ const checkKindValues =
     );
 
 export const checkEventValues: ValuesCheck = ({ record, body }) => {
-  if (record !== "life_event") {
+  if (record !== READ_RECORD.lifeEvent) {
     return Effect.void;
   }
   return pipe(
@@ -197,21 +200,23 @@ const kindNotices =
       Effect.map(Option.toArray),
     );
 
-export const vocabularyNotices =
-  (writer: Writer) =>
-  (body: Body): Effect.Effect<readonly Notice[], InvalidRecord | StorageFailed, Database> =>
-    Effect.gen(function* registerVocabulary() {
-      const kinds = yield* pipe(
-        stringAt("kind")(body),
-        Option.match({
-          onNone: () => Effect.succeed<readonly Notice[]>([]),
-          onSome: kindNotices(writer, body),
-        }),
-      );
-      const metrics = yield* Effect.forEach(
-        metricKeysOf(body),
-        ensureDefined(writer, LIFE_RECORD.metricDefinition),
-        { concurrency: 1 },
-      );
-      return [...kinds, ...Arr.getSomes(metrics)];
-    });
+export const vocabularyNotices = (
+  writer: Writer,
+): ((body: Body) => Effect.Effect<readonly Notice[], InvalidRecord | StorageFailed, Database>) =>
+  Effect.fn(function* registerVocabulary(
+    body: Body,
+  ): Effect.fn.Return<readonly Notice[], InvalidRecord | StorageFailed, Database> {
+    const kinds = yield* pipe(
+      stringAt("kind")(body),
+      Option.match({
+        onNone: () => Effect.succeed<readonly Notice[]>([]),
+        onSome: kindNotices(writer, body),
+      }),
+    );
+    const metrics = yield* Effect.forEach(
+      metricKeysOf(body),
+      ensureDefined(writer, LIFE_RECORD.metricDefinition),
+      { concurrency: 1 },
+    );
+    return [...kinds, ...Arr.getSomes(metrics)];
+  });

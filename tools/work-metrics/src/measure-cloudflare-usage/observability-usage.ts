@@ -33,8 +33,14 @@ export const PAID_FREE_RETENTION_GB_MONTH = 10;
 /** @hime5 work-metrics.observability-usage.percent-scale */
 const PERCENT_SCALE = 100;
 
-/** @hime5 work-metrics.observability-usage.zero */
-const ZERO = 0;
+/** @hime5 work-metrics.observability-usage.no-traffic */
+const NO_TRAFFIC = 0;
+
+/** @hime5 work-metrics.observability-usage.no-events */
+const NO_EVENTS = 0;
+
+/** @hime5 work-metrics.observability-usage.no-days */
+const NO_DAYS = 0;
 
 /** @hime5 work-metrics.observability-usage.gb-digits */
 const GB_DIGITS = 3;
@@ -102,17 +108,17 @@ export type UsageRange = Readonly<{ fromMs: number; toMs: number }>;
 export const toIngestedGb = (bytes: number): number => bytes / BYTES_PER_GB;
 
 export const toBytesPerEvent = (bytes: number, events: number): number => {
-  if (events > ZERO) {
+  if (events > NO_EVENTS) {
     return bytes / events;
   }
-  return ZERO;
+  return NO_TRAFFIC;
 };
 
 export const toRollingRetentionGbMonth = (bytes: number, windowDays: number): number => {
-  if (windowDays > ZERO) {
+  if (windowDays > NO_DAYS) {
     return ((bytes / windowDays) * ROLLING_RETENTION_DAYS) / BYTES_PER_GB;
   }
-  return ZERO;
+  return NO_TRAFFIC;
 };
 
 const normalizeName = (value: string): string =>

@@ -59,7 +59,7 @@ const CredentialRow = <Msg>({
 }: Readonly<{ html: Html.H<Msg>; state: CredentialState }>): ReturnType<
   Html.H<Msg>["li"]["attr"]
 > => {
-  const action = Link(html, { href: state.actionUrl, tone: toneOf(state.status) });
+  const action = Link(html, { href: state.actionUrl, external: true, tone: toneOf(state.status) });
   const line = Cluster(html.div, { gap: "md", align: "baseline", justify: "between" }).children(
     Text(html.p, { size: "sm", mono: true }).attr("translate", "no").children(verbatim(state.id)),
     Text(action, { size: "xs" }).children(ACTIONS[state.kind][state.status]()),

@@ -1,6 +1,6 @@
 {
   "name": "@r_masseater/watashi",
-  "version": "0.16.4",
+  "version": "0.18.2",
   "description": "CLI for watashi (watashi.masseater.dev). Sends Claude Code transcripts from a Stop hook after masking secrets locally with h56m, and manages login and API tokens.",
   "keywords": [
     "claude-code",
@@ -12,7 +12,7 @@
   "bugs": {
     "url": "https://github.com/masseater/masseater.dev/issues"
   },
-  "license": "AGPL-3.0-only",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/masseater/masseater.dev.git",
@@ -24,6 +24,7 @@
   "files": [
     ".antigravity-plugin",
     ".claude-plugin",
+    "LICENSE",
     "dist",
     "hooks",
     "hooks.json",

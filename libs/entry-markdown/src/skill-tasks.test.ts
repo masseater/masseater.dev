@@ -62,7 +62,6 @@ type Components = Readonly<Record<string, Component<never>>>;
 
 type Store = ReturnType<typeof bodyStore<MarkdownModule>>;
 
-/** @hime5 entry-markdown.skill-tasks.nothing */
 const NOTHING: Drawn = () => [];
 
 const isText: Predicate.Refinement<Content, Text> = (node) => node.type === "text";

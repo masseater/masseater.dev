@@ -3,10 +3,10 @@ import { Array as Arr, Option, Order, Predicate, Record as Rec, String as Str, p
 
 import type { ACTIVITY_KINDS } from "#/config/index.ts";
 import { ACTIVITY_KIND, messages } from "#/config/index.ts";
-import { dayOf, jstMinute, shownTime } from "#/model/index.ts";
 import type { SettingsValue, TransactionValue } from "#/money/index.ts";
 import { AppRoute } from "#/routes/index.ts";
 import type { AppRouteValue } from "#/routes/index.ts";
+import { dayOf, jstMinute, shownTime } from "#/show-time/index.ts";
 import type { DeckValue } from "#/slide/index.ts";
 import type { LifeItemValue, MemoValue, SessionValue } from "#/watashi/index.ts";
 import { datedOf, placeOf } from "#/watashi/index.ts";
@@ -182,8 +182,8 @@ export const countSince = ({
 /** @hime5 portal.activity.places-shown */
 const PLACES_SHOWN = 3;
 
-/** @hime5 portal.activity.single */
-const SINGLE = 1;
+/** @hime5 portal.activity.sole-entry */
+const SOLE_ENTRY = 1;
 
 const isConversation = (activity: Activity): boolean =>
   activity.kind === ACTIVITY_KIND.conversation;
@@ -211,7 +211,7 @@ const foldedDay = (
   entry: readonly [string, Arr.NonEmptyReadonlyArray<Activity>],
 ): readonly Activity[] => {
   const [, group] = entry;
-  if (Arr.length(group) > SINGLE) {
+  if (Arr.length(group) > SOLE_ENTRY) {
     return [summaryOf(entry)];
   }
   return group;

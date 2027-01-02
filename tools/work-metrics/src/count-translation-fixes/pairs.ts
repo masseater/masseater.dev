@@ -3,14 +3,14 @@ import { Array as Arr, Option, String as Str, pipe } from "effect";
 /** @hime5 work-metrics.pairs.commit */
 export type Commit = Readonly<{ sha: string; subject: string; merge: boolean }>;
 
-/** @hime5 work-metrics.pairs.pair */
-export type Pair = Readonly<{ raw: string; fix: string }>;
+/** @hime5 work-metrics.pairs.translation-pair */
+export type TranslationPair = Readonly<{ raw: string; fix: string }>;
 
 /** @hime5 work-metrics.pairs.raw */
 const RAW = "PLaMo";
 
-/** @hime5 work-metrics.pairs.next */
-const NEXT = 1;
+/** @hime5 work-metrics.pairs.neighbor-step */
+const NEIGHBOR_STEP = 1;
 
 const isFix = (subject: string): boolean =>
   Str.includes("直")(subject) || Str.includes("fix")(Str.toLowerCase(subject));
@@ -20,10 +20,10 @@ const isRaw = (commit: Commit): boolean =>
 
 const pairAt =
   (commits: readonly Commit[]) =>
-  (index: number): Option.Option<Pair> =>
+  (index: number): Option.Option<TranslationPair> =>
     pipe(
       commits,
-      Arr.drop(index + NEXT),
+      Arr.drop(index + NEIGHBOR_STEP),
       Arr.findFirst((commit) => !commit.merge),
       Option.filter((next) => isFix(next.subject)),
       Option.flatMap((next) =>
@@ -31,7 +31,7 @@ const pairAt =
       ),
     );
 
-export const pairsOf = (commits: readonly Commit[]): readonly Pair[] =>
+export const pairsOf = (commits: readonly Commit[]): readonly TranslationPair[] =>
   pipe(
     commits,
     Arr.map((commit, index) => ({ commit, index })),

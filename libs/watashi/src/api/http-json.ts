@@ -2,7 +2,7 @@ import { Effect, String as Str, Number as Num } from "effect";
 import type { Schema } from "effect";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
-import { WatashiFailed } from "#/errors.ts";
+import { WatashiFailed, REASON } from "#/errors.ts";
 import type { JsonError } from "#/errors.ts";
 
 /**
@@ -33,7 +33,7 @@ const unexpected =
       Effect.flatMap((body) =>
         Effect.fail(
           WatashiFailed.make({
-            reason: "Api",
+            reason: REASON.api,
             message: `${url} responded ${String(response.status)}: ${Str.slice(START, SHOWN_BODY)(body)}`,
           }),
         ),

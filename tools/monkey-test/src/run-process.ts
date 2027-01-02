@@ -22,29 +22,28 @@ const NOT_STARTED = 127;
 /** @hime5 monkey-test.run-process.kill-after-seconds */
 const KILL_AFTER_SECONDS = 2;
 
-const finished = (
+const finished = Effect.fn(function* finished(
   input: ProcessInput,
-): Effect.Effect<
+): Effect.fn.Return<
   ProcessResult,
   PlatformError.PlatformError,
   ChildProcessSpawner.ChildProcessSpawner | Scope.Scope
-> =>
-  Effect.gen(function* finishedProcess() {
-    const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
-    const handle = yield* spawner.spawn(
-      ChildProcess.make(input.command, input.args, {
-        cwd: input.cwd,
-        env: input.env,
-        extendEnv: false,
-        stdin: "ignore",
-        forceKillAfter: Duration.seconds(KILL_AFTER_SECONDS),
-      }),
-    );
-    const [output, code] = yield* Effect.all([plainText(handle.all), handle.exitCode], {
-      concurrency: "unbounded",
-    });
-    return { exit: Option.some<number>(code), output };
+> {
+  const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
+  const handle = yield* spawner.spawn(
+    ChildProcess.make(input.command, input.args, {
+      cwd: input.cwd,
+      env: input.env,
+      extendEnv: false,
+      stdin: "ignore",
+      forceKillAfter: Duration.seconds(KILL_AFTER_SECONDS),
+    }),
+  );
+  const [output, code] = yield* Effect.all([plainText(handle.all), handle.exitCode], {
+    concurrency: "unbounded",
   });
+  return { exit: Option.some<number>(code), output };
+});
 
 const failedToStart = (error: PlatformError.PlatformError): ProcessResult => ({
   exit: Option.some(NOT_STARTED),

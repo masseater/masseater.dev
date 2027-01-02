@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/server": "catalog:",
+    "@r_masseater/glossary": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "jose": "catalog:"
   },

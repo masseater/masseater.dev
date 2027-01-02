@@ -15,6 +15,7 @@ import type { ConfigError } from "effect/Config";
 
 import {
   ARCHIVES,
+  HIDES,
   PREFIX,
   RENAMES,
   REQUIRED_WORKFLOWS,
@@ -24,6 +25,7 @@ import {
 } from "./src/config/index.ts";
 import {
   OWNER,
+  hide,
   isProtected,
   repositories,
   settingsOf,
@@ -61,7 +63,7 @@ const PUBLIC_PROFILES: Profiles = {
       "Read-only Discord MCP server with semantic search, hosted on Cloudflare. Self-hostable.",
     homepage: "https://mirucord.masseater.dev",
   },
-  "ai-produced": {
+  pelgorna: {
     description:
       "An experiment on whether an AI can make a song by following the same steps as a Vocaloid producer",
   },
@@ -177,7 +179,7 @@ const PUBLIC_PROFILES: Profiles = {
   },
   wism: {
     description:
-      "Structure linter for TypeScript, Rust and Markdown that checks directory kinds, module trees and import rules",
+      "Structure linter for TypeScript and Rust that checks module trees, entry files, import rules and how near code sits to its users",
   },
   h56m: {
     description:
@@ -198,6 +200,14 @@ const PUBLIC_PROFILES: Profiles = {
   "effect-three": {
     description:
       "Implements three.js in Effect 4 with WebGPU and WebGL2 backends and upstream parity tests",
+  },
+  nicovault: {
+    description:
+      "A browser extension that saves Niconico videos to one local pool in a click and sorts them with filters and decision models",
+  },
+  kiridashi: {
+    description:
+      "A local studio that turns long videos into per-character dialogue transcripts and clips, with each GPU stage run on the PC or on Google Colab",
   },
   fumx: {
     description:
@@ -243,7 +253,7 @@ const rulesOf = (
 const protect = (
   target: Target,
   name: Input<string>,
-): Effect.Effect<unknown, never, GitHubProviders> =>
+): Effect.Effect<Ruleset, never, GitHubProviders> =>
   workflowFilesOf(target.listed).pipe(
     Effect.flatMap((workflows) =>
       Ruleset(`Ruleset${target.repository.id}`, {
@@ -259,16 +269,16 @@ const protect = (
 const configure = (
   target: Target,
   declared: RepositoryResource,
-): Effect.Effect<unknown, never, GitHubProviders | Provider<RepositorySettingsResource>> => {
+): Effect.Effect<void, never, GitHubProviders | Provider<RepositorySettingsResource>> => {
   if (target.archiving) {
     return Effect.void;
   }
   const name = mapOutput(declared.fullName, () => target.name);
   const settings = settingsOf(target, name);
   if (!isProtected(target)) {
-    return settings;
+    return settings.pipe(Effect.asVoid);
   }
-  return Effect.andThen(settings, protect(target, name));
+  return settings.pipe(Effect.andThen(protect(target, name)), Effect.asVoid);
 };
 
 /** @hime5 repositories.alchemy.github.plan */
@@ -312,6 +322,7 @@ const github: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: 
   },
   Effect.gen(function* stack() {
     yield* unarchive(UNARCHIVES);
+    yield* hide(HIDES);
     const managed = yield* repositories;
     yield* Effect.forEach(
       targetsOf(PLAN, managed),

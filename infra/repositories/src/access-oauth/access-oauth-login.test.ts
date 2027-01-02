@@ -49,14 +49,16 @@ const SITE = "personal.masseater.dev";
 /** @hime5 repositories.access-oauth-login.test.network */
 const network = setupServer();
 
-/** @hime5 repositories.access-oauth-login.test.empty */
-const EMPTY = 0;
+/** @hime5 repositories.access-oauth-login.test.empty-body-bytes */
+const EMPTY_BODY_BYTES = 0;
 
 const workerRequestOf = (request: StrictRequest<DefaultBodyType>, body: ArrayBuffer): Request =>
   new Request(request.url, {
     method: request.method,
     headers: [...request.headers],
-    body: Option.getOrNull(Option.liftPredicate(body, (bytes) => bytes.byteLength > EMPTY)),
+    body: Option.getOrNull(
+      Option.liftPredicate(body, (bytes) => bytes.byteLength > EMPTY_BODY_BYTES),
+    ),
   });
 
 const answering =

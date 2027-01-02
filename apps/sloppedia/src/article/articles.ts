@@ -1,3 +1,4 @@
+import { MARKDOWN_EXTENSION } from "@r_masseater/glossary";
 import { publicAccess, queryService } from "@r_masseater/plover";
 import { articleSchema, articlesOf } from "@r_masseater/sloppedia";
 import { frontmatterSchema } from "@r_masseater/sloppedia/schema";
@@ -42,9 +43,6 @@ export const listArticlesLayer = ListArticles.toLayer(
 
 /** @hime5 sloppedia.articles.content-prefix */
 const CONTENT_PREFIX = "/content/";
-
-/** @hime5 sloppedia.articles.markdown-extension */
-const MARKDOWN_EXTENSION = ".md";
 
 const slugOf = (path: string): Option.Option<string> =>
   pipe(

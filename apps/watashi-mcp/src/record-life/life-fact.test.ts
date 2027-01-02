@@ -74,7 +74,7 @@ it.effect("新しい事実を書けなければ、今の事実も終わらせな
       const ref = yield* Effect.fromOption(Arr.head(first.written));
       const history = yield* routeLifeRead({ ref, revisions: true });
 
-      expect(history["revisions"]).toHaveLength(FIRST_REVISION_ONLY);
+      expect(history).toHaveProperty("revisions.length", FIRST_REVISION_ONLY);
 
       const now = yield* homeNow;
 

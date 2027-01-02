@@ -75,8 +75,11 @@ const isUnarchiving =
   (repository: ManagedRepository): boolean =>
     repository.archived && ids.has(repository.id);
 
-const reopen = (repository: ManagedRepository): Effect.Effect<unknown, never, GithubOpContext> =>
-  update({ owner: OWNER, repo: repository.name, archived: false }).pipe(Effect.orDie);
+const reopen = (repository: ManagedRepository): Effect.Effect<void, never, GithubOpContext> =>
+  update({ owner: OWNER, repo: repository.name, archived: false }).pipe(
+    Effect.orDie,
+    Effect.asVoid,
+  );
 
 const unarchiveFrom = Effect.fn(function* unarchiveFrom(ids: ReadonlySet<number>) {
   const listed = yield* listFrom(FIRST_PAGE);
@@ -89,6 +92,30 @@ const unarchiveFrom = Effect.fn(function* unarchiveFrom(ids: ReadonlySet<number>
 
 export const unarchive = (ids: ReadonlySet<number>): Effect.Effect<void> =>
   Effect.promise(() => gitHubApi.runPromise(unarchiveFrom(ids)));
+
+const isHiding =
+  (ids: ReadonlySet<number>) =>
+  (repository: ManagedRepository): boolean =>
+    ids.has(repository.id) && !(repository.private && repository.archived);
+
+const conceal = ({ name }: ManagedRepository): Effect.Effect<void, never, GithubOpContext> =>
+  Effect.forEach(
+    [{ archived: false }, { private: true }, { archived: true }],
+    (change) => update({ owner: OWNER, repo: name, ...change }),
+    { concurrency: 1, discard: true },
+  ).pipe(Effect.orDie);
+
+const hideFrom = Effect.fn(function* hideFrom(ids: ReadonlySet<number>) {
+  const listed = yield* listFrom(FIRST_PAGE);
+  const exposed = pipe(listed, Arr.filter(isHiding(ids)));
+  yield* Effect.forEach(exposed, conceal, {
+    concurrency: 1,
+    discard: true,
+  });
+});
+
+export const hide = (ids: ReadonlySet<number>): Effect.Effect<void> =>
+  Effect.promise(() => gitHubApi.runPromise(hideFrom(ids)));
 
 export const workflowFilesOf = (
   repository: ManagedRepository,
@@ -168,11 +195,11 @@ const pullRequestsOf = (
 
 const reportVulnerabilities = (
   settings: RepositorySettingsProps,
-): Effect.Effect<unknown, GithubOpError, GithubOpContext> =>
+): Effect.Effect<void, GithubOpError, GithubOpContext> =>
   Effect.when(
     enablePrivateVulnerabilityReporting({ owner: settings.owner, repo: settings.name }),
     Effect.succeed(settings.vulnerabilityReporting),
-  );
+  ).pipe(Effect.asVoid);
 
 const applyActionsPolicy = ({
   owner,
@@ -239,7 +266,7 @@ const newNameOf = (current: string, target: string): Readonly<{ new_name?: strin
 
 const reconcileLabel =
   (owner: string, repo: string, existing: readonly GitHubLabel[]) =>
-  (target: RepositoryLabel): Effect.Effect<unknown, GithubOpError, GithubOpContext> =>
+  (target: RepositoryLabel): Effect.Effect<void, GithubOpError, GithubOpContext> =>
     pipe(
       existing,
       Arr.findFirst((current) => labelKey(current.name) === labelKey(target.name)),
@@ -251,7 +278,7 @@ const reconcileLabel =
             name: target.name,
             color: target.color,
             description: target.description,
-          }),
+          }).pipe(Effect.asVoid),
         onSome: (current) => {
           if (labelMatches(current, target)) {
             return Effect.void;
@@ -263,7 +290,7 @@ const reconcileLabel =
             ...newNameOf(current.name, target.name),
             color: target.color,
             description: target.description,
-          });
+          }).pipe(Effect.asVoid);
         },
       }),
     );

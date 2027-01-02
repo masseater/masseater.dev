@@ -49,30 +49,23 @@ type FileTotals = Readonly<{
 /** @hime5 watashi-mcp.conversation-store.server.nothing */
 const NOTHING = 0;
 
-const sameFile = ({ kind, sessionId, file }: FileKey): ReturnType<typeof and> =>
-  and(
-    eq(conversationChunk.kind, kind),
-    eq(conversationChunk.sessionId, sessionId),
-    eq(conversationChunk.file, file),
-  );
-
-const orNothing = (value: number | null): number =>
-  pipe(
-    Option.fromNullishOr(value),
-    Option.getOrElse(() => NOTHING),
-  );
+const sameFile = ({ kind, sessionId, file }: FileKey): readonly SQL[] => [
+  eq(conversationChunk.kind, kind),
+  eq(conversationChunk.sessionId, sessionId),
+  eq(conversationChunk.file, file),
+];
 
 export const committedEnd = (key: FileKey): Effect.Effect<number, StorageFailed, Database> =>
   query((db) =>
     db
       .select({ end: max(conversationChunk.end) })
       .from(conversationChunk)
-      .where(sameFile(key)),
+      .where(and(...sameFile(key))),
   ).pipe(
     Effect.map((rows) =>
       pipe(
         Arr.head(rows),
-        Option.match({ onNone: () => NOTHING, onSome: (row) => orNothing(row.end) }),
+        Option.match({ onNone: () => NOTHING, onSome: (row) => row.end ?? NOTHING }),
       ),
     ),
   );
@@ -85,12 +78,12 @@ export const chunkAt = ({
     db
       .select()
       .from(conversationChunk)
-      .where(and(sameFile(key), eq(conversationChunk.start, start))),
+      .where(and(...sameFile(key), eq(conversationChunk.start, start))),
   ).pipe(Effect.map(Arr.head));
 
 const toFileSummary = ({ file, bytes, chunks, redactions }: FileTotals): FileSummary => ({
   file,
-  bytes: orNothing(bytes),
+  bytes: bytes ?? NOTHING,
   chunks,
   redactions: pipe(
     Option.fromNullishOr(redactions),
@@ -236,7 +229,7 @@ export const chunksFrom = ({
     db
       .select()
       .from(conversationChunk)
-      .where(and(sameFile(key), gte(conversationChunk.start, cursor)))
+      .where(and(...sameFile(key), gte(conversationChunk.start, cursor)))
       .orderBy(asc(conversationChunk.start))
       .limit(limit),
   );

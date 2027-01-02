@@ -105,26 +105,24 @@ const payloadOf = (text: string): string =>
     Option.getOrElse(() => text),
   );
 
-const call =
-  ({ name, fixed }: Tool) =>
-  (args: Args): Effect.Effect<Called> =>
-    Effect.gen(function* called() {
-      const body = yield* encodeJson({
-        jsonrpc: "2.0",
-        id: 1,
-        method: "tools/call",
-        params: { name, arguments: { ...fixed, ...args } },
-      });
-      const response = yield* Effect.promise(() => respond(body));
-      const text = yield* Effect.promise(() => response.text());
-      const { result } = yield* decodeResult(payloadOf(text));
-      const joined = pipe(
-        result.content,
-        Arr.map((item) => item.text),
-        Arr.join("\n"),
-      );
-      return { isError: result.isError ?? false, text: joined };
-    }).pipe(Effect.orDie);
+const call = ({ name, fixed }: Tool): ((args: Args) => Effect.Effect<Called>) =>
+  Effect.fn(function* called(args: Args): Effect.fn.Return<Called, Schema.SchemaError> {
+    const body = yield* encodeJson({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "tools/call",
+      params: { name, arguments: { ...fixed, ...args } },
+    });
+    const response = yield* Effect.promise(() => respond(body));
+    const text = yield* Effect.promise(() => response.text());
+    const { result } = yield* decodeResult(payloadOf(text));
+    const joined = pipe(
+      result.content,
+      Arr.map((item) => item.text),
+      Arr.join("\n"),
+    );
+    return { isError: result.isError ?? false, text: joined };
+  }, Effect.orDie);
 
 const decodeJson = Schema.decodeEffect(Schema.fromJsonString(Schema.Unknown));
 
@@ -262,8 +260,8 @@ beforeEach(() => Effect.runPromise(resetDatabase));
 /** @hime5 watashi-mcp.money-ledger.test.many */
 const MANY = 150;
 
-/** @hime5 watashi-mcp.money-ledger.test.first */
-const FIRST = 1;
+/** @hime5 watashi-mcp.money-ledger.test.start-number */
+const START_NUMBER = 1;
 
 /** @hime5 watashi-mcp.money-ledger.test.page-size */
 const PAGE_SIZE = 100;
@@ -380,7 +378,7 @@ it.effect("無い口座には取り込まない", () =>
 
 const manyRows = (): string =>
   pipe(
-    Arr.range(FIRST, MANY),
+    Arr.range(START_NUMBER, MANY),
     Arr.map((day) => `2026/10/01,item ${day},${day}`),
     Arr.prepend("利用日,利用店名・商品名,利用金額"),
     Arr.join("\n"),

@@ -12,7 +12,6 @@ import {
 import type { StoreFailure } from "#/api/index.ts";
 import type { Database } from "#/db/index.server.ts";
 import { STANCE, TRAIT_KINDS, TRAIT_STORE } from "#/db/index.ts";
-import type { Store } from "#/db/index.ts";
 import type { Body } from "#/life-record/index.ts";
 import { timeOut } from "#/life-record/index.ts";
 
@@ -23,10 +22,10 @@ import { relatedTo } from "./trait-vector.ts";
 import type { Vector } from "./trait-vector.ts";
 
 /** @hime5 watashi-mcp.trait-read.server.store */
-const STORE: Store = TRAIT_STORE.memory;
+const STORE = TRAIT_STORE.memory;
 
-/** @hime5 watashi-mcp.trait-read.server.none */
-const NONE = 0;
+/** @hime5 watashi-mcp.trait-read.server.no-contradictions */
+const NO_CONTRADICTIONS = 0;
 
 const fieldOf = <Value>(key: string, value: Option.Option<Value>): Body =>
   Option.match(value, { onNone: () => ({}), onSome: (present) => ({ [key]: present }) });
@@ -51,14 +50,27 @@ const lastSeenOf = (trait: TraitState): Option.Option<string> =>
     Arr.last,
   );
 
-const japaneseField = (japanese: Japanese): Body => ({
+/** @hime5 watashi-mcp.trait.trait-read.japanese-summary */
+type JapaneseSummary = Body & Readonly<{ statement: string }>;
+
+/** @hime5 watashi-mcp.trait.trait-read.trait-summary */
+export type TraitSummary = Body &
+  Readonly<{
+    ref: string;
+    store: typeof STORE;
+    scope: string;
+    statement: string;
+    supports: number;
+  }>;
+
+const japaneseField = (japanese: Japanese): JapaneseSummary => ({
   statement: japanese.statement,
   ...textField("why", japanese.why),
 });
 
 const summaryOf =
   (rows: JaRows) =>
-  (trait: TraitState): Body => ({
+  (trait: TraitState): TraitSummary => ({
     ref: keyText(trait.key),
     store: STORE,
     scope: trait.scope,
@@ -68,7 +80,10 @@ const summaryOf =
     supports: countOf(STANCE.supports)(trait),
     ...fieldOf(
       "contradicts",
-      Option.liftPredicate(countOf(STANCE.contradicts)(trait), (count) => count > NONE),
+      Option.liftPredicate(
+        countOf(STANCE.contradicts)(trait),
+        (count) => count > NO_CONTRADICTIONS,
+      ),
     ),
     ...fieldOf("lastSeen", pipe(lastSeenOf(trait), Option.map(timeOut))),
   });
@@ -83,7 +98,7 @@ const inScope =
 
 const ofKind =
   (active: readonly TraitState[], rows: JaRows) =>
-  (kind: TraitState["kind"]): readonly [string, readonly Body[]] => [
+  (kind: TraitState["kind"]): readonly [string, readonly TraitSummary[]] => [
     kind,
     pipe(
       active,
@@ -113,7 +128,7 @@ type Loaded = Readonly<{
 const grouped = (
   { scope }: Wanted,
   { traits, rows, related }: Loaded,
-): Readonly<Record<string, readonly Body[]>> => {
+): Readonly<Record<string, readonly TraitSummary[]>> => {
   const active = pipe(
     traits,
     Arr.filter(isActive),
@@ -141,12 +156,11 @@ const relatedOf = (
       ),
   });
 
-export const profileTraits = (
+export const profileTraits = Effect.fn(function* profileTraits(
   wanted: Wanted,
-): Effect.Effect<Readonly<Record<string, readonly Body[]>>, StoreFailure, Database> =>
-  Effect.gen(function* traitsOfOwner() {
-    const traits = yield* loadTraits;
-    const rows = yield* loadTraitJa;
-    const related = yield* relatedOf(traits, wanted.topic);
-    return grouped(wanted, { traits, rows, related });
-  });
+): Effect.fn.Return<Readonly<Record<string, readonly TraitSummary[]>>, StoreFailure, Database> {
+  const traits = yield* loadTraits;
+  const rows = yield* loadTraitJa;
+  const related = yield* relatedOf(traits, wanted.topic);
+  return grouped(wanted, { traits, rows, related });
+});

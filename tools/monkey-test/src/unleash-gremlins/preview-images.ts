@@ -4,7 +4,8 @@ import type { Page } from "playwright";
 import { inBrowser } from "#/browser.ts";
 import { FindingKind, findingOf } from "#/finding/index.ts";
 import type { Finding } from "#/finding/index.ts";
-import { previewImagesScript } from "#/unleash-gremlins/guard-script.ts";
+
+import { previewImagesScript } from "./page-scripts/index.ts";
 
 /** @hime5 monkey-test.preview-images.ok */
 const OK = 200;
@@ -24,6 +25,7 @@ export const problemOf = ({ status, contentType }: Answer): Option.Option<string
 const imagesOf = (page: Page): Effect.Effect<readonly string[]> =>
   inBrowser(() => page.evaluate(previewImagesScript)).pipe(
     Effect.flatMap(Schema.decodeUnknownEffect(Images)),
+    Effect.tapError((failure) => Effect.logWarning("preview_images.unreadable", failure)),
     Effect.orElseSucceed((): readonly string[] => []),
   );
 

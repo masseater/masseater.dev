@@ -5,8 +5,6 @@ import { Array as Arr, Context, Effect, pipe } from "effect";
 import { meanOf, piecesOf } from "./trait-vector.ts";
 import type { Vector } from "./trait-vector.ts";
 
-type GatewayOptions = Parameters<Parameters<typeof runWorkersAi>[0]["call"]>[0];
-
 type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
 
 /** @hime5 watashi-mcp.trait-embed.server.embedding-model */
@@ -18,10 +16,7 @@ const EMBED_BATCH = 32;
 const fail = failedAt("workers ai");
 
 /** @hime5 watashi-mcp.trait.trait-embed.embed */
-export type Embed = (
-  text: readonly string[],
-  options: GatewayOptions,
-) => PromiseLike<Readonly<{ data: readonly Vector[] }>>;
+export type Embed = (pieces: readonly string[]) => Effect.Effect<readonly Vector[], UpstreamFailed>;
 
 export class Embedder extends Context.Service<Embedder, Embed>()(
   "watashi-mcp/trait/trait-embed.server/Embedder",
@@ -29,22 +24,22 @@ export class Embedder extends Context.Service<Embedder, Embed>()(
 
 export const workersEmbedder =
   (ai: Ai): Embed =>
-  (text, options) =>
-    ai.run(EMBEDDING_MODEL, { text: [...text] }, options);
+  (pieces) =>
+    runWorkersAi({
+      operation: "embeddings",
+      model: EMBEDDING_MODEL,
+      caller: "watashi-mcp.trait-embed",
+      call: (options) => ai.run(EMBEDDING_MODEL, { text: [...pieces] }, options),
+    }).pipe(
+      Effect.mapBoth({
+        onFailure: ({ cause }) => fail(cause),
+        onSuccess: ({ data }) => data,
+      }),
+    );
 
 const embedPieces = Effect.fn(function* embedPieces(pieces: readonly string[]) {
   const embed = yield* Embedder;
-  return yield* runWorkersAi({
-    operation: "embeddings",
-    model: EMBEDDING_MODEL,
-    caller: "watashi-mcp.trait-embed",
-    call: (options) => embed(pieces, options),
-  }).pipe(
-    Effect.mapBoth({
-      onFailure: ({ cause }) => fail(cause),
-      onSuccess: ({ data }) => data,
-    }),
-  );
+  return yield* embed(pieces);
 });
 
 const embedAll = (

@@ -8,16 +8,11 @@ import { UiSchema } from "effect/ui";
  */
 export const MemoMessage = UiSchema.TaggedEnum({
   SubmittedMemoForm: { description: Schema.String, content: Schema.String },
-  EditedDescription: { value: Schema.String },
-  EditedContent: { value: Schema.String },
-  EditedReason: { value: Schema.String },
   SubmittedRetractForm: { reason: Schema.String },
   ConfirmedRetract: { confirmation: confirmationSchema() },
   CancelledRetract: {},
   ClickedRestore: { rev: Schema.Int },
-  SucceededChangeMemo: {},
   SucceededRetractMemo: { project: Schema.String },
-  FailedChangeMemo: { text: Schema.String },
 });
 
 export type MemoMessageValue = typeof MemoMessage.Type;

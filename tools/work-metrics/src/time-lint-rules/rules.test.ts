@@ -9,11 +9,26 @@ import type { RuleCost, RuleSpan } from "./rules.ts";
 /** @hime5 work-metrics.rules.test.runs */
 const RUNS = 100;
 
-/** @hime5 work-metrics.rules.test.zero */
-const ZERO = 0;
+/** @hime5 work-metrics.rules.test.no-duration */
+const NO_DURATION = 0;
 
-/** @hime5 work-metrics.rules.test.one */
-const ONE = 1;
+/** @hime5 work-metrics.rules.test.lowest-index */
+const LOWEST_INDEX = 0;
+
+/** @hime5 work-metrics.rules.test.min-spans */
+const MIN_SPANS = 0;
+
+/** @hime5 work-metrics.rules.test.neighbor-step */
+const NEIGHBOR_STEP = 1;
+
+/** @hime5 work-metrics.rules.test.sampled-seed */
+const SAMPLED_SEED = 1;
+
+/** @hime5 work-metrics.rules.test.rank-offset */
+const RANK_OFFSET = 1;
+
+/** @hime5 work-metrics.rules.test.min-duration */
+const MIN_DURATION = 1;
 
 /** @hime5 work-metrics.rules.test.milli */
 const MILLI = 1_000_000;
@@ -34,7 +49,7 @@ const MAX_SPANS = 10;
 const MAX_MILLIS = 50;
 
 /** @hime5 work-metrics.rules.test.fixed-seeds */
-const FIXED_SEEDS: readonly number[] = [ONE];
+const FIXED_SEEDS: readonly number[] = [SAMPLED_SEED];
 
 /** @hime5 work-metrics.rules.test.authority */
 const AUTHORITY = "tools/work-metrics/AGENTS.md and repository#2281";
@@ -54,13 +69,13 @@ type ExpectedRules = Readonly<{
 
 const nearestRank = (rank: number, values: readonly number[]): number => {
   const ordered = Arr.sort(values, Num.Order);
-  const idx = Math.max(Math.ceil((rank / PERCENT) * ordered.length) - ONE, ZERO);
-  return Option.getOrElse(Arr.get(ordered, idx), () => ZERO);
+  const idx = Math.max(Math.ceil((rank / PERCENT) * ordered.length) - RANK_OFFSET, LOWEST_INDEX);
+  return Option.getOrElse(Arr.get(ordered, idx), () => NO_DURATION);
 };
 
 const isDescending = (values: readonly number[]): boolean => {
-  for (let index = ONE; index < values.length; index += ONE) {
-    const prev = Arr.get(values, index - ONE);
+  for (let index = NEIGHBOR_STEP; index < values.length; index += NEIGHBOR_STEP) {
+    const prev = Arr.get(values, index - NEIGHBOR_STEP);
     const curr = Arr.get(values, index);
     if (Option.isSome(prev) && Option.isSome(curr) && prev.value < curr.value) {
       return false;
@@ -83,7 +98,7 @@ const toModelRow = (
   totalMillis: Num.sumAll(bucket.durations),
   p50Millis: nearestRank(MEDIAN, bucket.durations),
   p90Millis: nearestRank(TAIL, bucket.durations),
-  maxMillis: Math.max(ZERO, ...bucket.durations),
+  maxMillis: Math.max(NO_DURATION, ...bucket.durations),
 });
 
 const modelRuleCosts = (plan: RulesPlan): ExpectedRules => {
@@ -139,13 +154,13 @@ const checkResult = (
 const spanSpecArb = record({
   linter: constantFrom("y8", "oxlint"),
   rule: constantFrom("MD001", "MD009", "MD010"),
-  millis: integer({ min: ONE, max: MAX_MILLIS }),
+  millis: integer({ min: MIN_DURATION, max: MAX_MILLIS }),
   isRuleSpan: boolean(),
 });
 
 /** @hime5 work-metrics.rules.test.rules-plan-arb */
 const rulesPlanArb = record({
-  spans: array(spanSpecArb, { minLength: ZERO, maxLength: MAX_SPANS }),
+  spans: array(spanSpecArb, { minLength: MIN_SPANS, maxLength: MAX_SPANS }),
 });
 
 oracleProperty({

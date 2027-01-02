@@ -29,7 +29,6 @@ const HOLDER = 7;
 /** @hime5 repositories.queue-sweep.test.network */
 const network = setupServer();
 
-/** @hime5 repositories.queue-sweep.test.errors */
 const errors = vi.hoisted(() => vi.spyOn(console, "error"));
 
 beforeAll(() => {

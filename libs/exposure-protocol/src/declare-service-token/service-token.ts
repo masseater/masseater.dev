@@ -15,7 +15,7 @@ export const SERVICE_TOKEN_HOSTS: readonly string[] = ["watashi.masseater.dev"];
 export const serviceTokenHosts = (): typeof SERVICE_TOKEN_HOSTS => SERVICE_TOKEN_HOSTS;
 
 /** @hime5 exposure-protocol.service-token.agent-credentials-bucket */
-export const AGENT_CREDENTIALS_BUCKET = "masseater-dev-agent-credentials";
+export const AGENT_CREDENTIALS_BUCKET = "masseater-dev-agent-credentials-japan";
 
 export const agentCredentialsBucket = (): typeof AGENT_CREDENTIALS_BUCKET =>
   AGENT_CREDENTIALS_BUCKET;

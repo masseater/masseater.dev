@@ -1,7 +1,8 @@
 import type { StandardSchemaWithJSON } from "@modelcontextprotocol/server";
+import { isIsoDate } from "@r_masseater/quinvaro";
 import { Schema, String as Str, pipe } from "effect";
 
-import { MONTH, isCalendarDay } from "#/calendar.ts";
+import { MONTH } from "#/calendar.ts";
 import { AccountClassSchema } from "#/ledger/accounts.ts";
 import { CategoryChoiceSchema, CategorySchema } from "#/ledger/categories.ts";
 import { ColumnsSchema } from "#/ledger/csv-columns.ts";
@@ -36,13 +37,11 @@ const Month = Schema.String.check(Schema.isPattern(MONTH)).annotate({
 
 /** @hime5 watashi-mcp.ledger.input.day */
 const Day = Schema.String.check(
-  Schema.makeFilter(
-    (text: string) => isCalendarDay(text) || `"${text}" is not a day in YYYY-MM-DD`,
-  ),
+  Schema.makeFilter((text: string) => isIsoDate(text) || `"${text}" is not a day in YYYY-MM-DD`),
 ).annotate({ description: "YYYY-MM-DD" });
 
 const isCursor = (text: string): boolean =>
-  CURSOR.test(text) && isCalendarDay(pipe(text, Str.takeLeft(DAY_LENGTH)));
+  CURSOR.test(text) && isIsoDate(pipe(text, Str.takeLeft(DAY_LENGTH)));
 
 /** @hime5 watashi-mcp.ledger.input.cursor */
 const Cursor = Schema.String.check(

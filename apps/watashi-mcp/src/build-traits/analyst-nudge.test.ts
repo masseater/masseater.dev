@@ -17,8 +17,8 @@ const recorded = {
   content: [{ type: "toolCall", name: RECORD_TOOL, arguments: { observations: [] } }],
 };
 
-/** @hime5 watashi-mcp.analyst-nudge.test.result */
-const result = { role: "toolResult", content: [{ type: "text", text: "recorded" }] };
+/** @hime5 watashi-mcp.analyst-nudge.test.tool-reply */
+const toolReply = { role: "toolResult", content: [{ type: "text", text: "recorded" }] };
 
 describe("needsNudge", () => {
   it("記録を呼ばずに答えたら、もう一度だけ促す", () => {
@@ -26,7 +26,7 @@ describe("needsNudge", () => {
   });
 
   it("この回で記録を呼んでいれば促さない", () => {
-    expect(needsNudge({ answer: done, newestFirst: [result, recorded, input] })).toBe(false);
+    expect(needsNudge({ answer: done, newestFirst: [toolReply, recorded, input] })).toBe(false);
   });
 
   it("促したあとにまた呼ばなくても、二度は促さない", () => {
@@ -34,6 +34,6 @@ describe("needsNudge", () => {
   });
 
   it("前の回の記録は、この回の呼び出しに数えない", () => {
-    expect(needsNudge({ answer: done, newestFirst: [input, result, recorded] })).toBe(true);
+    expect(needsNudge({ answer: done, newestFirst: [input, toolReply, recorded] })).toBe(true);
   });
 });

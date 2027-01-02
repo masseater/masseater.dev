@@ -18,6 +18,7 @@ import {
   usageOf,
   usageSummary,
   workerInventoryMarkdown,
+  WINDOW_SOURCE,
 } from "#/measure-cloudflare-usage/index.ts";
 import { writeReport } from "#/output.ts";
 
@@ -48,7 +49,11 @@ const WindowSchema = Schema.Struct({
   since: Schema.String,
   until: Schema.String,
   windowDays: Schema.Finite,
-  source: Schema.Literals(["billing-period", "custom", "days-fallback"]),
+  source: Schema.Literals([
+    WINDOW_SOURCE.billingPeriod,
+    WINDOW_SOURCE.custom,
+    WINDOW_SOURCE.daysFallback,
+  ]),
 });
 
 /** @hime5 work-metrics.cloudflare-command.observability-bucket */
@@ -106,7 +111,7 @@ const AiGatewayReportSchema = Schema.Struct({
 });
 
 /** @hime5 work-metrics.cloudflare-command.worker-inventory-item */
-const WorkerInventoryItemSchema = Schema.Struct({
+const InventoriedWorkerSchema = Schema.Struct({
   scriptName: Schema.String,
   logsEnabled: Schema.Boolean,
   invocationLogs: Schema.Boolean,
@@ -118,8 +123,8 @@ const WorkerInventoryItemSchema = Schema.Struct({
 
 /** @hime5 work-metrics.cloudflare-command.worker-inventory-report */
 const WorkerInventoryReportSchema = Schema.Struct({
-  workers: Schema.Array(WorkerInventoryItemSchema),
-  unsampledWorkers: Schema.Array(WorkerInventoryItemSchema),
+  workers: Schema.Array(InventoriedWorkerSchema),
+  unsampledWorkers: Schema.Array(InventoriedWorkerSchema),
 });
 
 /** @hime5 work-metrics.cloudflare-command.cloudflare-report */
@@ -221,4 +226,6 @@ export const cloudflareCommand = Command.make(
   "cloudflare",
   { days: daysFlag, since: sinceFlag, out: outFlag },
   runCloudflare,
+).pipe(
+  Command.withDescription("Prints the usage of the Cloudflare account per resource and meter"),
 );

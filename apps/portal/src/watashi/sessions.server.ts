@@ -4,10 +4,10 @@ import { rpcBody, served } from "#/api/index.server.ts";
 import { Profile } from "#/watashi/profile.ts";
 import { RECENT_SESSION_LIMIT, Sessions } from "#/watashi/session.ts";
 
+import { conversation } from "./read-conversation.server.ts";
 import { ReadConversation } from "./read-conversation.ts";
 import { ReadProfile } from "./read-profile.ts";
 import { ReadSessions } from "./read-sessions.ts";
-import { conversation } from "./watashi-reads.server.ts";
 
 /** @hime5 portal.sessions.server.recent-sessions */
 const RECENT_SESSIONS = { limit: RECENT_SESSION_LIMIT } as const;

@@ -7,6 +7,7 @@ import {
   SidebarLabel,
   Stack,
   Tooltip,
+  hrefOf,
 } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { View } from "effect/ui";
@@ -45,10 +46,12 @@ const NavLink = ({
   route,
 }: Readonly<{ html: Html.H<ShellMessageValue>; item: NavItem; route: AppRouteValue }>): ReturnType<
   Html.H<ShellMessageValue>["a"]["attr"]
-> =>
-  SidebarItem(Link(html, { href: AppRoute.print(item.route) }))
-    .attr("aria-current", currentOf(isActive(route, item)))
+> => {
+  const current = Option.getOrUndefined(currentOf(isActive(route, item)));
+  return SidebarItem(Link(html, { href: hrefOf(AppRoute, item.route) }))
+    .attr("aria-current", current)
     .children(Icon(html, { node: item.icon }), SidebarLabel(html.span).children(item.label()));
+};
 
 const TippedLink = ({
   html,

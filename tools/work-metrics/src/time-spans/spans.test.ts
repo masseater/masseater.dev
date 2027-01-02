@@ -9,11 +9,29 @@ import type { SpanCost, TimedSpan } from "./spans.ts";
 /** @hime5 work-metrics.spans.test.runs */
 const RUNS = 100;
 
-/** @hime5 work-metrics.spans.test.zero */
-const ZERO = 0;
+/** @hime5 work-metrics.spans.test.no-duration */
+const NO_DURATION = 0;
 
-/** @hime5 work-metrics.spans.test.one */
-const ONE = 1;
+/** @hime5 work-metrics.spans.test.lowest-index */
+const LOWEST_INDEX = 0;
+
+/** @hime5 work-metrics.spans.test.min-spans */
+const MIN_SPANS = 0;
+
+/** @hime5 work-metrics.spans.test.tie-order */
+const TIE_ORDER = 0;
+
+/** @hime5 work-metrics.spans.test.neighbor-step */
+const NEIGHBOR_STEP = 1;
+
+/** @hime5 work-metrics.spans.test.sampled-seed */
+const SAMPLED_SEED = 1;
+
+/** @hime5 work-metrics.spans.test.rank-offset */
+const RANK_OFFSET = 1;
+
+/** @hime5 work-metrics.spans.test.min-duration */
+const MIN_DURATION = 1;
 
 /** @hime5 work-metrics.spans.test.nanos-per-second */
 const NANOS_PER_SECOND = 1_000_000_000;
@@ -43,7 +61,7 @@ const MAX_SECONDS = 300;
 const SUMMARY_TOP = 3;
 
 /** @hime5 work-metrics.spans.test.fixed-seeds */
-const FIXED_SEEDS: readonly number[] = [ONE];
+const FIXED_SEEDS: readonly number[] = [SAMPLED_SEED];
 
 /** @hime5 work-metrics.spans.test.authority */
 const AUTHORITY = "tools/work-metrics/AGENTS.md and repository#2281";
@@ -106,15 +124,15 @@ const toTimedSpan = (spec: SpanSpec): TimedSpan => ({
 
 const nearestRank = (rank: number, values: readonly number[]): number => {
   const ordered = Arr.sort(values, Num.Order);
-  const idx = Math.max(Math.ceil((rank / PERCENT) * ordered.length) - ONE, ZERO);
-  return Option.getOrElse(Arr.get(ordered, idx), () => ZERO);
+  const idx = Math.max(Math.ceil((rank / PERCENT) * ordered.length) - RANK_OFFSET, LOWEST_INDEX);
+  return Option.getOrElse(Arr.get(ordered, idx), () => NO_DURATION);
 };
 
 const roundTenths = (value: number): number => Number(value.toFixed(DIGITS));
 
 const isDescending = (values: readonly number[]): boolean => {
-  for (let index = ONE; index < values.length; index += ONE) {
-    const prev = Arr.get(values, index - ONE);
+  for (let index = NEIGHBOR_STEP; index < values.length; index += NEIGHBOR_STEP) {
+    const prev = Arr.get(values, index - NEIGHBOR_STEP);
     const curr = Arr.get(values, index);
     if (Option.isSome(prev) && Option.isSome(curr) && prev.value < curr.value) {
       return false;
@@ -137,7 +155,7 @@ const toSpanRow = (
   totalSeconds: roundTenths(Num.sumAll(bucket.durations)),
   p50Seconds: roundTenths(nearestRank(MEDIAN, bucket.durations)),
   p90Seconds: roundTenths(nearestRank(TAIL, bucket.durations)),
-  maxSeconds: roundTenths(Math.max(ZERO, ...bucket.durations)),
+  maxSeconds: roundTenths(Math.max(NO_DURATION, ...bucket.durations)),
 });
 
 const modelSpanCosts = (specs: readonly SpanSpec[]): ExpectedSpans => {
@@ -164,7 +182,7 @@ const modelSpanCosts = (specs: readonly SpanSpec[]): ExpectedSpans => {
 
 const countSections = (markdown: string): number => {
   if (markdown === "") {
-    return ZERO;
+    return TIE_ORDER;
   }
   return pipe(
     markdown,
@@ -198,7 +216,7 @@ const spanSpecArb = record({
     "55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
     "0123456789abcdef0123456789abcdef01234567",
   ),
-  seconds: integer({ min: ONE, max: MAX_SECONDS }),
+  seconds: integer({ min: MIN_DURATION, max: MAX_SECONDS }),
 });
 
 oracleProperty({
@@ -212,7 +230,7 @@ oracleProperty({
       "Evaluated over generated spans spanning all 7 kinds with optional 40-char commit SHAs and whole-second durations.",
   },
   histories: {
-    arbitrary: array(spanSpecArb, { minLength: ZERO, maxLength: MAX_SPANS }),
+    arbitrary: array(spanSpecArb, { minLength: MIN_SPANS, maxLength: MAX_SPANS }),
     runs: RUNS,
     fixedSeeds: FIXED_SEEDS,
   },

@@ -1,8 +1,5 @@
 import { Console, Effect, FileSystem, Path, Schema } from "effect";
 
-/** @hime5 work-metrics.output.day */
-const DAY = 86_400_000;
-
 export const writeReport = Effect.fn(function* writeReport<
   Value extends Schema.Codec<unknown, unknown>,
 >({
@@ -20,8 +17,3 @@ export const writeReport = Effect.fn(function* writeReport<
   yield* fileSystem.writeFileString(path.join(out, `${name}.md`), summary);
   yield* Console.log(summary);
 });
-
-export const sinceDays =
-  (days: number) =>
-  (now: number): number =>
-    now - days * DAY;

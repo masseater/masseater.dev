@@ -11,6 +11,7 @@
     "@effect/sql-d1": "catalog:",
     "@masseater.dev/repositories": "workspace:*",
     "@r_masseater/node-repo": "catalog:",
+    "@r_masseater/quinvaro": "catalog:",
     "@r_masseater/tarnivel": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "cborg": "catalog:",
@@ -30,5 +31,6 @@
     "drizzle-kit": "catalog:stack",
     "typescript": "catalog:stack",
     "vite-plus": "catalog:stack"
-  }
+  },
+  "traffic": "high-frequency"
 }

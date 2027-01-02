@@ -1,5 +1,3 @@
-import type { Gateway } from "#/land-queued-pulls/model/index.ts";
-
 import { abandon, fastForward, inFlight, openBatch } from "./batch-pull.ts";
 import { listOpenPulls } from "./open-pulls.ts";
 import {
@@ -10,6 +8,7 @@ import {
   updateBranch,
   wasMerged,
 } from "./pull-actions.ts";
+import type { Gateway } from "./queue/index.ts";
 import type { Scope } from "./scope.ts";
 import { staleness } from "./staleness.ts";
 

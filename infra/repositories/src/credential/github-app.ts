@@ -1,15 +1,16 @@
 import { Credentials, DEFAULT_API_BASE_URL } from "@distilled.cloud/github/Credentials";
 import { Octokit } from "@octokit/rest";
-import { Effect, Layer, Option, Redacted, Schema, String as Str, pipe } from "effect";
+import { escapeAttribute } from "@r_masseater/quinvaro";
+import { Effect, Layer, Option, Redacted, Schema, pipe } from "effect";
 import githubAppJwt from "universal-github-app-jwt";
 
 import { readSealed, writeSealed } from "#/api/index.ts";
 import type { AppStoreEnv } from "#/api/index.ts";
 import { GITHUB_APP_NAME } from "#/config/index.ts";
-import { toPkcs8 } from "#/pkcs8.ts";
 
 import { GITHUB_APP_PERMISSIONS } from "./credential-grants.ts";
 import { OWNER_ID, verify } from "./github-oidc.ts";
+import { toPkcs8 } from "./pkcs8.ts";
 
 /** @hime5 repositories.github-app.app-key */
 export const APP_KEY = "app";
@@ -131,14 +132,6 @@ export const gitHubAppCredentials = (env: AppStoreEnv): Layer.Layer<Credentials>
     ),
   );
 
-const escapeAttribute = (value: string): string =>
-  pipe(
-    value,
-    Str.replaceAll("&", "&amp;"),
-    Str.replaceAll("'", "&#39;"),
-    Str.replaceAll("<", "&lt;"),
-  );
-
 const page = (body: string): Response =>
   new Response(`<!doctype html><meta charset="utf-8"><title>${GITHUB_APP_NAME}</title>${body}`, {
     headers: { "content-type": "text/html; charset=utf-8" },
@@ -159,7 +152,7 @@ const setupPage = (origin: string): Effect.Effect<Response, GitHubAppFailed> =>
     Effect.mapBoth({
       onSuccess: (manifest) =>
         page(
-          `<form method="post" action="https://github.com/settings/apps/new"><input type="hidden" name="manifest" value='${escapeAttribute(manifest)}'><button>Create ${GITHUB_APP_NAME}</button></form>`,
+          `<form method="post" action="https://github.com/settings/apps/new"><input type="hidden" name="manifest" value="${escapeAttribute(manifest)}"><button>Create ${GITHUB_APP_NAME}</button></form>`,
         ),
       onFailure: failed,
     }),

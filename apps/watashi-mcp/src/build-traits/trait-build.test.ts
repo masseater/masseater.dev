@@ -40,19 +40,18 @@ const step = (respond: Respond): Effect.Effect<StepOutcome, StepFailure, StepSer
     ),
   );
 
-const drain = (
+const drain = Effect.fn(function* drain(
   respond: Respond,
-): Effect.Effect<readonly StepOutcome[], StepFailure, StepServices> =>
-  Effect.gen(function* drainSteps() {
-    yield* settle;
-    const outcomes: StepOutcome[] = [];
-    let outcome = yield* step(respond);
-    while (outcome.status === "progressed") {
-      outcomes.push(outcome);
-      outcome = yield* step(respond);
-    }
-    return outcomes;
-  });
+): Effect.fn.Return<readonly StepOutcome[], StepFailure, StepServices> {
+  yield* settle;
+  const outcomes: StepOutcome[] = [];
+  let outcome = yield* step(respond);
+  while (outcome.status === "progressed") {
+    outcomes.push(outcome);
+    outcome = yield* step(respond);
+  }
+  return outcomes;
+});
 
 /** @hime5 watashi-mcp.trait-build.test.no-requests */
 const NO_REQUESTS = 0;

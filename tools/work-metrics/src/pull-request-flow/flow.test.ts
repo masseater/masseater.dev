@@ -9,14 +9,32 @@ import type { CheckRun, FlowEvent, PullRequestHistory } from "./flow.ts";
 /** @hime5 work-metrics.flow.test.runs */
 const RUNS = 100;
 
-/** @hime5 work-metrics.flow.test.zero */
-const ZERO = 0;
+/** @hime5 work-metrics.flow.test.no-gap */
+const NO_GAP = 0;
 
-/** @hime5 work-metrics.flow.test.one */
-const ONE = 1;
+/** @hime5 work-metrics.flow.test.tie-order */
+const TIE_ORDER = 0;
 
-/** @hime5 work-metrics.flow.test.two */
-const TWO = 2;
+/** @hime5 work-metrics.flow.test.start-time */
+const START_TIME = 0;
+
+/** @hime5 work-metrics.flow.test.min-gap */
+const MIN_GAP = 1;
+
+/** @hime5 work-metrics.flow.test.sampled-seed */
+const SAMPLED_SEED = 1;
+
+/** @hime5 work-metrics.flow.test.later-order */
+const LATER_ORDER = 1;
+
+/** @hime5 work-metrics.flow.test.check-start-delay */
+const CHECK_START_DELAY = 1;
+
+/** @hime5 work-metrics.flow.test.min-pr */
+const MIN_PR = 1;
+
+/** @hime5 work-metrics.flow.test.min-eject-delay */
+const MIN_EJECT_DELAY = 2;
 
 /** @hime5 work-metrics.flow.test.minute */
 const MINUTE = 60_000;
@@ -31,7 +49,7 @@ const MAX_GAP = 10;
 const MAX_PR = 50;
 
 /** @hime5 work-metrics.flow.test.fixed-seeds */
-const FIXED_SEEDS: readonly number[] = [ONE];
+const FIXED_SEEDS: readonly number[] = [SAMPLED_SEED];
 
 /** @hime5 work-metrics.flow.test.authority */
 const AUTHORITY = "tools/work-metrics/AGENTS.md and repository#2281";
@@ -73,9 +91,9 @@ type ExpectedFlow =
 
 const countFlag = (flag: boolean): number => {
   if (flag) {
-    return ONE;
+    return LATER_ORDER;
   }
-  return ZERO;
+  return TIE_ORDER;
 };
 
 const activeQueueMinutes = (plan: FlowPlan, firstQueueMin: number): number => {
@@ -148,7 +166,7 @@ const buildQueuePhase = (
   checks: readonly CheckRun[];
   lastCheckEnd: number;
 }> => {
-  const checkStart = activeQueueAt + ONE * MINUTE;
+  const checkStart = activeQueueAt + CHECK_START_DELAY * MINUTE;
   const checkEnd = checkStart + plan.firstCheckLenMin * MINUTE;
   const rerun = buildRerunChecks(plan, checkStart, checkEnd);
   const updateEvents = maybeEvent(plan.hasBranchUpdate, {
@@ -178,7 +196,7 @@ const buildHistory = (plan: FlowPlan): PullRequestHistory => {
     number: plan.prNumber,
     createdAt: openAt,
     events: [
-      { kind: "committed", at: ZERO, sha: "a", merge: false },
+      { kind: "committed", at: START_TIME, sha: "a", merge: false },
       { kind: "queued", at: firstQueueAt },
       ...ejection.events,
       ...queue.events,
@@ -194,7 +212,7 @@ const modelFlow = (plan: FlowPlan): ExpectedFlow => {
   }
   const openMin = plan.commitBeforeOpenMin;
   const activeQueueMin = activeQueueMinutes(plan, openMin + plan.openToQueueMin);
-  const checkStartMin = activeQueueMin + ONE;
+  const checkStartMin = activeQueueMin + CHECK_START_DELAY;
   const lastEndMin = lastCheckEndMinutes(plan, checkStartMin);
   const mergedMin = lastEndMin + plan.tailWaitMin;
   const ciMinutes = lastEndMin - checkStartMin;
@@ -232,19 +250,19 @@ const checkResult = (
 
 /** @hime5 work-metrics.flow.test.flow-plan-arb */
 const flowPlanArb = record({
-  prNumber: integer({ min: ONE, max: MAX_PR }),
+  prNumber: integer({ min: MIN_PR, max: MAX_PR }),
   merged: boolean(),
   ejected: boolean(),
   hasBranchUpdate: boolean(),
   hasRerun: boolean(),
-  commitBeforeOpenMin: integer({ min: ZERO, max: MAX_GAP }),
-  openToQueueMin: integer({ min: ZERO, max: MAX_GAP }),
-  ejectDelayMin: integer({ min: TWO, max: MAX_GAP }),
-  requeueDelayMin: integer({ min: ONE, max: MAX_GAP }),
-  firstCheckLenMin: integer({ min: ONE, max: MAX_GAP }),
-  overlapOffsetMin: integer({ min: ZERO, max: MAX_GAP }),
-  rerunLenMin: integer({ min: ONE, max: MAX_GAP }),
-  tailWaitMin: integer({ min: ZERO, max: MAX_GAP }),
+  commitBeforeOpenMin: integer({ min: NO_GAP, max: MAX_GAP }),
+  openToQueueMin: integer({ min: NO_GAP, max: MAX_GAP }),
+  ejectDelayMin: integer({ min: MIN_EJECT_DELAY, max: MAX_GAP }),
+  requeueDelayMin: integer({ min: MIN_GAP, max: MAX_GAP }),
+  firstCheckLenMin: integer({ min: MIN_GAP, max: MAX_GAP }),
+  overlapOffsetMin: integer({ min: NO_GAP, max: MAX_GAP }),
+  rerunLenMin: integer({ min: MIN_GAP, max: MAX_GAP }),
+  tailWaitMin: integer({ min: NO_GAP, max: MAX_GAP }),
 });
 
 oracleProperty({

@@ -3,4 +3,4 @@ import { start } from "@r_masseater/node-repo/command";
 
 import manifest from "#package.json" with { type: "json" };
 
-start(manifest, import("#/put-secret-command.ts"));
+start(manifest, import("#/put-secret/index.ts"));

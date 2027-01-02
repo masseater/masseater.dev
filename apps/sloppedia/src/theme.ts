@@ -15,12 +15,15 @@ const WIKI = {
   success: { lightness: 0.45, chroma: 0.13, hue: 150 },
 } as const;
 
+/** @hime5 sloppedia.theme.color-scheme */
+const COLOR_SCHEME = "light";
+
 /**
  * @hime5 sloppedia.theme.theme
  * @stability experimental
  */
 export const theme = defineTheme({
-  colorScheme: "light",
+  colorScheme: COLOR_SCHEME,
   light: {
     background: WIKI.paper,
     foreground: WIKI.text,

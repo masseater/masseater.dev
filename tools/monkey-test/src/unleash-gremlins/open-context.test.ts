@@ -1,7 +1,7 @@
 import { Effect, Option } from "effect";
 import { expect, test } from "vite-plus/test";
 
-import { launchBrowser } from "#/browser.ts";
+import { launchBrowser } from "#/launch-browser.ts";
 
 import { openContext } from "./open-context.ts";
 import { tauriMockScript } from "./tauri-mock.ts";

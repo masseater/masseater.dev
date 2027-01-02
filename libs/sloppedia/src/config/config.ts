@@ -1,3 +1,4 @@
+import { MARKDOWN_EXTENSION } from "@r_masseater/glossary";
 import type { verbatim } from "@r_masseater/plover";
 import { Option, String as Str, pipe } from "effect";
 
@@ -77,7 +78,7 @@ export const githubSource = ({
   repository,
   directory,
   branch = "main",
-  extension = ".md",
+  extension = MARKDOWN_EXTENSION,
 }: GitHubSource): Readonly<{
   sourceOf: (slug: string) => string;
   historyOf: (slug: string) => string;

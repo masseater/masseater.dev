@@ -1,6 +1,7 @@
+import { isIsoDate } from "@r_masseater/quinvaro";
 import { DateTime, Effect, Option, Result, String as Str, pipe } from "effect";
 
-import { MONTH, isCalendarDay } from "#/calendar.ts";
+import { MONTH, monthEnd } from "#/calendar.ts";
 
 /** @hime5 watashi-mcp.life-time.precisions-by-name */
 const PRECISION = {
@@ -87,13 +88,13 @@ const precisionOf = (date: string): Precision => {
 };
 
 const isDate = (input: string): boolean =>
-  YEAR.test(input) || MONTH.test(input) || isCalendarDay(input);
+  YEAR.test(input) || MONTH.test(input) || isIsoDate(input);
 
 export const parseTime = (input: string): Result.Result<TimeValue, string> => {
   if (isDate(input)) {
     return Result.succeed({ kind: "date", date: input, precision: precisionOf(input) });
   }
-  if (!INSTANT.test(input) || !isCalendarDay(pipe(input, Str.takeLeft(DATE_LENGTH)))) {
+  if (!INSTANT.test(input) || !isIsoDate(pipe(input, Str.takeLeft(DATE_LENGTH)))) {
     return Result.fail(`"${input}" is not a valid time. ${TIME_FORMAT}`);
   }
   if (ZONE.test(input)) {
@@ -140,34 +141,20 @@ export const timeOut = (stored: string): TimeOut => {
   return { date: stored, precision: precisionOf(stored) };
 };
 
-const lastDayOfMonth = (month: string): string =>
-  pipe(
-    DateTime.make(`${month}-${FIRST_DAY}T00:00:00Z`),
-    Option.map((start) =>
-      pipe(
-        start,
-        DateTime.add({ months: 1 }),
-        DateTime.add({ days: -1 }),
-        DateTime.formatIsoDateUtc,
-      ),
-    ),
-    Option.getOrElse(() => `${month}-${LAST_DAY}`),
-  );
-
 export const dayRangeOf = (stored: string): DayRange => {
   if (isInstant(stored)) {
     const day = jstDayOf(stored);
     return { start: day, end: day };
   }
   const precision = precisionOf(stored);
-  if (precision === "year") {
+  if (precision === PRECISION.year) {
     return {
       start: `${stored}-${FIRST_DAY}-${FIRST_DAY}`,
       end: `${stored}-${LAST_MONTH}-${LAST_DAY}`,
     };
   }
-  if (precision === "month") {
-    return { start: `${stored}-${FIRST_DAY}`, end: lastDayOfMonth(stored) };
+  if (precision === PRECISION.month) {
+    return { start: `${stored}-${FIRST_DAY}`, end: monthEnd(stored) };
   }
   return { start: stored, end: stored };
 };

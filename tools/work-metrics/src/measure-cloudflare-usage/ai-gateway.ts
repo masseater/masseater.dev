@@ -21,8 +21,14 @@ const GRAPHQL_URL = "https://api.cloudflare.com/client/v4/graphql";
 /** @hime5 work-metrics.ai-gateway.row-limit */
 const ROW_LIMIT = 10_000;
 
-/** @hime5 work-metrics.ai-gateway.zero */
-const ZERO = 0;
+/** @hime5 work-metrics.ai-gateway.no-requests */
+const NO_REQUESTS = 0;
+
+/** @hime5 work-metrics.ai-gateway.no-rate */
+const NO_RATE = 0;
+
+/** @hime5 work-metrics.ai-gateway.no-cost */
+const NO_COST = 0;
 
 /** @hime5 work-metrics.ai-gateway.percent-scale */
 const PERCENT_SCALE = 100;
@@ -121,10 +127,10 @@ const normalizeLabel = (value: string): string =>
   Option.getOrElse(Option.liftPredicate(value, Str.isNonEmpty), () => UNNAMED);
 
 export const toCacheHitRatePercent = (requests: number, cachedRequests: number): number => {
-  if (requests > ZERO) {
+  if (requests > NO_REQUESTS) {
     return (cachedRequests / requests) * PERCENT_SCALE;
   }
-  return ZERO;
+  return NO_RATE;
 };
 
 const shownCost = (costUsd: number): number => Num.round(costUsd, COST_DIGITS);
@@ -311,9 +317,9 @@ const fetchAiGatewayRows = Effect.fn(function* fetchAiGatewayRows({
     Arr.map((group): AiGatewayRow => ({
       gateway: group.dimensions.gateway ?? UNNAMED,
       model: group.dimensions.model ?? UNNAMED,
-      requests: group.count ?? ZERO,
-      cachedRequests: group.sum.cachedRequests ?? ZERO,
-      estimatedCostUsd: group.sum.cost ?? ZERO,
+      requests: group.count ?? NO_REQUESTS,
+      cachedRequests: group.sum.cachedRequests ?? NO_REQUESTS,
+      estimatedCostUsd: group.sum.cost ?? NO_COST,
     })),
   );
 });
@@ -322,4 +328,7 @@ const fetchAiGatewayRows = Effect.fn(function* fetchAiGatewayRows({
 export const readAiGatewayRows = (
   scope: CloudflareCredentials & Readonly<{ since: string; until: string }>,
 ): Effect.Effect<readonly AiGatewayRow[], never, HttpClient.HttpClient> =>
-  fetchAiGatewayRows(scope).pipe(Effect.orElseSucceed(() => []));
+  fetchAiGatewayRows(scope).pipe(
+    Effect.tapError((failure) => Effect.logWarning("ai_gateway.unreadable", failure)),
+    Effect.orElseSucceed(() => []),
+  );

@@ -46,4 +46,8 @@ export const pullRequestsCommand = Command.make(
   "pull-requests",
   { repo: repoFlag, days: daysFlag, out: outFlag },
   runPullRequests,
+).pipe(
+  Command.withDescription(
+    "Splits the time from opening each pull request to merging it into queue waits, CI, reruns and removals from the merge queue",
+  ),
 );

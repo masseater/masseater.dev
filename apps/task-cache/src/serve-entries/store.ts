@@ -1,13 +1,15 @@
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
-import { digestOf, joined } from "#/bytes.ts";
+import { joined } from "#/bytes.ts";
 import { nowSeconds } from "#/clock.ts";
 import { blobIdOf, dropOverflow, save } from "#/entry/index.ts";
-import { decodeStored, encodeStoredReply } from "#/envelope.ts";
 import { Malformed } from "#/malformed.ts";
-import { partsOf } from "#/multipart.ts";
-import type { Part } from "#/multipart.ts";
 import { cbor } from "#/responses.ts";
+
+import { digestOf } from "./digest.ts";
+import { decodeStored, encodeStoredReply } from "./envelope.ts";
+import { partsOf } from "./multipart.ts";
+import type { Part } from "./multipart.ts";
 
 /** @hime5 task-cache.store.metadata */
 const METADATA = "metadata";

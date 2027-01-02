@@ -1,6 +1,6 @@
 {
   "name": "@r_masseater/sloppedia",
-  "version": "0.3.14",
+  "version": "0.3.17",
   "description": "A Wikipedia-like skin for a personal encyclopedia written in Markdown: article pages with an infobox, table of contents and categories, a main page and a category index, as Effect UI views built from the plover design system.",
   "keywords": [
     "encyclopedia",
@@ -46,12 +46,13 @@
     "@alchemy.run/cloudflare-runtime": "catalog:stack",
     "@distilled.cloud/cloudflare": "catalog:stack",
     "@effect/vitest": "catalog:",
+    "@r_masseater/glossary": "catalog:",
     "@r_masseater/plover": "catalog:",
+    "@r_masseater/quinvaro": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "alchemy": "catalog:stack",
     "effect": "catalog:stack",
     "happy-dom": "catalog:",
-    "miniflare": "catalog:",
     "playwright-core": "catalog:",
     "publint": "catalog:",
     "typescript": "catalog:stack",
@@ -60,7 +61,7 @@
   },
   "peerDependencies": {
     "@distilled.cloud/cloudflare": ">=1.0.0-rc.23 <1.0.0-rc.24",
-    "@r_masseater/plover": "0.12.4",
+    "@r_masseater/plover": "0.16.1",
     "effect": "^4.2.1"
   },
   "engines": {

@@ -32,8 +32,8 @@ const NO_EVIDENCE = 0;
 /** @hime5 watashi-mcp.trait-plan.field */
 const FIELD = "\u0001";
 
-/** @hime5 watashi-mcp.trait-plan.item */
-const ITEM = "\u0002";
+/** @hime5 watashi-mcp.trait-plan.evidence-separator */
+const EVIDENCE_SEPARATOR = "\u0002";
 
 const sourceOf =
   (batch: readonly BatchSource[]): SourceOf =>
@@ -94,7 +94,7 @@ const supersede =
         onNone: () => trait,
         onSome: (replaced) => ({
           ...replaced,
-          status: "superseded",
+          status: TRAIT_STATUS.superseded,
           supersededBy: Option.some(placed.key),
         }),
       },
@@ -175,7 +175,7 @@ const stateText = (trait: TraitState): string =>
       trait.why,
       trait.status,
       Option.match(trait.supersededBy, { onNone: () => "", onSome: keyText }),
-      pipe(trait.evidence, Arr.map(evidenceText), Arr.join(ITEM)),
+      pipe(trait.evidence, Arr.map(evidenceText), Arr.join(EVIDENCE_SEPARATOR)),
     ],
     Arr.join(FIELD),
   );

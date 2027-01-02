@@ -26,7 +26,7 @@ import {
   validateBody,
   refOf,
 } from "#/life-record/index.ts";
-import type { ItemResult, ChangeValue, Body } from "#/life-record/index.ts";
+import type { ItemNotices, ChangeValue, Body } from "#/life-record/index.ts";
 
 export type ChangeFailure = Exclude<
   StoreFailure,
@@ -36,7 +36,7 @@ export type ChangeFailure = Exclude<
 type LifeRecordName = LifeEntry["row"]["record"];
 
 /** @hime5 watashi-mcp.record-life.life-change.action */
-type Action = (entry: LifeEntry) => Effect.Effect<ItemResult, ChangeFailure, Database>;
+type Action = (entry: LifeEntry) => Effect.Effect<ItemNotices, ChangeFailure, Database>;
 
 /** @hime5 watashi-mcp.record-life.life-change.check */
 type Check = (entry: LifeEntry) => Effect.Effect<void, ChangeFailure, Database>;
@@ -79,16 +79,15 @@ const vocabularyFor =
     return Effect.succeed<readonly Notice[]>([]);
   };
 
-const mergedOf = (
+const mergedOf = Effect.fn(function* mergedOf(
   entry: LifeEntry,
   change: ChangeValue,
-): Effect.Effect<Merged, ChangeFailure, Database> =>
-  Effect.gen(function* mergeLifeRecord() {
-    const { record } = entry.row;
-    const { body, assumed } = yield* normalize(record)(mergedBody(entry.body, change));
-    const valid = yield* validateBody(record)(body);
-    return { record, body: valid, assumed };
-  });
+): Effect.fn.Return<Merged, ChangeFailure, Database> {
+  const { record } = entry.row;
+  const { body, assumed } = yield* normalize(record)(mergedBody(entry.body, change));
+  const valid = yield* validateBody(record)(body);
+  return { record, body: valid, assumed };
+});
 
 const reasonOf = (reason: Option.Option<string>): Effect.Effect<string, ChangeFailure, Database> =>
   Effect.fromOption(reason).pipe(
@@ -105,37 +104,31 @@ const restoredOf = (
   );
 };
 
-const updateEntry =
-  (writer: Writer, change: ChangeValue): Action =>
-  (entry) =>
-    Effect.gen(function* updateLifeRecord() {
-      const { record, body, assumed } = yield* mergedOf(entry, change);
-      const vocabulary = yield* vocabularyFor(writer, record)(body);
-      const snapshot = { ...snapshotOf(entry), body };
-      yield* replaceRecord(writer)({ entry, snapshot, op: REVISION_OP.update });
-      const ref = refOf(entry.row);
-      return { ref, notices: [...vocabulary, ...assumedNotices(ref)(assumed)] };
-    });
+const updateEntry = (writer: Writer, change: ChangeValue): Action =>
+  Effect.fn(function* updateLifeRecord(entry) {
+    const { record, body, assumed } = yield* mergedOf(entry, change);
+    const vocabulary = yield* vocabularyFor(writer, record)(body);
+    const snapshot = { ...snapshotOf(entry), body };
+    yield* replaceRecord(writer)({ entry, snapshot, op: REVISION_OP.update });
+    const ref = refOf(entry.row);
+    return { ref, notices: [...vocabulary, ...assumedNotices(ref)(assumed)] };
+  });
 
-const retractEntry =
-  (writer: Writer, reason: Option.Option<string>): Action =>
-  (entry) =>
-    Effect.gen(function* retractLifeRecord() {
-      const retractReason = yield* reasonOf(reason);
-      const retractedAt = yield* nowIso;
-      const snapshot = { ...snapshotOf(entry), retractedAt, retractReason };
-      yield* replaceRecord(writer)({ entry, snapshot, op: REVISION_OP.retract });
-      return { ref: refOf(entry.row), notices: [] };
-    });
+const retractEntry = (writer: Writer, reason: Option.Option<string>): Action =>
+  Effect.fn(function* retractLifeRecord(entry) {
+    const retractReason = yield* reasonOf(reason);
+    const retractedAt = yield* nowIso;
+    const snapshot = { ...snapshotOf(entry), retractedAt, retractReason };
+    yield* replaceRecord(writer)({ entry, snapshot, op: REVISION_OP.retract });
+    return { ref: refOf(entry.row), notices: [] };
+  });
 
-const restoreEntry =
-  (writer: Writer, rev: number): Action =>
-  (entry) =>
-    Effect.gen(function* restoreLifeRecord() {
-      const snapshot = yield* restoredOf(entry, rev);
-      yield* replaceRecord(writer)({ entry, snapshot, op: REVISION_OP.restore });
-      return { ref: refOf(entry.row), notices: [] };
-    });
+const restoreEntry = (writer: Writer, rev: number): Action =>
+  Effect.fn(function* restoreLifeRecord(entry) {
+    const snapshot = yield* restoredOf(entry, rev);
+    yield* replaceRecord(writer)({ entry, snapshot, op: REVISION_OP.restore });
+    return { ref: refOf(entry.row), notices: [] };
+  });
 
 const stepOf = <Result>(change: ChangeValue, steps: Steps<Result>): Result => {
   const restoreTo = Option.fromUndefinedOr(change.restoreTo);
@@ -172,5 +165,5 @@ export const checkChange =
 
 export const changeItem =
   (writer: Writer) =>
-  (change: ChangeValue): Effect.Effect<ItemResult, ChangeFailure, Database> =>
+  (change: ChangeValue): Effect.Effect<ItemNotices, ChangeFailure, Database> =>
     entryOf(change).pipe(Effect.flatMap(actionOf(writer, change)));

@@ -7,11 +7,16 @@
   "imports": {
     "#/*": "./src/*"
   },
+  "scripts": {
+    "prepare": "vp test list --filesOnly"
+  },
   "dependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
     "@masseater.dev/portal-protocol": "workspace:*",
+    "@masseater.dev/user-md": "workspace:*",
     "@masseater.dev/watashi-protocol": "workspace:*",
     "@r_masseater/plover": "catalog:",
+    "@r_masseater/quinvaro": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "d3-array": "catalog:",
     "d3-sankey": "catalog:",
@@ -30,7 +35,6 @@
     "@types/d3-array": "catalog:",
     "@types/d3-sankey": "catalog:",
     "alchemy": "catalog:stack",
-    "miniflare": "catalog:",
     "playwright-core": "catalog:",
     "typescript": "catalog:stack",
     "vite": "catalog:",

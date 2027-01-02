@@ -1,27 +1,14 @@
 import { R2, RateLimit, RateLimitBinding, Worker } from "@alchemy.run/cloudflare";
-import { RemovalPolicy } from "alchemy";
 import { Effect, Hash, Layer, Logger } from "effect";
 import { HttpServerRequest, toWeb } from "effect/http/HttpServerRequest";
 import { fromWeb } from "effect/http/HttpServerResponse";
 
 import { APP_NAME, PREFIX, TELEMETRY_HOST } from "#/app-name.ts";
 import { BatchStore } from "#/batch-store.ts";
-import { LIMITS, SECONDS_PER_DAY } from "#/config/index.ts";
+import { Batches } from "#/batches-bucket.ts";
+import { LIMITS } from "#/config/index.ts";
 
 import { routed } from "./routes.ts";
-
-/** @hime5 telemetry-sink.telemetry.batches */
-export const Batches = R2.Bucket("Batches", {
-  name: `${PREFIX}batches`,
-  lifecycleRules: [
-    {
-      id: "expire",
-      deleteObjectsTransition: {
-        condition: { type: "Age", maxAge: LIMITS.retentionDays * SECONDS_PER_DAY },
-      },
-    },
-  ],
-}).pipe(RemovalPolicy.protect());
 
 /** @hime5 telemetry-sink.telemetry.limiter */
 const LIMITER = RateLimit("LIMITER", {

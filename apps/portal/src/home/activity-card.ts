@@ -1,4 +1,4 @@
-import { Heading, Link, Rows, Stack, Text, tones } from "@r_masseater/plover/ui";
+import { Heading, Link, Rows, Stack, Text, tones, hrefOf } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -48,7 +48,7 @@ const KindChip = <Msg>({
   search: Readonly<{ kind?: ActivityKind }>;
   label: string;
 }>): ReturnType<Html.H<Msg>["li"]["attr"]> => {
-  const href = AppRoute.print(AppRoute.Home({ search }));
+  const href = hrefOf(AppRoute, AppRoute.Home({ search }));
   return html.li.key(label).children(Chip({ html, href, current }).children(label));
 };
 
@@ -92,7 +92,7 @@ const ActivityRow = <Msg>({
   html,
   activity,
 }: Readonly<{ html: Html.H<Msg>; activity: Activity }>): ReturnType<Html.H<Msg>["li"]["attr"]> => {
-  const link = Link(html, { href: AppRoute.print(activity.link), tone: tones().primary });
+  const link = Link(html, { href: hrefOf(AppRoute, activity.link), tone: tones().primary });
   return Text(html.li.key(activity.key), { size: "sm" }).children(
     Text(html.span, { quiet: true, numeric: true }).children(timeOf(activity)),
     Text(html.span, { size: "xs", quiet: true, bold: true }).children(KIND_LABELS[activity.kind]()),

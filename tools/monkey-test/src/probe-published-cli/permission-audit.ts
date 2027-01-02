@@ -1,4 +1,5 @@
 import { subscribe } from "node:diagnostics_channel";
+import type { ChannelListener } from "node:diagnostics_channel";
 
 import { Array as Arr, Effect, Option, Predicate, Schema, pipe } from "effect";
 
@@ -22,7 +23,7 @@ const fieldOf = (message: unknown, name: string): string =>
     Option.getOrElse(() => ""),
   );
 
-const reported = (message: unknown): void => {
+const reported: ChannelListener = (message) => {
   const access = {
     permission: fieldOf(message, "permission"),
     resource: fieldOf(message, "resource"),
@@ -30,7 +31,7 @@ const reported = (message: unknown): void => {
   Effect.runFork(
     encodeAccess(access).pipe(
       Effect.map((line) => process.stderr.write(`${AUDIT_MARKER}${line}\n`)),
-      Effect.ignore,
+      Effect.ignore({ log: "Warn" }),
     ),
   );
 };

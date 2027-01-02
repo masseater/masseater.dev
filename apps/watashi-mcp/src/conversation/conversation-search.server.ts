@@ -59,8 +59,8 @@ const SNIPPET_LENGTH = 300;
 /** @hime5 watashi-mcp.conversation-search.server.first-cursor */
 const FIRST_CURSOR = 0;
 
-/** @hime5 watashi-mcp.conversation-search.server.first */
-const FIRST = 0;
+/** @hime5 watashi-mcp.conversation-search.server.text-start */
+const TEXT_START = 0;
 
 /** @hime5 watashi-mcp.conversation-search.server.nothing */
 const NOTHING = 0;
@@ -84,7 +84,7 @@ const scoreOf =
 const inRange =
   ({ from, to }: Pick<SearchRequest, "from" | "to">) =>
   ({ timestamp }: Utterance): boolean => {
-    const day = Str.slice(FIRST, DAY_LENGTH)(timestamp);
+    const day = Str.slice(TEXT_START, DAY_LENGTH)(timestamp);
     return (
       Option.match(from, { onNone: () => true, onSome: (start) => day >= start }) &&
       Option.match(to, { onNone: () => true, onSome: (end) => day <= end })
@@ -97,7 +97,7 @@ const hitOf =
     sessionId,
     cursor: chunk.start,
     timestamp: utterance.timestamp,
-    text: Str.slice(FIRST, SNIPPET_LENGTH)(utterance.text),
+    text: Str.slice(TEXT_START, SNIPPET_LENGTH)(utterance.text),
     score: score(utterance.text),
   });
 
@@ -146,27 +146,24 @@ const byRelevance = Order.combine(
   Order.flip(Order.mapInput(Order.String, (hit: ConversationHit) => hit.timestamp)),
 );
 
-export const searchConversations = (
+export const searchConversations = Effect.fn(function* searchConversations(
   request: SearchRequest,
-): Effect.Effect<SearchResult, UpstreamFailed | StorageFailed, ConversationObjects | Database> =>
-  Effect.gen(function* searchOwnerUtterances() {
-    const sessions = yield* sessionsIn({
-      kind: request.kind,
-      limit: SESSION_LIMIT + PEEK,
-      from: request.from,
-      to: request.to,
-    });
-    const scanned = pipe(sessions, Arr.take(SESSION_LIMIT));
-    const found = yield* Effect.forEach(
-      scanned,
-      ({ sessionId }) => sessionHits(request)(sessionId),
-      { concurrency: SESSION_CONCURRENCY },
-    );
-    const hits = Arr.sort(Arr.flatten(found), byRelevance);
-    return {
-      total: Arr.length(hits),
-      hits: Arr.take(hits, HIT_LIMIT),
-      scannedSessions: Arr.length(scanned),
-      limited: Arr.length(sessions) > SESSION_LIMIT,
-    };
+): Effect.fn.Return<SearchResult, UpstreamFailed | StorageFailed, ConversationObjects | Database> {
+  const sessions = yield* sessionsIn({
+    kind: request.kind,
+    limit: SESSION_LIMIT + PEEK,
+    from: request.from,
+    to: request.to,
   });
+  const scanned = pipe(sessions, Arr.take(SESSION_LIMIT));
+  const found = yield* Effect.forEach(scanned, ({ sessionId }) => sessionHits(request)(sessionId), {
+    concurrency: SESSION_CONCURRENCY,
+  });
+  const hits = Arr.sort(Arr.flatten(found), byRelevance);
+  return {
+    total: Arr.length(hits),
+    hits: Arr.take(hits, HIT_LIMIT),
+    scannedSessions: Arr.length(scanned),
+    limited: Arr.length(sessions) > SESSION_LIMIT,
+  };
+});

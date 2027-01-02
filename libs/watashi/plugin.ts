@@ -10,6 +10,6 @@ export const plugin = definePlugin({
     author: { name: "masseater", url: "https://github.com/masseater" },
     homepage: "https://github.com/masseater/masseater.dev/tree/main/libs/watashi#readme",
     repository: "https://github.com/masseater/masseater.dev",
-    license: "AGPL-3.0-only",
+    license: "MIT",
   },
 });

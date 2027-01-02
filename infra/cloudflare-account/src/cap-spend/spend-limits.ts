@@ -80,23 +80,21 @@ const isTracked = (output: SpendLimitOutput | undefined, policy: PolicyKey): boo
  * @internal
  */
 export const spendLimitProvider = succeed(SpendLimit, {
-  reconcile: ({ news, output }) =>
-    Effect.gen(function* reconcileSpendLimit() {
-      const accountId = yield* accountIdOf;
-      const request = policyOf(accountId, news);
-      const current = yield* existingPolicy(
-        accountId,
-        (policy) =>
-          isTracked(output, policy) ||
-          (policy.productId === news.product && policy.action === BLOCK),
-      );
-      const saved = yield* Option.match(current, {
-        onNone: () => createSpendPolicy(request),
-        onSome: ({ id, version }) =>
-          updateSpendPolicy({ ...request, policyId: id, ifMatch: String(version) }),
-      });
-      return { accountId, policyId: saved.id };
-    }),
+  reconcile: Effect.fn(function* reconcile({ news, output }) {
+    const accountId = yield* accountIdOf;
+    const request = policyOf(accountId, news);
+    const current = yield* existingPolicy(
+      accountId,
+      (policy) =>
+        isTracked(output, policy) || (policy.productId === news.product && policy.action === BLOCK),
+    );
+    const saved = yield* Option.match(current, {
+      onNone: () => createSpendPolicy(request),
+      onSome: ({ id, version }) =>
+        updateSpendPolicy({ ...request, policyId: id, ifMatch: String(version) }),
+    });
+    return { accountId, policyId: saved.id };
+  }),
   delete: ({ output }) =>
     existingPolicy(output.accountId, (policy) => policy.id === output.policyId).pipe(
       Effect.flatMap(

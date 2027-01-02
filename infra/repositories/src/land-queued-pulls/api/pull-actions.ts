@@ -1,9 +1,9 @@
 import { Array as Arr, Duration, Effect, Option, Schedule, String as Str, pipe } from "effect";
 
 import { OWNER } from "#/credential/index.ts";
-import type { Found, GitHubRequestFailed, PullRequest } from "#/land-queued-pulls/model/index.ts";
-import { squashBody } from "#/land-queued-pulls/model/index.ts";
 
+import type { Found, GitHubRequestFailed, PullRequest } from "./queue/index.ts";
+import { squashBody } from "./queue/index.ts";
 import { PAGE_SIZE, github, info, warn } from "./scope.ts";
 import type { Scope } from "./scope.ts";
 

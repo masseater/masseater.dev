@@ -9,8 +9,8 @@ const SEED = 1;
 /** @hime5 monkey-test.hostile-packages.test.other-seed */
 const OTHER_SEED = 2;
 
-/** @hime5 monkey-test.hostile-packages.test.none */
-const NONE = 0;
+/** @hime5 monkey-test.hostile-packages.test.no-skills */
+const NO_SKILLS = 0;
 
 /** @hime5 monkey-test.hostile-packages.test.long-run-length */
 const LONG_RUN_LENGTH = 150;
@@ -36,7 +36,7 @@ describe("hostilePackagesOf", () => {
         Arr.filter((file) => Str.endsWith("/SKILL.md")(file)),
       );
 
-      expect(skills.length).toBeGreaterThan(NONE);
+      expect(skills.length).toBeGreaterThan(NO_SKILLS);
 
       for (const file of skills) {
         expect(Str.startsWith("---\ndescription: ")(files[file] ?? "")).toBe(true);

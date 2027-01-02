@@ -4,9 +4,8 @@ import { http } from "msw/http";
 import { setupServer } from "msw/node";
 import { afterAll, afterEach, beforeAll, expect, test } from "vite-plus/test";
 
-import type { Batch, PullRequest } from "#/land-queued-pulls/model/index.ts";
-
 import { abandon, fastForward, openBatch } from "./batch-pull.ts";
+import type { Batch, PullRequest } from "./queue/index.ts";
 
 /** @hime5 repositories.land-queued-pulls.api.batch-pull.test.main */
 const MAIN = "main";
@@ -43,11 +42,11 @@ const UNPROCESSABLE = 422;
 /** @hime5 repositories.land-queued-pulls.batch-pull.test.broken */
 const BROKEN = 500;
 
-/** @hime5 repositories.land-queued-pulls.batch-pull.test.first */
-const FIRST = 1;
+/** @hime5 repositories.land-queued-pulls.batch-pull.test.first-pull */
+const FIRST_PULL = 1;
 
-/** @hime5 repositories.land-queued-pulls.batch-pull.test.second */
-const SECOND = 2;
+/** @hime5 repositories.land-queued-pulls.batch-pull.test.second-pull */
+const SECOND_PULL = 2;
 
 /** @hime5 repositories.land-queued-pulls.batch-pull.test.network */
 const network = setupServer();
@@ -93,7 +92,7 @@ test("a batch that cannot start lands nothing and leaves the pull requests to be
           recorded("GET main", Response.json({ message: "Server Error" }, { status: BROKEN })),
         ),
       );
-      const opened = yield* openBatch({ scope, pulls: [pull(FIRST), pull(SECOND)] });
+      const opened = yield* openBatch({ scope, pulls: [pull(FIRST_PULL), pull(SECOND_PULL)] });
 
       expect(opened).toStrictEqual(Option.none());
 
@@ -109,7 +108,7 @@ const BATCH: Batch = {
   tip: "squash-2",
   createdAt: Date.parse("2026-11-27T00:10:00Z"),
   members: pipe(
-    [pull(FIRST), pull(SECOND)],
+    [pull(FIRST_PULL), pull(SECOND_PULL)],
     Arr.map(({ number, branch, head }) => ({
       number,
       branch,
@@ -246,7 +245,7 @@ const serveHub = (
   network.use(
     http.delete(`${API}${BATCH_REF}`, () => Response.json({})),
     ...pipe(
-      [FIRST, SECOND],
+      [FIRST_PULL, SECOND_PULL],
       Arr.flatMap((number) => [
         http.get(`${API}${REPOSITORY}/git/ref/heads/branch-${String(number)}`, () =>
           respond(read({ hub, number }, ({ pushed }) => ({ object: { sha: pushed } }))),
@@ -262,35 +261,37 @@ const serveHub = (
   );
 };
 
-const landOn = ({ pulls, refusesMain = false }: Landing): Effect.Effect<Landed> =>
-  Effect.gen(function* landOnHub() {
-    const hub = yield* Ref.make<Hub>({ main: "base", pulls });
-    const context = yield* Effect.context();
-    const respond = Effect.runPromiseWith(context);
-    serveHub(hub, respond);
-    network.use(
-      http.patch(`${API}${REPOSITORY}/git/refs/heads/main`, ({ request }) => {
-        if (refusesMain) {
-          return Response.json({ message: "Not a fast forward" }, { status: UNPROCESSABLE });
-        }
-        return respond(push(hub, { body: request.json(), moved: mainMoved }));
-      }),
-    );
-    const moved = yield* fastForward({ scope, batch: BATCH });
-    const { pulls: ended } = yield* Ref.get(hub);
-    return { moved, pulls: ended };
-  });
+const landOn = Effect.fn(function* landOn({
+  pulls,
+  refusesMain = false,
+}: Landing): Effect.fn.Return<Landed> {
+  const hub = yield* Ref.make<Hub>({ main: "base", pulls });
+  const context = yield* Effect.context();
+  const respond = Effect.runPromiseWith(context);
+  serveHub(hub, respond);
+  network.use(
+    http.patch(`${API}${REPOSITORY}/git/refs/heads/main`, ({ request }) => {
+      if (refusesMain) {
+        return Response.json({ message: "Not a fast forward" }, { status: UNPROCESSABLE });
+      }
+      return respond(push(hub, { body: request.json(), moved: mainMoved }));
+    }),
+  );
+  const moved = yield* fastForward({ scope, batch: BATCH });
+  const { pulls: ended } = yield* Ref.get(hub);
+  return { moved, pulls: ended };
+});
 
 test("GitHub marks every pull request of a batch that lands as merged", () =>
   Effect.runPromise(
     Effect.gen(function* landedBatch() {
-      const landed = yield* landOn({ pulls: [proposed(FIRST), proposed(SECOND)] });
+      const landed = yield* landOn({ pulls: [proposed(FIRST_PULL), proposed(SECOND_PULL)] });
 
       expect(landed).toStrictEqual({
         moved: true,
         pulls: [
-          { number: FIRST, pushed: "squash-1", shown: "squash-1", state: "merged" },
-          { number: SECOND, pushed: "squash-2", shown: "squash-2", state: "merged" },
+          { number: FIRST_PULL, pushed: "squash-1", shown: "squash-1", state: "merged" },
+          { number: SECOND_PULL, pushed: "squash-2", shown: "squash-2", state: "merged" },
         ],
       });
     }),
@@ -300,7 +301,7 @@ test("a batch that loses the race for main gives every pull request its own comm
   Effect.runPromise(
     Effect.gen(function* lostRace() {
       const landed = yield* landOn({
-        pulls: [proposed(FIRST), proposed(SECOND)],
+        pulls: [proposed(FIRST_PULL), proposed(SECOND_PULL)],
         refusesMain: true,
       });
 
@@ -317,8 +318,8 @@ test("a batch that loses the race for main gives every pull request its own comm
 test("a pull request that gets another commit while its batch lands stays open on that commit", () =>
   Effect.runPromise(
     Effect.gen(function* pushedMeanwhile() {
-      const newer = { ...proposed(FIRST), pushed: "newer", shown: "newer" };
-      const landed = yield* landOn({ pulls: [newer, proposed(SECOND)] });
+      const newer = { ...proposed(FIRST_PULL), pushed: "newer", shown: "newer" };
+      const landed = yield* landOn({ pulls: [newer, proposed(SECOND_PULL)] });
 
       expect(landed).toMatchObject({ moved: true, pulls: [newer, { state: "merged" }] });
     }),
@@ -327,8 +328,8 @@ test("a pull request that gets another commit while its batch lands stays open o
 test("a batch dropped after its landing stopped halfway gives every pull request its own commit back", () =>
   Effect.runPromise(
     Effect.gen(function* droppedHalfway() {
-      const stopped = { ...proposed(FIRST), pushed: "squash-1", shown: "squash-1" };
-      const hub = yield* Ref.make<Hub>({ main: "base", pulls: [stopped, proposed(SECOND)] });
+      const stopped = { ...proposed(FIRST_PULL), pushed: "squash-1", shown: "squash-1" };
+      const hub = yield* Ref.make<Hub>({ main: "base", pulls: [stopped, proposed(SECOND_PULL)] });
       const context = yield* Effect.context();
       serveHub(hub, Effect.runPromiseWith(context));
       network.use(
@@ -375,7 +376,7 @@ test("a pull request keeps the text of its commits when it lands in a batch", ()
           Response.json({ number: 99, head: { sha: "tip" }, created_at: "2026-11-27T00:10:00Z" }),
         ),
         ...pipe(
-          [FIRST, SECOND],
+          [FIRST_PULL, SECOND_PULL],
           Arr.map((number) =>
             http.get(`${API}${REPOSITORY}/pulls/${String(number)}/commits`, () =>
               Response.json([{ commit: { message: `subject\n\nwhy ${String(number)}` } }]),
@@ -383,7 +384,7 @@ test("a pull request keeps the text of its commits when it lands in a batch", ()
           ),
         ),
       );
-      yield* openBatch({ scope, pulls: [pull(FIRST), pull(SECOND)] });
+      yield* openBatch({ scope, pulls: [pull(FIRST_PULL), pull(SECOND_PULL)] });
       const messages = yield* Ref.get(written);
 
       expect(messages).toStrictEqual(["change 1 (#1)\n\nwhy 1", "change 2 (#2)\n\nwhy 2"]);

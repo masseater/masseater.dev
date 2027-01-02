@@ -66,8 +66,8 @@ export type WorkerSettingsRecord = Readonly<{
   observability: Option.Option<WorkerObservabilityRaw>;
 }>;
 
-/** @hime5 work-metrics.worker-inventory.item */
-export type WorkerInventoryItem = Readonly<{
+/** @hime5 work-metrics.worker-inventory.inventoried-worker */
+export type InventoriedWorker = Readonly<{
   scriptName: string;
   tags: readonly string[];
   logsEnabled: boolean;
@@ -80,8 +80,8 @@ export type WorkerInventoryItem = Readonly<{
 
 /** @hime5 work-metrics.worker-inventory.report */
 export type WorkerInventoryReport = Readonly<{
-  workers: readonly WorkerInventoryItem[];
-  unsampledWorkers: readonly WorkerInventoryItem[];
+  workers: readonly InventoriedWorker[];
+  unsampledWorkers: readonly InventoriedWorker[];
 }>;
 
 /** @hime5 work-metrics.worker-inventory.optional-tags */
@@ -100,9 +100,9 @@ const SettingsResponse = Schema.Struct({
   }),
 });
 
-const byScriptName: Order.Order<WorkerInventoryItem> = Order.mapInput(
+const byScriptName: Order.Order<InventoriedWorker> = Order.mapInput(
   Str.Order,
-  (item: WorkerInventoryItem) => item.scriptName,
+  (item: InventoriedWorker) => item.scriptName,
 );
 
 const extractLogsSettings = (
@@ -153,7 +153,7 @@ const toInventoryItem = ({
   scriptName,
   tags,
   observability,
-}: WorkerSettingsRecord): WorkerInventoryItem => {
+}: WorkerSettingsRecord): InventoriedWorker => {
   const rootEnabled = Option.exists(observability, (obs) => obs.enabled === true);
   const rootRate = pipe(
     observability,
@@ -191,7 +191,7 @@ const isUnsampledRate = (rate: Option.Option<number>): boolean =>
     onSome: (value) => value >= FULL_SAMPLE_RATE,
   });
 
-export const isUnsampledWorker = (item: WorkerInventoryItem): boolean =>
+export const isUnsampledWorker = (item: InventoriedWorker): boolean =>
   (item.logsEnabled && isUnsampledRate(item.logsSampleRate)) ||
   (item.tracesEnabled && isUnsampledRate(item.tracesSampleRate));
 
@@ -209,7 +209,7 @@ const formatRate = (rate: Option.Option<number>): string =>
     onSome: String,
   });
 
-const inventoryRow = (item: WorkerInventoryItem): Row => ({
+const inventoryRow = (item: InventoriedWorker): Row => ({
   scriptName: item.scriptName,
   logsEnabled: String(item.logsEnabled),
   invocationLogs: String(item.invocationLogs),

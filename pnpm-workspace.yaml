@@ -22,50 +22,49 @@ catalog:
   "@pnpm/lockfile.fs": 1100.2.20
   "@pnpm/lockfile.types": 1100.1.9
   "@pnpm/logger": 1100.0.0
-  "@opentelemetry/exporter-trace-otlp-http": 0.303.0
-  "@opentelemetry/sdk-node": 0.303.0
   "@modelcontextprotocol/client": 2.6.0
   "@modelcontextprotocol/server": 2.6.0
-  "@r_masseater/agent-effect-plugins": 0.27.0
-  "@r_masseater/h56m": 0.27.3
-  "@r_masseater/h56m-darwin-arm64": 0.27.3
-  "@r_masseater/h56m-linux-x64-gnu": 0.27.3
-  "@r_masseater/h56m-rules": 0.5.1
-  "@r_masseater/h56m-win32-x64-msvc": 0.27.3
-  "@r_masseater/artifact-host": 0.4.8
-  "@r_masseater/cloudflare-site": 0.7.5
+  "@r_masseater/agent-effect-plugins": 0.28.0
+  "@r_masseater/h56m": 0.30.2
+  "@r_masseater/h56m-darwin-arm64": 0.30.2
+  "@r_masseater/h56m-linux-x64-gnu": 0.30.2
+  "@r_masseater/h56m-rules": 0.5.5
+  "@r_masseater/h56m-win32-x64-msvc": 0.30.2
+  "@r_masseater/artifact-host": 0.6.0
+  "@r_masseater/cloudflare-site": 0.8.2
   "@r_masseater/entry-markdown": 0.3.5
-  "@r_masseater/holon": 0.3.0
-  "@r_masseater/kelvorin": 0.3.2
+  "@r_masseater/glossary": 0.3.1
+  "@r_masseater/holon": 0.5.0
+  "@r_masseater/kelvorin": 0.4.2
   "@r_masseater/local-rpc-server": 0.1.2
-  "@r_masseater/node-repo": 0.21.3
-  "@r_masseater/og-card": 0.4.2
-  "@r_masseater/plover": 0.12.4
-  "@r_masseater/quinvaro": 0.5.5
-  "@r_masseater/sloppedia": 0.3.14
+  "@r_masseater/node-repo": 0.21.4
+  "@r_masseater/og-card": 0.4.3
+  "@r_masseater/plover": 0.16.1
+  "@r_masseater/quinvaro": 0.5.6
+  "@r_masseater/sloppedia": 0.3.15
   "@r_masseater/tarnivel": 0.1.1
-  "@r_masseater/workers-otel": 0.23.2
-  "@r_masseater/msch": 0.217.0
+  "@r_masseater/workers-otel": 0.25.0
+  "@r_masseater/msch": 0.226.2
   srvx: 1.0.11
   publint: 0.3.25
-  "@cloudflare/workers-types": 5.20261225.1
-  "@effect/platform-node": 4.2.2
-  "miniflare": 5.20261217.1
+  "@cloudflare/workers-types": 5.20261229.1
+  "@effect/platform-node": 4.2.3
   "playwright-core": 1.66.1
-  "@effect/vitest": 4.2.2
+  "@effect/vitest": 4.2.3
   "@types/node": 26.6.12
   vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
-  "@mdx-js/mdx": 3.1.1
-  "@mdx-js/rollup": 3.1.1
+  "@mdx-js/mdx": 3.2.0
+  "@mdx-js/rollup": 3.2.0
   "@shikijs/rehype": 4.8.3
   "@types/hast": 3.0.5
   mdast-util-mdx-jsx: 3.2.2
+  mdast-util-to-string: 4.0.0
   remark-frontmatter: 5.0.0
   remark-gfm: 4.0.1
   remark-mdx-frontmatter: 6.0.0
   "@types/mdast": 4.0.4
-  unified: 11.0.5
-  vfile: 6.0.3
+  unified: 11.0.6
+  vfile: 6.0.4
   simple-git: 4.3.0
   jose: 6.3.1
   "@stefanprobst/rehype-extract-toc": 3.0.0
@@ -73,12 +72,12 @@ catalog:
   satori: 0.67.2
   "@expo-google-fonts/noto-sans-jp": 0.4.4
   "@expo-google-fonts/shippori-mincho-b1": 0.4.1
-  "@fontsource-variable/noto-sans-jp": 6.0.1
+  "@fontsource-variable/noto-sans-jp": 6.0.2
   "@fontsource/shippori-mincho-b1": 6.0.1
   "@resvg/resvg-js": 2.6.2
   yaml: 2.9.1
   mdast-util-directive: 3.2.1
-  lucide: 1.96.0
+  lucide: 1.98.0
   remark-parse: 11.0.0
   parse5: 8.1.1
   d3-array: 3.2.5
@@ -92,16 +91,16 @@ catalog:
   "@peculiar/asn1-pkcs8": 3.3.0
   "@peculiar/asn1-rsa": 3.3.0
   "@peculiar/asn1-schema": 3.3.0
-  "@atproto/api": 0.34.3
-  "@effect/sql-d1": 4.2.2
-  "@effect/sql-sqlite-node": 4.2.2
+  "@atproto/api": 0.35.1
+  "@effect/sql-d1": 4.2.3
+  "@effect/sql-sqlite-node": 4.2.3
   jsonc-parser: 3.3.1
   fastest-levenshtein: 1.0.16
-  "@cfworker/json-schema": 4.2.0
+  "@cfworker/json-schema": 4.6.0
   claude-code-jsonl-parser: 0.1.5
   happy-dom: 21.0.4
   oauth4webapi: 3.8.9
-  agents: 0.38.1
+  agents: 0.39.0
   "@earendil-works/pi-ai": 1.12.0
   "@earendil-works/pi-durable": 1.12.0
   "@earendil-works/pi-schema": 1.12.0
@@ -121,21 +120,21 @@ catalogs:
     alchemy: 2.0.0-beta.88
     drizzle-kit: 1.0.0-rc.6
     drizzle-orm: 1.0.0-rc.6
-    effect: 4.2.2
-    fallow: 4.1.0
-    fallow-type-aware: 4.1.0
-    tsrs: 7.1.0
+    effect: 4.2.3
+    fallow: 4.2.0
+    fallow-type-aware: 4.2.0
+    tsrs: 7.1.2
     typescript: 7.1.2
     vite-plus: 1.12.0
 overrides:
-  workerd: 1.20261225.1 # exit: npm:@alchemy.run/cloudflare-runtime requires workerd@>=1.20261208.1
   vite@*: "catalog:" # exit: unused
   "capnp-es>typescript": "-" # exit: npm:capnp-es drops typescript || npm:capnp-es allows typescript@>=7
   zod@<4.6.6: ^4.6.6 # exit: unused
   node-domexception: npm:@nolyfill/domexception@1.0.28 # exit: npm:fetch-blob drops node-domexception
-  ws@8.23.1: 8.23.4 # exit: npm:miniflare allows ws@>=8.23.2
   glob@>=9.2.0 <15.0.14: ^15.0.14 # exit: unused
 permissions:
+  "@r_masseater/glossary":
+    skills: true
   "@r_masseater/holon":
     skills: true
   "@r_masseater/plover":
@@ -204,10 +203,11 @@ packageExtensions:
 audit:
   ignorePrune: true
 patchedDependencies:
-  "@tanstack/intent@0.5.7": patches/@tanstack__intent@0.5.7.patch # exit: npm:@tanstack/intent@>0.5.7
-  "alchemy@2.0.0-beta.88": patches/alchemy@2.0.0-beta.88.patch # exit: npm:alchemy@>2.0.0-beta.88
-  "@alchemy.run/cloudflare@2.0.0-beta.88": patches/@alchemy.run__cloudflare@2.0.0-beta.88.patch # exit: npm:@alchemy.run/cloudflare@>2.0.0-beta.88
+  "@tanstack/intent@>=0.5.7 <1": patches/@tanstack__intent.patch # exit: npm:@tanstack/intent@>0.5.7
+  "alchemy@>=2.0.0-beta.88 <3": patches/alchemy.patch # exit: npm:alchemy@>2.0.0-beta.88
+  "@alchemy.run/cloudflare@>=2.0.0-beta.88 <3": patches/@alchemy.run__cloudflare.patch # exit: npm:@alchemy.run/cloudflare@>2.0.0-beta.88
   "effect@^4.2.2": patches/effect.patch # exit: npm:effect@>=4.3.0
+  "@effect/tsgo@>=0.81.1 <1": patches/effect-tsgo.patch # exit: npm:@effect/tsgo@>0.81.1
 minimumReleaseAgeExclude:
   - "@r_masseater/*"
   - effect

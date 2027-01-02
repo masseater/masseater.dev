@@ -2,7 +2,7 @@ import { verbatim } from "@r_masseater/plover";
 import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
 
 import { messages } from "#/config/index.ts";
-import { TimeOut, shownTime } from "#/model/index.ts";
+import { TimeOut, shownTime } from "#/show-time/index.ts";
 
 type LocalizedText = ReturnType<typeof verbatim>;
 

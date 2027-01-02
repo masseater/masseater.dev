@@ -1,6 +1,6 @@
 import { Array as Arr, Option, Order, Schema, String as Str, pipe } from "effect";
 
-import { sortKey } from "#/model/index.ts";
+import { sortKey } from "#/show-time/index.ts";
 
 import { datedOf, labelsOf } from "./life-item.ts";
 import type { LifeItemValue } from "./life-item.ts";

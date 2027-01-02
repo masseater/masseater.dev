@@ -1,21 +1,20 @@
+import { MARKDOWN_EXTENSION, PNPM_WORKSPACE_FILE } from "@r_masseater/glossary";
 import { run } from "@r_masseater/node-repo/process";
 import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 import type { ChildProcessSpawner } from "effect/process";
 
 import { lastRecorded } from "#/deployment/index.ts";
 import type { DeploymentRecord } from "#/deployment/index.ts";
-import { lockfileAt, sameResolution } from "#/lockfile/index.ts";
 import { closure, neighborsIn } from "#/workspace/index.ts";
 import type { Packages } from "#/workspace/index.ts";
+
+import { lockfileAt, sameResolution } from "./lockfile/index.ts";
 
 /** @hime5 repository-ci.changes.root */
 const ROOT = ".";
 
 /** @hime5 repository-ci.changes.lock */
 const LOCK = "pnpm-lock.yaml";
-
-/** @hime5 repository-ci.changes.settings */
-const SETTINGS = "pnpm-workspace.yaml";
 
 /** @hime5 repository-ci.changes.head */
 const HEAD = "HEAD";
@@ -24,7 +23,10 @@ const HEAD = "HEAD";
 const SHARED: readonly ((file: string) => boolean)[] = [
   Str.startsWith("patches/"),
   (file): boolean =>
-    !Str.includes("/")(file) && !Str.endsWith(".md")(file) && file !== LOCK && file !== SETTINGS,
+    !Str.includes("/")(file) &&
+    !Str.endsWith(MARKDOWN_EXTENSION)(file) &&
+    file !== LOCK &&
+    file !== PNPM_WORKSPACE_FILE,
 ];
 
 const isShared =
@@ -65,11 +67,12 @@ const dependenciesChanged = Effect.fn(function* dependenciesChanged(
   directories: readonly string[],
 ) {
   if (!Arr.contains(changed, LOCK)) {
-    return Arr.contains(changed, SETTINGS);
+    return Arr.contains(changed, PNPM_WORKSPACE_FILE);
   }
   return yield* pipe(
     Effect.all([lockfileAt(sha), lockfileAt(HEAD)], { concurrency: 1 }),
     Effect.map(([before, after]) => !sameResolution({ before, after, directories })),
+    Effect.tapError((failure) => Effect.logWarning("lockfile.incomparable", failure)),
     Effect.orElseSucceed(() => true),
   );
 });

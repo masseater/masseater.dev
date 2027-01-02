@@ -1,3 +1,4 @@
+import { NODE_MODULES_DIRECTORY } from "@r_masseater/glossary";
 import {
   Array as Arr,
   Match,
@@ -24,6 +25,8 @@ export type Manifest = typeof ManifestSchema.Type;
 
 /** @hime5 monkey-test.bins.published-bin */
 export type PublishedBin = Readonly<{ name: string; version: string; bins: readonly string[] }>;
+
+export const installedBinOf = (bin: string): string => `${NODE_MODULES_DIRECTORY}/.bin/${bin}`;
 
 const unscoped = (name: string): string =>
   pipe(

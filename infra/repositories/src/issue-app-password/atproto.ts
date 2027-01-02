@@ -3,9 +3,10 @@ import { Clock, Effect, Option, Schema, pipe } from "effect";
 
 import { readRow, readSealed, swapRow, writeSealed } from "#/api/index.ts";
 import type { AppStoreEnv } from "#/api/index.ts";
-import { admit } from "#/attempt-window.ts";
 import type { RouteInput } from "#/credential/index.ts";
 import type { SealFailed } from "#/sealed-value.ts";
+
+import { admit } from "./attempt-window.ts";
 
 /** @hime5 repositories.atproto.atproto-did */
 const ATPROTO_DID = "did:plc:sz2kxumpsjbch3kgnsjjed5z";
@@ -71,17 +72,16 @@ const storePassword = (env: AppStoreEnv, password: string): Effect.Effect<void, 
     Effect.andThen(Effect.logInfo("atproto.app_password_stored")),
   );
 
-const admitAttempt = (env: AppStoreEnv): Effect.Effect<boolean> =>
-  Effect.gen(function* countAttempt() {
-    const attempts = { env, name: ATTEMPTS_KEY };
-    const now = yield* Clock.currentTimeMillis;
-    const stored = yield* readRow(attempts);
-    const admission = admit({ now, stored });
-    if (admission.status === "limited") {
-      return false;
-    }
-    return yield* swapRow({ ...attempts, expected: stored, value: admission.stored });
-  });
+const admitAttempt = Effect.fn(function* admitAttempt(env: AppStoreEnv): Effect.fn.Return<boolean> {
+  const attempts = { env, name: ATTEMPTS_KEY };
+  const now = yield* Clock.currentTimeMillis;
+  const stored = yield* readRow(attempts);
+  const admission = admit({ now, stored });
+  if (admission.status === "limited") {
+    return false;
+  }
+  return yield* swapRow({ ...attempts, expected: stored, value: admission.stored });
+});
 
 /** @hime5 repositories.atproto.limited */
 const limited: Effect.Effect<Response> = Effect.logWarning("atproto.app_password_limited").pipe(

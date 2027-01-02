@@ -17,6 +17,7 @@ import { messages } from "#/config/index.ts";
 import {
   MONEY_LABELS,
   MonthBars,
+  barLegend,
   moneyLine,
   signedYen,
   hasMovement,
@@ -32,8 +33,7 @@ import { MonthlyTable } from "./monthly-table.ts";
 type LocalizedText = ReturnType<typeof verbatim>;
 
 const legend = (): readonly LegendItem[] => [
-  { key: "income", label: MONEY_LABELS.income(), series: "income", shape: "swatch" },
-  { key: "expense", label: MONEY_LABELS.expense(), series: "expense", shape: "swatch" },
+  ...barLegend(),
   { key: "balance", label: MONEY_LABELS.balance(), series: "balance", shape: "bar" },
 ];
 
@@ -61,11 +61,11 @@ const DOT = 3;
 /** @hime5 portal.monthly-card.label-gap */
 const LABEL_GAP = 8;
 
-/** @hime5 portal.monthly-card.half */
-const HALF = 2;
+/** @hime5 portal.monthly-card.center-divisor */
+const CENTER_DIVISOR = 2;
 
-/** @hime5 portal.monthly-card.zero */
-const ZERO = 0;
+/** @hime5 portal.monthly-card.axis-base */
+const AXIS_BASE = 0;
 
 /** @hime5 portal.monthly-card.label */
 const LABEL = { y: HEIGHT - LABEL_GAP } as const;
@@ -94,7 +94,11 @@ const domainOf = (rows: readonly MonthTotalValue[]): readonly [number, number] =
     rows,
     Arr.flatMap((row) => [row.income, spansOf(row).expense.low, row.balance]),
   );
-  const [low, high] = nice(Math.min(ZERO, ...values), Math.max(ZERO, ...values), TICK_COUNT);
+  const [low, high] = nice(
+    Math.min(AXIS_BASE, ...values),
+    Math.max(AXIS_BASE, ...values),
+    TICK_COUNT,
+  );
   return [low, high];
 };
 
@@ -117,7 +121,7 @@ const frameOf = (rows: readonly MonthTotalValue[]): Frame => {
   return {
     domain,
     y,
-    centerOf: (index) => PLOT.left + step * index + step / HALF,
+    centerOf: (index) => PLOT.left + step * index + step / CENTER_DIVISOR,
   };
 };
 
@@ -133,7 +137,7 @@ const GridLine = <Msg>({
 > => {
   const level = String(frame.y(tick));
   return html.g.key(String(tick)).children(
-    PlotRule(html.line, { faint: tick !== ZERO }).attrs({
+    PlotRule(html.line, { faint: tick !== AXIS_BASE }).attrs({
       x1: String(PLOT.left),
       x2: String(WIDTH - PLOT.right),
       y1: level,

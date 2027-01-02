@@ -3,6 +3,8 @@ import type { PermissionGroupName } from "@alchemy.run/cloudflare/ApiToken";
 import { Array as Arr, Option, Record as Rec, String as Str, pipe } from "effect";
 
 import { ARCHIVES } from "#/config/index.ts";
+import { PERMISSION_LEVEL } from "#/permission-level.ts";
+import type { PermissionLevel } from "#/permission-level.ts";
 
 /** @hime5 repositories.credential-grants.grant */
 type Grant = Readonly<{
@@ -83,7 +85,7 @@ const PROFILES = {
 /** @hime5 repositories.credential-grants.repository-ids */
 const REPOSITORY_IDS = {
   "agent-plugins": "1416128320",
-  "ai-produced": "1403877758",
+  pelgorna: "1403877758",
   "awesome-effect-ts-libraries": "1492112809",
   "decision-bench": "1504377893",
   ecosystems: "1473813525",
@@ -93,12 +95,14 @@ const REPOSITORY_IDS = {
   fumx: "1504100122",
   h56m: "1504100048",
   hime5: "1504100087",
+  kiridashi: "1520697818",
   labs: "1504377752",
   "masseater.dev": "1411948414",
   "med-db": "1504377983",
   mirucord: "1411929170",
   msch: "1504542952",
   mosaic: "1504377851",
+  nicovault: "1520697875",
   "ocr-decide": "1504377942",
   orvelka: "1506659292",
   "oxlint-plugin-decision": "1503940227",
@@ -134,7 +138,7 @@ export const EXPOSURE_GRANT_KEY = grantKeyOf("masseater.dev", "exposure");
 /** @hime5 repositories.credential-grants.credential-grants */
 const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   "1403864815": "access",
-  [grantKeyOf("ai-produced")]: "deploy",
+  [grantKeyOf("pelgorna")]: "deploy",
   [grantKeyOf("decision-bench")]: "deploy",
   [grantKeyOf("fallow-wind")]: "deploy",
   [grantKeyOf("labs")]: "deploy",
@@ -146,7 +150,6 @@ const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   [grantKeyOf("portfolio")]: "deploy",
   [grantKeyOf("sashi")]: "deploy",
   [grantKeyOf("seikin-dance")]: "deploy",
-  "1478157433": "deploy",
   [grantKeyOf("masseater.dev")]: "deploy",
   [EXPOSURE_GRANT_KEY]: "exposure",
   [grantKeyOf("masseater.dev", "zone")]: "transforms",
@@ -157,44 +160,39 @@ const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   [grantKeyOf("mirucord")]: "deploy",
 };
 
-/** @hime5 github-permission-level */
-export const PERMISSION_LEVELS = ["read", "write"] as const;
-
-export type PermissionLevel = (typeof PERMISSION_LEVELS)[number];
-
 /** @hime5 repositories.credential-grants.github-app-permissions */
 export const GITHUB_APP_PERMISSIONS = {
-  actions: "write",
-  actions_variables: "write",
-  administration: "write",
-  checks: "write",
-  contents: "write",
-  deployments: "write",
-  environments: "write",
-  issues: "write",
-  metadata: "read",
-  pages: "write",
-  pull_requests: "write",
-  secrets: "write",
-  statuses: "write",
-  workflows: "write",
+  actions: PERMISSION_LEVEL.write,
+  actions_variables: PERMISSION_LEVEL.write,
+  administration: PERMISSION_LEVEL.write,
+  checks: PERMISSION_LEVEL.write,
+  contents: PERMISSION_LEVEL.write,
+  deployments: PERMISSION_LEVEL.write,
+  environments: PERMISSION_LEVEL.write,
+  issues: PERMISSION_LEVEL.write,
+  metadata: PERMISSION_LEVEL.read,
+  pages: PERMISSION_LEVEL.write,
+  pull_requests: PERMISSION_LEVEL.write,
+  secrets: PERMISSION_LEVEL.write,
+  statuses: PERMISSION_LEVEL.write,
+  workflows: PERMISSION_LEVEL.write,
 } as const satisfies Readonly<Record<string, PermissionLevel>>;
 
 /** @hime5 repositories.credential-grants.agent-permissions */
 export const AGENT_PERMISSIONS = {
   read: {
-    actions: "read",
-    actions_variables: "read",
-    administration: "read",
-    checks: "read",
-    contents: "read",
-    deployments: "read",
-    environments: "read",
-    issues: "read",
-    metadata: "read",
-    pages: "read",
-    pull_requests: "read",
-    statuses: "read",
+    actions: PERMISSION_LEVEL.read,
+    actions_variables: PERMISSION_LEVEL.read,
+    administration: PERMISSION_LEVEL.read,
+    checks: PERMISSION_LEVEL.read,
+    contents: PERMISSION_LEVEL.read,
+    deployments: PERMISSION_LEVEL.read,
+    environments: PERMISSION_LEVEL.read,
+    issues: PERMISSION_LEVEL.read,
+    metadata: PERMISSION_LEVEL.read,
+    pages: PERMISSION_LEVEL.read,
+    pull_requests: PERMISSION_LEVEL.read,
+    statuses: PERMISSION_LEVEL.read,
   },
   write: GITHUB_APP_PERMISSIONS,
 } as const satisfies Readonly<Record<PermissionLevel, Readonly<Record<string, PermissionLevel>>>>;
@@ -223,10 +221,12 @@ const VERIFY_ONLY_REPOSITORIES: readonly GrantedRepository[] = [
   "fumx",
   "h56m",
   "hime5",
+  "kiridashi",
   "labs",
   "med-db",
   "mosaic",
   "msch",
+  "nicovault",
   "ocr-decide",
   "orvelka",
   "oxlint-plugin-decision",
@@ -273,22 +273,22 @@ const GITHUB_GRANTS: Readonly<Record<string, GitHubGrant>> = {
 
 /** @hime5 repositories.credential-grants.bot-permissions */
 const BOT_PERMISSIONS = {
-  contents: "write",
-  pull_requests: "write",
-  metadata: "read",
+  contents: PERMISSION_LEVEL.write,
+  pull_requests: PERMISSION_LEVEL.write,
+  metadata: PERMISSION_LEVEL.read,
 } as const satisfies Readonly<Record<string, PermissionLevel>>;
 
 /** @hime5 repositories.credential-grants.merge-queue-permissions */
 const MERGE_QUEUE_PERMISSIONS = {
   ...BOT_PERMISSIONS,
-  workflows: "write",
+  workflows: PERMISSION_LEVEL.write,
 } as const satisfies Readonly<Record<string, PermissionLevel>>;
 
 /** @hime5 repositories.credential-grants.release-tag-permissions */
 const RELEASE_TAG_PERMISSIONS = {
-  contents: "write",
-  workflows: "write",
-  metadata: "read",
+  contents: PERMISSION_LEVEL.write,
+  workflows: PERMISSION_LEVEL.write,
+  metadata: PERMISSION_LEVEL.read,
 } as const satisfies Readonly<Record<string, PermissionLevel>>;
 
 /** @hime5 repositories.credential-grants.workflow-github-grants */

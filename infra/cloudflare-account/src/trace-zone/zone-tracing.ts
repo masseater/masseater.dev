@@ -95,19 +95,17 @@ export const rulesOf = (zoneId: string): UpdateObservabilityTracingRuleRequest =
  * @internal
  */
 export const zoneTracingProvider = succeed(ZoneTracing, {
-  reconcile: ({ news }) =>
-    Effect.gen(function* reconcileZoneTracing() {
-      const demoted = yield* demotedRateOf(news.accountId, demotionKeyOf(news.zoneName));
-      const samplingRatio = ratioOf(news.samplingRatio, demoted);
-      yield* updateObservabilityTracingSettings(settingsOf({ zoneId: news.zoneId, samplingRatio }));
-      yield* updateObservabilityTracingRule(rulesOf(news.zoneId));
-      return { zoneId: news.zoneId, samplingRatio };
-    }),
-  delete: ({ output }) =>
-    Effect.gen(function* deleteZoneTracing() {
-      yield* deleteObservabilityTracingRule({ zoneId: output.zoneId });
-      yield* deleteObservabilityTracingSettings({ zoneId: output.zoneId });
-    }),
+  reconcile: Effect.fn(function* reconcile({ news }) {
+    const demoted = yield* demotedRateOf(news.accountId, demotionKeyOf(news.zoneName));
+    const samplingRatio = ratioOf(news.samplingRatio, demoted);
+    yield* updateObservabilityTracingSettings(settingsOf({ zoneId: news.zoneId, samplingRatio }));
+    yield* updateObservabilityTracingRule(rulesOf(news.zoneId));
+    return { zoneId: news.zoneId, samplingRatio };
+  }),
+  delete: Effect.fn(function* deleteZoneTracing({ output }) {
+    yield* deleteObservabilityTracingRule({ zoneId: output.zoneId });
+    yield* deleteObservabilityTracingSettings({ zoneId: output.zoneId });
+  }),
 });
 
 /** @hime5 cloudflare-account.zone-tracing.ray-server-timing */

@@ -4,7 +4,7 @@ import type { Digest, SecureRandom } from "effect/crypto";
 
 import type { InvalidRecord } from "#/api/index.ts";
 import { Database, atomic, toStorageFailed } from "#/db/index.server.ts";
-import type { Build, Statement } from "#/db/index.server.ts";
+import type { Build, Batched } from "#/db/index.server.ts";
 import type { StorageFailed } from "#/db/index.ts";
 
 import { transactions } from "./ledger.table.ts";
@@ -34,7 +34,7 @@ export const yenOf = (value: number | null): number =>
     Option.getOrElse(() => NO_YEN),
   );
 
-export const runAll = Effect.fn(function* runAll(build: Build<readonly Statement[]>) {
+export const runAll = Effect.fn(function* runAll(build: Build<readonly Batched[]>) {
   const { db } = yield* Database;
   return yield* pipe(
     build(db),

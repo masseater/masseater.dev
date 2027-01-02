@@ -47,7 +47,7 @@ Each person still signs in once with `login` on a machine with a browser; cloud 
 
 ## Cloud sessions
 
-A cloud session has no browser, so it cannot run `login`. Without `MCP_ACCESS_CLIENT_ID`, `MCP_ACCESS_CLIENT_SECRET` and a login, the CLI reads the agent service token from the `masseater-dev-agent-credentials` R2 bucket through the Cloudflare API with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, which the owner's cloud environment already has. It sends the token as `CF-Access-Client-Id` and `CF-Access-Client-Secret` instead of the login.
+A cloud session has no browser, so it cannot run `login`. Without `MCP_ACCESS_CLIENT_ID`, `MCP_ACCESS_CLIENT_SECRET` and a login, the CLI reads the agent service token from the `masseater-dev-agent-credentials-japan` R2 bucket through the Cloudflare API with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, which the owner's cloud environment already has. It sends the token as `CF-Access-Client-Id` and `CF-Access-Client-Secret` instead of the login.
 
 ## Commands
 

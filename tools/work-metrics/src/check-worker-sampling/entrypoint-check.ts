@@ -64,42 +64,40 @@ const readModuleInspection = Effect.fn(function* readModuleInspection(
   return Option.some(inspectEntrypointModule(parsed.program));
 });
 
-const scanReexports = (
+const scanReexports = Effect.fn(function* scanReexports(
   normalized: string,
   specifiers: readonly string[],
   scan: (target: string) => Effect.Effect<boolean>,
-): Effect.Effect<boolean> =>
-  Effect.gen(function* scanAll() {
-    for (const specifier of specifiers) {
-      if (yield* scan(resolveRelativePosix(normalized, specifier))) {
-        return true;
-      }
+): Effect.fn.Return<boolean> {
+  for (const specifier of specifiers) {
+    if (yield* scan(resolveRelativePosix(normalized, specifier))) {
+      return true;
     }
-    return false;
-  });
+  }
+  return false;
+});
 
-const scanEntrypoint = (
+const scanEntrypoint = Effect.fn(function* checkEntrypoint(
   entryFilePath: string,
   readSource: ReadSourceFile,
   visited: ReadonlySet<string>,
-): Effect.Effect<boolean> =>
-  Effect.gen(function* checkEntrypoint() {
-    const normalized = normalizePosixPath(entryFilePath);
-    if (visited.has(normalized)) {
-      return false;
-    }
-    const inspected = yield* readModuleInspection(normalized, readSource);
-    if (Option.isNone(inspected)) {
-      return false;
-    }
-    if (inspected.value.foundEntrypoint) {
-      return true;
-    }
-    const nextVisited = new Set([...visited, normalized]);
-    return yield* scanReexports(normalized, inspected.value.reexportSpecifiers, (target) =>
-      scanEntrypoint(target, readSource, nextVisited),
-    );
-  });
+): Effect.fn.Return<boolean> {
+  const normalized = normalizePosixPath(entryFilePath);
+  if (visited.has(normalized)) {
+    return false;
+  }
+  const inspected = yield* readModuleInspection(normalized, readSource);
+  if (Option.isNone(inspected)) {
+    return false;
+  }
+  if (inspected.value.foundEntrypoint) {
+    return true;
+  }
+  const nextVisited = new Set([...visited, normalized]);
+  return yield* scanReexports(normalized, inspected.value.reexportSpecifiers, (target) =>
+    scanEntrypoint(target, readSource, nextVisited),
+  );
+});
 
 export const exportsWorkerEntrypoint = (
   entryFilePath: string,

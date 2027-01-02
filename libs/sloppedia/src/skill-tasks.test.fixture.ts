@@ -49,8 +49,8 @@ export const SLASH_DATE = {
   "content/espresso.md": { ...ESPRESSO, date: "2026/03/02", published: true },
 } as const;
 
-/** @hime5 sloppedia.skill-tasks-fixture.number-value */
-export const NUMBER_VALUE = {
+/** @hime5 sloppedia.skill-tasks-fixture.numeric-value-article */
+export const NUMERIC_VALUE_ARTICLE = {
   ...ARTICLES_REFERENCE,
   "content/espresso.md": {
     ...ESPRESSO,

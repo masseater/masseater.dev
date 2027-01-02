@@ -6,7 +6,7 @@ import { expect, test } from "vite-plus/test";
 
 import { messages } from "#/config/index.ts";
 import { AppRoute } from "#/routes/index.ts";
-import { ChangeMemo, ReadMemo, RetractMemo } from "#/watashi/index.ts";
+import { ChangeMemo, ReadMemo, RestoreMemo, RetractMemo } from "#/watashi/index.ts";
 
 import { MemoPage } from "./memo-page.ts";
 
@@ -34,6 +34,7 @@ const TYPED = "打った文字";
 const WATASHI = Layer.mergeAll(
   ReadMemo.toLayer(() => Effect.succeed({ memo: [MEMO], revisions: [] })),
   ChangeMemo.toLayer(() => Effect.never),
+  RestoreMemo.toLayer(() => Effect.never),
   RetractMemo.toLayer(() => Effect.never),
 );
 

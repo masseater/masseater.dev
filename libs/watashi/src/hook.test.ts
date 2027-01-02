@@ -135,14 +135,17 @@ const objectIn =
 const queryOf = (request: HttpClientRequest.HttpClientRequest): Query =>
   Rec.fromEntries(new URLSearchParams(UrlParams.toString(request.urlParams)));
 
-/** @hime5 watashi.hook.test.none */
-const NONE = 0;
+/** @hime5 watashi.hook.test.no-requests */
+const NO_REQUESTS = 0;
+
+/** @hime5 watashi.hook.test.nothing-committed */
+const NOTHING_COMMITTED = 0;
 
 const committedIn = (state: State, key: string): number =>
   pipe(
     Arr.last(chunksIn(state)(key)),
     Option.map((chunk) => chunk.end),
-    Option.getOrElse(() => NONE),
+    Option.getOrElse(() => NOTHING_COMMITTED),
   );
 
 const field = (query: Query, name: string): string =>
@@ -411,7 +414,7 @@ const respectsOptOut = Effect.gen(function* disabled() {
   yield* append(test, lineOf("1"));
   yield* stop(test, { WATASHI_SEND_CONVERSATIONS: "0" });
 
-  expect(test.server.requests()).toHaveLength(NONE);
+  expect(test.server.requests()).toHaveLength(NO_REQUESTS);
 }).pipe(Effect.scoped);
 
 /** @hime5 watashi.hook.test.needs-login */
@@ -420,7 +423,7 @@ const needsLogin = Effect.gen(function* anonymous() {
   yield* append(test, lineOf("1"));
   yield* stop(test, WITHOUT_SERVICE);
 
-  expect(test.server.requests()).toHaveLength(NONE);
+  expect(test.server.requests()).toHaveLength(NO_REQUESTS);
 }).pipe(Effect.scoped);
 
 /** @hime5 watashi.hook.test.needs-transcript */
@@ -431,7 +434,7 @@ const needsTranscript = Effect.gen(function* unrecorded() {
   yield* stop({ ...test, transcript: "" }, {});
   const logged = yield* fs.exists(path.join(test.root, "home", "hook.log"));
 
-  expect(test.server.requests()).toHaveLength(NONE);
+  expect(test.server.requests()).toHaveLength(NO_REQUESTS);
   expect(logged).toBe(false);
 }).pipe(Effect.scoped);
 

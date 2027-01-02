@@ -37,8 +37,8 @@ const Account = Schema.Record(Schema.String, Schema.Array(Row));
 /** @hime5 work-metrics.graphql.viewer */
 const Viewer = Schema.Struct({ accounts: Schema.Array(Account) });
 
-/** @hime5 work-metrics.graphql.result */
-const Result = Schema.Struct({ data: Schema.NullOr(Schema.Struct({ viewer: Viewer })) });
+/** @hime5 work-metrics.graphql.analytics-result */
+const AnalyticsResult = Schema.Struct({ data: Schema.NullOr(Schema.Struct({ viewer: Viewer })) });
 
 /** @hime5 work-metrics.graphql.account */
 const account = Config.String("CLOUDFLARE_ACCOUNT_ID").pipe(
@@ -75,7 +75,7 @@ const readMeters = Effect.fn(function* readMeters(
     }),
   );
   const response = yield* client.execute(request);
-  const result = yield* HttpClientResponse.schemaBodyJson(Result)(response);
+  const result = yield* HttpClientResponse.schemaBodyJson(AnalyticsResult)(response);
   const names = yield* resourceNames({ account: accountId, bearer });
   const found = yield* pipe(
     Option.fromNullishOr(result.data),

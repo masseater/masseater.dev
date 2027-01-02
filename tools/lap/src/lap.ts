@@ -1,4 +1,4 @@
-import { Array as Arr, Effect, Path } from "effect";
+import { Array as Arr, Console, Effect, Path } from "effect";
 import { Argument, Command } from "effect/cli";
 
 import {
@@ -26,7 +26,10 @@ const record = Effect.fn(function* record(directory: string, finished: Lap) {
   const path = yield* Path.Path;
   const line = yield* lapLine(finished);
   yield* appendLine(path.join(directory, "traces.jsonl"), line);
-  yield* keepSummary(directory).pipe(Effect.ignore);
+  yield* keepSummary(directory).pipe(
+    Effect.tapError((failure) => Console.error(`lap: no summary was kept: ${String(failure)}`)),
+    Effect.ignore,
+  );
 });
 
 const timed = Effect.fn(function* timed(invocation: Invocation) {

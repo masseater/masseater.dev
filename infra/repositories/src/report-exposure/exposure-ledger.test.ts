@@ -21,7 +21,7 @@ const CLAIMS: typeof Claims.Type = {
   ref: "refs/heads/main",
   run_id: "7",
   run_attempt: "1",
-  workflow_ref: "masseater/masseater.dev/.github/workflows/exposure.yml@refs/heads/main",
+  workflow_ref: "masseater/masseater.dev/.github/workflows/task.yml@refs/heads/main",
   environment: "exposure",
 };
 
@@ -46,21 +46,22 @@ const TWICE = 2;
 /** @hime5 repositories.exposure-ledger.test.queue */
 type Queue = Readonly<{ env: QueuedEnv; sent: Ref.Ref<readonly HolonRequest[]> }>;
 
-const withQueue = (appStore: TestContext["appStore"]): Effect.Effect<Queue> =>
-  Effect.gen(function* queued() {
-    const sent = yield* Ref.make<readonly HolonRequest[]>([]);
-    const context = yield* Effect.context();
-    const { env: store } = appStore();
-    const record = (request: HolonRequest): Effect.Effect<void> =>
-      Ref.update(sent, Arr.append(request));
-    const send = (request: HolonRequest): Promise<void> =>
-      Effect.runPromiseWith(context)(record(request));
-    const env: QueuedEnv = {
-      ...store,
-      HOLON_REQUESTS: { send, hasUnread: () => Promise.resolve(false) },
-    };
-    return { env, sent };
-  });
+const withQueue = Effect.fn(function* withQueue(
+  appStore: TestContext["appStore"],
+): Effect.fn.Return<Queue> {
+  const sent = yield* Ref.make<readonly HolonRequest[]>([]);
+  const context = yield* Effect.context();
+  const { env: store } = appStore();
+  const record = (request: HolonRequest): Effect.Effect<void> =>
+    Ref.update(sent, Arr.append(request));
+  const send = (request: HolonRequest): Promise<void> =>
+    Effect.runPromiseWith(context)(record(request));
+  const env: QueuedEnv = {
+    ...store,
+    HOLON_REQUESTS: { send, hasUnread: () => Promise.resolve(false) },
+  };
+  return { env, sent };
+});
 
 /** @hime5 repositories.exposure-ledger.test.clock */
 const clock = TestClock.layer();

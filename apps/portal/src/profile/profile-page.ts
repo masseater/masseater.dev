@@ -1,9 +1,10 @@
+import { profileMarkdown } from "@masseater.dev/user-md";
 import { settled, shown } from "@r_masseater/plover";
 import { Option, Schema } from "effect";
 import { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/routes/index.ts";
-import { ReadProfile, markdownOf, sectionsOf } from "#/watashi/index.ts";
+import { ReadProfile, sectionsOf } from "#/watashi/index.ts";
 
 import { CopyProfile, WaitBeforeClear } from "./copy-profile.ts";
 import { ProfileLayout } from "./profile-layout.ts";
@@ -12,8 +13,8 @@ import { ProfileMessage } from "./profile-message.ts";
 /** @hime5 portal.profile-page.cleared */
 const CLEARED = "";
 
-/** @hime5 portal.profile-page.next */
-const NEXT = 1;
+/** @hime5 portal.profile-page.turn-step */
+const TURN_STEP = 1;
 
 /** @stability experimental */
 export const ProfilePage = Html.component({
@@ -32,9 +33,9 @@ export const ProfilePage = Html.component({
         Option.match({
           onNone: () => step.model,
           onSome: (profile) => {
-            const markdown = markdownOf(sectionsOf(step.props.route.search)(profile));
+            const markdown = profileMarkdown(sectionsOf(step.props.route.search)(profile));
             return step
-              .evolve({ notice: CLEARED, turn: (turn) => turn + NEXT })
+              .evolve({ notice: CLEARED, turn: (turn) => turn + TURN_STEP })
               .run(CopyProfile.make({ markdown }));
           },
         }),

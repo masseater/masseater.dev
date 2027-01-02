@@ -46,17 +46,19 @@ export class JwksUnavailable extends taggedError<
 const unavailable = (error: unknown): JwksUnavailable =>
   JwksUnavailable.make({ reason: String(error) });
 
-const stored = (env: AppStoreEnv): Effect.Effect<Option.Option<Stored>> =>
-  Effect.gen(function* readStored() {
-    const text = yield* readRow({ env, name: STORED_KEY }).pipe(Effect.flatMap(Effect.fromOption));
-    const keys = yield* Schema.decodeEffect(KeySet)(text);
-    return { text, keys };
-  }).pipe(
-    Effect.option,
-    Effect.catchCause((cause) =>
-      Effect.logWarning("jwks.read_failed", cause).pipe(Effect.as(Option.none())),
-    ),
-  );
+const stored = Effect.fn(
+  function* stored(env: AppStoreEnv): Effect.fn.Return<Option.Option<Stored>, Schema.SchemaError> {
+    const row = yield* readRow({ env, name: STORED_KEY });
+    return yield* Option.match(row, {
+      onNone: () => Effect.succeedNone,
+      onSome: (text) =>
+        Schema.decodeEffect(KeySet)(text).pipe(Effect.map((keys) => Option.some({ text, keys }))),
+    });
+  },
+  Effect.catchCause((cause) =>
+    Effect.logWarning("jwks.read_failed", cause).pipe(Effect.as(Option.none())),
+  ),
+);
 
 /** @hime5 repositories.github-jwks.download */
 const download = get(JWKS_URL).pipe(
@@ -66,7 +68,6 @@ const download = get(JWKS_URL).pipe(
   Effect.timeout(FETCH_LIMIT),
 );
 
-/** @hime5 repositories.github-jwks.fetching */
 const fetching = runner(fetchHttpClient);
 
 /** @hime5 repositories.github-jwks.published */
@@ -85,18 +86,17 @@ const sameText =
   (previous: Stored): boolean =>
     previous.text === text;
 
-const refreshed = (
+const refreshed = Effect.fn(function* refreshed(
   env: AppStoreEnv,
   previous: Option.Option<Stored>,
-): Effect.Effect<Keys, JwksUnavailable> =>
-  Effect.gen(function* refreshKeys() {
-    const keys = yield* published;
-    const text = yield* Schema.encodeEffect(KeySet)(keys).pipe(Effect.mapError(unavailable));
-    if (!pipe(previous, Option.exists(sameText(text)))) {
-      yield* remember(env, text);
-    }
-    return keys;
-  });
+): Effect.fn.Return<Keys, JwksUnavailable> {
+  const keys = yield* published;
+  const text = yield* Schema.encodeEffect(KeySet)(keys).pipe(Effect.mapError(unavailable));
+  if (!pipe(previous, Option.exists(sameText(text)))) {
+    yield* remember(env, text);
+  }
+  return keys;
+});
 
 const covers =
   (kid: Option.Option<string>) =>
@@ -110,22 +110,21 @@ const covers =
         ),
     });
 
-export const keysFor = (
+export const keysFor = Effect.fn(function* keysFor(
   env: AppStoreEnv,
   kid: Option.Option<string>,
-): Effect.Effect<JWTVerifyGetKey, JwksUnavailable> =>
-  Effect.gen(function* lookUpKeys() {
-    const found = yield* stored(env);
-    const keys = yield* pipe(
-      found,
-      Option.filter(covers(kid)),
-      Option.match({
-        onSome: (known) => Effect.succeed(known.keys),
-        onNone: () => refreshed(env, found),
-      }),
-    );
-    return createLocalJWKSet({ keys: [...keys.keys] });
-  });
+): Effect.fn.Return<JWTVerifyGetKey, JwksUnavailable> {
+  const found = yield* stored(env);
+  const keys = yield* pipe(
+    found,
+    Option.filter(covers(kid)),
+    Option.match({
+      onSome: (known) => Effect.succeed(known.keys),
+      onNone: () => refreshed(env, found),
+    }),
+  );
+  return createLocalJWKSet({ keys: [...keys.keys] });
+});
 
 export const refreshJwks = (env: AppStoreEnv): Effect.Effect<void> =>
   stored(env).pipe(

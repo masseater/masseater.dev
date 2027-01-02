@@ -1,6 +1,8 @@
-import { AnalyticsEngine, D1, R2, RateLimit } from "@alchemy.run/cloudflare";
-import { RemovalPolicy } from "alchemy";
-import { Hash } from "effect";
+import { AnalyticsEngine, RateLimit } from "@alchemy.run/cloudflare";
+import type { R2 } from "@alchemy.run/cloudflare";
+import { japanBucket } from "@r_masseater/cloudflare-site/japan-bucket";
+import { japanDatabase } from "@r_masseater/cloudflare-site/japan-database";
+import { Hash, Option } from "effect";
 
 import { APP_NAME, PREFIX } from "#/app-name.ts";
 import { LIMITS, SECONDS_PER_DAY } from "#/config/index.ts";
@@ -15,25 +17,29 @@ export const SWEEP_CRON = "*/30 * * * *";
 const REQUEST_METRICS_DATASET = "masseater_dev_task_cache_request_metrics";
 
 /** @hime5 task-cache.resources.index */
-export const Index = D1.Database("Index", { migrations: "./drizzle" }).pipe(
-  RemovalPolicy.protect(),
-);
+export const Index = japanDatabase("Index", {
+  name: Option.some(`${PREFIX}index`),
+  migrations: "./drizzle",
+});
 
-/** @hime5 task-cache.resources.objects */
-export const Objects = R2.Bucket("Objects", {
-  name: `${PREFIX}objects`,
-  lifecycleRules: [
-    {
-      id: "expire",
-      deleteObjectsTransition: {
-        condition: {
-          type: "Age",
-          maxAge: (LIMITS.retentionDays + ORPHAN_GRACE_DAYS) * SECONDS_PER_DAY,
-        },
+/** @hime5 task-cache.resources.lifecycle-rules */
+const LIFECYCLE_RULES: R2.BucketLifecycleRule[] = [
+  {
+    id: "expire",
+    deleteObjectsTransition: {
+      condition: {
+        type: "Age",
+        maxAge: (LIMITS.retentionDays + ORPHAN_GRACE_DAYS) * SECONDS_PER_DAY,
       },
     },
-  ],
-}).pipe(RemovalPolicy.protect());
+  },
+];
+
+/** @hime5 task-cache.resources.objects */
+export const Objects = japanBucket("Objects", {
+  name: `${PREFIX}objects`,
+  lifecycleRules: Option.some(LIFECYCLE_RULES),
+});
 
 /** @hime5 task-cache.resources.request-metrics */
 export const RequestMetrics = AnalyticsEngine.Dataset("RequestMetrics", {

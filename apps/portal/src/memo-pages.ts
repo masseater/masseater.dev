@@ -14,7 +14,7 @@ import { described } from "./page-head.ts";
  * @stability experimental
  */
 export const memoPages: Pick<
-  Parameters<typeof pages<typeof AppRoute, "private">>[1]["pages"],
+  Parameters<typeof pages<typeof AppRoute>>[1]["pages"],
   "Records" | "Memos" | "Memo" | "Weeks"
 > = {
   Records: page(RecordsPage, {

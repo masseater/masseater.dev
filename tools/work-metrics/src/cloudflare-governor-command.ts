@@ -54,7 +54,7 @@ import type {
   DemotionRecord,
   ObservabilityUsageEntry,
   PlannedDemotion,
-  WorkerInventoryItem,
+  InventoriedWorker,
   WorkerObservabilityRaw,
   WorkerSettingsPatch,
   WorkerSettingsRecord,
@@ -67,8 +67,8 @@ const API = "https://api.cloudflare.com/client/v4/accounts";
 /** @hime5 work-metrics.cloudflare-governor-command.one-day */
 const ONE_DAY = 1;
 
-/** @hime5 work-metrics.cloudflare-governor-command.zero */
-const ZERO = 0;
+/** @hime5 work-metrics.cloudflare-governor-command.no-demotions */
+const NO_DEMOTIONS = 0;
 
 /** @hime5 work-metrics.cloudflare-governor-command.bytes-per-gb */
 const BYTES_PER_GB = 1_000_000_000;
@@ -204,7 +204,7 @@ const emitNotifications = Effect.fn(function* emitNotifications({
     sentKeys,
     dayUtc,
   });
-  if (toNotify.length === ZERO) {
+  if (toNotify.length === NO_DEMOTIONS) {
     return;
   }
   const body = formatDemotionNotification(toNotify);
@@ -241,7 +241,7 @@ const tierPlan = ({
 }: Readonly<{
   tier: Tier;
   entries: readonly ObservabilityUsageEntry[];
-  workers: readonly WorkerInventoryItem[];
+  workers: readonly InventoriedWorker[];
   demotions: ReadonlyMap<string, DemotionRecord>;
   targetRate: number;
   zoneKeys: readonly string[];

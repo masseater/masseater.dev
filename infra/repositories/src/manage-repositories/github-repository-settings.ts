@@ -140,7 +140,7 @@ const pagesOf = (target: Target): Readonly<{ pages?: true }> => {
 export const settingsOf = (
   target: Target,
   name: Input<string>,
-): Effect.Effect<unknown, never, Provider<RepositorySettingsResource>> =>
+): Effect.Effect<RepositorySettingsResource, never, Provider<RepositorySettingsResource>> =>
   RepositorySettings(`RepositorySettings${target.repository.id}`, {
     name,
     ...settingsPropsOf(target.repository),

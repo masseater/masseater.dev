@@ -9,8 +9,8 @@ import { ShellMessage } from "./shell-message.ts";
 import type { ShellMessageValue } from "./shell-message.ts";
 import type { ShellState } from "./shell-state.ts";
 import { SidebarNav } from "./sidebar-nav.ts";
-import { ApplySidebarWidth, TrackRail } from "./sidebar-store.ts";
-import type { RailRelease } from "./sidebar-store.ts";
+import { ApplySidebarWidth, TrackRail } from "./sidebar-rail.ts";
+import type { RailRelease } from "./sidebar-rail.ts";
 
 const railMessage = ({ moved, width }: RailRelease): ShellMessageValue => {
   if (moved) {

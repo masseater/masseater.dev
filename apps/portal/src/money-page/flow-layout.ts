@@ -18,11 +18,11 @@ const NODE_PADDING = 36;
 /** @hime5 portal.flow-layout.margin */
 const MARGIN = { top: 24, right: 8, bottom: 8, left: 8 } as const;
 
-/** @hime5 portal.flow-layout.half */
-const HALF = 2;
+/** @hime5 portal.flow-layout.center-divisor */
+const CENTER_DIVISOR = 2;
 
-/** @hime5 portal.flow-layout.none */
-const NONE = 0;
+/** @hime5 portal.flow-layout.no-width */
+const NO_WIDTH = 0;
 
 /** @hime5 portal.flow-layout.same */
 const SAME = 0;
@@ -54,7 +54,7 @@ export type FlowLayout = Readonly<{
   links: readonly PlacedLink[];
 }>;
 
-const numberOr = (value: number | undefined): number => value ?? NONE;
+const numberOr = (value: number | undefined): number => value ?? NO_WIDTH;
 
 const keepOrder = (): number => SAME;
 
@@ -67,14 +67,14 @@ const endOf = (end: Placed | string | number, pick: (node: Placed) => number | u
   pipe(
     Option.liftPredicate(end, isPlaced),
     Option.flatMap((node) => Option.fromUndefinedOr(pick(node))),
-    Option.getOrElse(() => NONE),
+    Option.getOrElse(() => NO_WIDTH),
   );
 
 const bandPath = (link: SankeyLink<NodeExtra, LinkExtra>): string => {
-  const half = numberOr(link.width) / HALF;
+  const half = numberOr(link.width) / CENTER_DIVISOR;
   const sourceX = endOf(link.source, (node) => node.x1);
   const targetX = endOf(link.target, (node) => node.x0);
-  const middle = (sourceX + targetX) / HALF;
+  const middle = (sourceX + targetX) / CENTER_DIVISOR;
   const sourceY = numberOr(link.y0);
   const targetY = numberOr(link.y1);
   return Arr.join(

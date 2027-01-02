@@ -8,9 +8,10 @@ import type { Database } from "#/db/index.server.ts";
 import { query } from "#/db/index.server.ts";
 import { memory } from "#/db/index.ts";
 import type { StorageFailed } from "#/db/index.ts";
-import type { Body } from "#/life-record/index.ts";
 import { timeOut } from "#/life-record/index.ts";
+import type { TimeOut } from "#/life-record/index.ts";
 import { memoryItem } from "#/memory/index.server.ts";
+import type { MemoryItem } from "#/memory/index.server.ts";
 
 import { decoded } from "./portal-decode.ts";
 
@@ -31,8 +32,17 @@ const MemoryViewsInput = Schema.Struct({
   prefix: Schema.String.check(Schema.isPattern(/^[a-z0-9-]+$/u)),
 });
 
+/** @hime5 watashi-mcp.portal.memory-lists.project-summary */
+type ProjectSummary = Readonly<{ project: string; memos: number; updatedAt: TimeOut }>;
+
+/** @hime5 watashi-mcp.portal.memory-lists.project-list */
+type ProjectList = Readonly<{ projects: readonly ProjectSummary[] }>;
+
+/** @hime5 watashi-mcp.portal.memory-lists.view-list */
+type ViewList = Readonly<{ items: readonly MemoryItem[] }>;
+
 /** @hime5 watashi-mcp.memory-lists.server.memory-projects */
-export const memoryProjects: Effect.Effect<Body, StorageFailed, Database> = query((db) =>
+export const memoryProjects: Effect.Effect<ProjectList, StorageFailed, Database> = query((db) =>
   db
     .select({ project: memory.project, memos: count(), updatedAt: lastUpdated })
     .from(memory)
@@ -52,19 +62,26 @@ export const memoryProjects: Effect.Effect<Body, StorageFailed, Database> = quer
   })),
 );
 
-const viewsUnder = (prefix: string): SQL | undefined =>
-  and(
-    like(memory.searchKey, startingPattern(prefix)),
-    ne(memory.view, NO_VIEW),
-    eq(memory.retractedAt, NOT_RETRACTED),
-  );
+const viewsUnder = (prefix: string): readonly SQL[] => [
+  like(memory.searchKey, startingPattern(prefix)),
+  ne(memory.view, NO_VIEW),
+  eq(memory.retractedAt, NOT_RETRACTED),
+];
 
 const viewsOf = ({
   prefix,
-}: typeof MemoryViewsInput.Type): Effect.Effect<Body, StorageFailed, Database> =>
+}: typeof MemoryViewsInput.Type): Effect.Effect<ViewList, StorageFailed, Database> =>
   query((db) =>
-    db.select().from(memory).where(viewsUnder(prefix)).orderBy(desc(memory.name)).limit(VIEW_LIMIT),
-  ).pipe(Effect.map((rows) => ({ items: pipe(rows, Arr.map(memoryItem)) })));
+    db
+      .select()
+      .from(memory)
+      .where(and(...viewsUnder(prefix)))
+      .orderBy(desc(memory.name))
+      .limit(VIEW_LIMIT),
+  ).pipe(
+    Effect.flatMap((rows) => Effect.forEach(rows, memoryItem, { concurrency: 1 })),
+    Effect.map((items) => ({ items })),
+  );
 
-export const memoryViews = (input: unknown): Effect.Effect<Body, ToolFailure, Database> =>
+export const memoryViews = (input: unknown): Effect.Effect<ViewList, ToolFailure, Database> =>
   decoded(MemoryViewsInput)(input).pipe(Effect.flatMap(viewsOf));

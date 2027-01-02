@@ -2,7 +2,7 @@ import { Console, Duration, Effect, Option, Schedule } from "effect";
 import { HttpClient, HttpClientRequest } from "effect/http";
 import { ChildProcess } from "effect/process";
 
-import { ENDPOINT, HOST, PORT } from "#/config/index.ts";
+import { ENDPOINT, HOST, PORT } from "./config/index.ts";
 
 /** @hime5 lap.collector.ready-every-millis */
 const READY_EVERY_MILLIS = 200;
@@ -62,7 +62,13 @@ const stopCollector = Effect.fn(function* stopCollector(collector: Collector) {
 const stopIfStarted = (collector: Option.Option<Collector>): Effect.Effect<void> =>
   Option.match(collector, {
     onNone: () => Effect.void,
-    onSome: (started) => stopCollector(started).pipe(Effect.ignore),
+    onSome: (started) =>
+      stopCollector(started).pipe(
+        Effect.tapError((failure) =>
+          Console.error(`lap: the OpenTelemetry Collector did not stop: ${String(failure)}`),
+        ),
+        Effect.ignore,
+      ),
   });
 
 /** @internal */

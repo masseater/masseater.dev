@@ -1,11 +1,11 @@
 import { shown, verbatim } from "@r_masseater/plover";
-import { Link, Text, tones } from "@r_masseater/plover/ui";
+import { Link, Text, tones, hrefOf } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import { Html } from "effect/ui/html";
 
 import { messages } from "#/config/index.ts";
-import { jstMinute } from "#/model/index.ts";
 import { AppRoute } from "#/routes/index.ts";
+import { jstMinute } from "#/show-time/index.ts";
 import { Row, RowList, Section } from "#/ui/index.ts";
 import { ReadConversation } from "#/watashi/index.ts";
 import type { ConversationValue, UtteranceValue } from "#/watashi/index.ts";
@@ -50,7 +50,8 @@ const MoreLink = <Msg>({
     Option.fromUndefinedOr(conversation.nextCursor),
     Option.map((cursor) =>
       Link(html, {
-        href: AppRoute.print(
+        href: hrefOf(
+          AppRoute,
           AppRoute.Conversation({
             params: { session: conversation.sessionId },
             search: { cursor },

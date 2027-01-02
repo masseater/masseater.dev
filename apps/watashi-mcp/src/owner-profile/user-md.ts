@@ -1,23 +1,15 @@
+import { profileMarkdown, scopeOf } from "@masseater.dev/user-md";
 import { Array as Arr, Option, String as Str, pipe } from "effect";
-import type { Nodes, RootContent } from "mdast";
+import type { RootContent } from "mdast";
+import { toString } from "mdast-util-to-string";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
 
-/** @hime5 watashi-mcp.owner-profile.user-md.profile-line */
-export type ProfileLine = Readonly<{ text: string; refs: readonly number[] }>;
+export type ProfileSection = Required<Parameters<typeof profileMarkdown>[0][number]>;
 
-/** @hime5 watashi-mcp.owner-profile.user-md.profile-topic */
-export type ProfileTopic = Readonly<{ title: string; lines: readonly ProfileLine[] }>;
+export type ProfileLine = ProfileSection["lines"][number];
 
-/** @hime5 watashi-mcp.owner-profile.user-md.profile-section */
-export type ProfileSection = Readonly<{
-  title: string;
-  lines: readonly ProfileLine[];
-  topics: readonly ProfileTopic[];
-}>;
-
-/** @hime5 watashi-mcp.user-md.document-title */
-export const DOCUMENT_TITLE = "# USER.md";
+export type ProfileTopic = ProfileSection["topics"][number];
 
 /** @hime5 watashi-mcp.user-md.required-sections */
 const REQUIRED_SECTIONS = ["Hard limits", "How to work with me", "Communication"];
@@ -27,18 +19,6 @@ const SECTION_DEPTH = 2;
 
 /** @hime5 watashi-mcp.user-md.topic-depth */
 const TOPIC_DEPTH = 3;
-
-/** @hime5 watashi-mcp.user-md.section-mark */
-const SECTION_MARK = "## ";
-
-/** @hime5 watashi-mcp.user-md.topic-mark */
-const TOPIC_MARK = "### ";
-
-/** @hime5 watashi-mcp.user-md.bullet */
-const BULLET = "- ";
-
-/** @hime5 watashi-mcp.user-md.scope-mark */
-const SCOPE_MARK = "In ";
 
 /** @hime5 watashi-mcp.user-md.ref-open */
 const REF_OPEN = "[";
@@ -55,18 +35,7 @@ const DIGITS = /^\d+$/u;
 /** @hime5 watashi-mcp.user-md.ref-separator */
 const REF_SEPARATOR = /[\s,]+/u;
 
-/** @hime5 watashi-mcp.user-md.markdown-parser */
 const markdownParser = unified().use(remarkParse);
-
-const nodeText = (node: Nodes): string => {
-  if ("value" in node) {
-    return node.value;
-  }
-  if ("children" in node) {
-    return pipe(node.children, Arr.map(nodeText), Arr.join(""));
-  }
-  return "";
-};
 
 const refNumbers = (inside: string): Option.Option<readonly number[]> => {
   const parts = pipe(Str.trim(inside), Str.split(REF_SEPARATOR), Arr.filter(Str.isNonEmpty));
@@ -107,14 +76,14 @@ const linesOfNode = (node: RootContent): readonly ProfileLine[] => {
   if (node.type === "list") {
     return pipe(
       node.children,
-      Arr.map((item) => Str.trim(nodeText(item))),
+      Arr.map((item) => Str.trim(toString(item))),
       Arr.filter(Str.isNonEmpty),
       Arr.map(refsOf),
     );
   }
   if (node.type === "paragraph") {
     return pipe(
-      Str.split(nodeText(node), "\n"),
+      Str.split(toString(node), "\n"),
       Arr.map(Str.trim),
       Arr.filter(Str.isNonEmpty),
       Arr.map(refsOf),
@@ -127,7 +96,7 @@ const appendToSection = (section: ProfileSection, node: RootContent): ProfileSec
   if (node.type === "heading" && node.depth === TOPIC_DEPTH) {
     return {
       ...section,
-      topics: [...section.topics, { title: Str.trim(nodeText(node)), lines: [] }],
+      topics: [...section.topics, { title: Str.trim(toString(node)), lines: [] }],
     };
   }
   const items = linesOfNode(node);
@@ -144,7 +113,7 @@ const stepSection = (
   node: RootContent,
 ): readonly ProfileSection[] => {
   if (node.type === "heading" && node.depth === SECTION_DEPTH) {
-    return [...sections, { title: Str.trim(nodeText(node)), lines: [], topics: [] }];
+    return [...sections, { title: Str.trim(toString(node)), lines: [], topics: [] }];
   }
   if (!Arr.isReadonlyArrayNonEmpty(sections)) {
     return sections;
@@ -160,38 +129,8 @@ export const parseUserMd = (markdown: string): readonly ProfileSection[] => {
   return sections;
 };
 
-const refsText = (refs: readonly number[]): string => pipe(refs, Arr.map(String), Arr.join(" "));
-
-const lineText = ({ text, refs }: ProfileLine): string =>
-  Arr.match(refs, {
-    onEmpty: () => `${BULLET}${text}`,
-    onNonEmpty: (some) => `${BULLET}${text} [${refsText(some)}]`,
-  });
-
-const topicText = ({ title, lines }: ProfileTopic): string =>
-  pipe(lines, Arr.map(lineText), Arr.prepend(`\n${TOPIC_MARK}${title}`), Arr.join("\n"));
-
-const sectionText = ({ title, lines, topics }: ProfileSection): string =>
-  pipe(
-    [...pipe(lines, Arr.map(lineText)), ...pipe(topics, Arr.map(topicText))],
-    Arr.prepend(`${SECTION_MARK}${title}`),
-    Arr.join("\n"),
-  );
-
 export const renderUserMd = (sections: readonly ProfileSection[]): string =>
-  pipe(
-    sections,
-    Arr.map(sectionText),
-    Arr.prepend(DOCUMENT_TITLE),
-    Arr.join("\n\n"),
-    Str.concat("\n"),
-  );
-
-const scopeOf = (section: ProfileSection): Option.Option<string> =>
-  pipe(
-    Option.liftPredicate(section.title, Str.startsWith(SCOPE_MARK)),
-    Option.map(Str.slice(SCOPE_MARK.length)),
-  );
+  `${profileMarkdown(sections)}\n`;
 
 const sameName =
   (wanted: string) =>

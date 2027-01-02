@@ -6,8 +6,8 @@ import type { Database, HistoryEntry } from "#/db/index.server.ts";
 import { listHistory } from "#/db/index.server.ts";
 import type { Memory } from "#/db/index.ts";
 import { REVISION_ENTITY } from "#/db/index.ts";
-import type { Body } from "#/life-record/index.ts";
 import { timeOut } from "#/life-record/index.ts";
+import type { TimeOut } from "#/life-record/index.ts";
 import {
   findMemory,
   indexItem,
@@ -17,8 +17,8 @@ import {
   reaches,
   searchMemories,
 } from "#/memory/index.server.ts";
-import type { Reach } from "#/memory/index.server.ts";
-import { DEFAULT_MEMORY_LIMIT } from "#/memory/index.ts";
+import type { IndexItem, MemoryItem, Reach } from "#/memory/index.server.ts";
+import { DEFAULT_MEMORY_LIMIT, MEMORY_DETAIL } from "#/memory/index.ts";
 import type { MemoryReadValue } from "#/memory/index.ts";
 
 /** @hime5 watashi-mcp.manage-memory.memory-read.named */
@@ -30,7 +30,28 @@ const HISTORY_LIMIT = 100;
 /** @hime5 watashi-mcp.memory-read.server.no-query */
 const NO_QUERY = "";
 
-const revisionItem = (entry: HistoryEntry): Body => ({
+/** @hime5 watashi-mcp.manage-memory.memory-read.memory-revision */
+type MemoryRevision = Pick<HistoryEntry, "rev" | "op" | "actor" | "body"> &
+  Readonly<{ at: TimeOut }>;
+
+/** @hime5 watashi-mcp.manage-memory.memory-read.revision-history */
+type RevisionHistory = Readonly<{ ref: string; revisions: readonly MemoryRevision[] }>;
+
+/** @hime5 watashi-mcp.manage-memory.memory-read.retractable */
+type Retractable = MemoryItem & Readonly<{ retracted?: Readonly<{ at: string; reason: string }> }>;
+
+/** @hime5 watashi-mcp.manage-memory.memory-read.revised */
+type Revised = Retractable & Readonly<{ revisions: readonly number[] }>;
+
+type MemoryPage<Item> = Readonly<{ total: number; items: readonly Item[] }>;
+
+/** @hime5 watashi-mcp.manage-memory.memory-read.memory-answer */
+export type MemoryAnswer =
+  | RevisionHistory
+  | MemoryPage<Revised>
+  | MemoryPage<IndexItem | MemoryItem>;
+
+const revisionItem = (entry: HistoryEntry): MemoryRevision => ({
   rev: entry.rev,
   op: entry.op,
   actor: entry.actor,
@@ -38,15 +59,19 @@ const revisionItem = (entry: HistoryEntry): Body => ({
   body: entry.body,
 });
 
-const withRetraction = (row: Memory): Body => {
+const withRetraction = (row: Memory): Effect.Effect<Retractable> => {
   if (row.retractedAt === "") {
     return memoryItem(row);
   }
-  return { ...memoryItem(row), retracted: { at: row.retractedAt, reason: row.retractReason } };
+  const retracted = { at: row.retractedAt, reason: row.retractReason };
+  return memoryItem(row).pipe(Effect.map((item) => ({ ...item, retracted })));
 };
 
-const revisionsOf = (row: Memory): Effect.Effect<Body, StoreFailure, Database> =>
-  listHistory({ entity: REVISION_ENTITY.memory, id: row.id, limit: HISTORY_LIMIT }).pipe(
+const historyOf = (row: Memory): Effect.Effect<readonly HistoryEntry[], StoreFailure, Database> =>
+  listHistory({ entity: REVISION_ENTITY.memory, id: row.id, limit: HISTORY_LIMIT });
+
+const revisionsOf = (row: Memory): Effect.Effect<RevisionHistory, StoreFailure, Database> =>
+  historyOf(row).pipe(
     Effect.map((entries) => ({
       ref: `memory:${row.id}`,
       revisions: pipe(entries, Arr.map(revisionItem)),
@@ -54,18 +79,19 @@ const revisionsOf = (row: Memory): Effect.Effect<Body, StoreFailure, Database> =
   );
 
 const revisionNumbers = (row: Memory): Effect.Effect<readonly number[], StoreFailure, Database> =>
-  listHistory({ entity: REVISION_ENTITY.memory, id: row.id, limit: HISTORY_LIMIT }).pipe(
-    Effect.map(Arr.map((entry) => entry.rev)),
-  );
+  historyOf(row).pipe(Effect.map(Arr.map((entry) => entry.rev)));
 
-const withRevisions = (row: Memory): Effect.Effect<Body, StoreFailure, Database> =>
-  revisionNumbers(row).pipe(
-    Effect.map((revisions) => ({ total: 1, items: [{ ...withRetraction(row), revisions }] })),
-  );
+const withRevisions = Effect.fn(function* withRevisions(
+  row: Memory,
+): Effect.fn.Return<MemoryPage<Revised>, StoreFailure, Database> {
+  const revisions = yield* revisionNumbers(row);
+  const item = yield* withRetraction(row);
+  return { total: 1, items: [{ ...item, revisions }] };
+});
 
 const shown =
   (input: MemoryReadValue) =>
-  (row: Memory): Effect.Effect<Body, StoreFailure, Database> => {
+  (row: Memory): Effect.Effect<MemoryAnswer, StoreFailure, Database> => {
     if (input.revisions === true) {
       return revisionsOf(row);
     }
@@ -86,11 +112,13 @@ const foundOrFail =
 
 const readNamed =
   (input: MemoryReadValue, reach: Reach) =>
-  (named: Named): Effect.Effect<Body, StoreFailure, Database> =>
+  (named: Named): Effect.Effect<MemoryAnswer, StoreFailure, Database> =>
     findMemory(named).pipe(Effect.flatMap(foundOrFail(named, reach)), Effect.flatMap(shown(input)));
 
-const itemOf = (input: MemoryReadValue): ((row: Memory) => Body) => {
-  if (input.detail === "index") {
+const itemOf = (
+  input: MemoryReadValue,
+): ((row: Memory) => Effect.Effect<IndexItem | MemoryItem>) => {
+  if (input.detail === MEMORY_DETAIL.index) {
     return indexItem;
   }
   return memoryItem;
@@ -99,7 +127,7 @@ const itemOf = (input: MemoryReadValue): ((row: Memory) => Body) => {
 const searchNamed = (
   input: MemoryReadValue,
   reach: Reach,
-): Effect.Effect<Body, StoreFailure, Database> =>
+): Effect.Effect<MemoryPage<IndexItem | MemoryItem>, StoreFailure, Database> =>
   searchMemories({
     query: input.query ?? NO_QUERY,
     project: Option.fromUndefinedOr(input.project),
@@ -107,7 +135,13 @@ const searchNamed = (
     tag: Option.fromUndefinedOr(input.tag),
     reach,
     limit: input.limit ?? DEFAULT_MEMORY_LIMIT,
-  }).pipe(Effect.map(({ total, rows }) => ({ total, items: pipe(rows, Arr.map(itemOf(input))) })));
+  }).pipe(
+    Effect.flatMap(({ total, rows }) =>
+      Effect.forEach(rows, itemOf(input), { concurrency: 1 }).pipe(
+        Effect.map((items) => ({ total, items })),
+      ),
+    ),
+  );
 
 const projectFor =
   (name: string) =>
@@ -128,14 +162,15 @@ const namedOf = (input: MemoryReadValue): Effect.Effect<Option.Option<Named>, In
 
 const readWith =
   (reach: Reach) =>
-  (input: MemoryReadValue): Effect.Effect<Body, StoreFailure, Database> => {
+  (input: MemoryReadValue): Effect.Effect<MemoryAnswer, StoreFailure, Database> => {
     const named = readNamed(input, reach);
     return namedOf(input).pipe(
       Effect.flatMap(Option.match({ onNone: () => searchNamed(input, reach), onSome: named })),
     );
   };
 
-export const readMemory = (input: MemoryReadValue): Effect.Effect<Body, StoreFailure, Database> =>
-  readWith(reachOf(input.group))(input);
+export const readMemory = (
+  input: MemoryReadValue,
+): Effect.Effect<MemoryAnswer, StoreFailure, Database> => readWith(reachOf(input.group))(input);
 
 export const readMemoryAsOwner = readWith(OWNER_REACH);

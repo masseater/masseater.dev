@@ -128,22 +128,6 @@ afterAll(() => {
   network.close();
 });
 
-test("変更前に平文で置かれたパスワードはそのまま渡し、読んだときに封筒へ書き換える", ({
-  appStore,
-}) =>
-  Effect.runPromise(
-    Effect.gen(function* legacy() {
-      const { env, rows } = appStore({ [PASSWORD_ROW]: PASSWORD });
-      const first = yield* issueAppPassword({ env, granted: true });
-      const migrated = rows.get(PASSWORD_ROW);
-      const second = yield* issueAppPassword({ env, granted: true });
-
-      expect(first).toStrictEqual(ISSUED);
-      expect(isSealed(migrated)).toBe(true);
-      expect(second).toStrictEqual(ISSUED);
-    }),
-  ));
-
 test("封筒で置かれたパスワードは復号して渡す", ({ appStore }) =>
   Effect.runPromise(
     Effect.gen(function* sealed() {

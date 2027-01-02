@@ -9,11 +9,20 @@ import type { AiGatewayRow } from "./ai-gateway.ts";
 /** @hime5 work-metrics.ai-gateway.test.runs */
 const RUNS = 100;
 
-/** @hime5 work-metrics.ai-gateway.test.zero */
-const ZERO = 0;
+/** @hime5 work-metrics.ai-gateway.test.no-requests */
+const NO_REQUESTS = 0;
 
-/** @hime5 work-metrics.ai-gateway.test.one */
-const ONE = 1;
+/** @hime5 work-metrics.ai-gateway.test.no-cost */
+const NO_COST = 0;
+
+/** @hime5 work-metrics.ai-gateway.test.no-rate */
+const NO_RATE = 0;
+
+/** @hime5 work-metrics.ai-gateway.test.min-rows */
+const MIN_ROWS = 0;
+
+/** @hime5 work-metrics.ai-gateway.test.sampled-seed */
+const SAMPLED_SEED = 1;
 
 /** @hime5 work-metrics.ai-gateway.test.cost-scale */
 const COST_SCALE = 100;
@@ -37,7 +46,7 @@ const MAX_REQUESTS = 500;
 const MAX_CENTS = 500;
 
 /** @hime5 work-metrics.ai-gateway.test.fixed-seeds */
-const FIXED_SEEDS: readonly number[] = [ONE];
+const FIXED_SEEDS: readonly number[] = [SAMPLED_SEED];
 
 /** @hime5 work-metrics.ai-gateway.test.authority */
 const AUTHORITY = "tools/work-metrics/AGENTS.md and repository#2281";
@@ -96,7 +105,10 @@ const rankKeys = (
   const sums = new Map<string, { requests: number; costCents: number }>();
   for (const spec of specs) {
     const key = labelOf(pick(spec));
-    const entry = sums.getOrInsertComputed(key, () => ({ requests: ZERO, costCents: ZERO }));
+    const entry = sums.getOrInsertComputed(key, () => ({
+      requests: NO_REQUESTS,
+      costCents: NO_COST,
+    }));
     entry.requests += spec.requests;
     entry.costCents += spec.costCents;
   }
@@ -112,16 +124,16 @@ const rankKeys = (
 };
 
 const computeHitRate = (requests: number, cached: number): number => {
-  if (requests > ZERO) {
+  if (requests > NO_REQUESTS) {
     return (cached / requests) * PERCENT_SCALE;
   }
-  return ZERO;
+  return NO_RATE;
 };
 
 const modelAiGateway = (specs: readonly RowSpec[]): ExpectedAiGateway => {
-  let totalRequests = ZERO;
-  let totalCachedRequests = ZERO;
-  let totalCostCents = ZERO;
+  let totalRequests = NO_REQUESTS;
+  let totalCachedRequests = NO_REQUESTS;
+  let totalCostCents = NO_COST;
   for (const spec of specs) {
     totalRequests += spec.requests;
     totalCachedRequests += Math.min(spec.cachedRaw, spec.requests);
@@ -160,9 +172,9 @@ const checkResult = (
 const rowSpecArb = record({
   gateway: constantFrom("gw-main", "gw-batch", ""),
   model: constantFrom("claude-sonnet", "gemini-flash", ""),
-  requests: integer({ min: ZERO, max: MAX_REQUESTS }),
-  cachedRaw: integer({ min: ZERO, max: MAX_REQUESTS }),
-  costCents: integer({ min: ZERO, max: MAX_CENTS }),
+  requests: integer({ min: NO_REQUESTS, max: MAX_REQUESTS }),
+  cachedRaw: integer({ min: NO_REQUESTS, max: MAX_REQUESTS }),
+  costCents: integer({ min: NO_COST, max: MAX_CENTS }),
 });
 
 oracleProperty({
@@ -179,7 +191,7 @@ oracleProperty({
       "Evaluated over generated AI Gateway rows with integer request counts and cent-exact estimated costs.",
   },
   histories: {
-    arbitrary: array(rowSpecArb, { minLength: ZERO, maxLength: MAX_ROWS }),
+    arbitrary: array(rowSpecArb, { minLength: MIN_ROWS, maxLength: MAX_ROWS }),
     runs: RUNS,
     fixedSeeds: FIXED_SEEDS,
   },

@@ -6,6 +6,7 @@ import {
   Order,
   Predicate,
   Record as Rec,
+  Schema,
   String as Str,
   pipe,
 } from "effect";
@@ -42,7 +43,7 @@ const WRONG: readonly Trap[] = fixtures.wrong;
 /** @hime5 monkey-test.arguments.long */
 const LONG: Trap = { name: "long", value: Str.repeat(LONG_TEXT)("a") };
 
-const isList = (value: unknown): value is readonly unknown[] => Arr.isArray(value);
+const isList = Schema.is(Schema.Array(Schema.Unknown));
 
 const field = (value: unknown, key: string): Option.Option<unknown> =>
   pipe(

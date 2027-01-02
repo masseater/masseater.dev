@@ -4,7 +4,8 @@ import { Stack } from "alchemy";
 import { Effect } from "effect";
 
 import { APP_NAME, requireAppPrefix } from "./src/app-name.ts";
-import TelemetryWorker, { Batches } from "./src/telemetry.worker.ts";
+import { Batches } from "./src/batches-bucket.ts";
+import TelemetryWorker from "./src/telemetry.worker.ts";
 
 export default Stack(
   APP_NAME,

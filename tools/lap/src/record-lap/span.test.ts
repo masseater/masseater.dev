@@ -8,14 +8,32 @@ import { lapLine } from "./span.ts";
 /** @hime5 lap.span.test.runs */
 const RUNS = 100;
 
-/** @hime5 lap.span.test.zero */
-const ZERO = 0;
+/** @hime5 lap.span.test.min-millis */
+const MIN_MILLIS = 0;
 
-/** @hime5 lap.span.test.one */
-const ONE = 1;
+/** @hime5 lap.span.test.success-exit */
+const SUCCESS_EXIT = 0;
+
+/** @hime5 lap.span.test.text-start */
+const TEXT_START = 0;
+
+/** @hime5 lap.span.test.min-length */
+const MIN_LENGTH = 1;
+
+/** @hime5 lap.span.test.sampled-seed */
+const SAMPLED_SEED = 1;
+
+/** @hime5 lap.span.test.error-status */
+const ERROR_STATUS = 1;
+
+/** @hime5 lap.span.test.brace-length */
+const BRACE_LENGTH = 1;
+
+/** @hime5 lap.span.test.failure-exit */
+const FAILURE_EXIT = 1;
 
 /** @hime5 lap.span.test.fixed-seeds */
-const FIXED_SEEDS: readonly number[] = [ONE];
+const FIXED_SEEDS: readonly number[] = [SAMPLED_SEED];
 
 /** @hime5 lap.span.test.authority */
 const AUTHORITY = "tools/lap/AGENTS.md, OTLP/JSON trace schema, and repository#2281";
@@ -163,29 +181,29 @@ const combineVerdicts = (verdicts: readonly Verdict[]): Verdict => {
 };
 
 const millisToNanosString = (millis: number): string => {
-  if (millis === ZERO) {
+  if (millis === MIN_MILLIS) {
     return "0";
   }
   return `${String(millis)}000000`;
 };
 
 const statusCodeFor = (exitCode: number): number => {
-  if (exitCode === ZERO) {
+  if (exitCode === SUCCESS_EXIT) {
     return STATUS_OK;
   }
   return STATUS_ERROR;
 };
 
 const statusStateFor = (exitCode: number): string => {
-  if (exitCode === ZERO) {
+  if (exitCode === SUCCESS_EXIT) {
     return "status-ok";
   }
   return "status-error";
 };
 
 const ensureNonZero = (exitCode: number): number => {
-  if (exitCode === ZERO) {
-    return ONE;
+  if (exitCode === SUCCESS_EXIT) {
+    return ERROR_STATUS;
   }
   return exitCode;
 };
@@ -227,7 +245,7 @@ const driveLapLine = Effect.fn(function* driveLapLine(
   observe: (checkpoint: string, value: unknown) => void,
 ) {
   const line = yield* lapLine(plan);
-  const body = Str.slice(ZERO, -ONE)(line);
+  const body = Str.slice(TEXT_START, -BRACE_LENGTH)(line);
   observe("framing", {
     endsWithNewline: Str.endsWith("\n")(line),
     singleLine: !Str.includes("\n")(body),
@@ -238,16 +256,16 @@ const driveLapLine = Effect.fn(function* driveLapLine(
 
 /** @hime5 lap.span.test.history-arb */
 const lapHistoryArb = record<LapHistory>({
-  name: string({ minLength: ONE, maxLength: MAX_NAME_LENGTH }),
-  command: array(string({ minLength: ONE, maxLength: MAX_ARG_LENGTH }), {
-    minLength: ONE,
+  name: string({ minLength: MIN_LENGTH, maxLength: MAX_NAME_LENGTH }),
+  command: array(string({ minLength: MIN_LENGTH, maxLength: MAX_ARG_LENGTH }), {
+    minLength: MIN_LENGTH,
     maxLength: MAX_COMMAND_WORDS,
   }),
-  startMillis: integer({ min: ZERO, max: MAX_START_MILLIS }),
-  durationMillis: integer({ min: ZERO, max: MAX_DURATION_MILLIS }),
+  startMillis: integer({ min: MIN_MILLIS, max: MAX_START_MILLIS }),
+  durationMillis: integer({ min: MIN_MILLIS, max: MAX_DURATION_MILLIS }),
   exitCode: oneof(
-    constant(ZERO),
-    integer({ min: ONE, max: MAX_POSITIVE_EXIT }),
+    constant(SUCCESS_EXIT),
+    integer({ min: FAILURE_EXIT, max: MAX_POSITIVE_EXIT }),
     integer({ min: MIN_NEGATIVE_EXIT, max: MAX_NEGATIVE_EXIT }),
   ),
 });
@@ -271,7 +289,7 @@ oracleProperty({
       {
         name: "zero-exit-code",
         enters: ["status-ok"],
-        build: (base): LapHistory => ({ ...base, exitCode: ZERO }),
+        build: (base): LapHistory => ({ ...base, exitCode: SUCCESS_EXIT }),
       },
       {
         name: "nonzero-exit-code",

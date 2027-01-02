@@ -1,5 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
-import { Icon, Link, SidebarItem, SidebarLabel, Stack, Text } from "@r_masseater/plover/ui";
+import { Icon, Link, SidebarItem, SidebarLabel, Stack, Text, hrefOf } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 import { LayoutDashboard } from "lucide";
 
@@ -22,6 +22,6 @@ export const Brand = (
   const label = SidebarLabel(html.span).children(
     Stack(html.span, { gap: "none" }).children(owner, site),
   );
-  const link = Link(html, { href: AppRoute.print(HOME.route) });
+  const link = Link(html, { href: hrefOf(AppRoute, HOME.route) });
   return SidebarItem(link).children(Icon(html, { node: LayoutDashboard }), label);
 };

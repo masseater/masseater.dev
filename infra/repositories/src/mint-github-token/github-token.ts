@@ -69,34 +69,35 @@ const repositoriesOf = (grant: GitHubGrant): Readonly<{ repositories?: string[] 
     onSome: (repositories) => ({ repositories: [...repositories] }),
   });
 
-const mint = ({
+const mint = Effect.fn(function* mint({
   env,
   grant,
-}: MintInput): Effect.Effect<Option.Option<string>, GitHubAppFailed, GithubOpContext> =>
-  Effect.gen(function* mintToken() {
-    const installation = yield* installationOf(env);
-    if (Option.isNone(installation)) {
-      return Option.none<string>();
-    }
-    const minted = yield* createInstallationAccessToken({
-      installation_id: installation.value.id,
-      permissions: { ...grant.permissions },
-      ...repositoriesOf(grant),
-    }).pipe(
-      Effect.tapError((failure) => Effect.logWarning("github_app.token_failed", failure)),
-      Effect.option,
-    );
-    return pipe(
-      minted,
-      Option.map(({ token }) => plainSecret(token)),
-    );
-  });
+}: MintInput): Effect.fn.Return<Option.Option<string>, GitHubAppFailed, GithubOpContext> {
+  const installation = yield* installationOf(env);
+  if (Option.isNone(installation)) {
+    return Option.none<string>();
+  }
+  const minted = yield* createInstallationAccessToken({
+    installation_id: installation.value.id,
+    permissions: { ...grant.permissions },
+    ...repositoriesOf(grant),
+  }).pipe(
+    Effect.tapError((failure) => Effect.logWarning("github_app.token_failed", failure)),
+    Effect.option,
+  );
+  return pipe(
+    minted,
+    Option.map(({ token }) => plainSecret(token)),
+  );
+});
 
 const runMint = <Value>(
   env: AppStoreEnv,
   effect: Effect.Effect<Value, never, GithubOpContext>,
-): Promise<Value> =>
-  runner(Layer.mergeAll(logger, fetchHttpClient, gitHubAppCredentials(env)))(effect);
+): Effect.Effect<Value> =>
+  Effect.promise(() =>
+    runner(Layer.mergeAll(logger, fetchHttpClient, gitHubAppCredentials(env)))(effect),
+  );
 
 /** @hime5 repositories.github-token.exposure-repository */
 const EXPOSURE_REPOSITORY = "masseater.dev";
@@ -107,24 +108,25 @@ const DISPATCH_GRANT: GitHubGrant = {
   repositories: [EXPOSURE_REPOSITORY],
 };
 
-const dispatchAs = (token: string): Effect.Effect<void, never, GithubOpContext> =>
-  Effect.gen(function* dispatchTask() {
-    const now = yield* DateTime.now;
-    const credentials = installationCredentials({ token, issuedAt: DateTime.toEpochMillis(now) });
-    const request = {
-      owner: OWNER,
-      repo: EXPOSURE_REPOSITORY,
-      workflow_id: "task.yml",
-      ref: "main",
-      inputs: { task: "exposure", credentials: "exposure" },
-      return_run_details: true,
-    };
-    yield* createWorkflowDispatch(request).pipe(
-      Effect.provideService(Credentials, credentials),
-      Effect.orDie,
-    );
-    yield* Effect.logInfo("exposure.dispatched");
-  });
+const dispatchAs = Effect.fn(function* dispatchAs(
+  token: string,
+): Effect.fn.Return<void, never, GithubOpContext> {
+  const now = yield* DateTime.now;
+  const credentials = installationCredentials({ token, issuedAt: DateTime.toEpochMillis(now) });
+  const request = {
+    owner: OWNER,
+    repo: EXPOSURE_REPOSITORY,
+    workflow_id: "task.yml",
+    ref: "main",
+    inputs: { task: "exposure", credentials: "exposure" },
+    return_run_details: true,
+  };
+  yield* createWorkflowDispatch(request).pipe(
+    Effect.provideService(Credentials, credentials),
+    Effect.orDie,
+  );
+  yield* Effect.logInfo("exposure.dispatched");
+});
 
 const dispatch = (env: GitHubAppEnv): Effect.Effect<void, never, GithubOpContext> =>
   mint({ env, grant: DISPATCH_GRANT }).pipe(
@@ -137,9 +139,10 @@ const dispatch = (env: GitHubAppEnv): Effect.Effect<void, never, GithubOpContext
     Effect.catchCause((cause) => Effect.logError("exposure.dispatch_failed", cause)),
   );
 
-export const dispatchExposure = (env: GitHubAppEnv): Promise<void> => runMint(env, dispatch(env));
+export const dispatchExposure = (env: GitHubAppEnv): Effect.Effect<void> =>
+  runMint(env, dispatch(env));
 
-export const mintGitHubToken = (input: MintInput): Promise<Option.Option<string>> =>
+export const mintGitHubToken = (input: MintInput): Effect.Effect<Option.Option<string>> =>
   runMint(input.env, mint(input).pipe(Effect.orDie));
 
 /** @hime5 repositories.github-token.source-input */
@@ -153,12 +156,12 @@ const isSource = ({
     Effect.flatMap(
       Option.match({
         onNone: () => Effect.succeed(false),
-        onSome: (token) => Effect.promise(() => isSourceRepository({ token, repository })),
+        onSome: (token) => isSourceRepository({ token, repository }),
       }),
     ),
   );
 
-export const ownsSource = (input: SourceInput): Promise<boolean> =>
+export const ownsSource = (input: SourceInput): Effect.Effect<boolean> =>
   runMint(input.env, isSource(input).pipe(Effect.orDie));
 
 /** @hime5 repositories.github-token.bad-gateway */
@@ -179,44 +182,43 @@ const sloppediaToken = (env: GitHubAppEnv): Effect.Effect<Response, never, Githu
     ),
   );
 
-export const sloppediaResponse = (env: GitHubAppEnv): Promise<Response> =>
+export const sloppediaResponse = (env: GitHubAppEnv): Effect.Effect<Response> =>
   runMint(env, sloppediaToken(env));
 
 /** @hime5 repositories.github-token.not-installed */
 const NOT_INSTALLED = "the GitHub App is not set up or not installed on the owner's account";
 
-const agentToken = (
+const agentToken = Effect.fn(function* agentToken(
   env: AppStoreEnv,
   { repository, mode }: AgentTokenRequest,
-): Effect.Effect<
+): Effect.fn.Return<
   AgentToken,
   GitHubAppFailed | CreateInstallationAccessTokenError,
   GithubOpContext
-> =>
-  Effect.gen(function* mintAgent() {
-    const installation = yield* installationOf(env);
-    if (Option.isNone(installation)) {
-      return failedToken(NOT_INSTALLED);
-    }
-    const ungranted = ungrantedToken(AGENT_PERMISSIONS[mode], installation.value.permissions);
-    if (Option.isSome(ungranted)) {
-      return ungranted.value;
-    }
-    const minted = yield* createInstallationAccessToken({
-      installation_id: installation.value.id,
-      permissions: { ...AGENT_PERMISSIONS[mode] },
-      repositories: [repository],
-    });
-    yield* Effect.logInfo("github_app.agent_token_minted");
-    const issued: AgentToken = {
-      status: "ok",
-      repository,
-      mode,
-      token: plainSecret(minted.token),
-      expiresAt: minted.expires_at,
-    };
-    return issued;
+> {
+  const installation = yield* installationOf(env);
+  if (Option.isNone(installation)) {
+    return failedToken(NOT_INSTALLED);
+  }
+  const ungranted = ungrantedToken(AGENT_PERMISSIONS[mode], installation.value.permissions);
+  if (Option.isSome(ungranted)) {
+    return ungranted.value;
+  }
+  const minted = yield* createInstallationAccessToken({
+    installation_id: installation.value.id,
+    permissions: { ...AGENT_PERMISSIONS[mode] },
+    repositories: [repository],
   });
+  yield* Effect.logInfo("github_app.agent_token_minted");
+  const issued: AgentToken = {
+    status: "ok",
+    repository,
+    mode,
+    token: plainSecret(minted.token),
+    expiresAt: minted.expires_at,
+  };
+  return issued;
+});
 
 const refused = (
   failure: GitHubAppFailed | CreateInstallationAccessTokenError,
@@ -237,7 +239,7 @@ const agentTokenFor = (
 export const mintAgentToken = ({
   env,
   request,
-}: Readonly<{ env: AppStoreEnv; request: unknown }>): Promise<AgentToken> =>
+}: Readonly<{ env: AppStoreEnv; request: unknown }>): Effect.Effect<AgentToken> =>
   runMint(
     env,
     Schema.decodeUnknownEffect(AgentRequest)(request).pipe(

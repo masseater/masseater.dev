@@ -1,6 +1,7 @@
+import { MARKDOWN_EXTENSION } from "@r_masseater/glossary";
+import { isIsoDate } from "@r_masseater/quinvaro";
 import {
   Array as Arr,
-  DateTime,
   Effect,
   Option,
   Order,
@@ -9,9 +10,6 @@ import {
   String as Str,
   pipe,
 } from "effect";
-
-const isIsoDate = (value: string): boolean =>
-  Option.exists(DateTime.make(value), (dateTime) => DateTime.formatIsoDateUtc(dateTime) === value);
 
 /** @hime5 sloppedia.article.date-string-schema */
 const DateString = Schema.String.check(
@@ -69,8 +67,8 @@ const withoutMarkdownExtension = (name: string): string => {
   if (Str.endsWith(".mdx")(name)) {
     return Str.takeLeft(name.length - ".mdx".length)(name);
   }
-  if (Str.endsWith(".md")(name)) {
-    return Str.takeLeft(name.length - ".md".length)(name);
+  if (Str.endsWith(MARKDOWN_EXTENSION)(name)) {
+    return Str.takeLeft(name.length - MARKDOWN_EXTENSION.length)(name);
   }
   return name;
 };

@@ -7,22 +7,19 @@ import {
   CommandForm,
   ConfirmDialog,
   Heading,
-  Input,
   Split,
   Stack,
   Surface,
   Text,
-  TextArea,
-  tones,
 } from "@r_masseater/plover/ui";
-import { Array as Arr, Option, Record as Rec, pipe } from "effect";
+import { Array as Arr, Option, pipe } from "effect";
 import type { Router, View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
 import { messages } from "#/config/index.ts";
-import { shownTime } from "#/model/index.ts";
+import { shownTime } from "#/show-time/index.ts";
 import { RowList, Section, TagList } from "#/ui/index.ts";
-import { ChangeMemo, RetractMemo, RetractedNote } from "#/watashi/index.ts";
+import { ChangeMemo, RestoreMemo, RetractMemo, RetractedNote } from "#/watashi/index.ts";
 import type { MemoValue, RevisionValue } from "#/watashi/index.ts";
 
 import { MemoMessage } from "./memo-message.ts";
@@ -30,33 +27,33 @@ import type { MemoMessageValue } from "./memo-message.ts";
 
 type LocalizedText = ReturnType<typeof verbatim>;
 
-const FailedNote = (
-  html: Html.H<MemoMessageValue>,
-  failure: Option.Option<string>,
-): ReturnType<Html.H<MemoMessageValue>["p"]["attr"]> | null =>
-  pipe(
-    failure,
-    Option.map((text) =>
-      Text(html.p, { size: "sm", tone: tones().destructive })
-        .attr("role", "alert")
-        .children(verbatim(text)),
-    ),
-    Option.getOrNull,
-  );
-
 /** @hime5 portal.memo.memo-article.editing */
-export type Editing = Readonly<{
-  failure: Option.Option<string>;
-  description: Option.Option<string>;
-  content: Option.Option<string>;
-  reason: string;
-  retracting: Option.Option<string>;
-}>;
-
-const fieldOf = (fields: Readonly<Record<string, string>>, name: string): string =>
-  Option.getOrElse(Rec.get(fields, name), () => "");
+export type Editing = Readonly<{ retracting: Option.Option<string> }>;
 
 const Editor = ({
+  html,
+  memo,
+}: Readonly<{ html: Html.H<MemoMessageValue>; memo: MemoValue }>): View.Content<
+  MemoMessageValue,
+  Router.Router | Router.Retry
+> =>
+  CommandForm(html, {
+    command: ChangeMemo,
+    key: memo.content,
+    given: { project: memo.project, name: memo.name },
+    fields: {
+      description: {
+        label: messages.text("memoArticleDescription"),
+        autocomplete: "off",
+        initial: memo.description,
+      },
+      content: { label: messages.text("memoArticleContent"), initial: memo.content },
+    },
+    submit: messages.text("memoArticleSave"),
+    onSubmit: ({ description, content }) => MemoMessage.SubmittedMemoForm({ description, content }),
+  });
+
+const RetractForm = ({
   html,
   memo,
   editing,
@@ -64,63 +61,14 @@ const Editor = ({
   html: Html.H<MemoMessageValue>;
   memo: MemoValue;
   editing: Editing;
-}>): View.Content<MemoMessageValue, Router.Router | Router.Retry> => {
-  const content = TextArea(html, {
-    label: messages.text("memoArticleContent"),
-    name: "content",
-    value: Option.getOrElse(editing.content, () => memo.content),
-    required: true,
-    onUpdate: (value) => MemoMessage.EditedContent({ value }),
-  });
-  return CommandForm(html, {
-    command: ChangeMemo,
-    key: memo.content,
-    submit: messages.text("memoArticleSave"),
-    dirty: Option.isSome(editing.description) || Option.isSome(editing.content),
-    onSubmit: (fields) =>
-      MemoMessage.SubmittedMemoForm({
-        description: fieldOf(fields, "description"),
-        content: fieldOf(fields, "content"),
-      }),
-    children: [
-      Input(html, {
-        label: messages.text("memoArticleDescription"),
-        autocomplete: "off",
-        name: "description",
-        value: Option.getOrElse(editing.description, () => memo.description),
-        required: true,
-        onUpdate: (value) => MemoMessage.EditedDescription({ value }),
-      }),
-      Text(content, { mono: true, size: "sm" }),
-      FailedNote(html, editing.failure),
-    ],
-  });
-};
-
-const reasonInput = (
-  html: Html.H<MemoMessageValue>,
-  reason: string,
-): Html.H<MemoMessageValue>["input"] =>
-  Input(html, {
-    label: messages.text("memoArticleReason"),
-    autocomplete: "off",
-    name: "reason",
-    value: reason,
-    required: true,
-    onUpdate: (value) => MemoMessage.EditedReason({ value }),
-  });
-
-const RetractForm = (
-  html: Html.H<MemoMessageValue>,
-  editing: Editing,
-): View.Content<MemoMessageValue, Router.Router | Router.Retry> =>
+}>): View.Content<MemoMessageValue, Router.Router | Router.Retry> =>
   Stack(html.div, { gap: "sm" }).children(
     CommandForm(html, {
       command: RetractMemo,
+      given: { project: memo.project, name: memo.name },
+      fields: { reason: { label: messages.text("memoArticleReason"), autocomplete: "off" } },
       submit: messages.text("memoArticleRetract"),
-      dirty: false,
-      onSubmit: (fields) => MemoMessage.SubmittedRetractForm({ reason: fieldOf(fields, "reason") }),
-      children: [reasonInput(html, editing.reason)],
+      onSubmit: ({ reason }) => MemoMessage.SubmittedRetractForm({ reason }),
     }),
     ConfirmDialog(html, {
       open: Option.isSome(editing.retracting),
@@ -143,7 +91,7 @@ const Retract = ({
 }>): View.Content<MemoMessageValue, Router.Router | Router.Retry> | null =>
   pipe(
     Option.liftPredicate(html, () => Option.isNone(Option.fromUndefinedOr(memo.retracted))),
-    Option.map((shown) => RetractForm(shown, editing)),
+    Option.map((shown) => RetractForm({ html: shown, memo, editing })),
     Option.getOrNull,
   );
 
@@ -169,7 +117,7 @@ const RevisionRow = ({
     variant: "outline",
     size: "sm",
     onPress: MemoMessage.ClickedRestore({ rev: revision.rev }),
-    props: { disabled: html.isRunning(ChangeMemo) },
+    props: { disabled: html.isRunning(RestoreMemo) },
   }).children(messages.text("memoArticleRestore"));
   return Stack(html.li.key(String(revision.rev)), { gap: "xs" }).children(
     Text(html.p, { size: "xs", quiet: true }).children(leadOf(revision)),
@@ -229,7 +177,7 @@ export const MemoArticle = ({
   return Split(html.div, { gap: "lg", side: "end", width: "md" }).children(
     Stack(Surface(html.article, { padding: "lg" }), { gap: "lg" }).children(
       MemoHeader({ html, memo }),
-      Editor({ html, memo, editing }),
+      Editor({ html, memo }),
       Retract({ html, memo, editing }),
     ),
     Section({

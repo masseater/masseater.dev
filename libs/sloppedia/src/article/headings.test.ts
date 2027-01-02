@@ -19,7 +19,7 @@ describe("headingsOf", () => {
     ]);
   });
 
-  test("目次の形でなければ空にする", () => {
-    expect(headingsOf("not a toc")).toStrictEqual([]);
+  test("目次に節が無ければ空にする", () => {
+    expect(headingsOf([])).toStrictEqual([]);
   });
 });

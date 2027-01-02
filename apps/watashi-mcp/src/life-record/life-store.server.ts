@@ -8,7 +8,7 @@ import { anyTermMatches, firstRow, query } from "#/db/index.server.ts";
 import { lifeRecord, NOT_RETRACTED } from "#/db/index.ts";
 import type { LifeRecordName, LifeRow, StorageFailed } from "#/db/index.ts";
 
-import { NONE, refOf } from "./life-record.ts";
+import { NO_TEXT, refOf } from "./life-record.ts";
 import type { Body } from "./life-record.ts";
 
 /** @hime5 watashi-mcp.life-record.life-store.life-entry */
@@ -38,8 +38,14 @@ type Wanted = Omit<RecordScan, "limit"> & Readonly<{ label: Option.Option<string
 /** @hime5 watashi-mcp.life-record.life-store.page */
 type Page = Readonly<{ wanted: Wanted; limit: number; offset: number }>;
 
+/** @hime5 watashi-mcp.life-record.life-store.scan-notice */
+type ScanNotice = Readonly<{ type: string; note: string }>;
+
+/** @hime5 watashi-mcp.life-record.life-store.limited */
+export type Limited = Readonly<{ notices?: readonly ScanNotice[] }>;
+
 /** @hime5 watashi-mcp.life-record.life-store.capped-scan */
-export type CappedScan = Readonly<{ entries: readonly LifeEntry[]; limited: Body }>;
+export type CappedScan = Readonly<{ entries: readonly LifeEntry[]; limited: Limited }>;
 
 /** @hime5 watashi-mcp.life-record.life-store.id-key */
 export type IdKey = Readonly<{ record: LifeRecordName; id: number }>;
@@ -69,11 +75,11 @@ const entriesOf = (rows: readonly LifeRow[]): Effect.Effect<readonly LifeEntry[]
 /** @hime5 watashi-mcp.life-store.server.not-retracted */
 const notRetracted = eq(lifeRecord.retractedAt, NOT_RETRACTED);
 
-const endsAfter = (from: string): SQL | undefined =>
-  or(eq(lifeRecord.dayEnd, NONE), gte(lifeRecord.dayEnd, from));
+const endsAfter = (from: string): Option.Option<SQL> =>
+  Option.fromUndefinedOr(or(eq(lifeRecord.dayEnd, NO_TEXT), gte(lifeRecord.dayEnd, from)));
 
-const startsBefore = (to: string): SQL | undefined =>
-  or(eq(lifeRecord.dayStart, NONE), lte(lifeRecord.dayStart, to));
+const startsBefore = (to: string): Option.Option<SQL> =>
+  Option.fromUndefinedOr(or(eq(lifeRecord.dayStart, NO_TEXT), lte(lifeRecord.dayStart, to)));
 
 const termCondition = (terms: readonly string[]): Option.Option<SQL> =>
   anyTermMatches((pattern) => [like(lifeRecord.searchKey, pattern)])(terms);
@@ -87,8 +93,8 @@ const conditionsOf = ({
 }: Wanted): readonly (SQL | undefined)[] => [
   notRetracted,
   inArray(lifeRecord.record, [...records]),
-  ...pipe(from, Option.map(endsAfter), Option.toArray),
-  ...pipe(to, Option.map(startsBefore), Option.toArray),
+  ...pipe(from, Option.flatMap(endsAfter), Option.toArray),
+  ...pipe(to, Option.flatMap(startsBefore), Option.toArray),
   ...Option.toArray(termCondition(terms)),
   ...pipe(
     label,
@@ -146,7 +152,7 @@ export const scanRecords = (
     offset: NO_OFFSET,
   }).pipe(Effect.flatMap(entriesOf));
 
-const limitedOf = (limit: number, found: number): Body => {
+const limitedOf = (limit: number, found: number): Limited => {
   if (found > limit) {
     return {
       notices: [
@@ -185,7 +191,7 @@ export const findRecord = ({
 
 const spanConditions = ({ about, startedBy }: OpenSpan): readonly (SQL | undefined)[] => [
   eq(lifeRecord.about, about),
-  eq(lifeRecord.dayEnd, NONE),
+  eq(lifeRecord.dayEnd, NO_TEXT),
   lte(lifeRecord.dayStart, startedBy),
 ];
 

@@ -113,19 +113,21 @@ const rotate = ({
     ),
   );
 
-const tokenFor = ({ env, site }: SiteContext): Effect.Effect<SiteToken, AccessOAuthFailed> =>
-  Effect.gen(function* token() {
-    const current = yield* readGrant({ env, site });
-    if (Option.isNone(current)) {
-      return loginNeeded(site);
-    }
-    const now = yield* Clock.currentTimeMillis;
-    const { stored, grant } = current.value;
-    if (grant.expiresAt - now > REFRESH_MARGIN_MS) {
-      return issued(site, grant);
-    }
-    return yield* rotate({ env, site, stored, grant });
-  });
+const tokenFor = Effect.fn(function* tokenFor({
+  env,
+  site,
+}: SiteContext): Effect.fn.Return<SiteToken, AccessOAuthFailed> {
+  const current = yield* readGrant({ env, site });
+  if (Option.isNone(current)) {
+    return loginNeeded(site);
+  }
+  const now = yield* Clock.currentTimeMillis;
+  const { stored, grant } = current.value;
+  if (grant.expiresAt - now > REFRESH_MARGIN_MS) {
+    return issued(site, grant);
+  }
+  return yield* rotate({ env, site, stored, grant });
+});
 
 export class AccessOAuth extends WorkerEntrypoint<AppStoreEnv> implements AccessOAuthRpc {
   public token(site: OAuthTargetId): Promise<SiteToken> {

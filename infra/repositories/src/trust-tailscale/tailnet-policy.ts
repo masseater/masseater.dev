@@ -1,6 +1,6 @@
 import { Array as Arr, Equal, Option, Record, Schema, pipe } from "effect";
-import { applyEdits, modify, parse } from "jsonc-parser";
-import type { FormattingOptions } from "jsonc-parser";
+import { applyEdits, findNodeAtLocation, getNodeValue, modify, parseTree } from "jsonc-parser";
+import type { FormattingOptions, JSONPath } from "jsonc-parser";
 
 /** @hime5 repositories.tailnet-policy.grant */
 export type Grant = Readonly<{
@@ -16,12 +16,6 @@ export type PolicyEntries = Readonly<{
   tagOwners: Readonly<Record<string, readonly string[]>>;
   grants: readonly Grant[];
 }>;
-
-/** @hime5 repositories.tailnet-policy.parsed-policy */
-const ParsedPolicy = Schema.Struct({
-  tagOwners: Schema.optional(Schema.Record(Schema.String, Schema.Unknown)),
-  grants: Schema.Unknown.pipe(Schema.Array, Schema.optional),
-});
 
 /** @hime5 repositories.tailnet-policy.parsed-grant */
 const ParsedGrant = Schema.Struct({
@@ -39,19 +33,20 @@ const FORMATTING: FormattingOptions = { insertSpaces: true, tabSize: 2, eol: "\n
 /** @hime5 repositories.tailnet-policy.parse-options */
 const PARSE_OPTIONS = { allowTrailingComma: true, disallowComments: false };
 
-const decodePolicy = Schema.decodeUnknownOption(ParsedPolicy);
+const isList = Schema.is(Schema.Array(Schema.Unknown));
 
-const parsed = (body: string): typeof ParsedPolicy.Type =>
-  Option.getOrElse(decodePolicy(parse(body, [], PARSE_OPTIONS)), () => ({}));
-
-const tagOwnerOf = (body: string, tag: string): Option.Option<unknown> =>
+const valueAt = (body: string, path: JSONPath): Option.Option<unknown> =>
   pipe(
-    Option.fromNullishOr(parsed(body).tagOwners),
-    Option.flatMap((owners) => Record.get(owners, tag)),
+    Option.fromNullishOr(parseTree(body, [], PARSE_OPTIONS)),
+    Option.flatMap((root) => Option.fromNullishOr(findNodeAtLocation(root, path))),
+    Option.map(getNodeValue),
   );
 
+const tagOwnerOf = (body: string, tag: string): Option.Option<unknown> =>
+  valueAt(body, ["tagOwners", tag]);
+
 const grantsOf = (body: string): Option.Option<readonly unknown[]> =>
-  Option.fromNullishOr(parsed(body).grants);
+  pipe(valueAt(body, ["grants"]), Option.filter(isList));
 
 const decodeGrant = Schema.decodeUnknownOption(ParsedGrant);
 
@@ -88,6 +83,12 @@ const withTagOwners =
       return edited({ path: ["tagOwners", tag], value: owners })(current);
     });
 
+const eachGrant =
+  (edit: (grant: Grant) => (body: string) => string) =>
+  ({ grants }: PolicyEntries) =>
+  (body: string): string =>
+    Arr.reduce(grants, body, (current, grant) => edit(grant)(current));
+
 const withGrant =
   (grant: Grant) =>
   (current: string): string =>
@@ -106,10 +107,7 @@ const withGrant =
       },
     });
 
-const withGrants =
-  (entries: PolicyEntries) =>
-  (body: string): string =>
-    Arr.reduce(entries.grants, body, (current, grant) => withGrant(grant)(current));
+const withGrants = eachGrant(withGrant);
 
 export const ensureEntries =
   (entries: PolicyEntries) =>
@@ -128,10 +126,7 @@ const withoutGrant =
       }),
     );
 
-const withoutGrants =
-  (entries: PolicyEntries) =>
-  (body: string): string =>
-    Arr.reduce(entries.grants, body, (current, grant) => withoutGrant(grant)(current));
+const withoutGrants = eachGrant(withoutGrant);
 
 const withoutTagOwners =
   (entries: PolicyEntries) =>

@@ -21,21 +21,23 @@ const MemoryImport = Schema.fromJsonString(
 /** @hime5 watashi-mcp.manage-memory.memory-api.imported */
 type Imported = Readonly<{ written: readonly string[]; failure: Option.Option<StoreFailure> }>;
 
-const writeEach =
-  (principal: Principal) =>
-  (memos: readonly MemoryWriteValue[]): Effect.Effect<Imported, never, Database> =>
-    Effect.gen(function* writeMemos() {
-      const write = writeMemory({ actor: `api:${principal.via}` });
-      const written: string[] = [];
-      for (const memo of memos) {
-        const result = yield* Effect.result(write(memo));
-        if (Result.isFailure(result)) {
-          return { written, failure: Option.some(result.failure) };
-        }
-        written.push(...result.success.written);
+const writeEach = (
+  principal: Principal,
+): ((memos: readonly MemoryWriteValue[]) => Effect.Effect<Imported, never, Database>) =>
+  Effect.fn(function* writeMemos(
+    memos: readonly MemoryWriteValue[],
+  ): Effect.fn.Return<Imported, never, Database> {
+    const write = writeMemory({ actor: `api:${principal.via}` });
+    const written: string[] = [];
+    for (const memo of memos) {
+      const result = yield* Effect.result(write(memo));
+      if (Result.isFailure(result)) {
+        return { written, failure: Option.some(result.failure) };
       }
-      return { written, failure: Option.none() };
-    });
+      written.push(...result.success.written);
+    }
+    return { written, failure: Option.none() };
+  });
 
 const responseOf = ({ written, failure }: Imported): Response =>
   Option.match(failure, {

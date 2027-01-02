@@ -18,7 +18,7 @@ const memorySource = (row: Memory): readonly BatchSource[] => [
   {
     source: {
       ref: `memory:${row.id}`,
-      origin: "memory",
+      origin: TRAIT_STORE.memory,
       at: row.updatedAt,
       scope: row.project,
       text: `[${row.project}] ${row.name}: ${row.description}\n\n${row.content}`,
@@ -31,7 +31,7 @@ const lifeSource = (row: LifeRow): readonly BatchSource[] => [
   {
     source: {
       ref: `${row.record}:${row.id}`,
-      origin: "life",
+      origin: TRAIT_STORE.life,
       at: row.updatedAt,
       scope: GLOBAL,
       text: row.searchText,

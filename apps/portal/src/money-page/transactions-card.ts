@@ -12,6 +12,7 @@ import {
   TableCell,
   TableRow,
   Text,
+  hrefOf,
 } from "@r_masseater/plover/ui";
 import type { Mark } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Struct, pipe } from "effect";
@@ -78,11 +79,10 @@ const CategoryCell = <Msg>({
   return TableCell(html).children(html.p.children(category), Subline(html, transaction.label));
 };
 
-const amountTone = (amount: number): RegisteredTone | undefined =>
+const amountTone = (amount: number): Option.Option<RegisteredTone> =>
   pipe(
     Option.liftPredicate(amount, (value) => value > INCOME),
     Option.as<RegisteredTone>("income"),
-    Option.getOrUndefined,
   );
 
 const categoryChoices = (settings: SettingsValue): readonly Choice[] =>
@@ -110,6 +110,7 @@ const TransactionRow = <Msg>({
   transaction: TransactionValue;
 }>): ReturnType<Html.H<Msg>["tr"]["attr"]> => {
   const description = verbatim(transaction.description);
+  const tone = Option.getOrUndefined(amountTone(transaction.amount));
   return TableRow(html)
     .key(String(transaction.id))
     .children(
@@ -122,7 +123,7 @@ const TransactionRow = <Msg>({
       TableCell(html).children(labels.account(transaction.accountId)),
       Text(TableCell(html, { numeric: true }), {
         bold: true,
-        tone: amountTone(transaction.amount),
+        tone,
       }).children(signedYen(transaction.amount)),
     );
 };
@@ -169,7 +170,7 @@ const PagerLink = <Msg>({
 }: Readonly<{ html: Html.H<Msg>; label: string; search: MoneySearchValue }>): ReturnType<
   Html.H<Msg>["a"]["attr"]
 > =>
-  ButtonLink(html, { href: AppRoute.print(AppRoute.Money({ search })), variant: "outline" })
+  ButtonLink(html, { href: hrefOf(AppRoute, AppRoute.Money({ search })), variant: "outline" })
     .key(label)
     .children(label);
 

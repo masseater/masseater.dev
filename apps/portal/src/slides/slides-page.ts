@@ -1,13 +1,13 @@
 import { shownList, verbatim } from "@r_masseater/plover";
-import { Cluster, Link, Stack, Text, tones } from "@r_masseater/plover/ui";
-import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
+import { Cluster, Link, Stack, Text, tones, hrefOf } from "@r_masseater/plover/ui";
+import { Array as Arr, Option, Schema, pipe } from "effect";
 import { Html } from "effect/ui/html";
 
 import { messages } from "#/config/index.ts";
-import { dayOf } from "#/model/index.ts";
-import { AppRoute } from "#/routes/index.ts";
+import { AppRoute, keywordArgs, keywordOf } from "#/routes/index.ts";
+import { dayOf } from "#/show-time/index.ts";
 import {
-  HitRow,
+  HitList,
   ReadDecks,
   SearchSlides,
   deckUrl,
@@ -15,7 +15,7 @@ import {
   tagsOf,
   withTag,
 } from "#/slide/index.ts";
-import type { DeckValue, HitValue } from "#/slide/index.ts";
+import type { DeckValue } from "#/slide/index.ts";
 import {
   Card,
   Chip,
@@ -33,21 +33,8 @@ const ACTION = AppRoute.print(AppRoute.Slides({ search: {} }));
 /** @hime5 portal.slides-page.no-args */
 const NO_ARGS = {} as const;
 
-const keywordOf = (keyword: string | undefined): Option.Option<string> =>
-  pipe(Option.fromUndefinedOr(keyword), Option.filter(Str.isNonEmpty));
-
-const decksArgs = (keyword: string | undefined): typeof NO_ARGS | undefined =>
-  pipe(
-    Option.liftPredicate(NO_ARGS, () => Option.isNone(keywordOf(keyword))),
-    Option.getOrUndefined,
-  );
-
-const hitsArgs = (keyword: string | undefined): Readonly<{ keyword: string }> | undefined =>
-  pipe(
-    keywordOf(keyword),
-    Option.map((found) => ({ keyword: found })),
-    Option.getOrUndefined,
-  );
+const decksArgs = (keyword: string | undefined): Option.Option<typeof NO_ARGS> =>
+  Option.liftPredicate(NO_ARGS, () => Option.isNone(keywordOf(keyword)));
 
 const TagChip = <Msg>({
   html,
@@ -60,7 +47,7 @@ const TagChip = <Msg>({
   search: Readonly<{ tag?: string }>;
   current: boolean;
 }>): ReturnType<Html.H<Msg>["li"]["attr"]> => {
-  const href = AppRoute.print(AppRoute.Slides({ search }));
+  const href = hrefOf(AppRoute, AppRoute.Slides({ search }));
   return html.li.key(label).children(Chip({ html, href, current }).children(label));
 };
 
@@ -84,10 +71,10 @@ const DeckLinks = <Msg>({
   html,
   deck,
 }: Readonly<{ html: Html.H<Msg>; deck: DeckValue }>): ReturnType<Html.H<Msg>["div"]["attr"]> => {
-  const title = Text(Link(html, { href: deckUrl(deck.file), quiet: true }), {
+  const title = Text(Link(html, { href: deckUrl(deck.file), external: true, quiet: true }), {
     bold: true,
   }).children(verbatim(deck.title));
-  const pdf = Text(Link(html, { href: pdfUrl(deck.file), tone: tones().primary }), {
+  const pdf = Text(Link(html, { href: pdfUrl(deck.file), external: true, tone: tones().primary }), {
     size: "xs",
   }).children(messages.text("slidesPagePdf"));
   return Cluster(html.div, { gap: "md", align: "baseline", justify: "between" }).children(
@@ -135,19 +122,6 @@ const DeckList = <Msg>({
   );
 };
 
-const HitList = <Msg>({
-  html,
-  hits,
-}: Readonly<{ html: Html.H<Msg>; hits: readonly HitValue[] }>): ReturnType<
-  Html.H<Msg>["ul"]["attr"]
-> =>
-  RowList({ html, label: messages.text("slidesPageHits") }).children(
-    pipe(
-      hits,
-      Arr.map((hit) => HitRow({ html, hit })),
-    ),
-  );
-
 /** @stability experimental */
 export const SlidesPage = Html.component({
   name: "SlidesPage",
@@ -155,13 +129,13 @@ export const SlidesPage = Html.component({
   model: Schema.Struct({}),
   message: Schema.Never,
   queries: {
-    decks: {
-      query: ReadDecks,
-      args: ({ props }) => decksArgs(props.route.search.keyword),
-    },
     hits: {
       query: SearchSlides,
-      args: ({ props }) => hitsArgs(props.route.search.keyword),
+      args: ({ props }) => Option.getOrUndefined(keywordArgs(props.route.search.keyword)),
+    },
+    decks: {
+      query: ReadDecks,
+      args: ({ props }) => Option.getOrUndefined(decksArgs(props.route.search.keyword)),
     },
   },
 }).make({
@@ -186,7 +160,7 @@ export const SlidesPage = Html.component({
         onSome: () =>
           shownList(html, html.queries.hits, {
             empty: messages.text("slidesPageNoHits"),
-            ready: (hits) => HitList({ html, hits }),
+            ready: (hits) => HitList({ html, hits, label: messages.text("slidesPageHits") }),
           }),
       }),
     );
