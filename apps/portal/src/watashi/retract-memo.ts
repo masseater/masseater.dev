@@ -1,6 +1,7 @@
-import { ownerAccess, commandService, confirmationSchema } from "@r_masseater/plover";
+import { commandService, confirmationSchema, ownerAccess, verbatim } from "@r_masseater/plover";
 
 import { PortalFailed } from "#/api/index.ts";
+import { messages } from "#/config/index.ts";
 import { MemoRetract, Written } from "#/watashi/memo-input.ts";
 
 import { ReadMemoProjects } from "./read-memo-projects.ts";
@@ -12,8 +13,10 @@ import { ReadWeeks } from "./read-weeks.ts";
 export class RetractMemo extends commandService<RetractMemo>()({
   access: ownerAccess(),
   impact: "destructive",
-  args: { retract: MemoRetract, confirmation: confirmationSchema() },
+  args: { ...MemoRetract.fields, confirmation: confirmationSchema() },
   success: Written,
   error: PortalFailed,
   invalidates: () => [ReadMemo, ReadMemos, ReadMemoProjects, ReadWeeks],
+  optimistic: false,
+  notice: { success: () => messages.text("memoRetracted"), failure: ({ text }) => verbatim(text) },
 }) {}

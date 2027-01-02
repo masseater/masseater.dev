@@ -1,3 +1,5 @@
+/// <reference path="../../node_modules/.plover/site-config.d.ts" />
+
 import type {
   ReadCredentialsLive as server0,
   ReadAgentTokenLive as server1,
@@ -10,6 +12,7 @@ import type {
 } from "#/money/money.server.ts";
 import type { ReadMoney as service2 } from "#/money/read-money.ts";
 import type { ReadTransactions as service3 } from "#/money/read-transactions.ts";
+import type { AppRoute as routes } from "#/routes/index.ts";
 import type { ReadDecks as service4 } from "#/slide/read-decks.ts";
 import type { SearchSlides as service5 } from "#/slide/search-slides.ts";
 import type {
@@ -37,16 +40,17 @@ import type {
   ReadTimelineLive as server11,
   ReadRecordsLive as server12,
 } from "#/watashi/records.server.ts";
-import type { RetractMemoLive as server13 } from "#/watashi/retract-memo.server.ts";
-import type { RetractMemo as service16 } from "#/watashi/retract-memo.ts";
+import type { RestoreMemoLive as server13 } from "#/watashi/restore-memo.server.ts";
+import type { RestoreMemo as service16 } from "#/watashi/restore-memo.ts";
+import type { RetractMemoLive as server14 } from "#/watashi/retract-memo.server.ts";
+import type { RetractMemo as service17 } from "#/watashi/retract-memo.ts";
 import type {
-  ReadProfileLive as server14,
-  ReadSessionsLive as server15,
-  ReadConversationLive as server16,
+  ReadProfileLive as server15,
+  ReadSessionsLive as server16,
+  ReadConversationLive as server17,
 } from "#/watashi/sessions.server.ts";
 
 import type { app } from "#/app.ts";
-import type { theme } from "#/theme.ts";
 
 /** @stability experimental */
 export type { Register } from "@r_masseater/plover/register";
@@ -70,7 +74,8 @@ declare module "@r_masseater/plover/register" {
       | typeof service13
       | typeof service14
       | typeof service15
-      | typeof service16;
+      | typeof service16
+      | typeof service17;
     readonly server:
       | typeof server0
       | typeof server1
@@ -88,8 +93,9 @@ declare module "@r_masseater/plover/register" {
       | typeof server13
       | typeof server14
       | typeof server15
-      | typeof server16;
-    readonly theme: typeof theme;
+      | typeof server16
+      | typeof server17;
+    readonly routes: typeof routes;
   }
 }
 

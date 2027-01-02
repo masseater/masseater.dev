@@ -1,4 +1,4 @@
-import { Cluster, Icon, Link, Text } from "@r_masseater/plover/ui";
+import { Cluster, Icon, Link, Text, hrefOf } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -26,7 +26,7 @@ const crumbText = <Msg>({
         .attr("aria-current", currentOf(last))
         .children(crumb.label),
     onSome: (route) =>
-      Text(Link(html, { href: AppRoute.print(route), quiet: true }), {
+      Text(Link(html, { href: hrefOf(AppRoute, route), quiet: true }), {
         quiet: true,
         truncate: true,
       }).children(crumb.label),

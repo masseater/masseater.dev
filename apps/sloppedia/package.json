@@ -7,6 +7,9 @@
   "imports": {
     "#/*": "./src/*"
   },
+  "scripts": {
+    "prepare": "vp test list --filesOnly"
+  },
   "dependencies": {
     "@r_masseater/entry-markdown": "catalog:",
     "@r_masseater/plover": "catalog:",
@@ -28,7 +31,6 @@
     "@types/mdast": "catalog:",
     "alchemy": "catalog:stack",
     "mdast-util-mdx-jsx": "catalog:",
-    "miniflare": "catalog:",
     "playwright-core": "catalog:",
     "remark-parse": "catalog:",
     "satori": "catalog:",

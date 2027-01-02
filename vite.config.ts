@@ -5,10 +5,6 @@ export default defineConfig(
   withOtelEnv({
     msch: {
       usage: { endpoint: "https://telemetry.masseater.dev" },
-      devDependencies: {
-        "lapse() in every Vitest workspace exports spans through the OpenTelemetry Node SDK, an optional peer of workers-otel":
-          { use: ["instrumentation"] },
-      },
     },
     fallow: {
       production: true,

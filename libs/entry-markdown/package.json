@@ -71,7 +71,6 @@
     "@stefanprobst/rehype-extract-toc": "catalog:",
     "alchemy": "catalog:stack",
     "effect": "catalog:stack",
-    "miniflare": "catalog:",
     "playwright-core": "catalog:",
     "publint": "catalog:",
     "rehype-slug": "catalog:",
@@ -87,7 +86,7 @@
   "peerDependencies": {
     "@distilled.cloud/cloudflare": ">=1.0.0-rc.23 <1.0.0-rc.24",
     "@mdx-js/rollup": "^3.1.1",
-    "@r_masseater/plover": "0.12.4",
+    "@r_masseater/plover": "0.16.1",
     "@shikijs/rehype": "^4.6.1",
     "@stefanprobst/rehype-extract-toc": "^3.0.0",
     "effect": "^4.2.1",

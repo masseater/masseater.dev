@@ -1,5 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
-import { Link, Text, tones } from "@r_masseater/plover/ui";
+import { Link, Text, tones, hrefOf } from "@r_masseater/plover/ui";
 import { Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -30,7 +30,7 @@ export const MemoRow = <Msg>({
   memo,
 }: Readonly<{ html: Html.H<Msg>; memo: MemoValue }>): ReturnType<Html.H<Msg>["li"]["attr"]> => {
   const route = AppRoute.Memo({ params: { project: memo.project, name: memo.name } });
-  const link = Link(html, { href: AppRoute.print(route), tone: tones().primary });
+  const link = Link(html, { href: hrefOf(AppRoute, route), tone: tones().primary });
   return Row({
     html,
     lead: verbatim(shownTime(memo.updatedAt)),

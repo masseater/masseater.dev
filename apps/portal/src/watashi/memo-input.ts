@@ -1,33 +1,39 @@
+import { lineSchema, linesSchema } from "@r_masseater/plover";
 import { Schema } from "effect";
 
 /** @hime5 portal.watashi.memo-input.memo-key */
 export const MemoKey = Schema.Struct({ project: Schema.String, name: Schema.String });
 
+/** @hime5 portal.watashi.memo-input.name-length */
+const NAME_LENGTH = 500;
+
+/** @hime5 portal.watashi.memo-input.summary-length */
+const SUMMARY_LENGTH = 10_000;
+
+/** @hime5 portal.watashi.memo-input.content-length */
+const CONTENT_LENGTH = 500_000;
+
+/** @hime5 portal.watashi.memo-input.named */
+const named = {
+  project: lineSchema({ max: NAME_LENGTH }),
+  name: lineSchema({ max: NAME_LENGTH }),
+};
+
 /** @hime5 portal.watashi.memo-input.memo-edit */
-const MemoEdit = Schema.Struct({
-  project: Schema.String,
-  name: Schema.String,
-  description: Schema.NonEmptyString,
-  content: Schema.NonEmptyString,
+export const MemoEdit = Schema.Struct({
+  ...named,
+  description: linesSchema({ max: SUMMARY_LENGTH }),
+  content: linesSchema({ max: CONTENT_LENGTH }),
 });
 
 /** @hime5 portal.watashi.memo-input.memo-retract */
 export const MemoRetract = Schema.Struct({
-  project: Schema.String,
-  name: Schema.String,
-  retract: Schema.Literal(true),
-  reason: Schema.NonEmptyString,
+  ...named,
+  reason: lineSchema({ max: SUMMARY_LENGTH }),
 });
 
 /** @hime5 portal.watashi.memo-input.memo-restore */
-const MemoRestore = Schema.Struct({
-  project: Schema.String,
-  name: Schema.String,
-  restoreTo: Schema.Int,
-});
-
-/** @hime5 portal.watashi.memo-input.memo-change */
-export const MemoChange = Schema.Union([MemoEdit, MemoRestore]);
+export const MemoRestore = Schema.Struct({ ...named, restoreTo: Schema.Int });
 
 /** @hime5 portal.watashi.memo-input.revision */
 const Revision = Schema.Struct({
@@ -49,7 +55,9 @@ export const Written = Schema.Struct({ written: Schema.Array(Schema.String) });
 
 export type MemoKeyValue = typeof MemoKey.Type;
 
-export type MemoChangeValue = typeof MemoChange.Type;
+export type MemoEditValue = typeof MemoEdit.Type;
+
+export type MemoRestoreValue = typeof MemoRestore.Type;
 
 export type MemoRetractValue = typeof MemoRetract.Type;
 

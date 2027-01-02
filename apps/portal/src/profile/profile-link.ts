@@ -1,4 +1,4 @@
-import { Link } from "@r_masseater/plover/ui";
+import { Link, hrefOf } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/routes/index.ts";
@@ -15,7 +15,7 @@ export const ProfileLink = <Msg>({
   search: ProfileSearchValue;
   current: boolean;
 }>): ReturnType<Html.H<Msg>["a"]["attr"]> =>
-  Link(html, { href: AppRoute.print(AppRoute.Profile({ search })), quiet: true }).attr(
+  Link(html, { href: hrefOf(AppRoute, AppRoute.Profile({ search })), quiet: true }).attr(
     "aria-current",
     currentOf(current),
   );

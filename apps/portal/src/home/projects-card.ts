@@ -1,5 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
-import { Cluster, Link, Text, tones } from "@r_masseater/plover/ui";
+import { Cluster, Link, Text, tones, hrefOf } from "@r_masseater/plover/ui";
 import { Array as Arr, Order, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -21,7 +21,7 @@ const ProjectLine = <Msg>({
   const route = AppRoute.Memos({ search: { project: project.project } });
   const latest = verbatim(dayOf(shownTime(project.updatedAt)));
   const meta = messages.text("projectMeta", { memos: project.memos, latest });
-  const link = Link(html, { href: AppRoute.print(route), tone: tones().primary });
+  const link = Link(html, { href: hrefOf(AppRoute, route), tone: tones().primary });
   return Text(
     Cluster(html.li.key(project.project), {
       gap: "sm",
