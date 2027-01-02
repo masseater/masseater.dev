@@ -8,7 +8,10 @@ type HolonRequest = Parameters<RequestsRpc["send"]>[0];
 /** @hime5 repositories.claude-requests.queued-env */
 export type QueuedEnv = AppStoreEnv &
   Readonly<{
-    HOLON_REQUESTS: Readonly<{ send: (request: HolonRequest) => Promise<unknown> }>;
+    HOLON_REQUESTS: Readonly<{
+      send: (request: HolonRequest) => Promise<unknown>;
+      hasUnread: RequestsRpc["hasUnread"];
+    }>;
   }>;
 
 const taggedError = Schema.TaggedError;

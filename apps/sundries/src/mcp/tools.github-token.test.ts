@@ -89,6 +89,7 @@ type Answer = Awaited<ReturnType<GitHubTokens["token"]>>;
 /** @hime5 sundries.tools.github-token.test.unused-routine */
 const unusedRoutine: BrokerBindings["CLAUDE_ROUTINE"] = {
   register: () => Promise.reject(new Error("unused")),
+  registerUsageToken: () => Promise.reject(new Error("unused")),
 };
 
 /** @hime5 sundries.tools.github-token.test.unused-tailnet */
