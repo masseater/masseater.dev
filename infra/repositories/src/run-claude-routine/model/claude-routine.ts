@@ -45,27 +45,23 @@ export type Desk = Readonly<{
 /** @hime5 repositories.claude-routine.registered */
 type Registered = readonly [account: string, routine: Routine];
 
-const fireOne = (
+const fireOne = Effect.fn(function* fireOne(
   env: AppStoreEnv,
   [account, routine]: Registered,
-): Effect.Effect<boolean, never, HttpClient.HttpClient> =>
-  Effect.gen(function* fireAccount() {
-    const at = yield* Clock.currentTimeMillis;
-    const isClaimed = yield* tryReception(env, claimed(account, at));
-    if (!isClaimed) {
-      return true;
-    }
-    const { isFired, restMillis } = yield* postRoutine(routine);
-    if (isFired) {
-      yield* Effect.logInfo("claude_routine.fired").pipe(Effect.annotateLogs({ account }));
-      return true;
-    }
-    yield* changeReception(
-      env,
-      released(account, { restsUntil: at + restMillis, unanswered: NONE }),
-    );
-    return false;
-  });
+): Effect.fn.Return<boolean, never, HttpClient.HttpClient> {
+  const at = yield* Clock.currentTimeMillis;
+  const isClaimed = yield* tryReception(env, claimed(account, at));
+  if (!isClaimed) {
+    return true;
+  }
+  const { isFired, restMillis } = yield* postRoutine(routine);
+  if (isFired) {
+    yield* Effect.logInfo("claude_routine.fired").pipe(Effect.annotateLogs({ account }));
+    return true;
+  }
+  yield* changeReception(env, released(account, { restsUntil: at + restMillis, unanswered: NONE }));
+  return false;
+});
 
 const fireFirst = (
   env: AppStoreEnv,
@@ -120,12 +116,13 @@ const measureAll = ({ env, measure }: Desk, accounts: readonly string[]): Effect
     { concurrency: "unbounded", discard: true },
   );
 
-const openRoutines = (env: AppStoreEnv): Effect.Effect<readonly Registered[]> =>
-  Effect.gen(function* findOpen() {
-    const now = yield* Clock.currentTimeMillis;
-    const state = yield* readReception(env);
-    return yield* registeredOf(env, openAccounts(state, now));
-  });
+const openRoutines = Effect.fn(function* openRoutines(
+  env: AppStoreEnv,
+): Effect.fn.Return<readonly Registered[]> {
+  const now = yield* Clock.currentTimeMillis;
+  const state = yield* readReception(env);
+  return yield* registeredOf(env, openAccounts(state, now));
+});
 
 const missing = (env: AppStoreEnv): Effect.Effect<FireOutcome> =>
   Effect.logWarning("claude_routine.missing").pipe(
@@ -133,52 +130,56 @@ const missing = (env: AppStoreEnv): Effect.Effect<FireOutcome> =>
     Effect.as<FireOutcome>("missing"),
   );
 
-const advance = (desk: Desk): Effect.Effect<FireOutcome, never, HttpClient.HttpClient> =>
-  Effect.gen(function* advanceWake() {
-    const now = yield* Clock.currentTimeMillis;
-    const state = yield* readReception(desk.env);
-    const registered = yield* registeredOf(desk.env, Rec.keys(state.accounts));
-    if (Arr.isReadonlyArrayEmpty(registered)) {
-      return yield* missing(desk.env);
-    }
-    const routines = yield* openRoutines(desk.env);
-    if (routines.length > ONE) {
-      yield* measureAll(desk, unreadAccounts(state, { open: accountsOf(routines), now }));
-    }
-    const sorted = yield* openRoutines(desk.env);
-    return yield* fireFirst(desk.env, sorted);
-  });
+const advance = Effect.fn(function* advance(
+  desk: Desk,
+): Effect.fn.Return<FireOutcome, never, HttpClient.HttpClient> {
+  const now = yield* Clock.currentTimeMillis;
+  const state = yield* readReception(desk.env);
+  const registered = yield* registeredOf(desk.env, Rec.keys(state.accounts));
+  if (Arr.isReadonlyArrayEmpty(registered)) {
+    return yield* missing(desk.env);
+  }
+  const routines = yield* openRoutines(desk.env);
+  if (routines.length > ONE) {
+    yield* measureAll(desk, unreadAccounts(state, { open: accountsOf(routines), now }));
+  }
+  const sorted = yield* openRoutines(desk.env);
+  return yield* fireFirst(desk.env, sorted);
+});
 
 /** @internal */
-export const fireRoutine = (desk: Desk): Effect.Effect<FireOutcome, never, HttpClient.HttpClient> =>
-  Effect.gen(function* fireForNotice() {
-    const at = yield* Clock.currentTimeMillis;
-    yield* changeReception(desk.env, noticed(at));
-    return yield* advance(desk);
-  });
+export const fireRoutine = Effect.fn(function* fireRoutine(
+  desk: Desk,
+): Effect.fn.Return<FireOutcome, never, HttpClient.HttpClient> {
+  const at = yield* Clock.currentTimeMillis;
+  yield* changeReception(desk.env, noticed(at));
+  return yield* advance(desk);
+});
 
-const passOn = (desk: Desk, account: string): Effect.Effect<void, never, HttpClient.HttpClient> =>
-  Effect.gen(function* passOnUnanswered() {
-    const now = yield* Clock.currentTimeMillis;
-    yield* changeReception(
-      desk.env,
-      released(account, { restsUntil: now + RESTS.refused, unanswered: ONE }),
-    );
-    const { wake } = yield* readReception(desk.env);
-    const unanswered = pipe(
-      wake,
-      Option.match({ onNone: () => NONE, onSome: (held) => held.unanswered }),
-    );
-    yield* Effect.logWarning("claude_routine.unanswered").pipe(
-      Effect.annotateLogs({ account, unanswered }),
-    );
-    if (unanswered >= UNANSWERED_LIMIT) {
-      yield* Effect.logError("claude_routine.given_up");
-      yield* changeReception(desk.env, dropped);
-      return;
-    }
-    yield* advance(desk);
-  });
+const passOn = Effect.fn(function* passOn(
+  desk: Desk,
+  account: string,
+): Effect.fn.Return<void, never, HttpClient.HttpClient> {
+  const now = yield* Clock.currentTimeMillis;
+  yield* changeReception(
+    desk.env,
+    released(account, { restsUntil: now + RESTS.refused, unanswered: ONE }),
+  );
+  const { wake } = yield* readReception(desk.env);
+  const unanswered = pipe(
+    wake,
+    Option.match({ onNone: () => NONE, onSome: (held) => held.unanswered }),
+  );
+  yield* Effect.logWarning("claude_routine.unanswered").pipe(
+    Effect.annotateLogs({ account, unanswered }),
+  );
+  if (unanswered >= UNANSWERED_LIMIT) {
+    yield* Effect.logError("claude_routine.given_up");
+    yield* changeReception(desk.env, dropped);
+    return;
+  }
+  yield* advance(desk);
+});
 
 const settle = (desk: Desk, account: string): Effect.Effect<void, never, HttpClient.HttpClient> =>
   desk.hasUnread.pipe(
@@ -191,19 +192,20 @@ const settle = (desk: Desk, account: string): Effect.Effect<void, never, HttpCli
   );
 
 /** @internal */
-export const resumeWake = (desk: Desk): Effect.Effect<void, never, HttpClient.HttpClient> =>
-  Effect.gen(function* resumePendingWake() {
-    const now = yield* Clock.currentTimeMillis;
-    const { wake } = yield* readReception(desk.env);
-    if (Option.isNone(wake)) {
-      return;
-    }
-    const { firedTo, at } = wake.value;
-    if (Option.isNone(firedTo)) {
-      yield* advance(desk);
-      return;
-    }
-    if (now - at >= ANSWER_LIMIT) {
-      yield* settle(desk, firedTo.value);
-    }
-  });
+export const resumeWake = Effect.fn(function* resumeWake(
+  desk: Desk,
+): Effect.fn.Return<void, never, HttpClient.HttpClient> {
+  const now = yield* Clock.currentTimeMillis;
+  const { wake } = yield* readReception(desk.env);
+  if (Option.isNone(wake)) {
+    return;
+  }
+  const { firedTo, at } = wake.value;
+  if (Option.isNone(firedTo)) {
+    yield* advance(desk);
+    return;
+  }
+  if (now - at >= ANSWER_LIMIT) {
+    yield* settle(desk, firedTo.value);
+  }
+});

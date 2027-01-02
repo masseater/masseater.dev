@@ -22,24 +22,26 @@ export type ClaudeDeskEnv = GitHubAppEnv & QueuedEnv & WakeEnv;
 /** @hime5 repositories.claude-desk.unread */
 const UNREAD: typeof Windows.Type = { fiveHour: Option.none(), sevenDay: Option.none() };
 
-const measure = (env: ClaudeDeskEnv, account: string): ReturnType<Desk["measure"]> =>
-  Effect.gen(function* measureAccount() {
-    const token = yield* readUsageToken(env, account);
-    if (Option.isNone(token)) {
-      yield* Effect.logWarning("claude_usage.no_token");
-      return UNREAD;
-    }
-    const { isRefused, windows } = yield* Effect.promise(() => runSending(readUsage(token.value)));
-    if (isRefused) {
-      yield* Effect.logError("claude_usage.refused");
-      yield* forgetUsageToken(env, account);
-    }
-    return windows;
-  }).pipe(Effect.annotateLogs({ account }));
+const measure = Effect.fn(function* measure(
+  env: ClaudeDeskEnv,
+  account: string,
+): Effect.fn.Return<typeof Windows.Type> {
+  const token = yield* readUsageToken(env, account);
+  if (Option.isNone(token)) {
+    yield* Effect.logWarning("claude_usage.no_token");
+    return UNREAD;
+  }
+  const { isRefused, windows } = yield* Effect.promise(() => runSending(readUsage(token.value)));
+  if (isRefused) {
+    yield* Effect.logError("claude_usage.refused");
+    yield* forgetUsageToken(env, account);
+  }
+  return windows;
+});
 
 const deskOf = (env: ClaudeDeskEnv): Desk => ({
   env,
-  measure: (account) => measure(env, account),
+  measure: (account) => measure(env, account).pipe(Effect.annotateLogs({ account })),
   hasUnread: Effect.promise(() => env.HOLON_REQUESTS.hasUnread(MEMBER)),
 });
 

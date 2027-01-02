@@ -36,22 +36,19 @@ const RoutineJson = Schema.fromJsonString(RoutineSchema);
 
 const rowOf = (account: string): string => `${ROUTINE_PREFIX}${account}`;
 
-export const registerRoutine = ({
-  env,
-  routine,
-}: Readonly<{ env: AppStoreEnv; routine: unknown }>): Effect.Effect<boolean> =>
-  Effect.gen(function* saveRoutine() {
+export const registerRoutine = Effect.fn(
+  function* registerRoutine({ env, routine }: Readonly<{ env: AppStoreEnv; routine: unknown }>) {
     const { account, triggerId, token } = yield* Schema.decodeUnknownEffect(Registration)(routine);
     const plaintext = yield* Schema.encodeEffect(RoutineJson)({ triggerId, token });
     yield* writeSealed({ env, name: rowOf(account), plaintext });
     yield* changeReception(env, opened(account));
     yield* Effect.logInfo("claude_routine.registered").pipe(Effect.annotateLogs({ account }));
     return true;
-  }).pipe(
-    Effect.catchCause((cause) =>
-      Effect.logWarning("claude_routine.register_rejected", cause).pipe(Effect.as(false)),
-    ),
-  );
+  },
+  Effect.catchCause((cause) =>
+    Effect.logWarning("claude_routine.register_rejected", cause).pipe(Effect.as(false)),
+  ),
+);
 
 export const readRoutine = (
   env: AppStoreEnv,

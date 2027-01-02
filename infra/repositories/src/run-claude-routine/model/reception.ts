@@ -70,21 +70,23 @@ type Change = (state: ReceptionState) => Option.Option<ReceptionState>;
 /** @hime5 repositories.reception.attempted */
 type Attempted = "changed" | "refused" | "raced";
 
-const attemptChange = (env: AppStoreEnv, change: Change): Effect.Effect<Attempted> =>
-  Effect.gen(function* swapReception() {
-    const expected = yield* readRow({ env, name: ROW });
-    const state = yield* decoded(expected);
-    const next = change(state);
-    if (Option.isNone(next)) {
-      return "refused";
-    }
-    const value = yield* Schema.encodeEffect(ReceptionJson)(next.value).pipe(Effect.orDie);
-    const isSwapped = yield* swapRow({ env, name: ROW, expected, value });
-    if (isSwapped) {
-      return "changed";
-    }
-    return "raced";
-  });
+const attemptChange = Effect.fn(function* attemptChange(
+  env: AppStoreEnv,
+  change: Change,
+): Effect.fn.Return<Attempted> {
+  const expected = yield* readRow({ env, name: ROW });
+  const state = yield* decoded(expected);
+  const next = change(state);
+  if (Option.isNone(next)) {
+    return "refused";
+  }
+  const value = yield* Schema.encodeEffect(ReceptionJson)(next.value).pipe(Effect.orDie);
+  const isSwapped = yield* swapRow({ env, name: ROW, expected, value });
+  if (isSwapped) {
+    return "changed";
+  }
+  return "raced";
+});
 
 export const tryReception = (env: AppStoreEnv, change: Change): Effect.Effect<boolean> =>
   attemptChange(env, change).pipe(

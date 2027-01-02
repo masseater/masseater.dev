@@ -13,20 +13,20 @@ const Registration = Schema.Struct({ account: AccountName, token: ClaudeToken })
 
 const rowOf = (account: string): string => `${PREFIX}${account}`;
 
-export const registerUsageToken = ({
-  env,
-  registration,
-}: Readonly<{ env: AppStoreEnv; registration: unknown }>): Effect.Effect<boolean> =>
-  Effect.gen(function* saveUsageToken() {
+export const registerUsageToken = Effect.fn(
+  function* registerUsageToken({
+    env,
+    registration,
+  }: Readonly<{ env: AppStoreEnv; registration: unknown }>) {
     const { account, token } = yield* Schema.decodeUnknownEffect(Registration)(registration);
     yield* writeSealed({ env, name: rowOf(account), plaintext: token });
     yield* Effect.logInfo("claude_usage_token.registered").pipe(Effect.annotateLogs({ account }));
     return true;
-  }).pipe(
-    Effect.catchCause((cause) =>
-      Effect.logWarning("claude_usage_token.register_rejected", cause).pipe(Effect.as(false)),
-    ),
-  );
+  },
+  Effect.catchCause((cause) =>
+    Effect.logWarning("claude_usage_token.register_rejected", cause).pipe(Effect.as(false)),
+  ),
+);
 
 export const readUsageToken = (
   env: AppStoreEnv,
