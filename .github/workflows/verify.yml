@@ -36,11 +36,11 @@ jobs:
         with:
           persist-credentials: false
       - id: setup
-        uses: masseater/ecosystems/.github/shared-actions/setup@871cbc05e65bc248de8800eec8799fe749677195
+        uses: masseater/ecosystems/.github/shared-actions/setup@1e45e98fad10e5ec5ebb12446bb91dafce062d3b
         with:
           cache: "true"
           toolchain: tools
-      - uses: masseater/ecosystems/.github/shared-actions/verify@871cbc05e65bc248de8800eec8799fe749677195
+      - uses: masseater/ecosystems/.github/shared-actions/verify@1e45e98fad10e5ec5ebb12446bb91dafce062d3b
         timeout-minutes: 30
         with:
           full-history: "true"
@@ -48,7 +48,7 @@ jobs:
           shard: ${{ strategy.job-index }}
           shards: ${{ strategy.job-total }}
       - if: always()
-        uses: masseater/ecosystems/.github/shared-actions/telemetry-files@871cbc05e65bc248de8800eec8799fe749677195
+        uses: masseater/ecosystems/.github/shared-actions/telemetry-files@1e45e98fad10e5ec5ebb12446bb91dafce062d3b
         with:
           suffix: -${{ matrix.shard }}
 
@@ -61,7 +61,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions: {}
     steps:
-      - uses: masseater/ecosystems/.github/shared-actions/verify-shards@871cbc05e65bc248de8800eec8799fe749677195
+      - uses: masseater/ecosystems/.github/shared-actions/verify-shards@1e45e98fad10e5ec5ebb12446bb91dafce062d3b
         with:
           result: ${{ needs.shard.result }}
 
@@ -118,7 +118,7 @@ jobs:
         with:
           persist-credentials: false
       - id: setup
-        uses: masseater/ecosystems/.github/shared-actions/setup@871cbc05e65bc248de8800eec8799fe749677195
+        uses: masseater/ecosystems/.github/shared-actions/setup@1e45e98fad10e5ec5ebb12446bb91dafce062d3b
         with:
           cache: "true"
           toolchain: none
@@ -133,4 +133,4 @@ jobs:
     permissions:
       actions: read
       contents: read
-    uses: masseater/ecosystems/.github/workflows/finished.yml@871cbc05e65bc248de8800eec8799fe749677195
+    uses: masseater/ecosystems/.github/workflows/finished.yml@1e45e98fad10e5ec5ebb12446bb91dafce062d3b
