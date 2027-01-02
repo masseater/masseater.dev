@@ -28,9 +28,6 @@ export type Sealable = Readonly<{ key: string; name: string; plaintext: string }
 /** @hime5 repositories.sealed-value.stored */
 export type Stored = Readonly<{ key: string; name: string; stored: string }>;
 
-/** @hime5 repositories.sealed-value.unsealed */
-export type Unsealed = Readonly<{ status: "legacy" | "sealed"; plaintext: string }>;
-
 /** @hime5 repositories.sealed-value.envelope */
 type Envelope = Readonly<{ iv: Uint8Array; ciphertext: Uint8Array }>;
 
@@ -112,15 +109,17 @@ const envelopeOf = ([iv, ciphertext, ...rest]: readonly Uint8Array[]): Option.Op
 
 const parse = (stored: string): Effect.Effect<Envelope, SealFailed> =>
   pipe(
-    Str.split(SEPARATOR)(stored),
-    Arr.drop(VERSION_PARTS),
-    (items) => Effect.forEach(items, decodePart, { concurrency: 1 }),
+    Effect.succeed(stored),
+    Effect.filterOrFail(Str.startsWith(ENVELOPE_PREFIX), malformed),
+    Effect.map(Str.split(SEPARATOR)),
+    Effect.map(Arr.drop(VERSION_PARTS)),
+    Effect.flatMap((items) => Effect.forEach(items, decodePart, { concurrency: 1 })),
     Effect.map(envelopeOf),
     Effect.flatMap(Effect.fromOption),
     Effect.mapError(malformed),
   );
 
-const open = Effect.fn(function* open({
+export const unseal = Effect.fn(function* unseal({
   key,
   name,
   stored,
@@ -133,12 +132,3 @@ const open = Effect.fn(function* open({
   });
   return yield* Effect.try({ try: () => decoder.decode(plaintext), catch: malformed });
 });
-
-export const unseal = (sealed: Stored): Effect.Effect<Unsealed, SealFailed> => {
-  if (Str.startsWith(ENVELOPE_PREFIX)(sealed.stored)) {
-    return open(sealed).pipe(
-      Effect.map((plaintext): Unsealed => ({ status: "sealed", plaintext })),
-    );
-  }
-  return Effect.succeed({ status: "legacy", plaintext: sealed.stored });
-};

@@ -39,12 +39,6 @@ const FIRST_CHARACTER = 1;
 /** @hime5 repositories.sealed-value.test.sealing */
 const SEALING = { key: randomKey(), name: NAME };
 
-/** @hime5 repositories.sealed-value.test.sealed */
-const SEALED = { status: "sealed", plaintext: PLAINTEXT };
-
-/** @hime5 repositories.sealed-value.test.legacy */
-const LEGACY = { status: "legacy", plaintext: PLAINTEXT };
-
 const flipFirst = (text: string): string => {
   const rest = Str.slice(FIRST_CHARACTER)(text);
   if (Str.startsWith("A")(text)) {
@@ -76,7 +70,7 @@ test("封をした値は v1 の封筒になり、同じ鍵と名前で元に戻�
 
       expect(Str.startsWith(SEALED_PREFIX)(stored)).toBe(true);
       expect(Str.includes(PLAINTEXT)(stored)).toBe(false);
-      expect(unsealed).toStrictEqual(SEALED);
+      expect(unsealed).toBe(PLAINTEXT);
     }),
   ));
 
@@ -121,23 +115,13 @@ test("別の鍵では封筒は開かない", () =>
     }),
   ));
 
-test("v1 で始まらない値は、鍵が壊れていても、封をする前の平文として返す", () =>
-  Effect.runPromise(
-    Effect.gen(function* legacy() {
-      const unsealed = yield* unseal({ ...SEALING, stored: PLAINTEXT });
-      const withBrokenKey = yield* unseal({ key: BROKEN_KEY, name: NAME, stored: PLAINTEXT });
-
-      expect(unsealed).toStrictEqual(LEGACY);
-      expect(withBrokenKey).toStrictEqual(LEGACY);
-    }),
-  ));
-
 test.each([
+  PLAINTEXT,
   `${SEALED_PREFIX}${PLAINTEXT}`,
   `${SEALED_PREFIX}AAAA${SEPARATOR}AAAA`,
   `${SEALED_PREFIX}AAAAAAAAAAAAAAAA${SEPARATOR}AAAA${SEPARATOR}AAAA`,
   SEALED_PREFIX,
-])("v1 で始まるが形の崩れた値 %s は、平文として扱わずに失敗する", (stored) =>
+])("v1 の封筒の形をしていない値 %s は、平文として扱わずに失敗する", (stored) =>
   Effect.runPromise(
     Effect.gen(function* malformed() {
       const failed = yield* fails(unseal({ ...SEALING, stored }));

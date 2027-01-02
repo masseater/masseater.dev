@@ -78,7 +78,7 @@ export const readGrant = ({
         onNone: () => Effect.succeedNone,
         onSome: (stored) =>
           unseal({ key: env.SEAL_KEY, name: grantKey(site), stored }).pipe(
-            Effect.flatMap(({ plaintext }) => Schema.decodeEffect(GrantJson)(plaintext)),
+            Effect.flatMap(Schema.decodeEffect(GrantJson)),
             Effect.mapBoth({
               onFailure: failed,
               onSuccess: (grant) => Option.some({ stored, grant }),

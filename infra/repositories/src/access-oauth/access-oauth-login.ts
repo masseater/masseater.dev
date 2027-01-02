@@ -153,7 +153,7 @@ const openPending = (
   stored: string,
 ): Effect.Effect<PendingLogin, AccessOAuthFailed> =>
   unseal({ key: env.SEAL_KEY, name: pendingKey(state), stored }).pipe(
-    Effect.flatMap(({ plaintext }) => Schema.decodeEffect(PendingJson)(plaintext)),
+    Effect.flatMap(Schema.decodeEffect(PendingJson)),
     Effect.mapError(failed),
   );
 
