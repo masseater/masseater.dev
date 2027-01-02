@@ -3,7 +3,7 @@ import { Deferred, Effect, Option, Record as Rec } from "effect";
 import type { Scope } from "effect";
 import { HttpEffect, HttpServerRequest, HttpServerResponse } from "effect/http";
 
-import { WatashiFailed } from "#/errors.ts";
+import { WatashiFailed, REASON } from "#/errors.ts";
 
 /**
  * @hime5 watashi.callback-server.callback
@@ -27,7 +27,7 @@ const NOT_FOUND = 404;
 const LOGIN_TIMEOUT = "10 minutes";
 
 const loginFailed = (message: string): WatashiFailed =>
-  WatashiFailed.make({ reason: "Login", message });
+  WatashiFailed.make({ reason: REASON.login, message });
 
 const respond =
   (expectedState: string, code: Deferred.Deferred<string, WatashiFailed>) =>
@@ -47,35 +47,35 @@ const respond =
     );
   };
 
-const handlerOf = (
+const handlerOf = Effect.fn(function* handlerOf(
   expectedState: string,
   code: Deferred.Deferred<string, WatashiFailed>,
-): Effect.Effect<
+): Effect.fn.Return<
   HttpServerResponse.HttpServerResponse,
   never,
   HttpServerRequest.HttpServerRequest
-> =>
-  Effect.gen(function* handle() {
-    const request = yield* HttpServerRequest.HttpServerRequest;
-    const url = new URL(request.url, BASE);
-    if (url.pathname !== CALLBACK_PATH) {
-      return HttpServerResponse.empty({ status: NOT_FOUND });
-    }
-    return yield* respond(expectedState, code)(Rec.fromEntries(url.searchParams));
-  });
+> {
+  const request = yield* HttpServerRequest.HttpServerRequest;
+  const url = new URL(request.url, BASE);
+  if (url.pathname !== CALLBACK_PATH) {
+    return HttpServerResponse.empty({ status: NOT_FOUND });
+  }
+  return yield* respond(expectedState, code)(Rec.fromEntries(url.searchParams));
+});
 
 /** @internal */
-export const listenForCode = (expectedState: string): Effect.Effect<Callback, never, Scope.Scope> =>
-  Effect.gen(function* listen() {
-    const code = yield* Deferred.make<string, WatashiFailed>();
-    const address = yield* handlerOf(expectedState, code).pipe(HttpEffect.toWebHandler, serveWeb);
-    return {
-      redirectUri: `${address.origin}${CALLBACK_PATH}`,
-      code: Deferred.await(code).pipe(
-        Effect.timeoutOrElse({
-          duration: LOGIN_TIMEOUT,
-          orElse: () => Effect.fail(loginFailed("login timed out")),
-        }),
-      ),
-    };
-  });
+export const listenForCode = Effect.fn(function* listenForCode(
+  expectedState: string,
+): Effect.fn.Return<Callback, never, Scope.Scope> {
+  const code = yield* Deferred.make<string, WatashiFailed>();
+  const address = yield* handlerOf(expectedState, code).pipe(HttpEffect.toWebHandler, serveWeb);
+  return {
+    redirectUri: `${address.origin}${CALLBACK_PATH}`,
+    code: Deferred.await(code).pipe(
+      Effect.timeoutOrElse({
+        duration: LOGIN_TIMEOUT,
+        orElse: () => Effect.fail(loginFailed("login timed out")),
+      }),
+    ),
+  };
+});

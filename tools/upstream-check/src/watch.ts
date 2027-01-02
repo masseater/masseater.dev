@@ -1,4 +1,5 @@
 import type { publicCheckouts } from "@masseater.dev/public-checkouts";
+import { PACKAGE_JSON_FILE } from "@r_masseater/glossary";
 import { run } from "@r_masseater/node-repo/process";
 import { Array as Arr, Effect, FileSystem, Path, Schema, String as Str, pipe } from "effect";
 
@@ -14,9 +15,6 @@ export class WatchBroken extends taggedError<WatchBroken, { readonly brand: uniq
 
 /** @hime5 upstream-check.watch.own-workflow */
 const OWN_WORKFLOW = ".github/workflows/daily.yml";
-
-/** @hime5 upstream-check.watch.manifest */
-const MANIFEST = "package.json";
 
 /** @hime5 upstream-check.watch.full-history */
 const FULL_HISTORY = ["fetch", "--quiet", "--filter=blob:none", "--unshallow", "origin"];
@@ -42,7 +40,7 @@ export const prepared = Effect.fn(
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     yield* run("git", FULL_HISTORY, { cwd: directory });
-    if (yield* fileSystem.exists(path.join(directory, MANIFEST))) {
+    if (yield* fileSystem.exists(path.join(directory, PACKAGE_JSON_FILE))) {
       yield* run("vp", ["install", "--frozen-lockfile"], { cwd: directory });
     }
     return directory;

@@ -78,26 +78,27 @@ const mcpRequest = (body: string): Request =>
 /** @hime5 mcp-tool-call.tool-call.metered-handler.called */
 type Called = Readonly<{ text: string; points: readonly AnalyticsEngineDataPoint[] }>;
 
-const pointsOf = (args: Readonly<Record<string, unknown>>): Effect.Effect<Called> =>
-  Effect.gen(function* called() {
-    const written: AnalyticsEngineDataPoint[] = [];
-    const dataset: AnalyticsEngineDataset = {
-      writeDataPoint: (point) => {
-        written.push({ ...point });
-      },
-    };
-    const body = yield* encodeJson({
-      jsonrpc: "2.0",
-      id: 1,
-      method: "tools/call",
-      params: { name: "lookup", arguments: args },
-    });
-    const response = yield* Effect.promise(() =>
-      meteredMcpHandler(dataset)(server)(mcpRequest(body), CLAIMS),
-    );
-    const text = yield* Effect.promise(() => response.text());
-    return { text, points: written };
+const pointsOf = Effect.fn(function* pointsOf(
+  args: Readonly<Record<string, unknown>>,
+): Effect.fn.Return<Called> {
+  const written: AnalyticsEngineDataPoint[] = [];
+  const dataset: AnalyticsEngineDataset = {
+    writeDataPoint: (point) => {
+      written.push({ ...point });
+    },
+  };
+  const body = yield* encodeJson({
+    jsonrpc: "2.0",
+    id: 1,
+    method: "tools/call",
+    params: { name: "lookup", arguments: args },
   });
+  const response = yield* Effect.promise(() =>
+    meteredMcpHandler(dataset)(server)(mcpRequest(body), CLAIMS),
+  );
+  const text = yield* Effect.promise(() => response.text());
+  return { text, points: written };
+});
 
 it.effect("成功した呼び出しを件数つきで 1 件記録する", () =>
   Effect.gen(function* succeeded() {

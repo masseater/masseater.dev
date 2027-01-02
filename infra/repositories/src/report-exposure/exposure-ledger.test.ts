@@ -46,18 +46,19 @@ const TWICE = 2;
 /** @hime5 repositories.exposure-ledger.test.queue */
 type Queue = Readonly<{ env: QueuedEnv; sent: Ref.Ref<readonly HolonRequest[]> }>;
 
-const withQueue = (appStore: TestContext["appStore"]): Effect.Effect<Queue> =>
-  Effect.gen(function* queued() {
-    const sent = yield* Ref.make<readonly HolonRequest[]>([]);
-    const context = yield* Effect.context();
-    const { env: store } = appStore();
-    const record = (request: HolonRequest): Effect.Effect<void> =>
-      Ref.update(sent, Arr.append(request));
-    const send = (request: HolonRequest): Promise<void> =>
-      Effect.runPromiseWith(context)(record(request));
-    const env: QueuedEnv = { ...store, HOLON_REQUESTS: { send } };
-    return { env, sent };
-  });
+const withQueue = Effect.fn(function* withQueue(
+  appStore: TestContext["appStore"],
+): Effect.fn.Return<Queue> {
+  const sent = yield* Ref.make<readonly HolonRequest[]>([]);
+  const context = yield* Effect.context();
+  const { env: store } = appStore();
+  const record = (request: HolonRequest): Effect.Effect<void> =>
+    Ref.update(sent, Arr.append(request));
+  const send = (request: HolonRequest): Promise<void> =>
+    Effect.runPromiseWith(context)(record(request));
+  const env: QueuedEnv = { ...store, HOLON_REQUESTS: { send } };
+  return { env, sent };
+});
 
 /** @hime5 repositories.exposure-ledger.test.clock */
 const clock = TestClock.layer();

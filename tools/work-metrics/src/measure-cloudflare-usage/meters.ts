@@ -7,8 +7,8 @@ export type Meter = Readonly<{
   divisor: number;
 }>;
 
-/** @hime5 work-metrics.meters.one */
-const ONE = 1;
+/** @hime5 work-metrics.meters.single-unit */
+const SINGLE_UNIT = 1;
 
 /** @hime5 work-metrics.meters.microseconds-per-millisecond */
 const MICROSECONDS_PER_MILLISECOND = 1000;
@@ -20,7 +20,7 @@ export const METERS: readonly Meter[] = [
     dataset: "workersInvocationsAdaptive",
     metric: "requests",
     dimension: "scriptName",
-    divisor: ONE,
+    divisor: SINGLE_UNIT,
   },
   {
     name: "workers.cpuMs",
@@ -34,48 +34,48 @@ export const METERS: readonly Meter[] = [
     dataset: "durableObjectsInvocationsAdaptiveGroups",
     metric: "requests",
     dimension: "scriptName",
-    divisor: ONE,
+    divisor: SINGLE_UNIT,
   },
   {
     name: "d1.rowsRead",
     dataset: "d1AnalyticsAdaptiveGroups",
     metric: "rowsRead",
     dimension: "databaseId",
-    divisor: ONE,
+    divisor: SINGLE_UNIT,
   },
   {
     name: "d1.rowsWritten",
     dataset: "d1AnalyticsAdaptiveGroups",
     metric: "rowsWritten",
     dimension: "databaseId",
-    divisor: ONE,
+    divisor: SINGLE_UNIT,
   },
   {
     name: "r2.operations",
     dataset: "r2OperationsAdaptiveGroups",
     metric: "requests",
     dimension: "bucketName",
-    divisor: ONE,
+    divisor: SINGLE_UNIT,
   },
   {
     name: "kv.operations",
     dataset: "kvOperationsAdaptiveGroups",
     metric: "requests",
     dimension: "namespaceId",
-    divisor: ONE,
+    divisor: SINGLE_UNIT,
   },
   {
     name: "queues.operations",
     dataset: "queueMessageOperationsAdaptiveGroups",
     metric: "billableOperations",
     dimension: "queueId",
-    divisor: ONE,
+    divisor: SINGLE_UNIT,
   },
   {
     name: "workersAi.neurons",
     dataset: "aiInferenceAdaptiveGroups",
     metric: "totalNeurons",
     dimension: "modelId",
-    divisor: ONE,
+    divisor: SINGLE_UNIT,
   },
 ];

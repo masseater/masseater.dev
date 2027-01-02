@@ -1,6 +1,6 @@
 import { Array as Arr, Option, pipe, Number as Num } from "effect";
 
-import { coveredMillis } from "#/intervals.ts";
+import { coveredMillis } from "./intervals.ts";
 
 /** @hime5 work-metrics.flow.flow-event */
 export type FlowEvent =
@@ -34,13 +34,14 @@ export type Flow = Readonly<{
   checkReruns: number;
 }>;
 
-/** @hime5 work-metrics.flow.second */
-const SECOND = 1000;
+/** @hime5 work-metrics.flow.millis-per-second */
+const MILLIS_PER_SECOND = 1000;
 
-/** @hime5 work-metrics.flow.none */
-const NONE = 0;
+/** @hime5 work-metrics.flow.no-duration */
+const NO_DURATION = 0;
 
-const seconds = (millis: number): number => Math.round(Math.max(millis, NONE) / SECOND);
+const seconds = (millis: number): number =>
+  Math.round(Math.max(millis, NO_DURATION) / MILLIS_PER_SECOND);
 
 const timesOf = (events: readonly FlowEvent[], kind: FlowEvent["kind"]): readonly number[] =>
   pipe(

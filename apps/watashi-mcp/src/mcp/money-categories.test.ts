@@ -105,26 +105,24 @@ const payloadOf = (text: string): string =>
     Option.getOrElse(() => text),
   );
 
-const call =
-  ({ name, fixed }: Tool) =>
-  (args: Args): Effect.Effect<Called> =>
-    Effect.gen(function* called() {
-      const body = yield* encodeJson({
-        jsonrpc: "2.0",
-        id: 1,
-        method: "tools/call",
-        params: { name, arguments: { ...fixed, ...args } },
-      });
-      const response = yield* Effect.promise(() => respond(body));
-      const text = yield* Effect.promise(() => response.text());
-      const { result } = yield* decodeResult(payloadOf(text));
-      const joined = pipe(
-        result.content,
-        Arr.map((item) => item.text),
-        Arr.join("\n"),
-      );
-      return { isError: result.isError ?? false, text: joined };
-    }).pipe(Effect.orDie);
+const call = ({ name, fixed }: Tool): ((args: Args) => Effect.Effect<Called>) =>
+  Effect.fn(function* called(args: Args): Effect.fn.Return<Called, Schema.SchemaError> {
+    const body = yield* encodeJson({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "tools/call",
+      params: { name, arguments: { ...fixed, ...args } },
+    });
+    const response = yield* Effect.promise(() => respond(body));
+    const text = yield* Effect.promise(() => response.text());
+    const { result } = yield* decodeResult(payloadOf(text));
+    const joined = pipe(
+      result.content,
+      Arr.map((item) => item.text),
+      Arr.join("\n"),
+    );
+    return { isError: result.isError ?? false, text: joined };
+  }, Effect.orDie);
 
 const decodeJson = Schema.decodeEffect(Schema.fromJsonString(Schema.Unknown));
 

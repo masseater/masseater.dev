@@ -30,7 +30,10 @@ const customDomains = Effect.fn(function* customDomains() {
 
 const probed = Effect.fn(function* probed(hostname: string) {
   const client = yield* HttpClient.HttpClient;
-  const response = yield* client.get(`https://${hostname}/`).pipe(Effect.option);
+  const response = yield* client.get(`https://${hostname}/`).pipe(
+    Effect.tapError((failure) => Effect.logWarning("host.unreachable", failure)),
+    Effect.option,
+  );
   return pipe(
     response,
     Option.filter((root) =>

@@ -9,9 +9,15 @@ import type { Database } from "#/db/index.server.ts";
 
 import { decoded } from "./portal-decode.ts";
 
+/** @hime5 watashi-mcp.portal.portal-conversation.session-list */
+type SessionList = Readonly<{ sessions: Effect.Success<ReturnType<typeof listSessions>> }>;
+
+/** @hime5 watashi-mcp.portal.portal-conversation.conversation-answer */
+type ConversationAnswer = SessionList | Effect.Success<ReturnType<typeof readConversation>>;
+
 const conversationOf = (
   value: Input,
-): Effect.Effect<unknown, ToolFailure, Database | ConversationObjects> =>
+): Effect.Effect<ConversationAnswer, ToolFailure, Database | ConversationObjects> =>
   Option.match(Option.fromUndefinedOr(value.sessionId), {
     onNone: () => listSessions(listRequestOf(value)).pipe(Effect.map((sessions) => ({ sessions }))),
     onSome: (sessionId) => readConversation(readRequestOf({ input: value, sessionId })),
@@ -19,5 +25,5 @@ const conversationOf = (
 
 export const conversationRead = (
   input: unknown,
-): Effect.Effect<unknown, ToolFailure, Database | ConversationObjects> =>
+): Effect.Effect<ConversationAnswer, ToolFailure, Database | ConversationObjects> =>
   decoded(ReadInput)(input).pipe(Effect.flatMap(conversationOf));

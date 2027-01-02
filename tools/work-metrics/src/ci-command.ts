@@ -2,10 +2,10 @@ import { Clock, Effect, Path } from "effect";
 import { Command, Flag } from "effect/cli";
 
 import { repositoryOf } from "#/api/index.ts";
-import { sinceDays } from "#/output.ts";
 import { downloadCiTraces } from "#/time-spans/index.ts";
 
 import { daysFlag, outFlag, topFlag } from "./flags.ts";
+import { sinceDays } from "./since-days.ts";
 import { reportSpans } from "./span-report.ts";
 
 /** @hime5 work-metrics.ci-command.default-workflow */

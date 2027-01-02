@@ -40,27 +40,26 @@ const ACTOR = "trait-builder";
 /** @hime5 watashi-mcp.trait-build.server.idle */
 const IDLE: StepOutcome = { status: "idle" };
 
-const advance = ({
+const advance = Effect.fn(function* advance({
   origin,
   batch,
   position,
-}: Collected): Effect.Effect<StepOutcome, StepFailure, TraitAnalyst | Database | Embedder> =>
-  Effect.gen(function* advanceTraits() {
-    const { traits, checked } = yield* askAbout(batch);
-    const { plan, vectors } = yield* settle({ traits, batch, observations: checked.accepted });
-    yield* saveTraits({ plan, vectors, cursor: { origin, position }, actor: ACTOR });
-    const outcome: StepOutcome = {
-      status: "progressed",
-      origin,
-      sources: batch.length,
-      accepted: checked.accepted.length,
-      rejected: checked.rejected,
-      touched: plan.touched.length,
-      created: plan.created,
-      retracted: plan.retracted,
-    };
-    return outcome;
-  });
+}: Collected): Effect.fn.Return<StepOutcome, StepFailure, TraitAnalyst | Database | Embedder> {
+  const { traits, checked } = yield* askAbout(batch);
+  const { plan, vectors } = yield* settle({ traits, batch, observations: checked.accepted });
+  yield* saveTraits({ plan, vectors, cursor: { origin, position }, actor: ACTOR });
+  const outcome: StepOutcome = {
+    status: "progressed",
+    origin,
+    sources: batch.length,
+    accepted: checked.accepted.length,
+    rejected: checked.rejected,
+    touched: plan.touched.length,
+    created: plan.created,
+    retracted: plan.retracted,
+  };
+  return outcome;
+});
 
 /** @hime5 watashi-mcp.trait-build.server.build-step */
 export const buildStep: Effect.Effect<

@@ -1,7 +1,7 @@
 import type { D1Database } from "@cloudflare/workers-types";
 import { japanGeneration, japanObject } from "@r_masseater/cloudflare-site/japan";
-import { run, runner } from "@r_masseater/workers-otel/workers-tracing/effect";
-import { Effect, Layer, Logger } from "effect";
+import { runner } from "@r_masseater/workers-otel/workers-tracing/effect";
+import { Layer, Logger } from "effect";
 
 import { ConversationObjects } from "#/conversation/index.server.ts";
 import type { ObjectStore } from "#/conversation/index.server.ts";
@@ -31,9 +31,6 @@ const traitServices = (bindings: TraitBindings): Layer.Layer<TraitServices> => {
 
 export const traitRunner = (bindings: TraitBindings): Run<TraitServices> =>
   runner(Layer.mergeAll(logger, traitServices(bindings)));
-
-export const awaited = (call: () => PromiseLike<unknown>): Promise<void> =>
-  run(Effect.promise(call).pipe(Effect.asVoid));
 
 export const ownerOf = <Stub>(
   namespace: Readonly<{

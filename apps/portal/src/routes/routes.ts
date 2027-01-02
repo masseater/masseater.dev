@@ -3,11 +3,9 @@ import { Route } from "effect/ui";
 
 import { ACTIVITY_KINDS, FLOW_VIEWS, MonthSchema } from "#/config/index.ts";
 
-/** @hime5 portal.routes.routes.kind */
 const Kind = Schema.optional(Schema.Literals(ACTIVITY_KINDS));
 /** @hime5 portal.routes.routes.lang */
 const Lang = Schema.optional(Schema.Literal("ja"));
-/** @hime5 portal.routes.routes.flow */
 const Flow = Schema.optional(Schema.Literals(FLOW_VIEWS));
 /** @hime5 portal.routes.routes.month */
 const Month = Schema.optional(MonthSchema);

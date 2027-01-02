@@ -7,8 +7,9 @@ import { AGENT_SUBJECT, TAILNET_ISSUER } from "#/config/index.ts";
 import type { RouteInput } from "#/credential/index.ts";
 import { JWT_ALGORITHM, OIDC_SIGNER, SSH_CA, signingKey } from "#/join-tailnet/signing-keys.ts";
 import type { SealFailed } from "#/sealed-value.ts";
-import { authorizedKey } from "#/ssh-certificate.ts";
-import type { SigningPair, SshCertificateFailed } from "#/ssh-certificate.ts";
+
+import { authorizedKey } from "./ssh-certificate.ts";
+import type { SigningPair, SshCertificateFailed } from "./ssh-certificate.ts";
 
 /** @hime5 repositories.tailnet.discovery-path */
 const DISCOVERY_PATH = "/.well-known/openid-configuration";
@@ -26,13 +27,12 @@ export const oidcSigner = signingKey(OIDC_SIGNER);
 
 export const sshCaKey = signingKey(SSH_CA);
 
-export const publicJwk = (pair: SigningPair): Effect.Effect<JWK> =>
-  Effect.gen(function* exportPublic() {
-    const exported = yield* Effect.promise(() => crypto.subtle.exportKey("jwk", pair.publicKey));
-    const jwk: JWK = { ...exported };
-    const kid = yield* Effect.promise(() => calculateJwkThumbprint(jwk));
-    return { ...jwk, kid, alg: JWT_ALGORITHM, use: "sig" };
-  });
+export const publicJwk = Effect.fn(function* publicJwk(pair: SigningPair): Effect.fn.Return<JWK> {
+  const exported = yield* Effect.promise(() => crypto.subtle.exportKey("jwk", pair.publicKey));
+  const jwk: JWK = { ...exported };
+  const kid = yield* Effect.promise(() => calculateJwkThumbprint(jwk));
+  return { ...jwk, kid, alg: JWT_ALGORITHM, use: "sig" };
+});
 
 /** @hime5 repositories.tailnet.discovery */
 const discovery = {

@@ -26,11 +26,10 @@ import { extrasOf } from "./life-read-extras.server.ts";
 
 type LifeRecordName = Entry["row"]["record"];
 
-/** @hime5 watashi-mcp.life-read.server.default-records */
 const DEFAULT_RECORDS: readonly LifeRecordName[] = [
-  "life_event",
-  "profile_fact",
-  "owner_reflection",
+  READ_RECORD.lifeEvent,
+  READ_RECORD.profileFact,
+  READ_RECORD.ownerReflection,
 ];
 
 /** @hime5 watashi-mcp.life-read.server.no-query */
@@ -83,35 +82,40 @@ const projectedItems =
       }),
     );
 
-const readList =
-  (input: LifeReadValue) =>
-  (today: string): Effect.Effect<Body, StoreFailure, Database> =>
-    Effect.gen(function* readLifeRecords() {
-      const scan = scanOf(input);
-      const scanned = yield* scanCapped(scan);
-      const kept = keptOf(input, today)(scanned.entries);
-      const page = pageOf(input, scan.terms)(kept);
-      const extras = yield* extrasOf({
-        record: singleRecord(input),
-        about: Option.fromUndefinedOr(input.about),
-        periods: input.periods ?? DEFAULT_PERIODS,
-        page,
-        kept,
-        today,
-      });
-      const items = projectedItems(input)(extras.items);
-      return { total: Arr.length(kept), items, ...extras.summary, ...scanned.limited };
+/** @hime5 watashi-mcp.record-life.life-read.page */
+export type LifePage = Readonly<{ total: number; items: readonly Body[] }>;
+
+const readList = (
+  input: LifeReadValue,
+): ((today: string) => Effect.Effect<LifePage, StoreFailure, Database>) =>
+  Effect.fn(function* readLifeRecords(
+    today: string,
+  ): Effect.fn.Return<LifePage, StoreFailure, Database> {
+    const scan = scanOf(input);
+    const scanned = yield* scanCapped(scan);
+    const kept = keptOf(input, today)(scanned.entries);
+    const page = pageOf(input, scan.terms)(kept);
+    const extras = yield* extrasOf({
+      record: singleRecord(input),
+      about: Option.fromUndefinedOr(input.about),
+      periods: input.periods ?? DEFAULT_PERIODS,
+      page,
+      kept,
+      today,
     });
+    const items = projectedItems(input)(extras.items);
+    return { total: Arr.length(kept), items, ...extras.summary, ...scanned.limited };
+  });
 
 const readOne =
   (today: string) =>
-  (ref: string): Effect.Effect<Body, StoreFailure, Database> =>
+  (ref: string): Effect.Effect<LifePage, StoreFailure, Database> =>
     lifeKeyOf(ref).pipe(
       Effect.flatMap(findRecord),
       Effect.map((entry) => ({ total: 1, items: [itemOf(today)(entry)] })),
     );
 
-export const lifeRead = (input: LifeReadValue): Effect.Effect<Body, StoreFailure, Database> =>
+export const lifeRead = (input: LifeReadValue): Effect.Effect<LifePage, StoreFailure, Database> =>
   todayJst.pipe(
     Effect.flatMap((today) =>
       Option.match(Option.fromUndefinedOr(input.ref), {

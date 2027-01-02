@@ -1,10 +1,11 @@
 import { and, asc, eq, gt, lt, or } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
+import { Option } from "effect";
 import type { Effect } from "effect";
 
 import type { Database } from "#/db/index.server.ts";
 import { query } from "#/db/index.server.ts";
-import { conversationChunk, lifeRecord, memory } from "#/db/index.ts";
+import { conversationChunk, lifeRecord, memory, READ_RECORD } from "#/db/index.ts";
 import type { ConversationChunk, LifeRow, Memory, StorageFailed } from "#/db/index.ts";
 import { SELF } from "#/life-record/index.ts";
 import type { ChunkPositionValue, RowPositionValue } from "#/trait/index.ts";
@@ -17,13 +18,17 @@ const ROW_PAGE = 100;
 /** @hime5 watashi-mcp.trait-source-store.server.chunk-page */
 const CHUNK_PAGE = 16;
 
-const memoryAfter = ({ at, id }: RowPositionValue): SQL | undefined =>
-  or(gt(memory.updatedAt, at), and(eq(memory.updatedAt, at), gt(memory.id, id)));
+const memoryAfter = ({ at, id }: RowPositionValue): Option.Option<SQL> => {
+  const sameTime = and(eq(memory.updatedAt, at), gt(memory.id, id));
+  return Option.fromUndefinedOr(or(gt(memory.updatedAt, at), sameTime));
+};
 
-const lifeAfterPosition = ({ at, id }: RowPositionValue): SQL | undefined =>
-  or(gt(lifeRecord.updatedAt, at), and(eq(lifeRecord.updatedAt, at), gt(lifeRecord.id, id)));
+const lifeAfterPosition = ({ at, id }: RowPositionValue): Option.Option<SQL> => {
+  const sameTime = and(eq(lifeRecord.updatedAt, at), gt(lifeRecord.id, id));
+  return Option.fromUndefinedOr(or(gt(lifeRecord.updatedAt, at), sameTime));
+};
 
-const chunkAfter = ({ at, sessionId, file, start }: ChunkPositionValue): SQL | undefined => {
+const chunkAfter = ({ at, sessionId, file, start }: ChunkPositionValue): Option.Option<SQL> => {
   const laterStart = gt(conversationChunk.start, start);
   const laterFile = or(
     gt(conversationChunk.file, file),
@@ -33,40 +38,45 @@ const chunkAfter = ({ at, sessionId, file, start }: ChunkPositionValue): SQL | u
     gt(conversationChunk.sessionId, sessionId),
     and(eq(conversationChunk.sessionId, sessionId), laterFile),
   );
-  return or(gt(conversationChunk.at, at), and(eq(conversationChunk.at, at), laterSession));
+  const sameTime = and(eq(conversationChunk.at, at), laterSession);
+  return Option.fromUndefinedOr(or(gt(conversationChunk.at, at), sameTime));
 };
 
 export const memoriesAfter = ({
   position,
   before,
-}: Window<RowPositionValue>): Effect.Effect<readonly Memory[], StorageFailed, Database> =>
-  query((db) =>
+}: Window<RowPositionValue>): Effect.Effect<readonly Memory[], StorageFailed, Database> => {
+  const after = Option.toArray(memoryAfter(position));
+  return query((db) =>
     db
       .select()
       .from(memory)
-      .where(and(memoryAfter(position), lt(memory.updatedAt, before)))
+      .where(and(...after, lt(memory.updatedAt, before)))
       .orderBy(asc(memory.updatedAt), asc(memory.id))
       .limit(ROW_PAGE),
   );
+};
 
 /** @hime5 watashi-mcp.trait-source-store.server.trait-bearing */
 const traitBearing = or(
-  eq(lifeRecord.record, "owner_reflection"),
-  and(eq(lifeRecord.record, "profile_fact"), eq(lifeRecord.about, SELF)),
+  eq(lifeRecord.record, READ_RECORD.ownerReflection),
+  and(eq(lifeRecord.record, READ_RECORD.profileFact), eq(lifeRecord.about, SELF)),
 );
 
 export const lifeAfter = ({
   position,
   before,
-}: Window<RowPositionValue>): Effect.Effect<readonly LifeRow[], StorageFailed, Database> =>
-  query((db) =>
+}: Window<RowPositionValue>): Effect.Effect<readonly LifeRow[], StorageFailed, Database> => {
+  const after = Option.toArray(lifeAfterPosition(position));
+  return query((db) =>
     db
       .select()
       .from(lifeRecord)
-      .where(and(traitBearing, lifeAfterPosition(position), lt(lifeRecord.updatedAt, before)))
+      .where(and(traitBearing, ...after, lt(lifeRecord.updatedAt, before)))
       .orderBy(asc(lifeRecord.updatedAt), asc(lifeRecord.id))
       .limit(ROW_PAGE),
   );
+};
 
 export const chunksAfter = ({
   position,
@@ -75,12 +85,13 @@ export const chunksAfter = ({
   readonly ConversationChunk[],
   StorageFailed,
   Database
-> =>
-  query((db) =>
+> => {
+  const after = Option.toArray(chunkAfter(position));
+  return query((db) =>
     db
       .select()
       .from(conversationChunk)
-      .where(and(chunkAfter(position), lt(conversationChunk.at, before)))
+      .where(and(...after, lt(conversationChunk.at, before)))
       .orderBy(
         asc(conversationChunk.at),
         asc(conversationChunk.sessionId),
@@ -89,3 +100,4 @@ export const chunksAfter = ({
       )
       .limit(CHUNK_PAGE),
   );
+};

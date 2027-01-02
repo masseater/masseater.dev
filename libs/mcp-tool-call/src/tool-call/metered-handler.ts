@@ -260,10 +260,11 @@ const toolNames = (calls: readonly ToolCall[]): readonly string[] =>
     Arr.map(({ params }) => params.name),
   );
 
-const meter =
-  (exchange: Exchange) =>
-  (calls: Arr.NonEmptyReadonlyArray<ToolCall>): Effect.Effect<Response> =>
-    Effect.gen(function* meteredToolCalls() {
+const meter = (
+  exchange: Exchange,
+): ((calls: Arr.NonEmptyReadonlyArray<ToolCall>) => Effect.Effect<Response>) =>
+  Effect.fnUntraced(
+    function* meteredToolCalls(calls: Arr.NonEmptyReadonlyArray<ToolCall>) {
       const startedAt = yield* Clock.currentTimeMillis;
       const response = yield* forwarded(exchange);
       const text = yield* readText(response);
@@ -275,7 +276,10 @@ const meter =
         discard: true,
       });
       return new Response(text, response);
-    }).pipe(Effect.withSpan("mcp.tools.call", { attributes: { "mcp.tools": toolNames(calls) } }));
+    },
+    (effect, calls) =>
+      Effect.withSpan(effect, "mcp.tools.call", { attributes: { "mcp.tools": toolNames(calls) } }),
+  );
 
 const meterCalls = (
   exchange: Exchange,
@@ -285,12 +289,11 @@ const meterCalls = (
     onNonEmpty: meter(exchange),
   });
 
-const meterBody = (exchange: Exchange): Promise<Response> => {
-  const metered = meterCalls(exchange);
-  return run(
-    readText(exchange.request.clone()).pipe(Effect.map(toolCallsOf), Effect.flatMap(metered)),
+const meterBody = (exchange: Exchange): Effect.Effect<Response> =>
+  readText(exchange.request.clone()).pipe(
+    Effect.map(toolCallsOf),
+    Effect.flatMap(meterCalls(exchange)),
   );
-};
 
 export const meteredMcpHandler =
   (dataset: AnalyticsEngineDataset) =>
@@ -301,7 +304,7 @@ export const meteredMcpHandler =
       const forward = (): Promise<Response> => handler.fetch(request, { authInfo });
       const exchange = { forward, dataset, request, client: authInfo.clientId };
       return Match.value(request.method).pipe(
-        Match.when(POST, () => meterBody(exchange)),
+        Match.when(POST, () => run(meterBody(exchange))),
         Match.orElse(forward),
       );
     };

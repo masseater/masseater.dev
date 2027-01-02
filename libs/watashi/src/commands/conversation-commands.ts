@@ -6,7 +6,8 @@ import { Argument, Command, Flag } from "effect/cli";
 import { asWatashi } from "#/api/index.ts";
 import { authorized } from "#/authenticate-user/index.ts";
 import { settings } from "#/config/index.ts";
-import { maskWith, pushSession, secretDetector, summaryOf } from "#/push-session/index.ts";
+
+import { maskWith, pushSession, secretDetector, summaryOf } from "./push-session/index.ts";
 
 /**
  * @hime5 watashi.conversation-commands.read-stdin

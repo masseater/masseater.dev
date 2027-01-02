@@ -44,7 +44,7 @@ jobs:
         timeout-minutes: 30
         with:
           full-history: "true"
-          save-caches: "false"
+          save-caches: "true"
           shard: ${{ strategy.job-index }}
           shards: ${{ strategy.job-total }}
       - if: always()

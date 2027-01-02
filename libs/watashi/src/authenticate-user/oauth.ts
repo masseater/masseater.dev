@@ -51,19 +51,18 @@ const STATE_BYTES = 16;
 /** @hime5 watashi.oauth.verifier-bytes */
 const VERIFIER_BYTES = 32;
 
-const discover = (
+const discover = Effect.fn(function* discover(
   baseUrl: string,
-): Effect.Effect<Discovered, CredentialsError, HttpClient.HttpClient> =>
-  Effect.gen(function* discovery() {
-    const resourceUrl = `${baseUrl}/.well-known/oauth-protected-resource${MCP_PATH}`;
-    const resource = yield* getJson({ schema: ProtectedResource, url: resourceUrl });
-    const [first = baseUrl] = resource.authorization_servers;
-    const issuer = new URL(first);
-    const issuerPath = trimSlashes({ trailing: true })(issuer.pathname);
-    const metadataUrl = `${issuer.origin}/.well-known/oauth-authorization-server${issuerPath}`;
-    const metadata = yield* getJson({ schema: ServerMetadata, url: metadataUrl });
-    return { ...metadata, resource: resource.resource };
-  });
+): Effect.fn.Return<Discovered, CredentialsError, HttpClient.HttpClient> {
+  const resourceUrl = `${baseUrl}/.well-known/oauth-protected-resource${MCP_PATH}`;
+  const resource = yield* getJson({ schema: ProtectedResource, url: resourceUrl });
+  const [first = baseUrl] = resource.authorization_servers;
+  const issuer = new URL(first);
+  const issuerPath = trimSlashes({ trailing: true })(issuer.pathname);
+  const metadataUrl = `${issuer.origin}/.well-known/oauth-authorization-server${issuerPath}`;
+  const metadata = yield* getJson({ schema: ServerMetadata, url: metadataUrl });
+  return { ...metadata, resource: resource.resource };
+});
 
 const randomBase64Url = (size: number): string =>
   Base64Url.encode(crypto.getRandomValues(new Uint8Array(size)));
@@ -149,30 +148,30 @@ const exchange = (
     }),
   );
 
-const authorize = (
+const authorize = Effect.fn(function* authorize(
   request: Login,
   metadata: Discovered,
-): Effect.Effect<Exchange, CredentialsError, HttpClient.HttpClient | Scope.Scope> =>
-  Effect.gen(function* authorizeInBrowser() {
-    const state = randomBase64Url(STATE_BYTES);
-    const { redirectUri, code } = yield* listenForCode(state);
-    const clientId = yield* register({ endpoint: metadata.registration_endpoint, redirectUri });
-    const verifier = randomBase64Url(VERIFIER_BYTES);
-    const challenge = yield* challengeOf(verifier);
-    const url = authorizeUrl({ metadata, clientId, redirectUri, state, challenge });
-    yield* Effect.andThen(request.announce(url), request.open(url));
-    const received = yield* code;
-    return { metadata, clientId, redirectUri, verifier, code: received };
-  });
+): Effect.fn.Return<Exchange, CredentialsError, HttpClient.HttpClient | Scope.Scope> {
+  const state = randomBase64Url(STATE_BYTES);
+  const { redirectUri, code } = yield* listenForCode(state);
+  const clientId = yield* register({ endpoint: metadata.registration_endpoint, redirectUri });
+  const verifier = randomBase64Url(VERIFIER_BYTES);
+  const challenge = yield* challengeOf(verifier);
+  const url = authorizeUrl({ metadata, clientId, redirectUri, state, challenge });
+  yield* Effect.andThen(request.announce(url), request.open(url));
+  const received = yield* code;
+  return { metadata, clientId, redirectUri, verifier, code: received };
+});
 
 /** @internal */
-export const login = (
+export const login: (
   request: Login,
-): Effect.Effect<OAuthCredentials, CredentialsError, Services> =>
-  Effect.gen(function* signIn() {
-    const metadata = yield* discover(request.baseUrl);
-    const authorized = yield* authorize(request, metadata);
-    const credentials = yield* exchange(authorized);
-    yield* saveCredentials({ home: request.home, credentials });
-    return credentials;
-  }).pipe(Effect.scoped);
+) => Effect.Effect<OAuthCredentials, CredentialsError, Services> = Effect.fn(function* login(
+  request: Login,
+) {
+  const metadata = yield* discover(request.baseUrl);
+  const authorized = yield* authorize(request, metadata);
+  const credentials = yield* exchange(authorized);
+  yield* saveCredentials({ home: request.home, credentials });
+  return credentials;
+}, Effect.scoped);

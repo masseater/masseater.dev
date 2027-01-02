@@ -137,17 +137,19 @@ const registration = {
   token_endpoint_auth_method: "none",
 };
 
-export const connect = ({ env, site }: SiteContext): Effect.Effect<Connection, AccessOAuthFailed> =>
-  Effect.gen(function* connectTo() {
-    const server = yield* discover(site);
-    const known = yield* registered(env, server.issuer);
-    if (Option.isSome(known)) {
-      return { server, client: publicClient(known.value) };
-    }
-    const created = yield* exchanged(
-      () => dynamicClientRegistrationRequest(server, registration),
-      processDynamicClientRegistrationResponse,
-    );
-    yield* remember(env, server.issuer, created.client_id);
-    return { server, client: publicClient(created.client_id) };
-  });
+export const connect = Effect.fn(function* connect({
+  env,
+  site,
+}: SiteContext): Effect.fn.Return<Connection, AccessOAuthFailed> {
+  const server = yield* discover(site);
+  const known = yield* registered(env, server.issuer);
+  if (Option.isSome(known)) {
+    return { server, client: publicClient(known.value) };
+  }
+  const created = yield* exchanged(
+    () => dynamicClientRegistrationRequest(server, registration),
+    processDynamicClientRegistrationResponse,
+  );
+  yield* remember(env, server.issuer, created.client_id);
+  return { server, client: publicClient(created.client_id) };
+});

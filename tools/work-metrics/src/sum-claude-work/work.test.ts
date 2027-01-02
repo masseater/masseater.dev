@@ -9,11 +9,29 @@ import type { Event, ToolWork } from "./work.ts";
 /** @hime5 work-metrics.work.test.runs */
 const RUNS = 100;
 
-/** @hime5 work-metrics.work.test.zero */
-const ZERO = 0;
+/** @hime5 work-metrics.work.test.no-tokens */
+const NO_TOKENS = 0;
 
-/** @hime5 work-metrics.work.test.one */
-const ONE = 1;
+/** @hime5 work-metrics.work.test.no-calls */
+const NO_CALLS = 0;
+
+/** @hime5 work-metrics.work.test.no-duration */
+const NO_DURATION = 0;
+
+/** @hime5 work-metrics.work.test.no-cost */
+const NO_COST = 0;
+
+/** @hime5 work-metrics.work.test.min-events */
+const MIN_EVENTS = 0;
+
+/** @hime5 work-metrics.work.test.call-step */
+const CALL_STEP = 1;
+
+/** @hime5 work-metrics.work.test.sampled-seed */
+const SAMPLED_SEED = 1;
+
+/** @hime5 work-metrics.work.test.neighbor-step */
+const NEIGHBOR_STEP = 1;
 
 /** @hime5 work-metrics.work.test.millis */
 const MILLIS = 1000;
@@ -37,7 +55,7 @@ const MAX_CENTS = 200;
 const MAX_MILLIS = 5000;
 
 /** @hime5 work-metrics.work.test.fixed-seeds */
-const FIXED_SEEDS: readonly number[] = [ONE];
+const FIXED_SEEDS: readonly number[] = [SAMPLED_SEED];
 
 /** @hime5 work-metrics.work.test.authority */
 const AUTHORITY = "tools/work-metrics/AGENTS.md and repository#2281";
@@ -120,8 +138,8 @@ const toEvent = (spec: EventSpec): Event => {
 };
 
 const isMonotonicDescending = (values: readonly number[]): boolean => {
-  for (let index = ONE; index < values.length; index += ONE) {
-    const prev = Arr.get(values, index - ONE);
+  for (let index = NEIGHBOR_STEP; index < values.length; index += NEIGHBOR_STEP) {
+    const prev = Arr.get(values, index - NEIGHBOR_STEP);
     const curr = Arr.get(values, index);
     if (Option.isSome(prev) && Option.isSome(curr) && prev.value < curr.value) {
       return false;
@@ -150,13 +168,13 @@ const accumulateTools = (
     if (spec.kind === "tool") {
       const name = resolveToolName(spec.toolName);
       const entry = byTool.getOrInsertComputed(name, () => ({
-        calls: ZERO,
-        failures: ZERO,
-        millis: ZERO,
+        calls: NO_CALLS,
+        failures: NO_CALLS,
+        millis: NO_DURATION,
       }));
-      entry.calls += ONE;
+      entry.calls += CALL_STEP;
       if (!spec.success) {
-        entry.failures += ONE;
+        entry.failures += CALL_STEP;
       }
       entry.millis += spec.durationMs;
     }
@@ -181,7 +199,7 @@ const isRequestSpec = (spec: EventSpec): boolean =>
   spec.kind === "request-body" || spec.kind === "request-attr";
 
 const sumSpec = (events: readonly EventSpec[], pick: (spec: EventSpec) => number): number => {
-  let total = ZERO;
+  let total = NO_TOKENS;
   for (const spec of events) {
     total += pick(spec);
   }
@@ -231,12 +249,12 @@ const checkResult = (
 /** @hime5 work-metrics.work.test.event-spec-arb */
 const eventSpecArb = record({
   kind: constantFrom<EventKind>("request-body", "request-attr", "error", "tool", "noise"),
-  inputTokens: integer({ min: ZERO, max: MAX_TOKENS }),
-  outputTokens: integer({ min: ZERO, max: MAX_TOKENS }),
-  cacheReadTokens: integer({ min: ZERO, max: MAX_TOKENS }),
-  cacheCreationTokens: integer({ min: ZERO, max: MAX_TOKENS }),
-  costCents: integer({ min: ZERO, max: MAX_CENTS }),
-  durationMs: integer({ min: ZERO, max: MAX_MILLIS }),
+  inputTokens: integer({ min: NO_TOKENS, max: MAX_TOKENS }),
+  outputTokens: integer({ min: NO_TOKENS, max: MAX_TOKENS }),
+  cacheReadTokens: integer({ min: NO_TOKENS, max: MAX_TOKENS }),
+  cacheCreationTokens: integer({ min: NO_TOKENS, max: MAX_TOKENS }),
+  costCents: integer({ min: NO_COST, max: MAX_CENTS }),
+  durationMs: integer({ min: NO_DURATION, max: MAX_MILLIS }),
   toolName: constantFrom("Bash", "Read", "Edit", ""),
   success: boolean(),
 });
@@ -244,7 +262,7 @@ const eventSpecArb = record({
 /** @hime5 work-metrics.work.test.work-plan-arb */
 const workPlanArb = record({
   session: constantFrom("cse_alpha", "cse_beta", "cse_gamma"),
-  events: array(eventSpecArb, { minLength: ZERO, maxLength: MAX_EVENTS }),
+  events: array(eventSpecArb, { minLength: MIN_EVENTS, maxLength: MAX_EVENTS }),
 });
 
 oracleProperty({

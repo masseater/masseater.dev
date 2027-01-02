@@ -20,8 +20,8 @@ export const ZONE_SAMPLING_RATIO = 0.01;
 /** @hime5 work-metrics.zone-tracing.demoted-sampling-ratio */
 export const DEMOTED_ZONE_SAMPLING_RATIO = 0.001;
 
-/** @hime5 work-metrics.zone-tracing.half */
-const HALF = 2;
+/** @hime5 work-metrics.zone-tracing.restore-margin */
+const RESTORE_MARGIN = 2;
 
 /** @hime5 work-metrics.zone-tracing.plan */
 export type ZoneTracingPlan = Readonly<{
@@ -58,7 +58,10 @@ const actionOf = (
     }
     return { kind: "keep" };
   }
-  if (projectBytes(bytes24h, record.value.rate, ZONE_SAMPLING_RATIO) < limitBytes / HALF) {
+  if (
+    projectBytes(bytes24h, record.value.rate, ZONE_SAMPLING_RATIO) <
+    limitBytes / RESTORE_MARGIN
+  ) {
     return { kind: "restore" };
   }
   return { kind: "keep" };

@@ -1,21 +1,18 @@
+import { PACKAGE_JSON_FILE } from "@r_masseater/glossary";
 import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 
 import { OWNER } from "#/credential/index.ts";
-import type {
-  GitHubRequestFailed,
-  PullRequest,
-  ChangedFile,
-} from "#/land-queued-pulls/model/index.ts";
-import { sharedVersions } from "#/land-queued-pulls/model/index.ts";
 
+import type { GitHubRequestFailed, PullRequest, ChangedFile } from "./queue/index.ts";
+import { sharedVersions } from "./queue/index.ts";
 import { PAGE_SIZE, github } from "./scope.ts";
 import type { Scope } from "./scope.ts";
 
 /** @hime5 repositories.staleness.compare-file-limit */
 const COMPARE_FILE_LIMIT = 300;
 
-/** @hime5 repositories.staleness.single */
-const SINGLE = 1;
+/** @hime5 repositories.staleness.results-per-page */
+const RESULTS_PER_PAGE = 1;
 
 /** @hime5 repositories.staleness.stale */
 export type Stale = Readonly<{ scope: Scope; pull: PullRequest }>;
@@ -33,7 +30,7 @@ const defaultChangesOf = ({
       owner: OWNER,
       repo: scope.repo,
       basehead: `${pull.head}...${against}`,
-      per_page: SINGLE,
+      per_page: RESULTS_PER_PAGE,
     }),
   ).pipe(
     Effect.map(({ data }) =>
@@ -83,7 +80,7 @@ const reasonOf = (
 const manifestsOf = (changes: readonly ChangedFile[]): readonly ChangedFile[] =>
   pipe(
     changes,
-    Arr.filter((file) => Str.endsWith("package.json")(file.filename)),
+    Arr.filter((file) => Str.endsWith(PACKAGE_JSON_FILE)(file.filename)),
   );
 
 const compared = (input: Against): Effect.Effect<Option.Option<string>, GitHubRequestFailed> =>

@@ -54,11 +54,14 @@ export type ProgramNode = Awaited<ReturnType<typeof parse>>["program"];
 /** @hime5 work-metrics.ast-helpers.read-source-file */
 export type ReadSourceFile = (filePath: string) => Effect.Effect<Option.Option<string>>;
 
-/** @hime5 work-metrics.ast-helpers.one */
-const ONE = 1;
+/** @hime5 work-metrics.ast-helpers.root-depth */
+const ROOT_DEPTH = 1;
 
-/** @hime5 work-metrics.ast-helpers.zero */
-const ZERO = 0;
+/** @hime5 work-metrics.ast-helpers.file-segments */
+const FILE_SEGMENTS = 1;
+
+/** @hime5 work-metrics.ast-helpers.no-elements */
+const NO_ELEMENTS = 0;
 
 export const normalizePosixPath = (rawPath: string): string => {
   const parts = Str.split("/")(Str.replaceAll("\\", "/")(rawPath));
@@ -79,10 +82,10 @@ export const normalizePosixPath = (rawPath: string): string => {
 
 export const dirnamePosix = (filePath: string): string => {
   const parts = Str.split("/")(normalizePosixPath(filePath));
-  if (parts.length <= ONE) {
+  if (parts.length <= ROOT_DEPTH) {
     return ".";
   }
-  return Arr.join(Arr.dropRight(parts, ONE), "/");
+  return Arr.join(Arr.dropRight(parts, FILE_SEGMENTS), "/");
 };
 
 export const basenamePosix = (filePath: string): string => {
@@ -206,7 +209,7 @@ export const isNonEmptyArrayOrRef = (
 ): boolean =>
   Option.exists(resolveExpression(expr, bindings), (node) => {
     if (node.type === "ArrayExpression") {
-      return node.elements.length > ZERO;
+      return node.elements.length > NO_ELEMENTS;
     }
     if (node.type === "Literal" && Option.isNone(Option.fromNullishOr(node.value))) {
       return false;

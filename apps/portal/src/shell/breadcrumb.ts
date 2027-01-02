@@ -12,8 +12,8 @@ import { currentOf } from "#/ui/index.ts";
 import { crumbsOf } from "./crumbs.ts";
 import type { Crumb } from "./crumbs.ts";
 
-/** @hime5 portal.breadcrumb.first */
-const FIRST = 0;
+/** @hime5 portal.breadcrumb.leading-crumb-index */
+const LEADING_CRUMB_INDEX = 0;
 
 const crumbText = <Msg>({
   html,
@@ -23,7 +23,7 @@ const crumbText = <Msg>({
   Option.match(crumb.to, {
     onNone: () =>
       Text(html.span, { quiet: !last, bold: last, truncate: true })
-        .attr("aria-current", currentOf(last))
+        .attr("aria-current", Option.getOrUndefined(currentOf(last)))
         .children(crumb.label),
     onSome: (route) =>
       Text(Link(html, { href: hrefOf(AppRoute, route), quiet: true }), {
@@ -61,7 +61,12 @@ export const Breadcrumb = <Msg>({
   const items = pipe(
     crumbs,
     Arr.map((crumb, index) =>
-      CrumbItem({ html, crumb, first: index === FIRST, last: Option.contains(last, crumb) }),
+      CrumbItem({
+        html,
+        crumb,
+        first: index === LEADING_CRUMB_INDEX,
+        last: Option.contains(last, crumb),
+      }),
     ),
   );
   return html.nav

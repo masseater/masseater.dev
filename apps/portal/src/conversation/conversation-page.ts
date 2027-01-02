@@ -4,8 +4,8 @@ import { Array as Arr, Option, Schema, pipe } from "effect";
 import { Html } from "effect/ui/html";
 
 import { messages } from "#/config/index.ts";
-import { jstMinute } from "#/model/index.ts";
 import { AppRoute } from "#/routes/index.ts";
+import { jstMinute } from "#/show-time/index.ts";
 import { Row, RowList, Section } from "#/ui/index.ts";
 import { ReadConversation } from "#/watashi/index.ts";
 import type { ConversationValue, UtteranceValue } from "#/watashi/index.ts";

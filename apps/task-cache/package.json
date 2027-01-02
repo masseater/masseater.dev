@@ -31,5 +31,6 @@
     "drizzle-kit": "catalog:stack",
     "typescript": "catalog:stack",
     "vite-plus": "catalog:stack"
-  }
+  },
+  "traffic": "high-frequency"
 }

@@ -2,8 +2,8 @@ import { Array as Arr, Effect, Option, Schema, pipe } from "effect";
 
 import { REQUIRED_WORKFLOWS, reusedContextOf } from "#/config/index.ts";
 import { OWNER } from "#/credential/index.ts";
-import type { GitHubRequestFailed } from "#/land-queued-pulls/model/index.ts";
 
+import type { GitHubRequestFailed } from "./queue/index.ts";
 import type { Scope } from "./scope.ts";
 import { NOT_FOUND, PAGE_SIZE, github } from "./scope.ts";
 

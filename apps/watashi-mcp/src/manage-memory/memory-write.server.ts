@@ -5,7 +5,7 @@ import { InvalidRecord, MemoryNotFound, MemoryRestricted } from "#/api/index.ts"
 import type { StoreFailure } from "#/api/index.ts";
 import type { Database } from "#/db/index.server.ts";
 import { encodeJson, findRevision, nowIso } from "#/db/index.server.ts";
-import { NOT_RETRACTED, NO_GROUP, REVISION_OP, REVISION_ENTITY } from "#/db/index.ts";
+import { NOT_RETRACTED, NO_GROUP, REVISION_OP, REVISION_ENTITY, MEMORY_KIND } from "#/db/index.ts";
 import type { Memory } from "#/db/index.ts";
 import {
   findMemory,
@@ -68,7 +68,15 @@ const reachOfWriter = (writer: Writer, group: string | undefined): Reach => {
   return reachOf(group);
 };
 
-const comparable = (snapshot: MemorySnapshotValue): Readonly<Record<string, unknown>> => ({
+/** @hime5 watashi-mcp.manage-memory.memory-write.comparable */
+type Comparable = Readonly<
+  Record<
+    Exclude<keyof MemorySnapshotValue, "project" | "name" | "retractReason">,
+    MemorySnapshotValue[keyof MemorySnapshotValue]
+  >
+>;
+
+const comparable = (snapshot: MemorySnapshotValue): Comparable => ({
   description: snapshot.description,
   content: snapshot.content,
   evidence: snapshot.evidence,
@@ -85,8 +93,9 @@ const checked = (
   snapshot: MemorySnapshotValue,
 ): Effect.Effect<MemorySnapshotValue, InvalidRecord> => {
   const { kind, sources, asOf } = snapshot;
-  const missingSources = kind === "finding" && Arr.isReadonlyArrayEmpty(sources ?? []);
-  const missingDate = (kind === "finding" || kind === "decision") && (asOf ?? "") === "";
+  const missingSources = kind === MEMORY_KIND.finding && Arr.isReadonlyArrayEmpty(sources ?? []);
+  const missingDate =
+    (kind === MEMORY_KIND.finding || kind === MEMORY_KIND.decision) && (asOf ?? "") === "";
   if (missingSources) {
     return Effect.fail(
       InvalidRecord.make({ message: "A finding needs at least one source URL in sources." }),
@@ -106,30 +115,32 @@ type Edit = (
   row: Memory,
 ) => (input: MemoryWriteValue) => Effect.Effect<MemoryResult, StoreFailure, Database>;
 
-const create =
-  (writer: Writer) =>
-  (input: MemoryWriteValue): Effect.Effect<MemoryResult, StoreFailure, Database> =>
-    Effect.gen(function* createMemory() {
-      const description = yield* required(input.description, "description");
-      const content = yield* required(input.content, "content");
-      const view = yield* viewOf(input.view, NO_VIEW);
-      const snapshot = yield* checked({
-        project: input.project,
-        name: input.name,
-        description,
-        content,
-        evidence: input.evidence ?? [],
-        view,
-        kind: input.kind ?? "note",
-        tags: input.tags ?? [],
-        sources: input.sources ?? [],
-        asOf: input.asOf ?? "",
-        group: input.group ?? NO_GROUP,
-        retractedAt: NOT_RETRACTED,
-        retractReason: "",
-      });
-      return yield* createMemo(writer)(snapshot);
+const create = (
+  writer: Writer,
+): ((input: MemoryWriteValue) => Effect.Effect<MemoryResult, StoreFailure, Database>) =>
+  Effect.fn(function* createMemory(
+    input: MemoryWriteValue,
+  ): Effect.fn.Return<MemoryResult, StoreFailure, Database> {
+    const description = yield* required(input.description, "description");
+    const content = yield* required(input.content, "content");
+    const view = yield* viewOf(input.view, NO_VIEW);
+    const snapshot = yield* checked({
+      project: input.project,
+      name: input.name,
+      description,
+      content,
+      evidence: input.evidence ?? [],
+      view,
+      kind: input.kind ?? MEMORY_KIND.note,
+      tags: input.tags ?? [],
+      sources: input.sources ?? [],
+      asOf: input.asOf ?? "",
+      group: input.group ?? NO_GROUP,
+      retractedAt: NOT_RETRACTED,
+      retractReason: "",
     });
+    return yield* createMemo(writer)(snapshot);
+  });
 
 const restore: Edit = (writer, row) => (input) =>
   present(input.restoreTo, "Pass restoreTo together with restore.").pipe(
@@ -143,23 +154,24 @@ const restore: Edit = (writer, row) => (input) =>
     ),
   );
 
-const retract: Edit = (writer, row) => (input) =>
-  Effect.gen(function* retractMemory() {
+const retract: Edit = (writer, row) =>
+  Effect.fn(function* retractMemory(input) {
     const retractReason = yield* present(input.reason, "Pass reason together with retract.");
     const retractedAt = yield* nowIso;
+    const current = yield* snapshotOf(row);
     return yield* save({ writer, op: REVISION_OP.retract })({
       id: row.id,
       snapshot: {
-        ...snapshotOf(row),
+        ...current,
         retractedAt,
         retractReason,
       },
     });
   });
 
-const update: Edit = (writer, row) => (input) =>
-  Effect.gen(function* updateMemory() {
-    const current = snapshotOf(row);
+const update: Edit = (writer, row) =>
+  Effect.fn(function* updateMemory(input) {
+    const current = yield* snapshotOf(row);
     const view = yield* viewOf(input.view, current.view);
     const next = yield* checked({
       ...current,
@@ -229,21 +241,24 @@ export const writeMemory =
     );
   };
 
-export const unrestrictMemory =
-  (writer: Writer) =>
-  (input: ReleaseTarget): Effect.Effect<MemoryResult, StoreFailure, Database> =>
-    Effect.gen(function* unrestrict() {
-      const found = yield* findMemory(input);
-      const row = yield* Effect.fromOption(found).pipe(
-        Effect.mapError(() =>
-          MemoryNotFound.make({ project: input.project, memoryName: input.name }),
-        ),
-      );
-      if (!reaches(reachOfWriter(writer, input.group))(row)) {
-        return yield* restricted(input);
-      }
-      return yield* save({ writer, op: REVISION_OP.update })({
-        id: row.id,
-        snapshot: { ...snapshotOf(row), group: NO_GROUP },
-      });
+export const unrestrictMemory = (
+  writer: Writer,
+): ((input: ReleaseTarget) => Effect.Effect<MemoryResult, StoreFailure, Database>) =>
+  Effect.fn(function* unrestrict(
+    input: ReleaseTarget,
+  ): Effect.fn.Return<MemoryResult, StoreFailure, Database> {
+    const found = yield* findMemory(input);
+    const row = yield* Effect.fromOption(found).pipe(
+      Effect.mapError(() =>
+        MemoryNotFound.make({ project: input.project, memoryName: input.name }),
+      ),
+    );
+    if (!reaches(reachOfWriter(writer, input.group))(row)) {
+      return yield* restricted(input);
+    }
+    const current = yield* snapshotOf(row);
+    return yield* save({ writer, op: REVISION_OP.update })({
+      id: row.id,
+      snapshot: { ...current, group: NO_GROUP },
     });
+  });

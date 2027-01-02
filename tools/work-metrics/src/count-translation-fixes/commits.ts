@@ -17,13 +17,13 @@ import type { Repository } from "#/api/index.ts";
 import { fixesOf } from "#/count-translation-fixes/fixes.ts";
 import type { FileChange } from "#/count-translation-fixes/fixes.ts";
 import { pairsOf } from "#/count-translation-fixes/pairs.ts";
-import type { Commit, Pair } from "#/count-translation-fixes/pairs.ts";
+import type { Commit, TranslationPair } from "#/count-translation-fixes/pairs.ts";
 
 /** @hime5 work-metrics.commits.merge-parents */
 const MERGE_PARENTS = 2;
 
-/** @hime5 work-metrics.commits.none */
-const NONE = 0;
+/** @hime5 work-metrics.commits.no-lines */
+const NO_LINES = 0;
 
 /** @hime5 work-metrics.commits.parallel */
 const PARALLEL = 4;
@@ -48,14 +48,14 @@ const linesAt = Effect.fn(function* linesAt(repository: Repository, ref: string,
     Schema.decodeUnknownOption(Content)(found),
     Option.map(({ content }) => pipe(content, Str.replaceAll(WHITESPACE, ""))),
     Option.flatMap((encoded) => Option.getSuccess(Base64.decodeString(encoded))),
-    Option.match({ onNone: () => NONE, onSome: (text) => Str.split(text, "\n").length }),
+    Option.match({ onNone: () => NO_LINES, onSome: (text) => Str.split(text, "\n").length }),
   );
 });
 
 const changeOf = (file: Changed): FileChange => ({
   filename: file.filename,
-  additions: file.additions ?? NONE,
-  deletions: file.deletions ?? NONE,
+  additions: file.additions ?? NO_LINES,
+  deletions: file.deletions ?? NO_LINES,
   patch: file.patch ?? "",
 });
 
@@ -76,7 +76,7 @@ const commitsOf = Effect.fn(function* commitsOf(repository: Repository, number: 
 const pairFixes = Effect.fn(function* pairFixes(
   repository: Repository,
   pull: Readonly<{ number: number }>,
-  pair: Pair,
+  pair: TranslationPair,
 ) {
   const raw = yield* getCommit({ ...repository, ref: pair.raw });
   const fix = yield* compareCommits({ ...repository, basehead: `${pair.raw}...${pair.fix}` });

@@ -3,8 +3,8 @@ import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
-  msch: {
-    publish: { installSize: "0 B" },
+  presets: {
+    "published-library": { installSize: "0 B" },
   },
   pack: {
     entry: { main: "src/main.ts" },
@@ -23,7 +23,6 @@ export default defineConfig({
     tasks: {
       test: {
         command: "vp test run",
-        dependsOn: [{ task: "native", from: "dependencies" }],
         cache: lockedCache(),
       },
       build: { command: "vp pack", cache: lockedCache() },

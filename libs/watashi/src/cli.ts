@@ -1,4 +1,4 @@
-import { Console, Effect } from "effect";
+import { Console, Effect, Layer, Logger } from "effect";
 import { Command } from "effect/cli";
 import { ChildProcessSpawner } from "effect/process";
 
@@ -48,4 +48,5 @@ export const watashi = Command.make("watashi").pipe(
     maskCommand,
     hookCommand,
   ]),
+  Command.provide(Layer.succeed(Logger.LogToStderr, true)),
 );

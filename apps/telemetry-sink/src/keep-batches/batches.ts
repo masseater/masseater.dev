@@ -1,3 +1,4 @@
+import { JSON_EXTENSION } from "@r_masseater/glossary";
 import { DateTime, Effect, String as Str } from "effect";
 
 import type { BatchStore } from "#/batch-store.ts";
@@ -14,7 +15,10 @@ const DATE_WIDTH = 10;
 const ROOT = "batches/";
 
 /** @hime5 telemetry-sink.batches.suffixes */
-const SUFFIXES: Readonly<Record<string, string>> = { [IDENTITY]: ".json", zstd: ".json.zst" };
+const SUFFIXES: Readonly<Record<string, string>> = {
+  [IDENTITY]: JSON_EXTENSION,
+  zstd: ".json.zst",
+};
 
 /** @hime5 telemetry-sink.batches.batch */
 export interface BatchObject {

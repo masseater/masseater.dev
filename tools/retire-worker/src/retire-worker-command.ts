@@ -22,7 +22,6 @@ import { Command } from "effect/cli";
 /** @hime5 retire-worker.retire-worker-command.page-size */
 const PAGE_SIZE = 1000;
 
-/** @hime5 retire-worker.retire-worker-command.keys-of */
 const keysOf = Effect.fn(function* keysOf(accountId: string, bucketName: string) {
   const { result } = yield* listObjects({ accountId, bucketName, perPage: PAGE_SIZE });
   return pipe(
@@ -32,7 +31,6 @@ const keysOf = Effect.fn(function* keysOf(accountId: string, bucketName: string)
   );
 });
 
-/** @hime5 retire-worker.retire-worker-command.retire-bucket */
 const retireBucket = Effect.fn(function* retireBucket(accountId: string, bucketName: string) {
   let keys = yield* keysOf(accountId, bucketName);
   while (Arr.isReadonlyArrayNonEmpty(keys)) {
@@ -44,7 +42,6 @@ const retireBucket = Effect.fn(function* retireBucket(accountId: string, bucketN
   yield* Console.log(`deleted bucket ${bucketName}`);
 });
 
-/** @hime5 retire-worker.retire-worker-command.retire-database */
 const retireDatabase = Effect.fn(function* retireDatabase(accountId: string, name: string) {
   const { result } = yield* listDatabases({ accountId, name });
   const matches = pipe(
@@ -63,7 +60,6 @@ const retireDatabase = Effect.fn(function* retireDatabase(accountId: string, nam
   );
 });
 
-/** @hime5 retire-worker.retire-worker-command.retire-access-app */
 const retireAccessApp = Effect.fn(function* retireAccessApp(accountId: string, domain: string) {
   const apps = yield* listAccessApplicationsForAccount
     .items({ accountId, domain })
@@ -84,7 +80,6 @@ const retireAccessApp = Effect.fn(function* retireAccessApp(accountId: string, d
   );
 });
 
-/** @hime5 retire-worker.retire-worker-command.retire-web-analytics */
 const retireWebAnalytics = Effect.fn(function* retireWebAnalytics(accountId: string, host: string) {
   const sites = yield* listSiteInfos.items({ accountId }).pipe(Stream.runCollect);
   const matches = pipe(
@@ -103,7 +98,6 @@ const retireWebAnalytics = Effect.fn(function* retireWebAnalytics(accountId: str
   );
 });
 
-/** @hime5 retire-worker.retire-worker-command.retire-trace-destination */
 const retireTraceDestination = Effect.fn(function* retireTraceDestination(
   accountId: string,
   name: string,
@@ -124,7 +118,6 @@ const retireTraceDestination = Effect.fn(function* retireTraceDestination(
   );
 });
 
-/** @hime5 retire-worker.retire-worker-command.retire-routes */
 const retireRoutes = Effect.fn(function* retireRoutes(accountId: string, worker: string) {
   const routes = yield* listZones.items({ account: { id: accountId } }).pipe(
     Stream.flatMap(({ id: zoneId }) =>
@@ -145,7 +138,6 @@ const retireRoutes = Effect.fn(function* retireRoutes(accountId: string, worker:
   );
 });
 
-/** @hime5 retire-worker.retire-worker-command.retire-script */
 const retireScript = Effect.fn(function* retireScript(accountId: string, worker: string) {
   const keepScript = yield* Config.Boolean("KEEP_SCRIPT").pipe(Config.withDefault(false));
   const domains = yield* listDomains({ accountId, service: worker });
@@ -164,7 +156,6 @@ const retireScript = Effect.fn(function* retireScript(accountId: string, worker:
   );
 });
 
-/** @hime5 retire-worker.retire-worker-command.when-set */
 const whenSet = Effect.fn(function* whenSet<Result, Failure, Services>(
   setting: string,
   retire: (name: string) => Effect.Effect<Result, Failure, Services>,

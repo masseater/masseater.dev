@@ -12,16 +12,17 @@ import {
 } from "effect";
 import type { ChildProcessSpawner } from "effect/process";
 
-import { launchBrowser } from "#/browser.ts";
 import { FindingKind, findingOf, installFailureOf } from "#/finding/index.ts";
 import type { Finding } from "#/finding/index.ts";
-import { detailOf, groupProblems } from "#/layout-problem/index.ts";
+import { launchBrowser } from "#/launch-browser.ts";
 import { chooseDocPages, pagesOfSite } from "#/probe-doc-generator/doc-pages.ts";
 import { hostilePackagesOf } from "#/probe-doc-generator/hostile-packages.ts";
 import { probeBuiltSite } from "#/probe-doc-generator/probe-site.ts";
-import { installPublished } from "#/published-package/index.ts";
+import { installPublished, installedBinOf } from "#/published-package/index.ts";
 import type { PublishedBin } from "#/published-package/index.ts";
 import { runProcess } from "#/run-process.ts";
+
+import { detailOf, groupProblems } from "./layout-problem/index.ts";
 
 /** @hime5 monkey-test.probe-doc-generator.generator */
 const GENERATOR = "@r_masseater/agent-visualize";
@@ -81,7 +82,7 @@ const builtSite = Effect.fn(function* builtSite(input: Generator) {
       });
       const out = path.join(ready.directory, "site");
       const built = yield* runProcess({
-        command: path.join(ready.directory, "node_modules", ".bin", BIN),
+        command: path.join(ready.directory, installedBinOf(BIN)),
         args: ["skills", ...packages, "--out", out],
         cwd: ready.directory,
         env: ready.env,
@@ -148,6 +149,7 @@ export const probeDocGenerator = (
           seed: input.seed,
         }).pipe(
           Effect.scoped,
+          Effect.tapError((failure) => Effect.logWarning("doc_generator.unprobed", failure)),
           Effect.orElseSucceed((): readonly Finding[] => missing),
         ),
     }),

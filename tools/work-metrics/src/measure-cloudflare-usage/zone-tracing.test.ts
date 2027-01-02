@@ -24,8 +24,8 @@ const SAMPLING_RATIO = 0.01;
 /** @hime5 work-metrics.zone-tracing.test.demoted-ratio */
 const DEMOTED_RATIO = 0.001;
 
-/** @hime5 work-metrics.zone-tracing.test.half */
-const HALF = 2;
+/** @hime5 work-metrics.zone-tracing.test.restore-margin */
+const RESTORE_MARGIN = 2;
 
 /** @hime5 work-metrics.zone-tracing.test.max-bytes */
 const MAX_BYTES = 40_000_000;
@@ -36,24 +36,30 @@ const MAX_ENTRIES = 5;
 /** @hime5 work-metrics.zone-tracing.test.min-rate */
 const MIN_RATE = 0.0001;
 
-/** @hime5 work-metrics.zone-tracing.test.zero */
-const ZERO = 0;
+/** @hime5 work-metrics.zone-tracing.test.min-events */
+const MIN_EVENTS = 0;
 
-/** @hime5 work-metrics.zone-tracing.test.one */
-const ONE = 1;
+/** @hime5 work-metrics.zone-tracing.test.min-bytes */
+const MIN_BYTES = 0;
+
+/** @hime5 work-metrics.zone-tracing.test.max-events */
+const MAX_EVENTS = 1;
+
+/** @hime5 work-metrics.zone-tracing.test.sampled-seed */
+const SAMPLED_SEED = 1;
 
 /** @hime5 work-metrics.zone-tracing.test.runs */
 const RUNS = 200;
 
 /** @hime5 work-metrics.zone-tracing.test.fixed-seeds */
-const FIXED_SEEDS: readonly number[] = [ONE];
+const FIXED_SEEDS: readonly number[] = [SAMPLED_SEED];
 
 /** @hime5 work-metrics.zone-tracing.test.entry */
 const entryArb = record({
   dataset: constantFrom("otel", "cloudflare-workers"),
   service: constantFrom("", "(none)", "site-a"),
-  bytes: integer({ min: ZERO, max: MAX_BYTES }),
-  events: integer({ min: ZERO, max: ONE }),
+  bytes: integer({ min: MIN_BYTES, max: MAX_BYTES }),
+  events: integer({ min: MIN_EVENTS, max: MAX_EVENTS }),
 });
 
 /** @hime5 work-metrics.zone-tracing.test.history-type */
@@ -103,7 +109,7 @@ const kindOf = (history: History, bytes24h: number): string => {
     }
     return "keep";
   }
-  if ((bytes24h / history.rate) * SAMPLING_RATIO < limit / HALF) {
+  if ((bytes24h / history.rate) * SAMPLING_RATIO < limit / RESTORE_MARGIN) {
     return "restore";
   }
   return "keep";

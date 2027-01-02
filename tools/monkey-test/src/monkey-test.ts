@@ -23,8 +23,8 @@ class FindingsFound extends taggedError<FindingsFound, { readonly brand: unique 
   { count: Schema.Finite },
 ) {}
 
-/** @hime5 monkey-test.monkey-test.none */
-const NONE = 0;
+/** @hime5 monkey-test.monkey-test.no-failures */
+const NO_FAILURES = 0;
 
 /** @hime5 monkey-test.monkey-test.any-count */
 const ANY_COUNT = 0;
@@ -45,7 +45,7 @@ type Options = Readonly<{
 
 const judge = (findings: readonly Finding[]): Effect.Effect<number, FindingsFound> =>
   Arr.match(findings, {
-    onEmpty: () => Effect.succeed(NONE),
+    onEmpty: () => Effect.succeed(NO_FAILURES),
     onNonEmpty: (some) => FindingsFound.make({ count: some.length }),
   });
 
@@ -87,7 +87,7 @@ const throughPortal = Effect.fn(function* throughPortal(
     onNone: () =>
       planPortalCalls(relay).pipe(
         Effect.flatMap((plan) => Console.log(plan)),
-        Effect.as(NONE),
+        Effect.as(NO_FAILURES),
       ),
     onSome: (outcomesFile) =>
       judgePortalCalls({ ...relay, outcomesFile }).pipe(

@@ -36,22 +36,21 @@ const NOTHING: Drawn = () => [];
 
 const isDrawn = (value: unknown): value is Drawn => Predicate.isFunction(value);
 
-const contentOf = (source: string): Effect.Effect<Drawn> =>
-  Effect.gen(function* content() {
-    const module = yield* Effect.promise(() =>
-      evaluate(new VFile({ path: import.meta.filename, value: source }), {
-        ...effectUiMarkdownOptions([]),
-        Fragment,
-        jsx,
-        jsxs,
-      }),
-    );
-    const drawn: unknown = module.default({ components: markdownViews() });
-    if (isDrawn(drawn)) {
-      return drawn;
-    }
-    return NOTHING;
-  });
+const contentOf = Effect.fn(function* contentOf(source: string): Effect.fn.Return<Drawn> {
+  const module = yield* Effect.promise(() =>
+    evaluate(new VFile({ path: import.meta.filename, value: source }), {
+      ...effectUiMarkdownOptions([]),
+      Fragment,
+      jsx,
+      jsxs,
+    }),
+  );
+  const drawn: unknown = module.default({ components: markdownViews() });
+  if (isDrawn(drawn)) {
+    return drawn;
+  }
+  return NOTHING;
+});
 
 const renderedOf = (content: Drawn): Effect.Effect<string> => {
   const Article = Html.component({

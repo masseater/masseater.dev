@@ -4,8 +4,8 @@ import { Array as Arr, Option, Schema, pipe } from "effect";
 import { Html } from "effect/ui/html";
 
 import { messages } from "#/config/index.ts";
-import { dayOf } from "#/model/index.ts";
 import { AppRoute, keywordArgs, keywordOf } from "#/routes/index.ts";
+import { dayOf } from "#/show-time/index.ts";
 import {
   HitList,
   ReadDecks,
@@ -33,11 +33,8 @@ const ACTION = AppRoute.print(AppRoute.Slides({ search: {} }));
 /** @hime5 portal.slides-page.no-args */
 const NO_ARGS = {} as const;
 
-const decksArgs = (keyword: string | undefined): typeof NO_ARGS | undefined =>
-  pipe(
-    Option.liftPredicate(NO_ARGS, () => Option.isNone(keywordOf(keyword))),
-    Option.getOrUndefined,
-  );
+const decksArgs = (keyword: string | undefined): Option.Option<typeof NO_ARGS> =>
+  Option.liftPredicate(NO_ARGS, () => Option.isNone(keywordOf(keyword)));
 
 const TagChip = <Msg>({
   html,
@@ -132,13 +129,13 @@ export const SlidesPage = Html.component({
   model: Schema.Struct({}),
   message: Schema.Never,
   queries: {
-    decks: {
-      query: ReadDecks,
-      args: ({ props }) => decksArgs(props.route.search.keyword),
-    },
     hits: {
       query: SearchSlides,
-      args: ({ props }) => keywordArgs(props.route.search.keyword),
+      args: ({ props }) => Option.getOrUndefined(keywordArgs(props.route.search.keyword)),
+    },
+    decks: {
+      query: ReadDecks,
+      args: ({ props }) => Option.getOrUndefined(decksArgs(props.route.search.keyword)),
     },
   },
 }).make({

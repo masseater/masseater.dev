@@ -1,23 +1,14 @@
-import { asc, eq } from "drizzle-orm";
+import { asc } from "drizzle-orm";
 import { Array as Arr, Effect, Option, Record as Rec, Schema, pipe } from "effect";
 
 import type { Database } from "#/db/index.server.ts";
 import { query } from "#/db/index.server.ts";
-import {
-  ownerTrait,
-  ownerTraitEvidence,
-  ownerTraitJa,
-  ownerTraitVector,
-  traitCursor,
-} from "#/db/index.ts";
-import type { OwnerTrait, OwnerTraitEvidence, TraitOrigin, StorageFailed } from "#/db/index.ts";
+import { ownerTrait, ownerTraitEvidence, ownerTraitJa, ownerTraitVector } from "#/db/index.ts";
+import type { OwnerTrait, OwnerTraitEvidence, StorageFailed } from "#/db/index.ts";
 
 import { traitRefOf } from "./trait-state.ts";
 import type { Evidence, JaRows, TraitState } from "./trait-state.ts";
 import type { Vector } from "./trait-vector.ts";
-
-/** @hime5 watashi-mcp.trait-store.server.one-row */
-const ONE_ROW = 1;
 
 /** @hime5 watashi-mcp.trait.trait-store.vector-json */
 const VectorJson = Schema.Finite.pipe(Schema.Array, Schema.fromJsonString);
@@ -82,24 +73,6 @@ export const loadTraitVectors: Effect.Effect<
     ),
   ),
 );
-
-export const cursorOf = (
-  origin: TraitOrigin,
-): Effect.Effect<Option.Option<string>, StorageFailed, Database> =>
-  query((db) =>
-    db
-      .select({ position: traitCursor.position })
-      .from(traitCursor)
-      .where(eq(traitCursor.origin, origin))
-      .limit(ONE_ROW),
-  ).pipe(
-    Effect.map((rows) =>
-      pipe(
-        Arr.head(rows),
-        Option.map((row) => row.position),
-      ),
-    ),
-  );
 
 /** @hime5 watashi-mcp.trait-store.server.load-trait-ja */
 export const loadTraitJa: Effect.Effect<JaRows, StorageFailed, Database> = query((db) =>

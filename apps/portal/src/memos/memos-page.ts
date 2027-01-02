@@ -53,9 +53,10 @@ const ProjectItem = <Msg>({
   current: boolean;
 }>): ReturnType<Html.H<Msg>["li"]["attr"]> => {
   const link = Link(html, { href: hrefOf(AppRoute, AppRoute.Memos({ search })) });
+  const shownPage = Option.getOrUndefined(currentOf(current));
   return html.li.key(label).children(
     SidebarItem(Cluster(link, { justify: "between", nowrap: true }))
-      .attr("aria-current", currentOf(current))
+      .attr("aria-current", shownPage)
       .children(SidebarLabel(html.span).children(label), CountBadge(html, count)),
   );
 };

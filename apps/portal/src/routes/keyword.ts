@@ -5,9 +5,8 @@ export const keywordOf = (keyword: string | undefined): Option.Option<string> =>
 
 export const keywordArgs = (
   keyword: string | undefined,
-): Readonly<{ keyword: string }> | undefined =>
+): Option.Option<Readonly<{ keyword: string }>> =>
   pipe(
     keywordOf(keyword),
     Option.map((found) => ({ keyword: found })),
-    Option.getOrUndefined,
   );

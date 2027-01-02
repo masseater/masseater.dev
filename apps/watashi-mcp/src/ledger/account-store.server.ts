@@ -113,6 +113,3 @@ export const positions = Effect.fn(function* positions(asOf: string) {
     }),
   );
 });
-
-/** @hime5 watashi-mcp.account-store.server.list-accounts */
-export const listAccounts = query((db) => db.select().from(accounts).orderBy(asc(accounts.id)));

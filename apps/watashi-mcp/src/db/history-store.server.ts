@@ -1,8 +1,7 @@
 import { and, desc, eq } from "drizzle-orm";
 import { Effect, Schema } from "effect";
 
-import type { Database } from "#/db/index.server.ts";
-
+import type { Database } from "./client.server.ts";
 import { RevisionNotFound } from "./revision-not-found.ts";
 import { revision } from "./revision.table.ts";
 import type { Revision, RevisionEntity } from "./revision.table.ts";

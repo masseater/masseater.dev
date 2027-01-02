@@ -7,13 +7,15 @@ import { skillCatalog, withSkills } from "./server-skills.ts";
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
 /** @hime5 mcp-tool-call.server-skills.test.catalog */
-const catalog = skillCatalog([
-  {
-    name: "sample-server",
-    description: "How to use the sample server.",
-    body: "# Sample\n\nCall a first.",
-  },
-]);
+const catalog = Effect.runPromise(
+  skillCatalog([
+    {
+      name: "sample-server",
+      description: "How to use the sample server.",
+      body: "# Sample\n\nCall a first.",
+    },
+  ]),
+);
 
 it.effect("カタログは SKILL.md の name を保つ", () =>
   Effect.gen(function* listed() {
@@ -52,15 +54,13 @@ it.effect("サーバーはカタログのスキルを配る", () =>
 
 it.effect("説明にコロンと空白を含んでもカタログを読み込める", () =>
   Effect.gen(function* colon() {
-    const { entries } = yield* Effect.promise(() =>
-      skillCatalog([
-        {
-          name: "colon-server",
-          description: 'How to use it: requests, schedules and "quotes" # not a comment',
-          body: "# Colon",
-        },
-      ]),
-    );
+    const { entries } = yield* skillCatalog([
+      {
+        name: "colon-server",
+        description: 'How to use it: requests, schedules and "quotes" # not a comment',
+        body: "# Colon",
+      },
+    ]);
 
     expect(
       pipe(

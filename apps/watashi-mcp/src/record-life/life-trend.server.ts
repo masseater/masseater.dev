@@ -2,16 +2,12 @@ import { Array as Arr, Effect, Option, Record as Rec, Result, pipe } from "effec
 
 import type { InvalidRecord, StoreFailure } from "#/api/index.ts";
 import type { Database } from "#/db/index.server.ts";
-import { loadStatsData } from "#/life-record/index.server.ts";
-import {
-  previousPeriod,
-  invalid,
-  computeStats,
-  dayRangeOf,
-  parseTime,
-  storedOf,
-} from "#/life-record/index.ts";
-import type { Period, LifeTrendValue, MetricStats, StatsData } from "#/life-record/index.ts";
+import { invalid, dayRangeOf, parseTime, storedOf, LIFE_BUCKET } from "#/life-record/index.ts";
+import type { LifeTrendValue } from "#/life-record/index.ts";
+
+import { loadStatsData } from "./stats/index.server.ts";
+import { previousPeriod, computeStats } from "./stats/index.ts";
+import type { Period, MetricStats, StatsData } from "./stats/index.ts";
 
 /** @hime5 watashi-mcp.life-trend.server.count-prefix */
 const COUNT_PREFIX = "count:";
@@ -73,19 +69,18 @@ const resolved =
 const firstOf = (stats: readonly MetricStats[]): Effect.Effect<MetricStats> =>
   Effect.fromOption(Arr.head(stats)).pipe(Effect.orDie);
 
-export const lifeTrend = (
+export const lifeTrend = Effect.fn(function* lifeTrend(
   input: LifeTrendValue,
-): Effect.Effect<MetricStats, StoreFailure, Database> =>
-  Effect.gen(function* trend() {
-    const data = yield* loadStatsData;
-    const metric = yield* resolved(data)(input.metric);
-    const period = yield* periodOf(input);
-    const stats = computeStats({
-      metrics: [metric],
-      period,
-      bucket: input.bucket ?? "none",
-      compare: Option.some(previousPeriod(period)),
-    })(data);
-    const first = yield* firstOf(stats);
-    return { ...first, metric: input.metric };
-  });
+): Effect.fn.Return<MetricStats, StoreFailure, Database> {
+  const data = yield* loadStatsData;
+  const metric = yield* resolved(data)(input.metric);
+  const period = yield* periodOf(input);
+  const stats = computeStats({
+    metrics: [metric],
+    period,
+    bucket: input.bucket ?? LIFE_BUCKET.none,
+    compare: Option.some(previousPeriod(period)),
+  })(data);
+  const first = yield* firstOf(stats);
+  return { ...first, metric: input.metric };
+});

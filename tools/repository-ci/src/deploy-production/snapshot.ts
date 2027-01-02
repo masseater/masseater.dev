@@ -34,7 +34,6 @@ export const STACK_VARIABLE = "DEPLOY_STACK";
 /** @hime5 repository-ci.snapshot.hang-directory-name */
 const HANG_DIRECTORY = "deploy-hang";
 
-/** @hime5 repository-ci.snapshot.signal-failed */
 const taggedError = Schema.TaggedError;
 
 class SignalFailed extends taggedError<SignalFailed, { readonly brand: unique symbol }>()(
@@ -71,14 +70,15 @@ export const reportOptions = (inherited: string, directory: string): string =>
     Arr.join(" "),
   );
 
-const environmentOf = (
-  pid: string,
-): Effect.Effect<readonly string[], never, FileSystem.FileSystem> =>
-  Effect.gen(function* readEnvironment() {
+const environmentOf = Effect.fn(
+  function* environmentOf(pid: string) {
     const fileSystem = yield* FileSystem.FileSystem;
     const environ = yield* fileSystem.readFileString(`/proc/${pid}/environ`);
     return pipe(environ, Str.split("\0"));
-  }).pipe(Effect.orElseSucceed((): readonly string[] => []));
+  },
+  Effect.tapError((failure) => Effect.logWarning("snapshot.environment_unreadable", failure)),
+  Effect.orElseSucceed((): readonly string[] => []),
+);
 
 const reportsOnSignal =
   (stack: string) =>
@@ -100,7 +100,10 @@ const signalled = (pid: string): Effect.Effect<void> =>
   }).pipe(Effect.ignore);
 
 const reportNodeProcesses = Effect.fn(function* reportNodeProcesses(stack: string) {
-  const output = yield* run("pgrep", NODE_PROCESSES).pipe(Effect.orElseSucceed(() => ""));
+  const output = yield* run("pgrep", NODE_PROCESSES).pipe(
+    Effect.tapError((failure) => Effect.logWarning("snapshot.no_node_processes", failure)),
+    Effect.orElseSucceed(() => ""),
+  );
   const pids = pipe(
     output,
     Str.linesIterator,

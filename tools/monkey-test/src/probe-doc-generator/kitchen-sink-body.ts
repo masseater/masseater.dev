@@ -45,8 +45,8 @@ const NESTING_CHOICES = 24;
 /** @hime5 monkey-test.kitchen-sink-body.long-every */
 const LONG_EVERY = 5;
 
-/** @hime5 monkey-test.kitchen-sink-body.none */
-const NONE = 0;
+/** @hime5 monkey-test.kitchen-sink-body.no-remainder */
+const NO_REMAINDER = 0;
 
 /** @hime5 monkey-test.kitchen-sink-body.heading-words */
 const HEADING_WORDS = 120;
@@ -166,7 +166,7 @@ const nestingTraps = (input: Traps & Readonly<{ seed: number }>): readonly strin
     nested(
       depth,
       (level) =>
-        `- level ${String(level)} ${Bool.match(level % LONG_EVERY === NONE, { onTrue: () => input.long, onFalse: () => "" })}`,
+        `- level ${String(level)} ${Bool.match(level % LONG_EVERY === NO_REMAINDER, { onTrue: () => input.long, onFalse: () => "" })}`,
     ),
     quoted(depth),
     `- [ ] task ${input.long}\n- [x] done`,

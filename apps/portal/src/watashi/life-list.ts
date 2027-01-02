@@ -3,7 +3,7 @@ import { Text } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
-import { shownTime } from "#/model/index.ts";
+import { shownTime } from "#/show-time/index.ts";
 import { Row, RowList, TagList } from "#/ui/index.ts";
 import { headline, labelsOf, recordLabel } from "#/watashi/life-item.ts";
 import type { LifeItemValue } from "#/watashi/life-item.ts";

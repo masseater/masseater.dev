@@ -10,7 +10,7 @@ import { Effect, Option, Semaphore } from "effect";
 import { TRAIT_MODEL, traitRegistry } from "./trait-pi.ts";
 import { buildTraits } from "./trait-run.server.ts";
 import type { Conversation, RunSummary } from "./trait-run.server.ts";
-import { awaited, ownerOf, traitRunner } from "./trait-services.server.ts";
+import { ownerOf, traitRunner } from "./trait-services.server.ts";
 
 /** @hime5 watashi-mcp.trait-builder.max-turns */
 const MAX_TURNS = 3;
@@ -72,7 +72,8 @@ export class TraitBuilder extends DurableObject {
 const worker: ExportedHandler<typeof workerEnv> = {
   scheduled: (_controller, bindings) => {
     const builder = ownerOf(bindings.TRAIT_BUILDER);
-    return awaited(() => builder.run());
+    const built = Effect.promise((): PromiseLike<RunResult> => builder.run());
+    return traitRunner(bindings)(built.pipe(Effect.asVoid));
   },
 };
 

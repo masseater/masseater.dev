@@ -1,4 +1,4 @@
-import { Array as Arr, Effect, Option, Record as Rec, pipe } from "effect";
+import { Array as Arr, Effect, Option, Record as Rec, String as Str, pipe } from "effect";
 import { parse } from "vite-plus";
 import { expect, test } from "vite-plus/test";
 
@@ -6,11 +6,11 @@ import type { ReadSourceFile } from "./ast-helpers.ts";
 import { checkStackFileSampling } from "./sampling-guard.ts";
 import type { SamplingViolation } from "./sampling-guard.ts";
 
-/** @hime5 work-metrics.sampling-guard.test.zero */
-const ZERO = 0;
+/** @hime5 work-metrics.sampling-guard.test.no-parse-errors */
+const NO_PARSE_ERRORS = 0;
 
-/** @hime5 work-metrics.sampling-guard.test.one */
-const ONE = 1;
+/** @hime5 work-metrics.sampling-guard.test.expected-violations */
+const EXPECTED_VIOLATIONS = 1;
 
 /** @hime5 work-metrics.sampling-guard.test.traced-imports */
 const TRACED_IMPORTS = `
@@ -20,23 +20,28 @@ import { Stack } from "alchemy";
 import { Effect } from "effect";
 `;
 
+/** @hime5 work-metrics.sampling-guard.test.high-frequency-manifest */
+const HIGH_FREQUENCY_MANIFEST = '{ "traffic": "high-frequency" }';
+
 const fromFiles =
   (files: Readonly<Record<string, string>>): ReadSourceFile =>
   (filePath) =>
     Effect.succeed(Option.fromNullishOr(files[filePath]));
 
-const checkParsedFiles = (
+const checkParsedFiles = Effect.fn(function* checkParsedFiles(
   stackFile: string,
   files: Readonly<Record<string, string>>,
-): Effect.Effect<readonly SamplingViolation[]> =>
-  Effect.gen(function* run() {
-    for (const [relPath, source] of Rec.toEntries(files)) {
-      const parsed = yield* Effect.promise(() => parse(relPath, source));
+): Effect.fn.Return<readonly SamplingViolation[]> {
+  for (const [relPath, source] of pipe(
+    Rec.toEntries(files),
+    Arr.filter(([file]) => !Str.endsWith(".json")(file)),
+  )) {
+    const parsed = yield* Effect.promise(() => parse(relPath, source));
 
-      expect(parsed.errors).toHaveLength(ZERO);
-    }
-    return yield* checkStackFileSampling(stackFile, fromFiles(files));
-  });
+    expect(parsed.errors).toHaveLength(NO_PARSE_ERRORS);
+  }
+  return yield* checkStackFileSampling(stackFile, fromFiles(files));
+});
 
 test("flags unsampled cron Worker using tracedStackProps", () =>
   Effect.runPromise(
@@ -51,7 +56,7 @@ test("flags unsampled cron Worker using tracedStackProps", () =>
       });
       const first = Arr.head(violations);
 
-      expect(violations).toHaveLength(ONE);
+      expect(violations).toHaveLength(EXPECTED_VIOLATIONS);
       expect(
         pipe(
           first,
@@ -84,7 +89,7 @@ test("flags unsampled queue Worker using withWorkersTracing without sample rates
       });
       const first = Arr.head(violations);
 
-      expect(violations).toHaveLength(ONE);
+      expect(violations).toHaveLength(EXPECTED_VIOLATIONS);
       expect(
         pipe(
           first,
@@ -110,7 +115,7 @@ test("flags unsampled RPC Worker whose main entry re-exports a WorkerEntrypoint 
       });
       const first = Arr.head(violations);
 
-      expect(violations).toHaveLength(ONE);
+      expect(violations).toHaveLength(EXPECTED_VIOLATIONS);
       expect(
         pipe(
           first,
@@ -129,10 +134,11 @@ test("flags unsampled high-frequency task-cache stack when using tracedStackProp
           export default Stack("task-cache", tracedStackProps(), Effect.gen(function* () {
             yield* Workers.Worker("Cache", { main: "./src/cache.ts" });
           }));`,
+        "apps/task-cache/package.json": HIGH_FREQUENCY_MANIFEST,
       });
       const first = Arr.head(violations);
 
-      expect(violations).toHaveLength(ONE);
+      expect(violations).toHaveLength(EXPECTED_VIOLATIONS);
       expect(
         pipe(
           first,
@@ -202,6 +208,7 @@ test("allows telemetry-sink stack when Worker explicitly disables invocationLogs
               },
             });
           }));`,
+        "apps/telemetry-sink/package.json": HIGH_FREQUENCY_MANIFEST,
       });
 
       expect(violations).toStrictEqual([]);

@@ -1,4 +1,4 @@
-import { Array as Arr, Option, Schema, pipe } from "effect";
+import { Array as Arr, pipe } from "effect";
 
 /** @hime5 sloppedia.headings.level */
 export type Level = "section" | "subsection";
@@ -12,30 +12,26 @@ export type NumberedHeading = Heading & Readonly<{ number: string }>;
 /** @hime5 sloppedia.headings.footnote-label-id */
 const FOOTNOTE_LABEL_ID = "footnote-label";
 
-/** @hime5 sloppedia.headings.subsection-schema */
-const SubsectionSchema = Schema.Struct({ id: Schema.String, value: Schema.String });
+/** @hime5 sloppedia.headings.subsection */
+type Subsection = Readonly<{ id: string; value: string }>;
 
-/** @hime5 sloppedia.headings.section-schema */
-const SectionSchema = Schema.Struct({
-  id: Schema.String,
-  value: Schema.String,
-  children: SubsectionSchema.pipe(Schema.Array, Schema.optionalKey),
-});
+/** @hime5 sloppedia.headings.section */
+type Section = Subsection & Readonly<{ children?: readonly Subsection[] }>;
 
-const decodeToc = Schema.decodeUnknownOption(Schema.Array(SectionSchema));
+/** @hime5 sloppedia.headings.table-of-contents */
+type TableOfContents = readonly Section[];
 
-const flatten = ({ id, value, children = [] }: typeof SectionSchema.Type): readonly Heading[] => [
+const flatten = ({ id, value, children = [] }: Section): readonly Heading[] => [
   { id, value, level: "section" },
   ...pipe(
     children,
-    Arr.map((child) => ({ ...child, level: "subsection" as const })),
+    Arr.map((child) => ({ id: child.id, value: child.value, level: "subsection" as const })),
   ),
 ];
 
-export const headingsOf = (tableOfContents: unknown): readonly Heading[] =>
+export const headingsOf = (tableOfContents: TableOfContents): readonly Heading[] =>
   pipe(
-    decodeToc(tableOfContents),
-    Option.getOrElse((): readonly (typeof SectionSchema.Type)[] => []),
+    tableOfContents,
     Arr.filter(({ id }) => id !== FOOTNOTE_LABEL_ID),
     Arr.flatMap(flatten),
   );

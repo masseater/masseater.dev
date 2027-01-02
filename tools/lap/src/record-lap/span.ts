@@ -33,8 +33,8 @@ const SUCCESS = 0;
 /** @hime5 lap.span.nanos-per-milli */
 const NANOS_PER_MILLI = 1_000_000n;
 
-/** @hime5 lap.span.hex */
-const HEX = 16;
+/** @hime5 lap.span.hex-radix */
+const HEX_RADIX = 16;
 
 /** @hime5 lap.span.command-separator */
 const COMMAND_SEPARATOR = " ";
@@ -51,12 +51,43 @@ export type Lap = Readonly<{
   exitCode: number;
 }>;
 
-const stringAttribute = (key: string, value: string): unknown => ({
+/** @hime5 lap.span.string-attribute */
+type StringAttribute = Readonly<{ key: string; value: Readonly<{ stringValue: string }> }>;
+
+/** @hime5 lap.span.int-attribute */
+type IntAttribute = Readonly<{ key: string; value: Readonly<{ intValue: string }> }>;
+
+/** @hime5 lap.span.span-ids */
+type SpanIds = Readonly<{ traceId: string; spanId: string }>;
+
+/** @hime5 lap.span.otlp-span */
+type OtlpSpan = SpanIds &
+  Readonly<{
+    name: string;
+    kind: number;
+    startTimeUnixNano: string;
+    endTimeUnixNano: string;
+    attributes: readonly (StringAttribute | IntAttribute)[];
+    status: Readonly<{ code: number }>;
+  }>;
+
+/** @hime5 lap.span.trace-document */
+type TraceDocument = Readonly<{
+  resourceSpans: readonly Readonly<{
+    resource: Readonly<{ attributes: readonly StringAttribute[] }>;
+    scopeSpans: readonly Readonly<{
+      scope: Readonly<{ name: string }>;
+      spans: readonly OtlpSpan[];
+    }>[];
+  }>[];
+}>;
+
+const stringAttribute = (key: string, value: string): StringAttribute => ({
   key,
   value: { stringValue: value },
 });
 
-const intAttribute = (key: string, value: number): unknown => ({
+const intAttribute = (key: string, value: number): IntAttribute => ({
   key,
   value: { intValue: String(value) },
 });
@@ -68,7 +99,7 @@ const statusOf = (exitCode: number): number => {
   return STATUS_ERROR;
 };
 
-const hexOf = (value: number): string => Str.padStart(HEX_WIDTH, "0")(value.toString(HEX));
+const hexOf = (value: number): string => Str.padStart(HEX_WIDTH, "0")(value.toString(HEX_RADIX));
 
 const randomHex = (length: number): Effect.Effect<string> =>
   Effect.all(Arr.replicate(Random.nextIntBetween(FROM, PART_LIMIT), ID_PARTS), {
@@ -77,7 +108,7 @@ const randomHex = (length: number): Effect.Effect<string> =>
     Effect.map((parts) => pipe(parts, Arr.map(hexOf), Arr.join(""), Str.slice(FROM, length))),
   );
 
-const spanOf = (lap: Lap, ids: Readonly<{ traceId: string; spanId: string }>): unknown => ({
+const spanOf = (lap: Lap, ids: SpanIds): OtlpSpan => ({
   ...ids,
   name: lap.name,
   kind: KIND_INTERNAL,
@@ -90,7 +121,7 @@ const spanOf = (lap: Lap, ids: Readonly<{ traceId: string; spanId: string }>): u
   status: { code: statusOf(lap.exitCode) },
 });
 
-const documentOf = (span: unknown): unknown => ({
+const documentOf = (span: OtlpSpan): TraceDocument => ({
   resourceSpans: [
     {
       resource: { attributes: [stringAttribute("service.name", "lap")] },

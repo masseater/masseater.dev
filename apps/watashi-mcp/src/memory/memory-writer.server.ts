@@ -11,14 +11,14 @@ import {
   Database,
 } from "#/db/index.server.ts";
 import type { WriteFailure } from "#/db/index.server.ts";
-import { memory, MEMORY_KINDS, NO_GROUP, REVISION_OP } from "#/db/index.ts";
+import { memory, MEMORY_KINDS, NO_GROUP, REVISION_OP, MEMORY_KIND } from "#/db/index.ts";
 import type { Memory, RevisionOp, StorageFailed } from "#/db/index.ts";
 
 import { MemorySource } from "./memory-source.ts";
-import { evidenceOf, sourcesOf, tagsOf } from "./memory-store.server.ts";
+import { listsOf } from "./memory-store.server.ts";
 
-/** @hime5 watashi-mcp.memory.memory-writer.string-list */
-const StringList = Schema.Array(Schema.String);
+/** @hime5 watashi-mcp.memory.memory-writer.tag-list */
+const TagList = Schema.Array(Schema.String);
 
 /** @hime5 watashi-mcp.memory.memory-writer.source-list */
 const SourceList = Schema.Array(MemorySource);
@@ -32,7 +32,7 @@ export const MemorySnapshot = Schema.Struct({
   evidence: Schema.Array(Schema.String),
   view: Schema.optionalKey(Schema.String),
   kind: Schema.optionalKey(Schema.Literals(MEMORY_KINDS)),
-  tags: Schema.optionalKey(StringList),
+  tags: Schema.optionalKey(TagList),
   sources: Schema.optionalKey(SourceList),
   asOf: Schema.optionalKey(Schema.String),
   group: Schema.optionalKey(Schema.String),
@@ -61,60 +61,67 @@ const nextId: Effect.Effect<number, WriteFailure, Database> = attempt((db) =>
   db.select({ max: max(memory.id) }).from(memory),
 ).pipe(Effect.map(nextAfterMax));
 
-export const snapshotOf = (row: Memory): MemorySnapshotFull => ({
-  project: row.project,
-  name: row.name,
-  description: row.description,
-  content: row.content,
-  evidence: evidenceOf(row),
-  view: row.view,
-  kind: row.kind,
-  tags: tagsOf(row),
-  sources: sourcesOf(row),
-  asOf: row.asOf,
-  group: row.groupName,
-  retractedAt: row.retractedAt,
-  retractReason: row.retractReason,
-});
+export const snapshotOf = (row: Memory): Effect.Effect<MemorySnapshotFull> =>
+  listsOf(row).pipe(
+    Effect.map(({ evidence, tags, sources }) => ({
+      project: row.project,
+      name: row.name,
+      description: row.description,
+      content: row.content,
+      evidence,
+      view: row.view,
+      kind: row.kind,
+      tags,
+      sources,
+      asOf: row.asOf,
+      group: row.groupName,
+      retractedAt: row.retractedAt,
+      retractReason: row.retractReason,
+    })),
+  );
 
 export const resultOf = (id: number): MemoryResult => ({ written: [`memory:${id}`], notices: [] });
 
-const write =
-  ({ writer, op }: Target) =>
-  ({ id, snapshot }: Saved): Effect.Effect<MemoryResult, WriteFailure, Database> =>
-    Effect.gen(function* writeMemoryRow() {
-      const { db } = yield* Database;
-      const now = yield* nowIso;
-      const evidence = yield* encodeJson(snapshot.evidence);
-      const tags = yield* encodeJson(snapshot.tags ?? []);
-      const sources = yield* encodeJson(snapshot.sources ?? []);
-      const row = {
-        project: snapshot.project,
-        name: snapshot.name,
-        description: snapshot.description,
-        content: snapshot.content,
-        evidence,
-        view: snapshot.view ?? "",
-        kind: snapshot.kind ?? "note",
-        tags,
-        sources,
-        asOf: snapshot.asOf ?? "",
-        groupName: snapshot.group ?? NO_GROUP,
-        retractedAt: snapshot.retractedAt,
-        retractReason: snapshot.retractReason,
-        updatedAt: now,
-      };
-      const statement = Option.match(
-        Option.liftPredicate(op, (value) => value === "create"),
-        {
-          onNone: () => db.update(memory).set(row).where(eq(memory.id, id)),
-          onSome: () => db.insert(memory).values({ ...row, id, createdAt: now }),
-        },
-      );
-      const revision = { entity: "memory" as const, entityId: String(id), op, body: snapshot };
-      yield* commit({ ...revision, actor: writer.actor, at: now })(statement);
-      return resultOf(id);
-    });
+const write = ({
+  writer,
+  op,
+}: Target): ((saved: Saved) => Effect.Effect<MemoryResult, WriteFailure, Database>) =>
+  Effect.fn(function* writeMemoryRow({
+    id,
+    snapshot,
+  }: Saved): Effect.fn.Return<MemoryResult, WriteFailure, Database> {
+    const { db } = yield* Database;
+    const now = yield* nowIso;
+    const evidence = yield* encodeJson(snapshot.evidence);
+    const tags = yield* encodeJson(snapshot.tags ?? []);
+    const sources = yield* encodeJson(snapshot.sources ?? []);
+    const row = {
+      project: snapshot.project,
+      name: snapshot.name,
+      description: snapshot.description,
+      content: snapshot.content,
+      evidence,
+      view: snapshot.view ?? "",
+      kind: snapshot.kind ?? MEMORY_KIND.note,
+      tags,
+      sources,
+      asOf: snapshot.asOf ?? "",
+      groupName: snapshot.group ?? NO_GROUP,
+      retractedAt: snapshot.retractedAt,
+      retractReason: snapshot.retractReason,
+      updatedAt: now,
+    };
+    const statement = Option.match(
+      Option.liftPredicate(op, (value) => value === REVISION_OP.create),
+      {
+        onNone: () => db.update(memory).set(row).where(eq(memory.id, id)),
+        onSome: () => db.insert(memory).values({ ...row, id, createdAt: now }),
+      },
+    );
+    const revision = { entity: "memory" as const, entityId: String(id), op, body: snapshot };
+    yield* commit({ ...revision, actor: writer.actor, at: now })(statement);
+    return resultOf(id);
+  });
 
 export const save =
   (target: Target) =>

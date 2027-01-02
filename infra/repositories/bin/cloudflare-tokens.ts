@@ -3,4 +3,4 @@ import { start } from "@r_masseater/node-repo/command";
 
 import manifest from "#package.json" with { type: "json" };
 
-start(manifest, import("#/cloudflare-tokens-command.ts"));
+start(manifest, import("#/cloudflare-tokens/index.ts"));

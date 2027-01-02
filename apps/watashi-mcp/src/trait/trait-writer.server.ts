@@ -10,7 +10,7 @@ import {
   toStorageFailed,
   Database,
 } from "#/db/index.server.ts";
-import type { RevisedWrite, Statement, WriteFailure, Build } from "#/db/index.server.ts";
+import type { RevisedWrite, Batched, WriteFailure, Build } from "#/db/index.server.ts";
 import {
   ownerTrait,
   ownerTraitEvidence,
@@ -43,7 +43,7 @@ type Stamp = Readonly<{
 }>;
 
 /** @hime5 watashi-mcp.trait.trait-writer.trait-write */
-type TraitWrite = Readonly<{ revised: RevisedWrite; extra: readonly Statement[] }>;
+type TraitWrite = Readonly<{ revised: RevisedWrite; extra: readonly Batched[] }>;
 
 /** @hime5 watashi-mcp.trait-writer.server.next-id */
 const nextId: Effect.Effect<number, WriteFailure, Database> = attempt((db) =>
@@ -86,7 +86,7 @@ const opOf = (trait: TraitState): RevisionOp => {
 };
 
 const traitStatement =
-  (trait: TraitState, id: number, row: typeof ownerTrait.$inferInsert): Build<Statement> =>
+  (trait: TraitState, id: number, row: typeof ownerTrait.$inferInsert): Build<Batched> =>
   (db) => {
     if ("created" in trait.key) {
       return db.insert(ownerTrait).values({ ...row, id });
@@ -106,14 +106,14 @@ const EVIDENCE_PER_INSERT = Math.floor(MAX_PARAMETERS / EVIDENCE_COLUMNS);
 type EvidenceRow = typeof ownerTraitEvidence.$inferInsert;
 
 const evidenceStatements =
-  (trait: TraitState, id: number): Build<readonly Statement[]> =>
+  (trait: TraitState, id: number): Build<readonly Batched[]> =>
   (db) => {
     const cleared = db.delete(ownerTraitEvidence).where(eq(ownerTraitEvidence.traitId, id));
     const inserts = pipe(
       trait.evidence,
       Arr.map((item): EvidenceRow => ({ ...item, traitId: id })),
       Arr.chunksOf(EVIDENCE_PER_INSERT),
-      Arr.map((rows): Statement => db.insert(ownerTraitEvidence).values([...rows])),
+      Arr.map((rows): Batched => db.insert(ownerTraitEvidence).values([...rows])),
     );
     return [cleared, ...inserts];
   };
@@ -123,7 +123,7 @@ const vectorStatements =
     trait: TraitState,
     id: number,
     { vectors, at }: Pick<Stamp, "vectors" | "at">,
-  ): Build<readonly Statement[]> =>
+  ): Build<readonly Batched[]> =>
   (db) => {
     const cleared = db.delete(ownerTraitVector).where(eq(ownerTraitVector.traitId, id));
     return Option.match(Rec.get(vectors, keyText(trait.key)), {
@@ -168,7 +168,7 @@ const writesOf =
   };
 
 const cursorWrite =
-  (cursor: Cursor, at: string): Build<Statement> =>
+  (cursor: Cursor, at: string): Build<Batched> =>
   (db) =>
     db
       .insert(traitCursor)
@@ -180,7 +180,7 @@ const cursorWrite =
 
 const commitTraits = (
   writes: Arr.NonEmptyReadonlyArray<TraitWrite>,
-  advance: Statement,
+  advance: Batched,
 ): Effect.Effect<void, WriteFailure, Database> =>
   commitWith({
     writes: pipe(
@@ -196,13 +196,8 @@ const commitTraits = (
     ],
   });
 
-export const saveTraits = ({
-  plan,
-  vectors,
-  cursor,
-  actor,
-}: Saving): Effect.Effect<void, StorageFailed, Database> =>
-  Effect.gen(function* saveTraitPlan() {
+export const saveTraits: (saving: Saving) => Effect.Effect<void, StorageFailed, Database> =
+  Effect.fn(function* saveTraits({ plan, vectors, cursor, actor }: Saving) {
     const { db } = yield* Database;
     const at = yield* nowIso;
     const first = yield* nextId;
@@ -216,4 +211,4 @@ export const saveTraits = ({
       onEmpty: () => atomic([advance]).pipe(Effect.asVoid),
       onNonEmpty: (nonEmpty) => commitTraits(nonEmpty, advance),
     });
-  }).pipe(Effect.mapError(toStorageFailed));
+  }, Effect.mapError(toStorageFailed));

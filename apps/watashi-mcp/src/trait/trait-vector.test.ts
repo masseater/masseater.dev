@@ -27,8 +27,8 @@ const WEST = 3;
 /** @hime5 watashi-mcp.trait-vector.test.unembedded */
 const UNEMBEDDED = 4;
 
-/** @hime5 watashi-mcp.trait-vector.test.none */
-const NONE = 0;
+/** @hime5 watashi-mcp.trait-vector.test.orthogonal */
+const ORTHOGONAL = 0;
 
 /** @hime5 watashi-mcp.trait-vector.test.unit */
 const UNIT = 1;
@@ -49,9 +49,9 @@ const STEEP = 5;
 const neighbourhood = {
   traits: [traitOf(EAST), traitOf(NORTH), traitOf(WEST)],
   vectors: {
-    "owner_trait:1": [LONG, NONE],
-    "owner_trait:2": [NONE, SHORT],
-    "owner_trait:3": [BACK, NONE],
+    "owner_trait:1": [LONG, ORTHOGONAL],
+    "owner_trait:2": [ORTHOGONAL, SHORT],
+    "owner_trait:3": [BACK, ORTHOGONAL],
   },
 };
 
@@ -71,7 +71,7 @@ describe("candidatesOf", () => {
     const candidates = candidatesOf({
       traits: [...neighbourhood.traits, traitOf(UNEMBEDDED)],
       vectors: neighbourhood.vectors,
-      sources: [{ ref: "note:1", vector: [UNIT, NONE] }],
+      sources: [{ ref: "note:1", vector: [UNIT, ORTHOGONAL] }],
     });
 
     expect(candidates["note:1"]).toStrictEqual(["owner_trait:1", "owner_trait:2", "owner_trait:3"]);

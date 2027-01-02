@@ -60,38 +60,42 @@ const credentialsPath = (home: string): Effect.Effect<string, never, Path.Path> 
   Effect.service(Path.Path).pipe(Effect.map((path) => path.join(home, "oauth.json")));
 
 /** @internal */
-export const loadCredentials = (
+export const loadCredentials = Effect.fn(function* loadCredentials(
   home: string,
-): Effect.Effect<Option.Option<OAuthCredentials>, never, FileSystem.FileSystem | Path.Path> =>
-  Effect.gen(function* load() {
-    const fs = yield* FileSystem.FileSystem;
-    const file = yield* credentialsPath(home);
-    const text = yield* Effect.option(fs.readFileString(file));
-    return text.pipe(Option.flatMap(decodeCredentials));
-  });
+): Effect.fn.Return<
+  Option.Option<OAuthCredentials>,
+  PlatformError.PlatformError,
+  FileSystem.FileSystem | Path.Path
+> {
+  const fs = yield* FileSystem.FileSystem;
+  const file = yield* credentialsPath(home);
+  const text = yield* fs.readFileString(file).pipe(
+    Effect.asSome,
+    Effect.catchReason("PlatformError", "NotFound", () => Effect.succeedNone),
+  );
+  return text.pipe(Option.flatMap(decodeCredentials));
+});
 
 /** @internal */
-export const saveCredentials = (
+export const saveCredentials = Effect.fn(function* saveCredentials(
   saved: Readonly<{ home: string; credentials: OAuthCredentials }>,
-): Effect.Effect<void, CredentialsError, FileSystem.FileSystem | Path.Path> =>
-  Effect.gen(function* save() {
-    const fs = yield* FileSystem.FileSystem;
-    const file = yield* credentialsPath(saved.home);
-    yield* fs.makeDirectory(saved.home, { recursive: true });
-    const text = yield* encodeCredentials(saved.credentials);
-    yield* fs.writeFileString(file, text, { mode: OWNER_ONLY });
-    yield* fs.chmod(file, OWNER_ONLY);
-  });
+): Effect.fn.Return<void, CredentialsError, FileSystem.FileSystem | Path.Path> {
+  const fs = yield* FileSystem.FileSystem;
+  const file = yield* credentialsPath(saved.home);
+  yield* fs.makeDirectory(saved.home, { recursive: true });
+  const text = yield* encodeCredentials(saved.credentials);
+  yield* fs.writeFileString(file, text, { mode: OWNER_ONLY });
+  yield* fs.chmod(file, OWNER_ONLY);
+});
 
 /** @internal */
-export const forgetCredentials = (
+export const forgetCredentials = Effect.fn(function* forgetCredentials(
   home: string,
-): Effect.Effect<void, PlatformError.PlatformError, FileSystem.FileSystem | Path.Path> =>
-  Effect.gen(function* forget() {
-    const fs = yield* FileSystem.FileSystem;
-    const file = yield* credentialsPath(home);
-    yield* fs.remove(file, { force: true });
-  });
+): Effect.fn.Return<void, PlatformError.PlatformError, FileSystem.FileSystem | Path.Path> {
+  const fs = yield* FileSystem.FileSystem;
+  const file = yield* credentialsPath(home);
+  yield* fs.remove(file, { force: true });
+});
 
 const expiresInMillisOf = (token: TokenResponse): number =>
   Option.getOrElse(Option.fromNullishOr(token.expires_in), () => DEFAULT_EXPIRES_IN_SECONDS) *
@@ -160,39 +164,40 @@ const freshAccess =
 
 const reloaded = (
   current: Refresh,
-): Effect.Effect<Option.Option<Redacted.Redacted>, never, FileSystem.FileSystem | Path.Path> =>
-  loadCredentials(current.home).pipe(Effect.map(freshAccess(current.now)));
+): Effect.Effect<
+  Option.Option<Redacted.Redacted>,
+  PlatformError.PlatformError,
+  FileSystem.FileSystem | Path.Path
+> => loadCredentials(current.home).pipe(Effect.map(freshAccess(current.now)));
 
-const refresh = (
+const refresh = Effect.fn(function* refresh(
   current: Refresh,
-): Effect.Effect<Option.Option<Redacted.Redacted>, CredentialsError, Services> =>
-  Effect.gen(function* refreshAccess() {
-    const attempt = yield* Effect.result(refreshed(current));
-    if (Result.isSuccess(attempt)) {
-      return Option.some(attempt.success);
-    }
-    const saved = yield* reloaded(current);
-    if (Option.isSome(saved)) {
-      return saved;
-    }
-    return yield* attempt.failure;
-  });
+): Effect.fn.Return<Option.Option<Redacted.Redacted>, CredentialsError, Services> {
+  const attempt = yield* Effect.result(refreshed(current));
+  if (Result.isSuccess(attempt)) {
+    return Option.some(attempt.success);
+  }
+  const saved = yield* reloaded(current);
+  if (Option.isSome(saved)) {
+    return saved;
+  }
+  return yield* attempt.failure;
+});
 
-const renew = (
+const renew = Effect.fn(function* renew(
   home: string,
   credentials: OAuthCredentials,
-): Effect.Effect<Option.Option<Redacted.Redacted>, CredentialsError, Services> =>
-  Effect.gen(function* renewAccess() {
-    const now = yield* Clock.currentTimeMillis;
-    if (isFresh(now)(credentials)) {
-      return Option.some(accessOf(credentials));
-    }
-    const refreshToken = Option.fromNullishOr(credentials.refreshToken);
-    if (Option.isNone(refreshToken)) {
-      return Option.none();
-    }
-    return yield* refresh({ home, credentials, refreshToken: refreshToken.value, now });
-  });
+): Effect.fn.Return<Option.Option<Redacted.Redacted>, CredentialsError, Services> {
+  const now = yield* Clock.currentTimeMillis;
+  if (isFresh(now)(credentials)) {
+    return Option.some(accessOf(credentials));
+  }
+  const refreshToken = Option.fromNullishOr(credentials.refreshToken);
+  if (Option.isNone(refreshToken)) {
+    return Option.none();
+  }
+  return yield* refresh({ home, credentials, refreshToken: refreshToken.value, now });
+});
 
 /** @internal */
 export const freshAccessToken = (

@@ -43,19 +43,18 @@ const step = (respond: Respond): Effect.Effect<StepOutcome, StepFailure, StepSer
     ),
   );
 
-const drain = (
+const drain = Effect.fn(function* drain(
   respond: Respond,
-): Effect.Effect<readonly StepOutcome[], StepFailure, StepServices> =>
-  Effect.gen(function* drainSteps() {
-    yield* settle;
-    const outcomes: StepOutcome[] = [];
-    let outcome = yield* step(respond);
-    while (outcome.status === "progressed") {
-      outcomes.push(outcome);
-      outcome = yield* step(respond);
-    }
-    return outcomes;
-  });
+): Effect.fn.Return<readonly StepOutcome[], StepFailure, StepServices> {
+  yield* settle;
+  const outcomes: StepOutcome[] = [];
+  let outcome = yield* step(respond);
+  while (outcome.status === "progressed") {
+    outcomes.push(outcome);
+    outcome = yield* step(respond);
+  }
+  return outcomes;
+});
 
 /** @hime5 watashi-mcp.trait-sources.test.no-requests */
 const NO_REQUESTS = 0;
@@ -80,8 +79,8 @@ const sourcesOf = (outcomes: readonly StepOutcome[]): readonly number[] =>
     }),
   );
 
-/** @hime5 watashi-mcp.trait-sources.test.first */
-const FIRST = 0;
+/** @hime5 watashi-mcp.trait-sources.test.opening-request-index */
+const OPENING_REQUEST_INDEX = 0;
 
 /** @hime5 watashi-mcp.trait-sources.test.writer */
 const writer = { actor: "test" };
@@ -89,14 +88,17 @@ const writer = { actor: "test" };
 /** @hime5 watashi-mcp.trait-sources.test.at */
 const AT = "2026-11-09T15:19:34.000Z";
 
-/** @hime5 watashi-mcp.trait-sources.test.object */
-const OBJECT = "claude-code/s1/main/0.jsonl.gz";
+/** @hime5 watashi-mcp.trait-sources.test.transcript-key */
+const TRANSCRIPT_KEY = "claude-code/s1/main/0.jsonl.gz";
 
-/** @hime5 watashi-mcp.trait-sources.test.second */
-const SECOND = 1;
+/** @hime5 watashi-mcp.trait-sources.test.sources-per-step */
+const SOURCES_PER_STEP = 1;
 
-/** @hime5 watashi-mcp.trait-sources.test.half */
-const HALF = 2;
+/** @hime5 watashi-mcp.trait-sources.test.halving-divisor */
+const HALVING_DIVISOR = 2;
+
+/** @hime5 watashi-mcp.trait-sources.test.steps-exceeded */
+const STEPS_EXCEEDED = 2;
 
 /** @hime5 watashi-mcp.trait-sources.test.margin */
 const MARGIN = 10;
@@ -147,7 +149,7 @@ it.effect("人生の記録の本人の事実も読む", () =>
 
       expect(outcomes).toMatchObject([{ origin: "life", sources: 1 }]);
 
-      const found = pipe(textsOf(FIRST), Arr.some(Str.includes("朝 5 時に起きる")));
+      const found = pipe(textsOf(OPENING_REQUEST_INDEX), Arr.some(Str.includes("朝 5 時に起きる")));
 
       expect(found).toBe(true);
     }),
@@ -162,11 +164,11 @@ const assistant = `{"type":"assistant","uuid":"a1","timestamp":"${AT}","message"
 
 /** @hime5 watashi-mcp.trait-sources.test.insert-chunk */
 const insertChunk = Effect.sync(() => {
-  transcripts.set(OBJECT, `${user}\n${assistant}\n`);
+  transcripts.set(TRANSCRIPT_KEY, `${user}\n${assistant}\n`);
 }).pipe(
   Effect.andThen(
     sql(
-      `INSERT INTO conversation_chunk VALUES ('claude-code', 's1', 'main', 0, 10, 0, 10, '${OBJECT}', '1970-01-01T00:00:00.000Z')`,
+      `INSERT INTO conversation_chunk VALUES ('claude-code', 's1', 'main', 0, 10, 0, 10, '${TRANSCRIPT_KEY}', '1970-01-01T00:00:00.000Z')`,
     ),
   ),
 );
@@ -196,7 +198,7 @@ it.effect("会話からは本人の発言だけを読み、AI の発言の引用
       ]);
       expect(
         pipe(
-          requestAt(FIRST),
+          requestAt(OPENING_REQUEST_INDEX),
           Option.map((request) => request.sources),
         ),
       ).toStrictEqual(
@@ -210,7 +212,7 @@ it.effect("一度に読める量を超える源も切り捨てずにすべて読
   provided(
     Effect.gen(function* readsEverything() {
       yield* fresh;
-      const big = Str.repeat(TRAIT_STEP_CHARACTERS / HALF - MARGIN)("あ");
+      const big = Str.repeat(TRAIT_STEP_CHARACTERS / HALVING_DIVISOR - MARGIN)("あ");
       const huge = Str.repeat(TRAIT_STEP_CHARACTERS + PAST_LIMIT)("い");
       yield* Effect.forEach(
         ["one", "two", "three"],
@@ -226,7 +228,12 @@ it.effect("一度に読める量を超える源も切り捨てずにすべて読
       });
       const outcomes = yield* drain(nothing);
 
-      expect(sourcesOf(outcomes)).toStrictEqual([SECOND, SECOND, SECOND, SECOND]);
+      expect(sourcesOf(outcomes)).toStrictEqual([
+        SOURCES_PER_STEP,
+        SOURCES_PER_STEP,
+        SOURCES_PER_STEP,
+        SOURCES_PER_STEP,
+      ]);
 
       const read = Num.sumAll(
         pipe(
@@ -236,7 +243,7 @@ it.effect("一度に読める量を超える源も切り捨てずにすべて読
         ),
       );
 
-      expect(read).toBeGreaterThan(TRAIT_STEP_CHARACTERS * HALF);
+      expect(read).toBeGreaterThan(TRAIT_STEP_CHARACTERS * STEPS_EXCEEDED);
     }),
   ),
 );

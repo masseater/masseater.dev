@@ -96,19 +96,19 @@ const stored = <Codec extends Schema.Codec<unknown, string>>({
     ),
   );
 
-const replace = <Codec extends Schema.Codec<unknown, string>>(
-  row: Row<Codec> & Readonly<{ update: (current: Codec["Type"]) => Codec["Type"] }>,
-): Effect.Effect<Codec["Type"]> =>
-  Effect.gen(function* replaceRow() {
+const replace = Effect.fn(
+  function* replace<Codec extends Schema.Codec<unknown, string>>(
+    row: Row<Codec> & Readonly<{ update: (current: Codec["Type"]) => Codec["Type"] }>,
+  ) {
     const current = yield* stored(row);
     const next = row.update(current.value);
     const value = yield* Schema.encodeEffect(row.codec)(next).pipe(Effect.orDie);
     const swapped = yield* swapRow({ env: row.env, name: row.name, expected: current.raw, value });
     return { swapped, next };
-  }).pipe(
-    Effect.repeat({ until: ({ swapped }) => swapped }),
-    Effect.map(({ next }) => next),
-  );
+  },
+  Effect.repeat({ until: ({ swapped }) => swapped }),
+  Effect.map(({ next }) => next),
+);
 
 const entryKey = (entry: LedgerEntryValue): string => `${entry.kind}:${entry.key}`;
 
@@ -187,30 +187,29 @@ const stamped =
       ),
     );
 
-export const notify = (notice: Notice): Effect.Effect<Response> =>
-  Effect.gen(function* notifyClaude() {
-    const now = yield* Clock.currentTimeMillis;
-    const current = yield* stored({
-      env: notice.env,
-      name: REPORTED_KEY,
-      codec: ReportedJson,
-      empty: {},
-    });
-    const fingerprints = pipe(
-      notice.report.findings,
-      Arr.map((found) => found.fingerprint),
-    );
-    const notified = pipe(fingerprints, Arr.some(isFresh(current.value, now)));
-    yield* Effect.when(send(notice), Effect.succeed(notified));
-    yield* replace({
-      env: notice.env,
-      name: REPORTED_KEY,
-      codec: ReportedJson,
-      empty: {},
-      update: stamped(fingerprints, notified, now),
-    });
-    yield* Effect.logInfo("exposure.reported").pipe(
-      Effect.annotateLogs({ findings: fingerprints.length, notified }),
-    );
-    return Response.json({ notified });
+export const notify = Effect.fn(function* notify(notice: Notice): Effect.fn.Return<Response> {
+  const now = yield* Clock.currentTimeMillis;
+  const current = yield* stored({
+    env: notice.env,
+    name: REPORTED_KEY,
+    codec: ReportedJson,
+    empty: {},
   });
+  const fingerprints = pipe(
+    notice.report.findings,
+    Arr.map((found) => found.fingerprint),
+  );
+  const notified = pipe(fingerprints, Arr.some(isFresh(current.value, now)));
+  yield* Effect.when(send(notice), Effect.succeed(notified));
+  yield* replace({
+    env: notice.env,
+    name: REPORTED_KEY,
+    codec: ReportedJson,
+    empty: {},
+    update: stamped(fingerprints, notified, now),
+  });
+  yield* Effect.logInfo("exposure.reported").pipe(
+    Effect.annotateLogs({ findings: fingerprints.length, notified }),
+  );
+  return Response.json({ notified });
+});

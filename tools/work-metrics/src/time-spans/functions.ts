@@ -1,3 +1,4 @@
+import { NODE_MODULES_DIRECTORY } from "@r_masseater/glossary";
 import { afterPrefix, joinAll, segments } from "@r_masseater/quinvaro";
 import type { profilesInFile } from "@r_masseater/workers-otel/vitest-otlp/collector-files";
 import {
@@ -54,18 +55,15 @@ const COLUMNS = ["function", "location", "seconds", "percentOfSpan"];
 /** @hime5 work-metrics.functions.file-scheme */
 const FILE_SCHEME = "file://";
 
-/** @hime5 work-metrics.functions.dependency-directory */
-const DEPENDENCY_DIRECTORY = "node_modules";
-
 const nonEmpty = (text: string): Option.Option<string> =>
   pipe(text, Option.liftPredicate(Str.isNonEmpty));
 
-const isDependencyDirectory = (part: string): boolean => part === DEPENDENCY_DIRECTORY;
+const isDependencyDirectory = (part: string): boolean => part === NODE_MODULES_DIRECTORY;
 
 const shortFile = (file: string): string => {
   const path = Option.getOrElse(afterPrefix(FILE_SCHEME)(file), () => file);
   const parts = segments(path);
-  if (!Arr.contains(parts, DEPENDENCY_DIRECTORY)) {
+  if (!Arr.contains(parts, NODE_MODULES_DIRECTORY)) {
     return path;
   }
   return pipe(

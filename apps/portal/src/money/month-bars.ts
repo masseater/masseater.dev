@@ -27,8 +27,8 @@ export const barLegend = (): readonly LegendItem[] => [
   { key: "expense", label: MONEY_LABELS.expense(), series: "expense", shape: "swatch" },
 ];
 
-/** @hime5 portal.month-bars.half */
-const HALF = 2;
+/** @hime5 portal.month-bars.center-divisor */
+const CENTER_DIVISOR = 2;
 
 /** @stability experimental */
 export const moneyLine = (label: LocalizedText, amount: LocalizedText): LocalizedText =>
@@ -57,7 +57,7 @@ export const MonthBars = <Msg>({
   y: (value: number) => number;
   label: Readonly<{ y: number }>;
 }>): Html.SvgElement<Msg, never, SVGGElement, "g"> => {
-  const left = String(center - width / HALF);
+  const left = String(center - width / CENTER_DIVISOR);
   const spans = spansOf(month);
   const income = Series(html.rect, { series: "income" }).attrs({
     x: left,

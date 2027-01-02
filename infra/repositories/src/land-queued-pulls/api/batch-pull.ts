@@ -1,28 +1,17 @@
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
 import { OWNER } from "#/credential/index.ts";
-import {
-  BATCH_BRANCH,
-  MIN_BATCH,
-  bodyOf,
-  membersIn,
-  titleOf,
-} from "#/land-queued-pulls/model/index.ts";
-import type {
-  Batch,
-  Member,
-  GitHubRequestFailed,
-  PullRequest,
-} from "#/land-queued-pulls/model/index.ts";
 
 import { BATCH_REF, gather, headsBack, headsToSquashes } from "./batch-members.ts";
 import type { Landing, Opening } from "./batch-members.ts";
 import { checksOf } from "./open-pulls.ts";
+import { BATCH_BRANCH, MIN_BATCH, bodyOf, membersIn, titleOf } from "./queue/index.ts";
+import type { Batch, Member, GitHubRequestFailed, PullRequest } from "./queue/index.ts";
 import { github, info, warn } from "./scope.ts";
 import type { Scope } from "./scope.ts";
 
-/** @hime5 repositories.batch-pull.single */
-const SINGLE = 1;
+/** @hime5 repositories.batch-pull.results-per-page */
+const RESULTS_PER_PAGE = 1;
 
 /** @hime5 repositories.api.batch-pull.in-flight */
 export type InFlight = Readonly<{ scope: Scope; required: ReadonlySet<string> }>;
@@ -49,7 +38,7 @@ export const inFlight = ({
       repo: scope.repo,
       state: "open",
       head: `${OWNER}:${BATCH_BRANCH}`,
-      per_page: SINGLE,
+      per_page: RESULTS_PER_PAGE,
     }),
   ).pipe(
     Effect.flatMap(({ data }) =>

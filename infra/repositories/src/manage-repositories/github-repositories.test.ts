@@ -87,27 +87,26 @@ const respond = ({
   return answer(url);
 };
 
-const callsFor = (
+const callsFor = Effect.fn(function* callsFor(
   settings: RepositorySettingsProps,
   missing: readonly string[] = [],
-): Effect.Effect<readonly Call[]> =>
-  Effect.gen(function* apply() {
-    const calls = yield* Ref.make<readonly Call[]>([]);
-    const context = yield* Effect.context();
-    const record = (request: StrictRequest<DefaultBodyType>): Promise<Response> => {
-      const route = `${request.method} ${new URL(request.url).pathname}`;
-      const answered = respond({ route, url: request.url, missing });
-      return Effect.runPromiseWith(context)(
-        Effect.promise(() => request.text()).pipe(
-          Effect.flatMap((body) => Ref.update(calls, Arr.append({ route, body }))),
-          Effect.as(answered),
-        ),
-      );
-    };
-    network.use(http.all(`${API}/*`, ({ request }) => record(request)));
-    yield* updateRepository(settings);
-    return yield* Ref.get(calls);
-  });
+): Effect.fn.Return<readonly Call[]> {
+  const calls = yield* Ref.make<readonly Call[]>([]);
+  const context = yield* Effect.context();
+  const record = (request: StrictRequest<DefaultBodyType>): Promise<Response> => {
+    const route = `${request.method} ${new URL(request.url).pathname}`;
+    const answered = respond({ route, url: request.url, missing });
+    return Effect.runPromiseWith(context)(
+      Effect.promise(() => request.text()).pipe(
+        Effect.flatMap((body) => Ref.update(calls, Arr.append({ route, body }))),
+        Effect.as(answered),
+      ),
+    );
+  };
+  network.use(http.all(`${API}/*`, ({ request }) => record(request)));
+  yield* updateRepository(settings);
+  return yield* Ref.get(calls);
+});
 
 const updateOf = (calls: readonly Call[]): Option.Option<typeof Update.Type> =>
   pipe(
@@ -302,27 +301,28 @@ const Archived = Schema.fromJsonString(Schema.Struct({ archived: Schema.Boolean 
 const archivedOf = ({ body }: Call): Option.Option<typeof Archived.Type> =>
   Schema.decodeOption(Archived)(body);
 
-const patchesBy = (act: Effect.Effect<void>): Effect.Effect<readonly Call[]> =>
-  Effect.gen(function* patches() {
-    const calls = yield* Ref.make<readonly Call[]>([]);
-    const context = yield* Effect.context();
-    const record = (request: StrictRequest<DefaultBodyType>): Promise<Response> => {
-      const route = `${request.method} ${new URL(request.url).pathname}`;
-      const answered = Response.json({});
-      return Effect.runPromiseWith(context)(
-        Effect.promise(() => request.text()).pipe(
-          Effect.flatMap((body) => Ref.update(calls, Arr.append({ route, body }))),
-          Effect.as(answered),
-        ),
-      );
-    };
-    network.use(
-      http.get(`${API}/installation/repositories`, () => Response.json(LISTED)),
-      http.patch(`${API}/repos/*`, ({ request }) => record(request)),
+const patchesBy = Effect.fn(function* patchesBy(
+  act: Effect.Effect<void>,
+): Effect.fn.Return<readonly Call[]> {
+  const calls = yield* Ref.make<readonly Call[]>([]);
+  const context = yield* Effect.context();
+  const record = (request: StrictRequest<DefaultBodyType>): Promise<Response> => {
+    const route = `${request.method} ${new URL(request.url).pathname}`;
+    const answered = Response.json({});
+    return Effect.runPromiseWith(context)(
+      Effect.promise(() => request.text()).pipe(
+        Effect.flatMap((body) => Ref.update(calls, Arr.append({ route, body }))),
+        Effect.as(answered),
+      ),
     );
-    yield* act;
-    return yield* Ref.get(calls);
-  });
+  };
+  network.use(
+    http.get(`${API}/installation/repositories`, () => Response.json(LISTED)),
+    http.patch(`${API}/repos/*`, ({ request }) => record(request)),
+  );
+  yield* act;
+  return yield* Ref.get(calls);
+});
 
 test("unarchives only the archived repositories whose ids it is given", () =>
   Effect.runPromise(
@@ -443,47 +443,41 @@ const UPDATED_LABEL: ExistingLabel = existingLabel({
   description: "",
 });
 
-const labelCallsFor = (
+const labelCallsFor = Effect.fn(function* labelCallsFor(
   pages: Readonly<Record<string, readonly ExistingLabel[]>>,
   labels: readonly RepositoryLabel[],
-): Effect.Effect<readonly Call[]> =>
-  Effect.gen(function* sync() {
-    const calls = yield* Ref.make<readonly Call[]>([]);
-    const context = yield* Effect.context();
-    const record = (
-      request: StrictRequest<DefaultBodyType>,
-      response: Response,
-    ): Promise<Response> =>
-      Effect.runPromiseWith(context)(
-        Effect.promise(() => request.text()).pipe(
-          Effect.flatMap((body) =>
-            Ref.update(
-              calls,
-              Arr.append({ route: `${request.method} ${new URL(request.url).pathname}`, body }),
-            ),
+): Effect.fn.Return<readonly Call[]> {
+  const calls = yield* Ref.make<readonly Call[]>([]);
+  const context = yield* Effect.context();
+  const record = (request: StrictRequest<DefaultBodyType>, response: Response): Promise<Response> =>
+    Effect.runPromiseWith(context)(
+      Effect.promise(() => request.text()).pipe(
+        Effect.flatMap((body) =>
+          Ref.update(
+            calls,
+            Arr.append({ route: `${request.method} ${new URL(request.url).pathname}`, body }),
           ),
-          Effect.as(response),
         ),
-      );
-    network.use(
-      http.get(`${API}${REPOSITORY}/labels`, ({ request }) => {
-        const page = new URL(request.url).searchParams.get("page") ?? "1";
-        return record(request, Response.json(pages[page] ?? []));
-      }),
-      http.post(`${API}${REPOSITORY}/labels`, ({ request }) =>
-        record(request, Response.json(CREATED_LABEL)),
+        Effect.as(response),
       ),
-      http.patch(`${API}${REPOSITORY}/labels/*`, ({ request }) =>
-        record(request, Response.json(UPDATED_LABEL)),
-      ),
-      http.delete(`${API}${REPOSITORY}/labels/*`, ({ request }) =>
-        record(request, emptyResponse()),
-      ),
-      http.all(`${API}/*`, ({ request }) => Promise.resolve(answer(request.url))),
     );
-    yield* updateRepository({ ...PUBLIC, issues: true, labels });
-    return yield* Ref.get(calls);
-  });
+  network.use(
+    http.get(`${API}${REPOSITORY}/labels`, ({ request }) => {
+      const page = new URL(request.url).searchParams.get("page") ?? "1";
+      return record(request, Response.json(pages[page] ?? []));
+    }),
+    http.post(`${API}${REPOSITORY}/labels`, ({ request }) =>
+      record(request, Response.json(CREATED_LABEL)),
+    ),
+    http.patch(`${API}${REPOSITORY}/labels/*`, ({ request }) =>
+      record(request, Response.json(UPDATED_LABEL)),
+    ),
+    http.delete(`${API}${REPOSITORY}/labels/*`, ({ request }) => record(request, emptyResponse())),
+    http.all(`${API}/*`, ({ request }) => Promise.resolve(answer(request.url))),
+  );
+  yield* updateRepository({ ...PUBLIC, issues: true, labels });
+  return yield* Ref.get(calls);
+});
 
 const payloadsFor = (
   calls: readonly Call[],

@@ -4,22 +4,31 @@ import { Array as Arr, Option, pipe } from "effect";
 import { array, constantFrom, integer, record } from "fast-check";
 
 import { pairsOf } from "./pairs.ts";
-import type { Commit, Pair } from "./pairs.ts";
+import type { Commit, TranslationPair } from "./pairs.ts";
 
 /** @hime5 work-metrics.pairs.test.runs */
 const RUNS = 100;
 
-/** @hime5 work-metrics.pairs.test.one */
-const ONE = 1;
+/** @hime5 work-metrics.pairs.test.neighbor-step */
+const NEIGHBOR_STEP = 1;
 
-/** @hime5 work-metrics.pairs.test.zero */
-const ZERO = 0;
+/** @hime5 work-metrics.pairs.test.sampled-seed */
+const SAMPLED_SEED = 1;
+
+/** @hime5 work-metrics.pairs.test.start-position */
+const START_POSITION = 0;
+
+/** @hime5 work-metrics.pairs.test.min-commit-id */
+const MIN_COMMIT_ID = 0;
+
+/** @hime5 work-metrics.pairs.test.min-commits */
+const MIN_COMMITS = 0;
 
 /** @hime5 work-metrics.pairs.test.max-commits */
 const MAX_COMMITS = 12;
 
 /** @hime5 work-metrics.pairs.test.fixed-seeds */
-const FIXED_SEEDS: readonly number[] = [ONE];
+const FIXED_SEEDS: readonly number[] = [SAMPLED_SEED];
 
 /** @hime5 work-metrics.pairs.test.authority */
 const AUTHORITY = "tools/work-metrics/AGENTS.md and repository#2281";
@@ -52,7 +61,10 @@ const toCommit = (spec: CommitSpec, index: number): Commit => ({
 
 const isFixKind = (kind: CommitKind): boolean => kind === "fix-ja" || kind === "fix-en";
 
-const pairFromAdjacent = (current: IndexedSpec, next: IndexedSpec): Option.Option<Pair> => {
+const pairFromAdjacent = (
+  current: IndexedSpec,
+  next: IndexedSpec,
+): Option.Option<TranslationPair> => {
   if (current.spec.kind === "raw" && isFixKind(next.spec.kind)) {
     return Option.some({
       raw: shaFor(current.index, current.spec.id),
@@ -62,16 +74,16 @@ const pairFromAdjacent = (current: IndexedSpec, next: IndexedSpec): Option.Optio
   return Option.none();
 };
 
-const modelPairs = (specs: readonly CommitSpec[]): readonly Pair[] => {
+const modelPairs = (specs: readonly CommitSpec[]): readonly TranslationPair[] => {
   const nonMerges = pipe(
     specs,
     Arr.map((spec, index): IndexedSpec => ({ index, spec })),
     Arr.filter((entry) => entry.spec.kind !== "merge"),
   );
-  const pairs: Pair[] = [];
-  for (let pos = ZERO; pos + ONE < nonMerges.length; pos += ONE) {
+  const pairs: TranslationPair[] = [];
+  for (let pos = START_POSITION; pos + NEIGHBOR_STEP < nonMerges.length; pos += NEIGHBOR_STEP) {
     const current = Arr.get(nonMerges, pos);
-    const next = Arr.get(nonMerges, pos + ONE);
+    const next = Arr.get(nonMerges, pos + NEIGHBOR_STEP);
     if (Option.isSome(current) && Option.isSome(next)) {
       const matched = pairFromAdjacent(current.value, next.value);
       if (Option.isSome(matched)) {
@@ -100,7 +112,7 @@ const checkResult = (
 /** @hime5 work-metrics.pairs.test.commit-spec-arb */
 const commitSpecArb = record({
   kind: constantFrom<CommitKind>("raw", "fix-ja", "fix-en", "merge", "other"),
-  id: integer({ min: ZERO, max: MAX_COMMITS }),
+  id: integer({ min: MIN_COMMIT_ID, max: MAX_COMMITS }),
 });
 
 oracleProperty({
@@ -114,7 +126,7 @@ oracleProperty({
       "Evaluated over generated commit histories containing raw PLaMo commits, Japanese/English fix commits, merge commits, and unrelated commits.",
   },
   histories: {
-    arbitrary: array(commitSpecArb, { minLength: ZERO, maxLength: MAX_COMMITS }),
+    arbitrary: array(commitSpecArb, { minLength: MIN_COMMITS, maxLength: MAX_COMMITS }),
     runs: RUNS,
     fixedSeeds: FIXED_SEEDS,
   },

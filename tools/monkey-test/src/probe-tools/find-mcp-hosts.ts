@@ -9,7 +9,10 @@ const MCP_PATH = "/mcp";
 
 const probed = Effect.fn(function* probed(hostname: string) {
   const client = yield* HttpClient.HttpClient;
-  const response = yield* client.post(`https://${hostname}${MCP_PATH}`).pipe(Effect.option);
+  const response = yield* client.post(`https://${hostname}${MCP_PATH}`).pipe(
+    Effect.tapError((failure) => Effect.logWarning("host.unreachable", failure)),
+    Effect.option,
+  );
   return pipe(
     response,
     Option.filter((answer) =>

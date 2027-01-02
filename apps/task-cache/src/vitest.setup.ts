@@ -19,6 +19,7 @@ import type {
   ResponseStore,
   StoredObject,
 } from "./cache-store.ts";
+import { malformed } from "./malformed.ts";
 import type { VerifyToken } from "./token.ts";
 
 /** @hime5 task-cache.vitest-setup.namespace */
@@ -77,9 +78,9 @@ const verifyToken: VerifyToken = ({ token, audience }) => {
     Option.filter(() => Str.endsWith(`/projects/${NAMESPACE}`)(audience)),
   );
   return Option.match(run, {
-    onNone: () => Promise.reject(new Error("invalid token")),
+    onNone: () => Effect.fail(malformed(new Error("invalid token"))),
     onSome: (found) =>
-      Promise.resolve({
+      Effect.succeed({
         payload: {
           repository: `masseater/${NAMESPACE}`,
           repository_owner_id: "62135405",

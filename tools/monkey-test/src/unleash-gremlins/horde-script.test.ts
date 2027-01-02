@@ -3,7 +3,7 @@ import { createRequire } from "node:module";
 import { Effect } from "effect";
 import { expect, test } from "vite-plus/test";
 
-import { launchBrowser } from "#/browser.ts";
+import { launchBrowser } from "#/launch-browser.ts";
 
 import { hordeScript } from "./horde-script.ts";
 

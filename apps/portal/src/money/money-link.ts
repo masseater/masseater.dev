@@ -1,4 +1,5 @@
 import { Link, hrefOf } from "@r_masseater/plover/ui";
+import { Option } from "effect";
 import type { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/routes/index.ts";
@@ -17,5 +18,5 @@ export const MoneyLink = <Msg>({
 }>): ReturnType<Html.H<Msg>["a"]["attr"]> =>
   Link(html, { href: hrefOf(AppRoute, AppRoute.Money({ search })), quiet: true }).attr(
     "aria-current",
-    currentOf(current),
+    Option.getOrUndefined(currentOf(current)),
   );

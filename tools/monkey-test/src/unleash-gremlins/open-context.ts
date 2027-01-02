@@ -6,7 +6,6 @@ import type { Browser, BrowserContext, Route } from "playwright";
 
 import { inBrowser } from "#/browser.ts";
 import type { BrowserFailure } from "#/browser.ts";
-import { guardScript } from "#/unleash-gremlins/guard-script.ts";
 import {
   answerOf,
   carriesBearer,
@@ -14,6 +13,8 @@ import {
   isReadOnly,
 } from "#/unleash-gremlins/request-rules.ts";
 import type { RequestFacts } from "#/unleash-gremlins/request-rules.ts";
+
+import { guardScript } from "./page-scripts/index.ts";
 
 /** @hime5 monkey-test.open-context.setup */
 export type Setup = Readonly<{
@@ -67,23 +68,22 @@ const handled = (
   );
 };
 
-const configured = (
+const configured = Effect.fn(function* configured(
   input: Readonly<{ context: BrowserContext; setup: Setup }>,
-): Effect.Effect<void, BrowserFailure> =>
-  Effect.gen(function* configure() {
-    const { context, setup } = input;
-    const services = yield* Effect.context();
-    const run = Effect.runPromiseWith(services);
-    yield* inBrowser(() =>
-      context.route("**/*", (route) => run(handled({ setup, route }).pipe(Effect.ignore))),
-    );
-    yield* inBrowser(() => context.addInitScript({ content: guardScript }));
-    yield* inBrowser(() => context.addInitScript({ path: GREMLINS }));
-    if (Option.isSome(setup.init)) {
-      const content = setup.init.value;
-      yield* inBrowser(() => context.addInitScript({ content }));
-    }
-  });
+): Effect.fn.Return<void, BrowserFailure> {
+  const { context, setup } = input;
+  const services = yield* Effect.context();
+  const run = Effect.runPromiseWith(services);
+  yield* inBrowser(() =>
+    context.route("**/*", (route) => run(handled({ setup, route }).pipe(Effect.ignore))),
+  );
+  yield* inBrowser(() => context.addInitScript({ content: guardScript }));
+  yield* inBrowser(() => context.addInitScript({ path: GREMLINS }));
+  if (Option.isSome(setup.init)) {
+    const content = setup.init.value;
+    yield* inBrowser(() => context.addInitScript({ content }));
+  }
+});
 
 const opened = (
   input: Readonly<{ browser: Browser; setup: Setup }>,

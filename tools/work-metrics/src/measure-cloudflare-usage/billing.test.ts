@@ -9,8 +9,11 @@ import type { WindowSource } from "./billing.ts";
 /** @hime5 work-metrics.billing.test.runs */
 const RUNS = 100;
 
-/** @hime5 work-metrics.billing.test.one */
-const ONE = 1;
+/** @hime5 work-metrics.billing.test.day-step */
+const DAY_STEP = 1;
+
+/** @hime5 work-metrics.billing.test.sampled-seed */
+const SAMPLED_SEED = 1;
 
 /** @hime5 work-metrics.billing.test.nov-days */
 const NOV_DAYS = 30;
@@ -28,7 +31,7 @@ const MAX_DAYS = 14;
 const PAD_WIDTH = 2;
 
 /** @hime5 work-metrics.billing.test.fixed-seeds */
-const FIXED_SEEDS: readonly number[] = [ONE];
+const FIXED_SEEDS: readonly number[] = [SAMPLED_SEED];
 
 /** @hime5 work-metrics.billing.test.authority */
 const AUTHORITY = "tools/work-metrics/AGENTS.md and repository#2281";
@@ -58,7 +61,7 @@ type ExpectedBilling = Readonly<{
 const padTwo = (value: number): string => pipe(String(value), Str.padStart(PAD_WIDTH, "0"));
 
 const dayNumberToIso = (dayOffset: number): string => {
-  if (dayOffset >= ONE) {
+  if (dayOffset >= DAY_STEP) {
     return `2026-12-${padTwo(dayOffset)}`;
   }
   return `2026-11-${padTwo(NOV_DAYS + dayOffset)}`;
@@ -114,13 +117,13 @@ const resolveOffsets = (
 
 const modelBilling = (plan: BillingPlan): ExpectedBilling => {
   const { source, sinceOffset, untilOffset } = resolveOffsets(plan);
-  const windowDays = Math.max(ONE, untilOffset - sinceOffset);
+  const windowDays = Math.max(DAY_STEP, untilOffset - sinceOffset);
   return {
     since: dayNumberToIso(sinceOffset),
     until: dayNumberToIso(untilOffset),
     windowDays,
     source,
-    clampedSameDay: ONE,
+    clampedSameDay: DAY_STEP,
     countedDirect: windowDays,
   };
 };
@@ -143,7 +146,7 @@ const checkResult = (
 /** @hime5 work-metrics.billing.test.billing-plan-arb */
 const billingPlanArb = record({
   nowDecDay: integer({ min: MIN_DAY, max: MAX_DEC_DAY }),
-  days: integer({ min: ONE, max: MAX_DAYS }),
+  days: integer({ min: DAY_STEP, max: MAX_DAYS }),
   hasSince: boolean(),
   sinceDecDay: integer({ min: MIN_DAY, max: MAX_DEC_DAY }),
   hasUntil: boolean(),

@@ -1,8 +1,8 @@
 import { compactInput, registeredTool } from "@masseater.dev/mcp-tool-call";
 import type { overwriteHints, readOnlyHints, writeHints } from "@masseater.dev/mcp-tool-call";
 import type { McpServer, StandardSchemaWithJSON } from "@modelcontextprotocol/server";
-import { Array as Arr, Effect, Layer, pipe } from "effect";
-import { Digest, SecureRandom } from "effect/crypto";
+import { Array as Arr, Effect, pipe } from "effect";
+import type { Digest, SecureRandom } from "effect/crypto";
 
 import type { Database } from "#/db/index.server.ts";
 import type { StorageFailed } from "#/db/index.ts";
@@ -63,12 +63,6 @@ export type DefinedTool = Readonly<{
   register: Registers;
   call: (input: unknown) => Effect.Effect<unknown, Failure, Services>;
 }>;
-
-/**
- * @hime5 watashi-mcp.defined-tool.server.services
- * @internal
- */
-export const services = Layer.mergeAll(Digest.layerWebCrypto, SecureRandom.layerWebCrypto);
 
 const issuesOf = (issues: readonly Readonly<{ message: string }>[]): string =>
   pipe(

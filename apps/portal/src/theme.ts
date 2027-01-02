@@ -37,12 +37,15 @@ const SIGNAL = {
   sky: { lightness: 0.64, chroma: 0.09, hue: 235 },
 } as const;
 
+/** @hime5 portal.theme.color-scheme */
+const COLOR_SCHEME = "light";
+
 /**
  * @hime5 portal.theme.theme
  * @stability experimental
  */
 export const theme = defineTheme({
-  colorScheme: "light",
+  colorScheme: COLOR_SCHEME,
   light: {
     background: GRAY.paper,
     foreground: GRAY.ink,

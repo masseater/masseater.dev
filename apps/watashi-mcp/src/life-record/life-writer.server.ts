@@ -11,7 +11,7 @@ import {
   Database,
 } from "#/db/index.server.ts";
 import type { RevisedWrite, WriteFailure } from "#/db/index.server.ts";
-import { NOT_RETRACTED, SOURCES, lifeRecord } from "#/db/index.ts";
+import { NOT_RETRACTED, SOURCES, lifeRecord, REVISION_OP } from "#/db/index.ts";
 import type { LifeRecordName, Source, RevisionOp, StorageFailed } from "#/db/index.ts";
 
 import { columnsOf } from "./life-record.ts";
@@ -61,77 +61,97 @@ export const snapshotOf = ({ row, body }: LifeEntry): SnapshotValue => ({
   retractReason: row.retractReason,
 });
 
-const insertion =
-  ({ actor, now }: Stamp) =>
-  ({ id, record, source, body }: Numbered): Effect.Effect<RevisedWrite, never, Database> =>
-    Effect.gen(function* insertLifeRow() {
-      const encoded = yield* encodeJson(body);
-      const snapshot: SnapshotValue = {
-        source,
-        body,
-        retractedAt: NOT_RETRACTED,
-        retractReason: NO_REASON,
-      };
-      const row = { id, record, source, ...columnsOf(record)(body), body: encoded };
-      return {
-        record: {
-          entity: record,
-          entityId: String(id),
-          op: "create",
-          body: snapshot,
-          actor,
-          at: now,
-        },
-        write: (yield* Database).db
-          .insert(lifeRecord)
-          .values({ ...row, createdAt: now, updatedAt: now }),
-      };
-    });
+const insertion = ({
+  actor,
+  now,
+}: Stamp): ((numbered: Numbered) => Effect.Effect<RevisedWrite, never, Database>) =>
+  Effect.fn(function* insertLifeRow({
+    id,
+    record,
+    source,
+    body,
+  }: Numbered): Effect.fn.Return<RevisedWrite, never, Database> {
+    const encoded = yield* encodeJson(body);
+    const snapshot: SnapshotValue = {
+      source,
+      body,
+      retractedAt: NOT_RETRACTED,
+      retractReason: NO_REASON,
+    };
+    const row = { id, record, source, ...columnsOf(record)(body), body: encoded };
+    return {
+      record: {
+        entity: record,
+        entityId: String(id),
+        op: REVISION_OP.create,
+        body: snapshot,
+        actor,
+        at: now,
+      },
+      write: (yield* Database).db
+        .insert(lifeRecord)
+        .values({ ...row, createdAt: now, updatedAt: now }),
+    };
+  });
 
-const replacement =
-  ({ actor, now }: Stamp) =>
-  ({ entry, snapshot, op }: Replacement): Effect.Effect<RevisedWrite, never, Database> =>
-    Effect.gen(function* replaceLifeRow() {
-      const { record, id } = entry.row;
-      const encoded = yield* encodeJson(snapshot.body);
-      const columns = { ...columnsOf(record)(snapshot.body), body: encoded };
-      return {
-        record: { entity: record, entityId: String(id), op, body: snapshot, actor, at: now },
-        write: (yield* Database).db
-          .update(lifeRecord)
-          .set({ ...snapshot, ...columns, updatedAt: now })
-          .where(eq(lifeRecord.id, id)),
-      };
-    });
+const replacement = ({
+  actor,
+  now,
+}: Stamp): ((replacement: Replacement) => Effect.Effect<RevisedWrite, never, Database>) =>
+  Effect.fn(function* replaceLifeRow({
+    entry,
+    snapshot,
+    op,
+  }: Replacement): Effect.fn.Return<RevisedWrite, never, Database> {
+    const { record, id } = entry.row;
+    const encoded = yield* encodeJson(snapshot.body);
+    const columns = { ...columnsOf(record)(snapshot.body), body: encoded };
+    return {
+      record: { entity: record, entityId: String(id), op, body: snapshot, actor, at: now },
+      write: (yield* Database).db
+        .update(lifeRecord)
+        .set({ ...snapshot, ...columns, updatedAt: now })
+        .where(eq(lifeRecord.id, id)),
+    };
+  });
 
-export const insertRecord =
-  ({ actor }: Writer) =>
-  (created: NewRecord): Effect.Effect<number, StorageFailed, Database> =>
-    Effect.gen(function* insertLifeRecord() {
+export const insertRecord = ({
+  actor,
+}: Writer): ((created: NewRecord) => Effect.Effect<number, StorageFailed, Database>) =>
+  Effect.fn(
+    function* insertLifeRecord(created: NewRecord) {
       const now = yield* nowIso;
       const id = yield* nextId;
       const inserted = yield* insertion({ actor, now })({ ...created, id });
       yield* commitAll([inserted]);
       return id;
-    }).pipe(numbered);
+    },
+    (effect) => numbered(effect),
+  );
 
-export const replaceRecord =
-  ({ actor }: Writer) =>
-  (replaced: Replacement): Effect.Effect<void, StorageFailed, Database> =>
-    Effect.gen(function* replaceLifeRecord() {
+export const replaceRecord = ({
+  actor,
+}: Writer): ((replaced: Replacement) => Effect.Effect<void, StorageFailed, Database>) =>
+  Effect.fn(
+    function* replaceLifeRecord(replaced: Replacement) {
       const now = yield* nowIso;
       const changed = yield* replacement({ actor, now })(replaced);
       yield* commitAll([changed]);
-    }).pipe(numbered);
+    },
+    (effect) => numbered(effect),
+  );
 
-export const succeedRecord =
-  ({ actor }: Writer) =>
-  ({ ended, created }: Succession): Effect.Effect<number, StorageFailed, Database> =>
-    Effect.gen(function* succeedLifeRecord() {
+export const succeedRecord = ({
+  actor,
+}: Writer): ((succession: Succession) => Effect.Effect<number, StorageFailed, Database>) =>
+  Effect.fn(
+    function* succeedLifeRecord({ ended, created }: Succession) {
       const now = yield* nowIso;
       const id = yield* nextId;
       const changed = yield* replacement({ actor, now })(ended);
       const inserted = yield* insertion({ actor, now })({ ...created, id });
       yield* commitAll([changed, inserted]);
       return id;
-    }).pipe(numbered);
+    },
+    (effect) => numbered(effect),
+  );

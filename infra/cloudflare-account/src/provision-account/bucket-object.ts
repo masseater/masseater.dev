@@ -20,18 +20,17 @@ export const BucketObject = Resource<BucketObjectResource>(BUCKET_OBJECT);
  * @internal
  */
 export const bucketObjectProvider = succeed(BucketObject, {
-  reconcile: ({ news }) =>
-    Effect.gen(function* reconcileBucketObject() {
-      const { accountId } = yield* yield* CloudflareEnvironment;
-      yield* uploadBucketObject({
-        accountId,
-        bucketName: news.bucketName,
-        objectName: news.key,
-        body: Redacted.value(news.value),
-        contentType: "text/plain",
-      });
-      return { accountId, bucketName: news.bucketName, key: news.key };
-    }),
+  reconcile: Effect.fn(function* reconcile({ news }) {
+    const { accountId } = yield* yield* CloudflareEnvironment;
+    yield* uploadBucketObject({
+      accountId,
+      bucketName: news.bucketName,
+      objectName: news.key,
+      body: Redacted.value(news.value),
+      contentType: "text/plain",
+    });
+    return { accountId, bucketName: news.bucketName, key: news.key };
+  }),
   delete: ({ output }) =>
     deleteBucketObject({
       accountId: output.accountId,

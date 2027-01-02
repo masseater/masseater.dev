@@ -89,11 +89,12 @@ export const spendUpload: Effect.Effect<boolean, StoreFailed, CacheStore> = Effe
   },
 );
 
-export const spendObjectReads = (count: number): Effect.Effect<boolean, StoreFailed, CacheStore> =>
-  Effect.gen(function* spendReads() {
-    const { objectReadsPerDay } = yield* Limits;
-    return yield* spent({ kind: KINDS.objectReads, count, limit: objectReadsPerDay });
-  });
+export const spendObjectReads = Effect.fn(function* spendObjectReads(
+  count: number,
+): Effect.fn.Return<boolean, StoreFailed, CacheStore> {
+  const { objectReadsPerDay } = yield* Limits;
+  return yield* spent({ kind: KINDS.objectReads, count, limit: objectReadsPerDay });
+});
 
 /** @hime5 task-cache.spending.spend-request */
 export const spendRequest: Effect.Effect<boolean, StoreFailed, CacheStore> = Effect.gen(

@@ -18,8 +18,8 @@ const HTTP_NOT_FOUND = 404;
 /** @hime5 task-cache.cache.http-internal-error */
 const HTTP_INTERNAL_ERROR = 500;
 
-/** @hime5 task-cache.cache.zero */
-const ZERO = 0;
+/** @hime5 task-cache.cache.no-duration */
+const NO_DURATION = 0;
 
 /** @hime5 task-cache.cache.no-source */
 const NO_SOURCE = "";
@@ -67,32 +67,33 @@ const sourceOf = (exit: Exit.Exit<Response>): string =>
       Option.getOrElse(Option.fromNullishOr(response.headers.get(SOURCE_HEADER)), () => NO_SOURCE),
   });
 
-const recordFetchMetric = (
+const recordFetchMetric = Effect.fn(function* recordFetchMetric(
   context: Readonly<{ request: Request; env: CacheBindings; startedAt: number }>,
   exit: Exit.Exit<Response>,
-): Effect.Effect<void> =>
-  Effect.gen(function* recordMetric() {
-    if (Predicate.isUndefined(context.env.REQUEST_METRICS)) {
-      return;
-    }
-    const finishedAt = yield* Clock.currentTimeMillis;
-    const status = responseStatusOf(exit);
-    writeRequestMetric(context.env.REQUEST_METRICS, {
-      service: APP_NAME,
-      route: new URL(context.request.url).pathname,
-      status,
-      durationMs: Math.max(ZERO, finishedAt - context.startedAt),
-      cacheStatus: cacheStatusOf(context.request, sourceOf(exit), status),
-      botCategory: botCategoryOf(context.request),
-    });
+): Effect.fn.Return<void> {
+  if (Predicate.isUndefined(context.env.REQUEST_METRICS)) {
+    return;
+  }
+  const finishedAt = yield* Clock.currentTimeMillis;
+  const status = responseStatusOf(exit);
+  writeRequestMetric(context.env.REQUEST_METRICS, {
+    service: APP_NAME,
+    route: new URL(context.request.url).pathname,
+    status,
+    durationMs: Math.max(NO_DURATION, finishedAt - context.startedAt),
+    cacheStatus: cacheStatusOf(context.request, sourceOf(exit), status),
+    botCategory: botCategoryOf(context.request),
   });
+});
 
 /** @internal */
-export const fetchCache = (request: Request, env: CacheBindings): Effect.Effect<Response> =>
-  Effect.gen(function* handleFetch() {
-    const startedAt = yield* Clock.currentTimeMillis;
-    return yield* routed(request).pipe(
-      withCacheStore(env),
-      Effect.onExit((exit) => recordFetchMetric({ request, env, startedAt }, exit)),
-    );
-  });
+export const fetchCache = Effect.fn(function* fetchCache(
+  request: Request,
+  env: CacheBindings,
+): Effect.fn.Return<Response> {
+  const startedAt = yield* Clock.currentTimeMillis;
+  return yield* routed(request).pipe(
+    withCacheStore(env),
+    Effect.onExit((exit) => recordFetchMetric({ request, env, startedAt }, exit)),
+  );
+});

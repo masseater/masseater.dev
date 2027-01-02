@@ -4,8 +4,8 @@ import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
 import { messages } from "#/config/index.ts";
-import { jstMinute } from "#/model/index.ts";
 import { AppRoute } from "#/routes/index.ts";
+import { jstMinute } from "#/show-time/index.ts";
 import { Row, TagList, rowsPage } from "#/ui/index.ts";
 import { ReadSessions, placeOf, sizeOf } from "#/watashi/index.ts";
 import type { SessionValue } from "#/watashi/index.ts";

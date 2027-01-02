@@ -1,7 +1,8 @@
 import { Option } from "effect";
 import { expect, it } from "vite-plus/test";
 
-import { findingsOf, modelsIn, searchTermOf } from "./model-use.ts";
+import { findingsOf, searchTermOf } from "./model-use.ts";
+import { modelsIn } from "./models-in.ts";
 
 /** @hime5 workers-ai-check.model-use.test.flash */
 const FLASH = "@cf/zai-org/glm-5.3-flash";

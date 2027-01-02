@@ -38,7 +38,7 @@ const articleView = <Msg>(html: Html.H<Msg>, article: Article): View.Content<Msg
         html,
         config: wiki,
         article,
-        headings: headingsOf(body.tableOfContents),
+        headings: headingsOf(body.tableOfContents ?? []),
         body: articleBody({ html, body }),
       }),
   });

@@ -15,11 +15,11 @@ const launchOf = (url: string): Launch => {
 };
 
 /** @internal */
-export const openBrowser = (
-  url: string,
-): Effect.Effect<void, never, ChildProcessSpawner.ChildProcessSpawner> =>
-  Effect.gen(function* launch() {
+export const openBrowser = Effect.fn(
+  function* openBrowser(url: string) {
     const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
     const [file, args] = launchOf(url);
     yield* spawner.exitCode(ChildProcess.make(file, args, { stdin: "ignore" }));
-  }).pipe(Effect.ignore);
+  },
+  (effect) => Effect.ignore(effect, { log: "Warn" }),
+);

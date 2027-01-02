@@ -5,8 +5,16 @@ import type { StorageFailed } from "#/db/index.ts";
 import { REVISION_OP, LIFE_RECORD } from "#/db/index.ts";
 import { findNewest, snapshotOf, succeedRecord } from "#/life-record/index.server.ts";
 import type { LifeEntry, Notice, NewRecord, Writer } from "#/life-record/index.server.ts";
-import type { ItemResult, Body } from "#/life-record/index.ts";
-import { NONE, SELF, columnsOf, refOf, stringAt, textAt, todayJst } from "#/life-record/index.ts";
+import type { ItemNotices, Body } from "#/life-record/index.ts";
+import {
+  NO_TEXT,
+  SELF,
+  columnsOf,
+  refOf,
+  stringAt,
+  textAt,
+  todayJst,
+} from "#/life-record/index.ts";
 
 import { plainInsert } from "./life-create.server.ts";
 import type { Creator } from "./life-create.server.ts";
@@ -17,7 +25,7 @@ type FactKey = Readonly<{ about: string; topic: string; start: string }>;
 /** @hime5 watashi-mcp.record-life.life-fact.successor */
 type Successor = Readonly<{ writer: Writer; input: NewRecord; until: string }>;
 
-const isOpen = (body: Body): boolean => columnsOf(LIFE_RECORD.profileFact)(body).dayEnd === NONE;
+const isOpen = (body: Body): boolean => columnsOf(LIFE_RECORD.profileFact)(body).dayEnd === NO_TEXT;
 
 const factToEnd = (
   body: Body,
@@ -42,7 +50,7 @@ const replacedNotice = (entry: LifeEntry, until: string): Notice => ({
 
 const succeedFact =
   ({ writer, input, until }: Successor) =>
-  (entry: LifeEntry): Effect.Effect<ItemResult, StorageFailed, Database> =>
+  (entry: LifeEntry): Effect.Effect<ItemNotices, StorageFailed, Database> =>
     succeedRecord(writer)({
       ended: {
         entry,
@@ -68,14 +76,14 @@ const scheduledNotices =
 
 const startOrToday = (body: Body, today: string): string => {
   const start = columnsOf(LIFE_RECORD.profileFact)(body).dayStart;
-  if (start === NONE) {
+  if (start === NO_TEXT) {
     return today;
   }
   return start;
 };
 
-export const createFact: Creator = (writer) => (input) =>
-  Effect.gen(function* createProfileFact() {
+export const createFact: Creator = (writer) =>
+  Effect.fn(function* createProfileFact(input) {
     const today = yield* todayJst;
     const start = startOrToday(input.body, today);
     const about = textAt("about")(input.body) || SELF;

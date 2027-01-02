@@ -100,7 +100,7 @@ AGTP はプレイヤーが成績を投稿し合い、tibo.dog に着想を得た
 - [About tibo.dog](https://tibo.dog/about/)
 - [tibo.dog の X アカウント](https://x.com/tibo_dog)
 
-[^note-redirect]: 2026年11月3日に HTTP の応答を確かめた結果による。poteto.com は同じ日には www.poteto.com へ転送されており、ChatGPT への転送は確かめられなかった。
+[^note-redirect]: 2026年11月3日に HTTP の応答を確かめた結果による。poteto.com は同じ日には [www.poteto.com](http://www.poteto.com) へ転送されており、ChatGPT への転送は確かめられなかった。
 
 [^behind-craft]: Peter Yang「[We Built Grok Bot. Here Are Our 14 Best Bots | Peng Zheng & Lauren Tan](https://creatoreconomy.so/p/grok-bot-team-14-best-bots-peng-zheng-lauren-tan)」Behind the Craft、2026年9月27日。Lauren Tan を Grok Bot の主任エンジニアとして紹介している。2026年11月3日閲覧。
 

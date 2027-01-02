@@ -2,8 +2,8 @@ import { Array as Arr, Option, pipe } from "effect";
 
 import { previousWeekStart, weekStart } from "./week.ts";
 
-/** @hime5 portal.bounded-count.none */
-const NONE = 0;
+/** @hime5 portal.bounded-count.no-activities */
+const NO_ACTIVITIES = 0;
 
 /** @hime5 portal.home.bounded-count.bounded-count */
 export type BoundedCount = Readonly<{ count: number; exact: boolean }>;
@@ -12,7 +12,7 @@ export const boundedText = ({ count, exact }: BoundedCount): string => {
   if (exact) {
     return String(count);
   }
-  if (count === NONE) {
+  if (count === NO_ACTIVITIES) {
     return "—";
   }
   return `${String(count)}+`;

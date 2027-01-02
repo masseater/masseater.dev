@@ -1,5 +1,10 @@
 export { aiGatewayMarkdown, readAiGatewayRows, summarizeAiGateway } from "./ai-gateway.ts";
-export { readBillingPeriodStart, resolveBillingWindow, usageRangeOf } from "./billing.ts";
+export {
+  WINDOW_SOURCE,
+  readBillingPeriodStart,
+  resolveBillingWindow,
+  usageRangeOf,
+} from "./billing.ts";
 export { cloudflareToken, readCloudflareCredentials } from "./credentials.ts";
 export type { CloudflareCredentials } from "./credentials.ts";
 export {
@@ -41,7 +46,7 @@ export {
   workerInventoryMarkdown,
 } from "./worker-inventory.ts";
 export type {
-  WorkerInventoryItem,
+  InventoriedWorker,
   WorkerObservabilityRaw,
   WorkerSettingsRecord,
 } from "./worker-inventory.ts";

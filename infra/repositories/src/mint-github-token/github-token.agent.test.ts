@@ -88,14 +88,16 @@ const encodeApp = Schema.encodeEffect(
   ),
 );
 
-const storeWithApp = (appStore: TestContext["appStore"]): Effect.Effect<AppStoreEnv> =>
-  Effect.gen(function* withApp() {
+const storeWithApp: (appStore: TestContext["appStore"]) => Effect.Effect<AppStoreEnv> = Effect.fn(
+  function* storeWithApp(appStore: TestContext["appStore"]) {
     const store = appStore();
     const pem = yield* privateKeyPem;
     const plaintext = yield* encodeApp({ id: APP_ID, slug: "masseater-manager", pem });
     yield* writeSealed({ env: store.env, name: "app", plaintext });
     return store.env;
-  }).pipe(Effect.orDie);
+  },
+  Effect.orDie,
+);
 
 /** @hime5 repositories.mint-github-token.github-token.agent.test.installation-response */
 const installation = {
@@ -148,9 +150,7 @@ const answering = (
 const issuedToken = (): Response => Response.json({ token: TOKEN, expires_at: EXPIRES_AT });
 
 const mint = (appStore: TestContext["appStore"], request: unknown): Effect.Effect<AgentToken> =>
-  storeWithApp(appStore).pipe(
-    Effect.flatMap((env) => Effect.promise(() => mintAgentToken({ env, request }))),
-  );
+  storeWithApp(appStore).pipe(Effect.flatMap((env) => mintAgentToken({ env, request })));
 
 test("write はその 1 リポジトリだけに GitHub App の全権限を付けたトークンを返す", ({ appStore }) =>
   Effect.runPromise(
@@ -280,12 +280,10 @@ test("App が保管されていなければ GitHub に問い合わせず failed 
   Effect.runPromise(
     Effect.gen(function* missing() {
       const seen = answering(issuedToken);
-      const token = yield* Effect.promise(() =>
-        mintAgentToken({
-          env: appStore().env,
-          request: { repository: "masseater.dev", mode: "write" },
-        }),
-      );
+      const token = yield* mintAgentToken({
+        env: appStore().env,
+        request: { repository: "masseater.dev", mode: "write" },
+      });
 
       expect(token.status).toBe("failed");
       expect(MutableRef.get(seen)).toStrictEqual([]);

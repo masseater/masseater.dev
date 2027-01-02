@@ -20,8 +20,8 @@ export type SheetBlock = Readonly<{
   accounts: readonly AccountBalanceValue[];
 }>;
 
-/** @hime5 portal.sheet.none */
-const NONE = 0;
+/** @hime5 portal.sheet.no-amount */
+const NO_AMOUNT = 0;
 
 const accountsOf = ({
   accounts,
@@ -50,7 +50,7 @@ const block = ({
 const visible = (blocks: readonly SheetBlock[]): readonly SheetBlock[] =>
   pipe(
     blocks,
-    Arr.filter((entry) => entry.amount > NONE),
+    Arr.filter((entry) => entry.amount > NO_AMOUNT),
   );
 
 /** @stability experimental */

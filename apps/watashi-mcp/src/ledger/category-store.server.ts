@@ -5,7 +5,7 @@ import { Array as Arr, Boolean as Bool, Effect, Match, Option, pipe } from "effe
 
 import { InvalidRecord } from "#/api/index.ts";
 import { query } from "#/db/index.server.ts";
-import type { Build, Statement } from "#/db/index.server.ts";
+import type { Build, Batched } from "#/db/index.server.ts";
 import { CATEGORY_CHOICE, decide, normalized } from "#/ledger/categories.ts";
 import type { Category, CategoryChoiceValue, Decision, Rule } from "#/ledger/categories.ts";
 
@@ -73,7 +73,7 @@ const changesOf = (rules: readonly Rule[], rows: readonly Candidate[]): readonly
 };
 
 const updatesOf =
-  (changes: readonly Change[]): Build<readonly Statement[]> =>
+  (changes: readonly Change[]): Build<readonly Batched[]> =>
   (db) =>
     pipe(
       changes,

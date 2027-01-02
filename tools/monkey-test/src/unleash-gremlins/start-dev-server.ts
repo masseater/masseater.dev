@@ -49,7 +49,7 @@ export const startDevServer = Effect.fn(function* startDevServer(start: Start) {
   if (serving) {
     return yield* Effect.void;
   }
-  yield* Effect.ignore(server.kill());
+  yield* Effect.ignore(server.kill(), { log: "Warn" });
   const message = `the dev server did not start: ${yield* Fiber.join(output)}`;
   return yield* DevServerDown.make({ message });
 });

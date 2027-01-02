@@ -4,7 +4,7 @@ import type { StoreFailure } from "#/api/index.ts";
 import type { Database } from "#/db/index.server.ts";
 import { checkEventValues } from "#/life-record/index.server.ts";
 import type { Notice, ValuesCheck, Writer } from "#/life-record/index.server.ts";
-import type { ItemResult, ChangeValue, WriteItemValue } from "#/life-record/index.ts";
+import type { ItemNotices, ChangeValue, WriteItemValue } from "#/life-record/index.ts";
 
 import { changeItem, checkChange } from "./life-change.server.ts";
 import {
@@ -43,7 +43,7 @@ const isChange = (item: WriteItemValue): item is ChangeValue => "ref" in item;
 
 const writeItem =
   (writer: Writer) =>
-  (item: WriteItemValue): Effect.Effect<ItemResult, StoreFailure, Database> => {
+  (item: WriteItemValue): Effect.Effect<ItemNotices, StoreFailure, Database> => {
     if (isChange(item)) {
       return changeItem(writer)(item);
     }
@@ -73,7 +73,7 @@ const valuesCheckFor = (records: readonly WriteItemValue[]): ValuesCheck => {
   return checkEventValues;
 };
 
-const refsOf = (results: readonly ItemResult[]): readonly string[] =>
+const refsOf = (results: readonly ItemNotices[]): readonly string[] =>
   pipe(
     results,
     Arr.map((result) => result.ref),
@@ -93,10 +93,10 @@ const checkAll = (
 const writeNext =
   (writer: Writer) =>
   (
-    done: readonly ItemResult[],
+    done: readonly ItemNotices[],
     item: WriteItemValue,
     index: number,
-  ): Effect.Effect<readonly ItemResult[], StoreFailure, Database> => {
+  ): Effect.Effect<readonly ItemNotices[], StoreFailure, Database> => {
     const written = refsOf(done);
     return writeItem(writer)(item).pipe(
       locating({ index, written }),
@@ -108,10 +108,10 @@ const writeAll =
   (writer: Writer) =>
   (
     records: readonly WriteItemValue[],
-  ): Effect.Effect<readonly ItemResult[], StoreFailure, Database> =>
-    Effect.reduce(records, Arr.empty<ItemResult>, writeNext(writer));
+  ): Effect.Effect<readonly ItemNotices[], StoreFailure, Database> =>
+    Effect.reduce(records, Arr.empty<ItemNotices>, writeNext(writer));
 
-const resultOf = (results: readonly ItemResult[]): WriteResult => ({
+const resultOf = (results: readonly ItemNotices[]): WriteResult => ({
   written: refsOf(results),
   notices: pipe(
     results,

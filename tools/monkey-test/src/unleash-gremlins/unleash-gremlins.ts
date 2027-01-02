@@ -2,8 +2,8 @@ import { Array as Arr, Effect, pipe } from "effect";
 import type { HttpClient } from "effect/http";
 import type { ChildProcessSpawner } from "effect/process";
 
-import { launchBrowser } from "#/browser.ts";
 import type { Finding } from "#/finding/index.ts";
+import { launchBrowser } from "#/launch-browser.ts";
 import type { Target } from "#/unleash-gremlins/targets.ts";
 import { unleashOrigin } from "#/unleash-gremlins/unleash-origin.ts";
 

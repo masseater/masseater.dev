@@ -17,7 +17,7 @@ import type { Router, View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
 import { messages } from "#/config/index.ts";
-import { shownTime } from "#/model/index.ts";
+import { shownTime } from "#/show-time/index.ts";
 import { RowList, Section, TagList } from "#/ui/index.ts";
 import { ChangeMemo, RestoreMemo, RetractMemo, RetractedNote } from "#/watashi/index.ts";
 import type { MemoValue, RevisionValue } from "#/watashi/index.ts";

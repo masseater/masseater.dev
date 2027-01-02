@@ -4,9 +4,6 @@ import { Array as Arr, Option, Record as Rec, Schema, pipe } from "effect";
 import { PERMISSION_LEVELS } from "#/credential/index.ts";
 import type { PermissionLevel } from "#/credential/index.ts";
 
-/** @hime5 repositories.agent-token.agent-mode */
-export type AgentMode = PermissionLevel;
-
 /** @hime5 repositories.agent-token.repository-name */
 const REPOSITORY_NAME = /^[\w.-]+$/u;
 
@@ -26,7 +23,7 @@ export type AgentToken =
   | Readonly<{
       status: "ok";
       repository: string;
-      mode: AgentMode;
+      mode: PermissionLevel;
       token: string;
       expiresAt: string;
     }>

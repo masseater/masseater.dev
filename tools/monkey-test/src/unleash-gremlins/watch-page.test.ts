@@ -1,7 +1,7 @@
 import { Array as Arr, Effect, Stream, pipe } from "effect";
 import { expect, test } from "vite-plus/test";
 
-import { launchBrowser } from "#/browser.ts";
+import { launchBrowser } from "#/launch-browser.ts";
 
 import { observationsOf } from "./observation-log.ts";
 import type { LogItem } from "./observation-log.ts";
@@ -19,8 +19,8 @@ const PAGES: Readonly<Record<string, string>> = {
   "https://foreign.test/": "<style>i{}</style>",
 };
 
-/** @hime5 monkey-test.watch-page.test.last */
-const LAST = "img-src data";
+/** @hime5 monkey-test.watch-page.test.closing-block */
+const CLOSING_BLOCK = "img-src data";
 
 /** @hime5 monkey-test.watch-page.test.timeout-milliseconds */
 const TIMEOUT_MILLISECONDS = 60_000;
@@ -53,11 +53,11 @@ test(
         page.evaluate(`document.body.append(Object.assign(new Image(), { src: "data:,x" }))`),
       );
       const items = yield* Stream.fromQueue(log).pipe(
-        Stream.takeUntil((item) => pipe(blockedIn([item]), Arr.contains(LAST))),
+        Stream.takeUntil((item) => pipe(blockedIn([item]), Arr.contains(CLOSING_BLOCK))),
         Stream.runCollect,
       );
 
-      expect(blockedIn(items)).toStrictEqual(["style-src-elem inline", LAST]);
+      expect(blockedIn(items)).toStrictEqual(["style-src-elem inline", CLOSING_BLOCK]);
     }).pipe(Effect.scoped, Effect.runPromise),
   TIMEOUT_MILLISECONDS,
 );

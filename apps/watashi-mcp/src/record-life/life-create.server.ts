@@ -3,7 +3,7 @@ import { Array as Arr, Effect, Option, Predicate, Record as Rec, pipe } from "ef
 import type { InvalidRecord } from "#/api/index.ts";
 import type { Database } from "#/db/index.server.ts";
 import type { LifeRecordName, Source, StorageFailed } from "#/db/index.ts";
-import { LIFE_RECORD, RECORD_SOURCE, REVISION_OP } from "#/db/index.ts";
+import { LIFE_RECORD, RECORD_SOURCE, REVISION_OP, READ_RECORD } from "#/db/index.ts";
 import {
   findNewest,
   scanAll,
@@ -31,7 +31,7 @@ import {
   textAt,
   withDefaults,
 } from "#/life-record/index.ts";
-import type { ItemResult, ChangeValue, WriteItemValue, Body } from "#/life-record/index.ts";
+import type { ItemNotices, ChangeValue, WriteItemValue, Body } from "#/life-record/index.ts";
 
 export type CreateItem = Exclude<WriteItemValue, ChangeValue>;
 
@@ -44,7 +44,7 @@ type Prepared = Readonly<{ input: NewRecord; assumed: readonly string[] }>;
 /** @hime5 watashi-mcp.record-life.life-create.creator */
 export type Creator = (
   writer: Writer,
-) => (input: NewRecord) => Effect.Effect<ItemResult, CreateFailure, Database>;
+) => (input: NewRecord) => Effect.Effect<ItemNotices, CreateFailure, Database>;
 
 /** @hime5 watashi-mcp.life-create.server.duplicate-scan */
 const DUPLICATE_SCAN = 200;
@@ -56,10 +56,7 @@ const sourceOf = (item: CreateItem): Source => {
   return RECORD_SOURCE.definition;
 };
 
-const bodyOf = (item: CreateItem): Body => {
-  const fields: Body = item;
-  return pipe(fields, Rec.remove("record"), Rec.remove("source"));
-};
+const bodyOf = (fields: Body): Body => pipe(fields, Rec.remove("record"), Rec.remove("source"));
 
 export const plainInsert: Creator = (writer) => (input) =>
   insertRecord(writer)(input).pipe(
@@ -68,7 +65,7 @@ export const plainInsert: Creator = (writer) => (input) =>
 
 const updatedExisting =
   (writer: Writer, entry: LifeEntry) =>
-  (body: Body): Effect.Effect<ItemResult, StorageFailed, Database> => {
+  (body: Body): Effect.Effect<ItemNotices, StorageFailed, Database> => {
     const ref = refOf(entry.row);
     return replaceRecord(writer)({
       entry,
@@ -103,7 +100,7 @@ const duplicatesOf = (body: Body): Effect.Effect<readonly LifeEntry[], StorageFa
   const day = Option.some(columnsOf(LIFE_RECORD.lifeEvent)(body).dayEnd);
   const same = isSameEvent(body);
   return scanRecords({
-    records: ["life_event"],
+    records: [READ_RECORD.lifeEvent],
     from: day,
     to: day,
     terms: [],
@@ -111,8 +108,8 @@ const duplicatesOf = (body: Body): Effect.Effect<readonly LifeEntry[], StorageFa
   }).pipe(Effect.map(Arr.filter(same)));
 };
 
-export const createEvent: Creator = (writer) => (input) =>
-  Effect.gen(function* createLifeEvent() {
+export const createEvent: Creator = (writer) =>
+  Effect.fn(function* createLifeEvent(input) {
     const vocabulary = yield* vocabularyNotices(writer)(input.body);
     const duplicates = yield* duplicatesOf(input.body);
     const { ref } = yield* plainInsert(writer)(input);
@@ -143,7 +140,10 @@ const sharesTitle =
     entry.row.label === textAt("mediaType")(body) &&
     lower(textAt("title")(entry.body)) === lower(textAt("title")(body));
 
-const mergedMedia = (entry: LifeEntry, body: Body): Body => ({
+/** @hime5 watashi-mcp.record-life.life-create.media-body */
+type MediaBody = Body & Readonly<{ ids: Body }>;
+
+const mergedMedia = (entry: LifeEntry, body: Body): MediaBody => ({
   ...entry.body,
   ...body,
   ids: { ...idsOf(entry.body), ...idsOf(body) },
@@ -155,7 +155,7 @@ const mediaCandidates = (
   if (Rec.isEmptyRecord(idsOf(body))) {
     return scanLabel({ record: LIFE_RECORD.mediaItem, label: textAt("mediaType")(body) });
   }
-  return scanAll(["media_item"]);
+  return scanAll([READ_RECORD.mediaItem]);
 };
 
 export const upsertMedia: Creator = (writer) => (input) =>
@@ -184,24 +184,30 @@ export const upsertDefinition: Creator = (writer) => (input) =>
 /** @hime5 watashi-mcp.record-life.life-create.creators */
 export type Creators = Readonly<Record<LifeRecordName, Creator>>;
 
-const preparedOf = (item: CreateItem): Effect.Effect<Prepared, InvalidRecord> =>
-  Effect.gen(function* prepareLifeRecord() {
-    const { record } = item;
-    const { body, assumed } = yield* normalize(record)(withDefaults(record)(bodyOf(item)));
-    const valid = yield* validateBody(record)(body);
-    return { input: { record, source: sourceOf(item), body: valid }, assumed };
-  });
+const preparedOf = Effect.fn(function* preparedOf(
+  item: CreateItem,
+): Effect.fn.Return<Prepared, InvalidRecord> {
+  const { record } = item;
+  const { body, assumed } = yield* normalize(record)(withDefaults(record)(bodyOf(item)));
+  const valid = yield* validateBody(record)(body);
+  return { input: { record, source: sourceOf(item), body: valid }, assumed };
+});
 
 export const checkCreate =
   (checkValues: ValuesCheck) =>
   (item: CreateItem): Effect.Effect<void, CreateFailure, Database> =>
     preparedOf(item).pipe(Effect.flatMap(({ input }) => checkValues(input)));
 
-export const createItem =
-  ({ writer, creators }: Readonly<{ writer: Writer; creators: Creators }>) =>
-  (item: CreateItem): Effect.Effect<ItemResult, CreateFailure, Database> =>
-    Effect.gen(function* createLifeRecord() {
-      const { input, assumed } = yield* preparedOf(item);
-      const result = yield* creators[input.record](writer)(input);
-      return { ...result, notices: [...result.notices, ...assumedNotices(result.ref)(assumed)] };
-    });
+export const createItem = ({
+  writer,
+  creators,
+}: Readonly<{ writer: Writer; creators: Creators }>): ((
+  item: CreateItem,
+) => Effect.Effect<ItemNotices, CreateFailure, Database>) =>
+  Effect.fn(function* createLifeRecord(
+    item: CreateItem,
+  ): Effect.fn.Return<ItemNotices, CreateFailure, Database> {
+    const { input, assumed } = yield* preparedOf(item);
+    const result = yield* creators[input.record](writer)(input);
+    return { ...result, notices: [...result.notices, ...assumedNotices(result.ref)(assumed)] };
+  });

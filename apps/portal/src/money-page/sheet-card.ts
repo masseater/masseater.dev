@@ -23,8 +23,14 @@ const HEADER = 28;
 /** @hime5 portal.sheet-card.gap */
 const GAP = 8;
 
-/** @hime5 portal.sheet-card.half */
-const HALF = 2;
+/** @hime5 portal.sheet-card.center-divisor */
+const CENTER_DIVISOR = 2;
+
+/** @hime5 portal.sheet-card.amount-lines-below */
+const AMOUNT_LINES_BELOW = 2;
+
+/** @hime5 portal.sheet-card.column-count */
+const COLUMN_COUNT = 2;
 
 /** @hime5 portal.sheet-card.one-line */
 const ONE_LINE = 20;
@@ -41,11 +47,14 @@ const DASH = "6 4";
 /** @hime5 portal.sheet-card.stroke-width */
 const STROKE_WIDTH = 2;
 
-/** @hime5 portal.sheet-card.none */
-const NONE = 0;
+/** @hime5 portal.sheet-card.no-amount */
+const NO_AMOUNT = 0;
+
+/** @hime5 portal.sheet-card.left-edge */
+const LEFT_EDGE = 0;
 
 /** @hime5 portal.sheet-card.column */
-const COLUMN = (WIDTH - GAP) / HALF;
+const COLUMN = (WIDTH - GAP) / COLUMN_COUNT;
 
 /** @hime5 portal.money-page.sheet-card.placed-block */
 type PlacedBlock = Readonly<{ block: SheetBlock; series: SheetSeries; y: number; height: number }>;
@@ -54,7 +63,7 @@ const rankOf = (block: SheetBlock): number =>
   pipe(
     STACK_ORDER,
     Arr.findFirstIndex((tone) => tone === block.tone),
-    Option.getOrElse(() => NONE),
+    Option.getOrElse(() => NO_AMOUNT),
   );
 
 const stacked = ({
@@ -86,7 +95,7 @@ const BlockLabel = <Msg>({
   SVGTextElement,
   "text"
 > => {
-  const center = { x: x + COLUMN / HALF, y: placed.y + placed.height / HALF };
+  const center = { x: x + COLUMN / CENTER_DIVISOR, y: placed.y + placed.height / CENTER_DIVISOR };
   const text = PlotLabel(html.svgText, { strong: true, halo: true }).attrs({
     x: String(center.x),
     y: String(center.y),
@@ -99,7 +108,7 @@ const BlockLabel = <Msg>({
   return text.children(
     html.tspan.attrs({ x: String(center.x), dy: String(-LINE) }).children(placed.block.label),
     html.tspan
-      .attrs({ x: String(center.x), dy: String(LINE * HALF) })
+      .attrs({ x: String(center.x), dy: String(LINE * AMOUNT_LINES_BELOW) })
       .children(yen(placed.block.amount)),
   );
 };
@@ -135,7 +144,11 @@ const SideColumn = <Msg>({
 }>): Html.SvgElement<Msg, never, SVGGElement, "g"> =>
   html.g.key(title).children(
     PlotLabel(html.svgText, { strong: true })
-      .attrs({ x: String(x + COLUMN / HALF), y: String(HEADER / HALF), "text-anchor": "middle" })
+      .attrs({
+        x: String(x + COLUMN / CENTER_DIVISOR),
+        y: String(HEADER / CENTER_DIVISOR),
+        "text-anchor": "middle",
+      })
       .children(title),
     ...pipe(
       stacked({ blocks, whole }),
@@ -173,7 +186,13 @@ const SheetChart = <Msg>({
       "aria-label": messages.text("sheetCardTitle"),
     })
     .children(
-      SideColumn({ html, blocks: left, title: messages.text("sheetCardAssets"), whole, x: NONE }),
+      SideColumn({
+        html,
+        blocks: left,
+        title: messages.text("sheetCardAssets"),
+        whole,
+        x: LEFT_EDGE,
+      }),
       SideColumn({
         html,
         blocks: right,
@@ -196,7 +215,7 @@ export const SheetCard = <Msg>({
   const left = leftBlocks(sheet);
   const right = rightBlocks(sheet);
   const whole = Math.max(sideTotal(left), sideTotal(right));
-  if (whole <= NONE) {
+  if (whole <= NO_AMOUNT) {
     return Section({
       html,
       title: messages.text("sheetCardTitle"),

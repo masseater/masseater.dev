@@ -6,8 +6,12 @@ import { expect } from "vite-plus/test";
 
 import { registeredTool } from "./registered-tool.ts";
 
-/** @hime5 mcp-tool-call.register-tool.registered-tool.empty */
-const Empty = pipe(Schema.Struct({}), Schema.toStandardSchemaV1, Schema.toStandardJSONSchemaV1);
+/** @hime5 mcp-tool-call.register-tool.registered-tool.no-arguments */
+const NoArguments = pipe(
+  Schema.Struct({}),
+  Schema.toStandardSchemaV1,
+  Schema.toStandardJSONSchemaV1,
+);
 
 const answered = (): { content: { type: "text"; text: string }[] } => ({
   content: [{ type: "text", text: "ok" }],
@@ -20,7 +24,7 @@ const built = (): McpServer =>
       {
         name: "look",
         description: "Reads.",
-        inputSchema: Empty,
+        inputSchema: NoArguments,
         annotations: { readOnlyHint: true },
       },
       answered,
@@ -29,13 +33,13 @@ const built = (): McpServer =>
       {
         name: "change",
         description: "Writes.",
-        inputSchema: Empty,
+        inputSchema: NoArguments,
         annotations: { readOnlyHint: false },
       },
       answered,
     ),
     registeredTool(
-      { name: "unmarked", description: "Says nothing.", inputSchema: Empty, annotations: {} },
+      { name: "unmarked", description: "Says nothing.", inputSchema: NoArguments, annotations: {} },
       answered,
     ),
   );

@@ -2,7 +2,7 @@ import { Array as Arr, Option, Order, String as Str, pipe } from "effect";
 
 import { factStateOf, stringsAt } from "./life-entry.ts";
 import type { Entry } from "./life-entry.ts";
-import { NONE, lower, stringAt, textAt } from "./life-record.ts";
+import { NO_TEXT, lower, stringAt, textAt } from "./life-record.ts";
 
 /** @hime5 watashi-mcp.life-record.life-filter.filter */
 export type Filter = (entry: Entry) => boolean;
@@ -101,7 +101,7 @@ export const filtersOf = (input: FilterInput): readonly Filter[] => [
 const holdsOn =
   (day: string) =>
   ({ row }: Entry): boolean =>
-    row.dayStart <= day && (row.dayEnd === NONE || day < row.dayEnd);
+    row.dayStart <= day && (row.dayEnd === NO_TEXT || day < row.dayEnd);
 
 export const factFilter = ({ asOf, withHistory, today }: FactView): Filter => {
   if (withHistory) {

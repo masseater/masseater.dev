@@ -4,7 +4,7 @@ import { LifePage } from "#/watashi/life-item.ts";
 import { recordsInput } from "./inputs.ts";
 import { ReadRecords } from "./read-records.ts";
 import { ReadTimeline } from "./read-timeline.ts";
-import { timeline } from "./watashi-reads.server.ts";
+import { timeline } from "./timeline.server.ts";
 
 /**
  * @hime5 portal.records.server.read-timeline-live

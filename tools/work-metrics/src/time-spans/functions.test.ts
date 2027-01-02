@@ -15,11 +15,23 @@ type ReceivedProfileSample = Effect.Success<ReturnType<typeof profilesInFile>>[n
 /** @hime5 work-metrics.functions.test.runs */
 const RUNS = 100;
 
-/** @hime5 work-metrics.functions.test.zero */
-const ZERO = 0;
+/** @hime5 work-metrics.functions.test.lowest-index */
+const LOWEST_INDEX = 0;
 
-/** @hime5 work-metrics.functions.test.one */
-const ONE = 1;
+/** @hime5 work-metrics.functions.test.min-exponent */
+const MIN_EXPONENT = 0;
+
+/** @hime5 work-metrics.functions.test.min-stacks */
+const MIN_STACKS = 0;
+
+/** @hime5 work-metrics.functions.test.rank-offset */
+const RANK_OFFSET = 1;
+
+/** @hime5 work-metrics.functions.test.sampled-seed */
+const SAMPLED_SEED = 1;
+
+/** @hime5 work-metrics.functions.test.rows-per-group */
+const ROWS_PER_GROUP = 1;
 
 /** @hime5 work-metrics.functions.test.base */
 const BASE = 2;
@@ -52,7 +64,7 @@ const ROWS_PER_SECTION = 5;
 const TABLE_HEAD_LINES = 2;
 
 /** @hime5 work-metrics.functions.test.fixed-seeds */
-const FIXED_SEEDS: readonly number[] = [ONE];
+const FIXED_SEEDS: readonly number[] = [SAMPLED_SEED];
 
 /** @hime5 work-metrics.functions.test.authority */
 const AUTHORITY = "tools/work-metrics/AGENTS.md";
@@ -261,7 +273,7 @@ const modelFunctions = (specs: readonly SampleSpec[]): ExpectedFunctions => {
     rows: Arr.flatten(spans),
     headings: pipe(
       shown,
-      Arr.flatMap((rows) => Arr.take(rows, ONE)),
+      Arr.flatMap((rows) => Arr.take(rows, ROWS_PER_GROUP)),
       Arr.map((row) => `### ${row.span}`),
     ),
     tableLines: Num.sumAll(pipe(shown, Arr.map(tableLinesOf))),
@@ -291,9 +303,9 @@ const checkResult = (
 /** @hime5 work-metrics.functions.test.sample-spec-arb */
 const sampleSpecArb = record({
   span: constantFrom<SpanVariant>("a1", "b2", "gone", "none"),
-  stack: integer({ min: ZERO, max: STACKS.length - ONE }),
+  stack: integer({ min: LOWEST_INDEX, max: STACKS.length - RANK_OFFSET }),
   unit: constantFrom<UnitVariant>("nanoseconds", "count"),
-  exponent: integer({ min: ZERO, max: MAX_EXPONENT }),
+  exponent: integer({ min: MIN_EXPONENT, max: MAX_EXPONENT }),
 });
 
 oracleProperty({
@@ -312,7 +324,7 @@ oracleProperty({
   histories: {
     arbitrary: uniqueArray(sampleSpecArb, {
       selector: (spec) => spec.exponent,
-      minLength: ZERO,
+      minLength: MIN_STACKS,
       maxLength: MAX_SAMPLES,
     }),
     runs: RUNS,
