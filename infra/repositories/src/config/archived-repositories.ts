@@ -25,9 +25,6 @@ const FUSHI_ID = 1_481_570_975;
 /** @hime5 repositories.archived-repositories.aredoko-id */
 const AREDOKO_ID = 1_432_805_145;
 
-/** @hime5 repositories.archived-repositories.retired-private-id */
-const RETIRED_PRIVATE_ID = 1_478_157_433;
-
 /** @hime5 repositories.archived-repositories.archives */
 export const ARCHIVES: ReadonlySet<number> = new Set([
   KONOMI_ID,
@@ -39,5 +36,4 @@ export const ARCHIVES: ReadonlySet<number> = new Set([
   AI_PRODUCED_SITE_ID,
   FUSHI_ID,
   AREDOKO_ID,
-  RETIRED_PRIVATE_ID,
 ]);
