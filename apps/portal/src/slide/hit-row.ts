@@ -12,7 +12,7 @@ export const HitRow = <Msg>({
   html,
   hit,
 }: Readonly<{ html: Html.H<Msg>; hit: HitValue }>): ReturnType<Html.H<Msg>["li"]["attr"]> => {
-  const link = Link(html, { href: pageUrl(hit), tone: tones().primary });
+  const link = Link(html, { href: pageUrl(hit), external: true, tone: tones().primary });
   return Row({
     html,
     lead: messages.text("pageOf", { page: hit.page, pages: hit.pages }),

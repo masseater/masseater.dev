@@ -16,8 +16,6 @@
   },
   "devDependencies": {
     "@effect/tsgo": "catalog:stack",
-    "@opentelemetry/exporter-trace-otlp-http": "catalog:",
-    "@opentelemetry/sdk-node": "catalog:",
     "@r_masseater/msch": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "@types/node": "catalog:",

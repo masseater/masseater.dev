@@ -15,7 +15,7 @@ import { described } from "./page-head.ts";
  * @stability experimental
  */
 export const toolPages: Pick<
-  Parameters<typeof pages<typeof AppRoute, "private">>[1]["pages"],
+  Parameters<typeof pages<typeof AppRoute>>[1]["pages"],
   "Home" | "Money" | "Slides" | "Credentials" | "Search"
 > = {
   Home: page(HomePage, {

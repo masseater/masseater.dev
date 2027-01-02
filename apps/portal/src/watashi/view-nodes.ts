@@ -97,7 +97,9 @@ const LinksView = <Msg>({
         html.li
           .key(item.href)
           .children(
-            Link(html, { href: item.href, tone: tones().primary }).children(verbatim(item.label)),
+            Link(html, { href: item.href, external: true, tone: tones().primary }).children(
+              verbatim(item.label),
+            ),
           ),
       ),
     ),

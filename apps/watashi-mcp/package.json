@@ -7,6 +7,9 @@
   "imports": {
     "#/*": "./src/*"
   },
+  "scripts": {
+    "prepare": "vp test list --filesOnly"
+  },
   "dependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
     "@cfworker/json-schema": "catalog:",
@@ -46,7 +49,6 @@
     "@types/mdast": "catalog:",
     "alchemy": "catalog:stack",
     "drizzle-kit": "catalog:stack",
-    "miniflare": "catalog:",
     "playwright-core": "catalog:",
     "typescript": "catalog:stack",
     "vite": "catalog:",

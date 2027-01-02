@@ -10,6 +10,7 @@ import {
   Sticky,
   Surface,
   Text,
+  hrefOf,
 } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Predicate, Schema, pipe } from "effect";
 import { Html } from "effect/ui/html";
@@ -51,7 +52,7 @@ const ProjectItem = <Msg>({
   count: Option.Option<number>;
   current: boolean;
 }>): ReturnType<Html.H<Msg>["li"]["attr"]> => {
-  const link = Link(html, { href: AppRoute.print(AppRoute.Memos({ search })) });
+  const link = Link(html, { href: hrefOf(AppRoute, AppRoute.Memos({ search })) });
   return html.li.key(label).children(
     SidebarItem(Cluster(link, { justify: "between", nowrap: true }))
       .attr("aria-current", currentOf(current))

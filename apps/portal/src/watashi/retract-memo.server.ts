@@ -9,7 +9,10 @@ import { RetractMemo } from "./retract-memo.ts";
  * @stability experimental
  */
 export const RetractMemoLive = RetractMemo.toLayer(
-  served(({ retract }: Readonly<{ retract: MemoRetractValue }>) =>
-    rpcBody({ schema: Written, call: ({ WATASHI }) => WATASHI.memoryWrite(retract) }),
+  served(({ project, name, reason }: MemoRetractValue) =>
+    rpcBody({
+      schema: Written,
+      call: ({ WATASHI }) => WATASHI.memoryWrite({ project, name, retract: true, reason }),
+    }),
   ),
 );

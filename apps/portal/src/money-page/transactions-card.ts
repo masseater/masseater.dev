@@ -12,6 +12,7 @@ import {
   TableCell,
   TableRow,
   Text,
+  hrefOf,
 } from "@r_masseater/plover/ui";
 import type { Mark } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Struct, pipe } from "effect";
@@ -169,7 +170,7 @@ const PagerLink = <Msg>({
 }: Readonly<{ html: Html.H<Msg>; label: string; search: MoneySearchValue }>): ReturnType<
   Html.H<Msg>["a"]["attr"]
 > =>
-  ButtonLink(html, { href: AppRoute.print(AppRoute.Money({ search })), variant: "outline" })
+  ButtonLink(html, { href: hrefOf(AppRoute, AppRoute.Money({ search })), variant: "outline" })
     .key(label)
     .children(label);
 

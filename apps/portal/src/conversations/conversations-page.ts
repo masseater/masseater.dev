@@ -1,5 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
-import { Link, Text, tones } from "@r_masseater/plover/ui";
+import { Link, Text, tones, hrefOf } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -17,7 +17,7 @@ const SessionRow = <Msg>({
   Html.H<Msg>["li"]["attr"]
 > => {
   const route = AppRoute.Conversation({ params: { session: session.sessionId }, search: {} });
-  const link = Link(html, { href: AppRoute.print(route), tone: tones().primary });
+  const link = Link(html, { href: hrefOf(AppRoute, route), tone: tones().primary });
   return Row({
     html,
     lead: verbatim(jstMinute(session.lastAt)),

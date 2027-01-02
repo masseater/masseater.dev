@@ -1,5 +1,5 @@
 import { shownList, verbatim } from "@r_masseater/plover";
-import { Cluster, Link, Stack, Text, tones } from "@r_masseater/plover/ui";
+import { Cluster, Link, Stack, Text, tones, hrefOf } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import { Html } from "effect/ui/html";
 
@@ -50,7 +50,7 @@ const TagChip = <Msg>({
   search: Readonly<{ tag?: string }>;
   current: boolean;
 }>): ReturnType<Html.H<Msg>["li"]["attr"]> => {
-  const href = AppRoute.print(AppRoute.Slides({ search }));
+  const href = hrefOf(AppRoute, AppRoute.Slides({ search }));
   return html.li.key(label).children(Chip({ html, href, current }).children(label));
 };
 
@@ -74,10 +74,10 @@ const DeckLinks = <Msg>({
   html,
   deck,
 }: Readonly<{ html: Html.H<Msg>; deck: DeckValue }>): ReturnType<Html.H<Msg>["div"]["attr"]> => {
-  const title = Text(Link(html, { href: deckUrl(deck.file), quiet: true }), {
+  const title = Text(Link(html, { href: deckUrl(deck.file), external: true, quiet: true }), {
     bold: true,
   }).children(verbatim(deck.title));
-  const pdf = Text(Link(html, { href: pdfUrl(deck.file), tone: tones().primary }), {
+  const pdf = Text(Link(html, { href: pdfUrl(deck.file), external: true, tone: tones().primary }), {
     size: "xs",
   }).children(messages.text("slidesPagePdf"));
   return Cluster(html.div, { gap: "md", align: "baseline", justify: "between" }).children(

@@ -32,7 +32,9 @@ const AttentionRow = <Msg>({
   }).children(
     Text(Icon(html, { node: CircleAlert, size: "sm" }), { tone: tones().warning }),
     Text(html.span, { mono: true, truncate: true }).children(verbatim(state.id)),
-    Link(html, { href: state.actionUrl, tone: tones().primary }).children(ACTIONS[state.kind]()),
+    Link(html, { href: state.actionUrl, external: true, tone: tones().primary }).children(
+      ACTIONS[state.kind](),
+    ),
   );
 
 const AttentionList = <Msg>({

@@ -52,7 +52,6 @@
     "alchemy": "catalog:stack",
     "effect": "catalog:stack",
     "happy-dom": "catalog:",
-    "miniflare": "catalog:",
     "playwright-core": "catalog:",
     "publint": "catalog:",
     "typescript": "catalog:stack",
@@ -61,7 +60,7 @@
   },
   "peerDependencies": {
     "@distilled.cloud/cloudflare": ">=1.0.0-rc.23 <1.0.0-rc.24",
-    "@r_masseater/plover": "0.12.4",
+    "@r_masseater/plover": "0.16.1",
     "effect": "^4.2.1"
   },
   "engines": {

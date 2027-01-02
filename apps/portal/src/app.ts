@@ -1,17 +1,13 @@
 import { pages } from "@r_masseater/plover";
 import { NotFoundHeading } from "@r_masseater/plover/ui";
 
-import { SITE_NAME, messages } from "#/config/index.ts";
+import { messages } from "#/config/index.ts";
 import { AppRoute } from "#/routes/index.ts";
 
 import { lifePages } from "./life-pages.ts";
 import { memoPages } from "./memo-pages.ts";
 import { PortalShell } from "./shell/index.ts";
-import { theme } from "./theme.ts";
 import { toolPages } from "./tool-pages.ts";
-
-/** @hime5 portal.app.site */
-const SITE = { name: SITE_NAME } as const;
 
 /**
  * @hime5 portal.app.app
@@ -28,7 +24,4 @@ export const app = pages(AppRoute, {
     view: NotFoundHeading,
   },
   i18n: messages,
-  theme,
-  site: SITE,
-  visibility: "private",
 });
